@@ -127,6 +127,9 @@ for (const ch of chapters) {
       if (l.who !== 'host' && l.who !== 'dev') err(`${at} who: ${l.who}`);
       if (!l.text) { err(`${at} 빈 대사`); return; }
       if (l.text.length > 200) err(`${at} 대사가 200자 넘음`);
+      // learn.js의 sentences()와 같은 규칙으로 나눠, 수 안의 점에서 끊기는 조각이 없는지 본다
+      const pieces = (l.text.match(/(?:[^.?!]|[.?!]+(?=\S))+(?:[.?!]+(?=\s|$)|$)\s*/g) || []).map((x) => x.trim());
+      pieces.slice(1).forEach((pc, k) => { if (/\d[.]$/.test(pieces[k]) && /^\d/.test(pc)) { warnings++; console.log(`  경고 ${ch}장 대본: ${at} 수 가운데서 끊기는 문장 「${pieces[k].slice(-12)} / ${pc.slice(0, 12)}」`); } });
       for (const code of l.text.match(/`([^`]+)`/g) || []) {
         if (!flat.includes(code.slice(1, -1))) err(`${at} 글에 없는 코드: ${code}`);
       }

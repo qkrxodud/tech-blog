@@ -5,6 +5,7 @@
   "description": "Java, Spring, 데이터베이스, 아키텍처를 탐구하는 백엔드 개발 블로그입니다.",
   "homeTabs": ["spring", "spring-jpa", "database"],
   "homePinnedSeries": ["GC 챌린지"],
+  "oldBlog": "https://www.coby-blog.co.kr/",
   "analytics": { "goatcounter": "typark", "cloudflare": "" },
   "searchConsole": ["googlea8b4fdb0c35a7229"],
   "visitors": {

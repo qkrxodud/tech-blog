@@ -13,6 +13,7 @@
   var NODE_W = 160, NODE_H = 96, SIDE = 10;
   var SVGNS = 'http://www.w3.org/2000/svg';
   var STORE = 'learn-payment-v1';
+  var PREFS = 'learn-payment-prefs';
 
   var lessons = window.LESSONS || {};
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -25,14 +26,32 @@
   function loadProgress() {
     try { return JSON.parse(localStorage.getItem(STORE)) || {}; } catch (e) { return {}; }
   }
-  function saveProgress() {
-    try { localStorage.setItem(STORE, JSON.stringify(progress)); } catch (e) { /* 저장을 막아 둔 브라우저 */ }
+  // 다른 탭이 그사이 저장한 기록을 덮어쓰지 않게, 쓰기 전에 다시 읽어 장마다 큰 값으로 합친다
+  function mergeProgress(from) {
+    Object.keys(from).forEach(function (k) {
+      if (k === 'last' || !from[k] || typeof from[k].max !== 'number') return;
+      if (!progress[k] || from[k].max > progress[k].max) progress[k] = { max: from[k].max };
+    });
   }
-  function seen(ch) { return (progress[ch] && progress[ch].max) || -1; }
+  function saveProgress() {
+    try {
+      mergeProgress(loadProgress());
+      localStorage.setItem(STORE, JSON.stringify(progress));
+    } catch (e) { /* 저장을 막아 둔 브라우저 */ }
+  }
+  function seen(ch) { var p = progress[ch]; return p && typeof p.max === 'number' ? p.max : -1; }
   function markSeen(ch, step) {
     var p = progress[ch] || (progress[ch] = { max: -1 });
     if (step > p.max) { p.max = step; saveProgress(); }
   }
+  window.addEventListener('storage', function (e) {
+    if (e.key !== STORE || !lessons[cur.ch]) return;
+    mergeProgress(loadProgress());
+    renderCourse();
+    renderLearn(lessons[cur.ch]);
+  });
+  function loadPrefs() { try { return JSON.parse(localStorage.getItem(PREFS)) || {}; } catch (e) { return {}; } }
+  function savePrefs(p) { try { localStorage.setItem(PREFS, JSON.stringify(p)); } catch (e) { /* 저장을 막아 둔 브라우저 */ } }
   function finished(ch) { var l = lessons[ch]; return l && seen(ch) >= l.steps.length - 1; }
 
   // ---------- 작은 도우미 ----------
@@ -117,8 +136,10 @@
   function renderLegend(lesson) {
     var kinds = {};
     lesson.steps.forEach(function (s) { flatFlows(s.flows).forEach(function (f) { if (f.from) kinds[f.kind || 'req'] = 1; }); });
+    // 장마다 흐름 종류의 뜻이 조금씩 달라 lesson.legend로 이름을 바꿔 쓸 수 있다
+    var names = lesson.legend || {};
     $('legend').innerHTML = Object.keys(KIND_NAMES).filter(function (k) { return kinds[k]; }).map(function (k) {
-      return '<span class="k-' + k + '"><i></i>' + KIND_NAMES[k] + '</span>';
+      return '<span class="k-' + k + '"><i></i>' + esc(names[k] || KIND_NAMES[k]) + '</span>';
     }).join('');
   }
 
@@ -129,12 +150,21 @@
       var li = document.createElement('li');
       var b = document.createElement('button');
       b.type = 'button';
-      b.innerHTML = '<span class="num">' + (i + 1) + '</span><span class="lbl">' + esc(s.short) + '</span>';
+      b.setAttribute('aria-label', (i + 1) + '단계: ' + s.short);
+      b.innerHTML = '<span class="num" aria-hidden="true">' + (i + 1) + '</span><span class="lbl" aria-hidden="true">' + esc(s.short) + '</span>';
       b.addEventListener('click', function () { stopPlay(); goStep(i); });
       li.appendChild(b);
       bar.appendChild(li);
     });
+    bar.onscroll = stepbarMore;
   }
+  // 단계 막대가 넘치면 오른쪽 끝을 흐리게 해 더 있다는 것을 보인다
+  function stepbarMore() {
+    var bar = $('stepbar');
+    bar.parentNode.classList.toggle('more', bar.scrollLeft + bar.clientWidth < bar.scrollWidth - 4);
+    bar.parentNode.classList.toggle('less', bar.scrollLeft > 4);
+  }
+  window.addEventListener('resize', stepbarMore);
 
   function renderLearn(lesson) {
     var max = seen(cur.ch);
@@ -147,6 +177,7 @@
   // ---------- 단계 ----------
   function goStep(i, first) {
     var lesson = lessons[cur.ch];
+    i = Math.max(0, Math.min(i, lesson.steps.length - 1));
     cur.step = i;
     markSeen(cur.ch, i);
     var s = lesson.steps[i];
@@ -160,6 +191,12 @@
     tag.textContent = s.tag;
     tag.className = 'tag t-' + s.tag;
     $('step-title').textContent = s.title;
+    $('m-pos').textContent = (i + 1) + ' / ' + n;
+    $('m-title').textContent = s.title;
+    $('m-prev').disabled = i === 0;
+    $('x-prev').disabled = i === 0;
+    $('live').textContent = 'STEP ' + (i + 1) + ' / ' + n + ' · ' + s.title;
+    $('stage').setAttribute('aria-label', '단계 흐름도: ' + s.title + '. 지나간 흐름은 아래 기록에 순서대로 적힙니다.');
     $('step-body').innerHTML = s.body.map(function (p) { return '<p>' + inline(p) + '</p>'; }).join('');
     $('step-note').hidden = !s.note;
     $('step-note-text').innerHTML = s.note ? inline(s.note) : '';
@@ -174,15 +211,22 @@
     else src.hidden = true;
     $('prev').disabled = i === 0;
     $('next').textContent = i === n - 1 ? (cur.ch < 12 ? (cur.ch + 1) + '장으로 →' : '처음 장으로 →') : '다음: ' + lesson.steps[i + 1].short + ' →';
+    $('m-next').textContent = i === n - 1 ? (cur.ch < 12 ? (cur.ch + 1) + '장 →' : '처음 장 →') : '다음 →';
 
     [].forEach.call($('stepbar').children, function (li, k) {
       li.className = k < i ? 'past' : k === i ? 'on' : '';
+      var b = li.firstChild;
+      if (k === i) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
+      b.tabIndex = k === i ? 0 : -1;
+      // 단계 막대에서 키보드로 옮겼으면 포커스도 새 단계 버튼으로 따라간다
+      if (k === i && document.activeElement && document.activeElement.closest && document.activeElement.closest('#stepbar') && document.activeElement !== b) b.focus({ preventScroll: true });
       // 페이지는 두고 단계 막대만 옆으로 밀어 지금 단계를 가운데에 둔다
       if (k === i) {
         var bar = $('stepbar');
         bar.scrollTo({ left: li.offsetLeft - bar.clientWidth / 2 + li.clientWidth / 2, behavior: first || reduced ? 'auto' : 'smooth' });
       }
     });
+    setTimeout(stepbarMore, first || reduced ? 0 : 400);
     renderMetrics(lesson, i);
     renderLearn(lesson);
     if (i === n - 1) renderCourse();
@@ -246,13 +290,69 @@
     var trailLayer = el('g', {}, svg);
     var tokenLayer = el('g', {}, svg);
     $('flowlog').innerHTML = '';
-    scene = { svg: svg, nodes: nodes, nodeEls: nodeEls, trailLayer: trailLayer, tokenLayer: tokenLayer, trails: {} };
+    scene = { svg: svg, nodes: nodes, nodeEls: nodeEls, trailLayer: trailLayer, tokenLayer: tokenLayer, trails: {}, trailArgs: {}, leaders: {}, occ: [] };
+    // 배지·메모·선 이름표가 서로와 노드 상자를 덮지 않게, 그려 둔 것의 자리를 적어 두고 빈 자리를 고른다
+    lesson.nodes.forEach(function (n) {
+      occupy('node:' + n.id, n.id, n.x - NODE_W / 2, n.y - NODE_H / 2, n.x + NODE_W / 2, n.y + NODE_H / 2 + SIDE);
+    });
 
     var states = step.states || {};
     Object.keys(states).forEach(function (id) { setState(id, states[id], false); });
   }
 
   function pairKey(a, b) { return a < b ? a + '|' + b : b + '|' + a; }
+
+  // ---------- 자리 잡기 ----------
+  function occupy(key, owner, x1, y1, x2, y2) {
+    release(key);
+    scene.occ.push({ key: key, owner: owner, x1: x1, y1: y1, x2: x2, y2: y2 });
+  }
+  function release(key) { scene.occ = scene.occ.filter(function (o) { return o.key !== key; }); }
+  // 배지·메모가 나중에 생겨 이미 놓인 선 이름표와 부딪치면, 그 이름표를 다시 놓는다
+  function refitTrails(key) {
+    var me = scene.occ.filter(function (o) { return o.key === key; })[0];
+    if (!me) return;
+    Object.keys(scene.trailArgs).forEach(function (tk) {
+      var o = scene.occ.filter(function (x) { return x.key === 'trail:' + tk; })[0];
+      if (!o) return;
+      var w = Math.min(me.x2, o.x2) - Math.max(me.x1, o.x1), h = Math.min(me.y2, o.y2) - Math.max(me.y1, o.y1);
+      if (w > 0 && h > 0) trail.apply(null, scene.trailArgs[tk]);
+    });
+  }
+  // 사각형이 다른 것과 겹치는 넓이(같은 노드의 것과 except에 든 것은 빼고), 화면 밖으로 나간 만큼도 더한다
+  function clash(r, owner, except) {
+    var a = 0;
+    scene.occ.forEach(function (o) {
+      if ((owner && o.owner === owner) || (except && except.indexOf(o.key) >= 0)) return;
+      var w = Math.min(r.x2, o.x2) - Math.max(r.x1, o.x1), h = Math.min(r.y2, o.y2) - Math.max(r.y1, o.y1);
+      if (w > 0 && h > 0) a += w * h;
+    });
+    var out = Math.max(0, -r.x1) + Math.max(0, r.x2 - 1000) + Math.max(0, -r.y1) + Math.max(0, r.y2 - 560);
+    return a + out * 40;
+  }
+  // 후보 자리 중 겹침이 가장 적은 곳(같으면 앞의 것). 찾은 자리의 겹침 넓이를 area에 담는다
+  function bestSpot(cands, w, h, owner, except) {
+    var best = null, bestA = Infinity;
+    for (var i = 0; i < cands.length; i++) {
+      var c = cands[i];
+      var a = clash({ x1: c.x - w / 2 - 3, y1: c.y - h / 2 - 3, x2: c.x + w / 2 + 3, y2: c.y + h / 2 + 3 }, owner, except);
+      if (a < bestA - 1) { best = c; bestA = a; }
+      if (a === 0) break;
+    }
+    best.area = bestA;
+    return best;
+  }
+  // 어디에 두어도 겹치면 알약을 한 번 줄여(18px → 15px) 다시 찾는다. 더 줄이면 읽기 어려워 그 이상은 줄이지 않는다
+  function placePill(g, w, find) {
+    var scales = [1, 0.84], spot = null, k = 1;
+    for (var i = 0; i < scales.length; i++) {
+      var s = find(w * scales[i], 30 * scales[i]);
+      if (!spot || s.area < spot.area) { spot = s; k = scales[i]; }
+      if (s.area === 0) break;
+    }
+    // 줄임은 바깥 g의 transform에 붙인다. 안쪽 g에는 튀어나오는 움직임(.pop)이 있어 transform이 덮인다
+    return { spot: spot, w: w * k, h: 30 * k, k: k };
+  }
 
   // 노드 상자 테두리에서 상대 노드 쪽으로 나가는 점
   function clip(a, b) {
@@ -306,17 +406,43 @@
     if ('badge' in st) {
       if (ne.badge) ne.badge.remove();
       ne.badge = null;
+      release('badge:' + id);
       if (st.badge) {
-        ne.badge = pill(ne.g, 0, -NODE_H / 2 - 22, st.badge, 'badge ' + (st.tone || 'muted'), true);
+        // 배지는 노드 오른쪽 위 모서리에 붙여 어느 노드의 것인지 분명히 한다. 그 자리에 다른 것이 있으면 위 가운데, 왼쪽 위 순으로 옮긴다
+        ne.badge = pill(ne.g, 0, 0, st.badge, 'badge ' + (st.tone || 'muted'), true);
+        var bw = Number(ne.badge.querySelector('rect').getAttribute('width'));
+        var n = scene.nodes[id];
+        var got = placePill(ne.badge, bw, function (w, h) {
+          return bestSpot([
+            { x: NODE_W / 2 + 6 - w / 2, y: -NODE_H / 2 - 8 },
+            { x: 0, y: -NODE_H / 2 - 8 - h / 2 },
+            { x: -NODE_W / 2 - 6 + w / 2, y: -NODE_H / 2 - 8 },
+            { x: NODE_W / 2 + 10 + w / 2, y: 0 },
+            { x: -NODE_W / 2 - 10 - w / 2, y: 0 }
+          ].map(function (c) { return { x: n.x + c.x, y: n.y + c.y, lx: c.x, ly: c.y }; }), w, h, id, ['badge:' + id]);
+        });
+        var spot = got.spot;
+        ne.badge.setAttribute('transform', 'translate(' + spot.lx + ',' + spot.ly + ')' + (got.k === 1 ? '' : ' scale(' + got.k + ')'));
+        occupy('badge:' + id, id, spot.x - got.w / 2, spot.y - got.h / 2, spot.x + got.w / 2, spot.y + got.h / 2);
+        refitTrails('badge:' + id);
         if (animate && !reduced) ne.badge.firstChild.classList.add('pop');
       }
     }
     if ('note' in st) {
       if (ne.note) ne.note.remove();
       ne.note = null;
+      release('note:' + id);
       if (st.note) {
-        ne.note = el('text', { class: 'node-note ' + (st.noteTone || st.tone || 'muted'), x: 0, y: NODE_H / 2 + SIDE + 22 }, ne.g);
+        ne.note = el('text', { class: 'node-note ' + (st.noteTone || st.tone || 'muted'), x: 0, y: NODE_H / 2 + SIDE + 24 }, ne.g);
         ne.note.textContent = st.note;
+        var nw = ne.note.getComputedTextLength ? ne.note.getComputedTextLength() : st.note.length * 16;
+        var nn = scene.nodes[id];
+        // 그림 가장자리 노드의 긴 메모는 viewBox 밖으로 나가지 않게 안쪽 끝에 맞춘다(CSS의 text-anchor가 속성을 덮어 style로 준다)
+        var nx1 = nn.x - nw / 2;
+        if (nn.x + nw / 2 > 994) { ne.note.style.textAnchor = 'end'; ne.note.setAttribute('x', 994 - nn.x); nx1 = 994 - nw; }
+        else if (nn.x - nw / 2 < 6) { ne.note.style.textAnchor = 'start'; ne.note.setAttribute('x', 6 - nn.x); nx1 = 6; }
+        occupy('note:' + id, id, nx1, nn.y + NODE_H / 2 + SIDE + 8, nx1 + nw, nn.y + NODE_H / 2 + SIDE + 30);
+        refitTrails('note:' + id);
       }
     }
     if (animate && !reduced && st.shake) {
@@ -334,10 +460,10 @@
     // 바깥 g는 자리를, 안쪽 g는 튀어나오는 움직임을 맡는다. 움직임의 transform이 자리를 덮지 않게 나눈다.
     var outer = el('g', { class: cls, transform: 'translate(' + x + ',' + y + ')' }, parent);
     var g = el('g', {}, outer);
-    var r = el('rect', { rx: 13, ry: 13, height: 26, y: -13 }, g);
-    var t = el('text', { y: 5, class: mono ? 'mono' : null }, g);
+    var r = el('rect', { rx: 15, ry: 15, height: 30, y: -15 }, g);
+    var t = el('text', { y: 6, class: mono ? 'mono' : null }, g);
     t.textContent = text;
-    var w = Math.max(40, (t.getComputedTextLength ? t.getComputedTextLength() : text.length * 8) + 20);
+    var w = Math.max(40, (t.getComputedTextLength ? t.getComputedTextLength() : text.length * 10) + 20);
     r.setAttribute('width', w);
     r.setAttribute('x', -w / 2);
     return outer;
@@ -354,6 +480,7 @@
     var lesson = lessons[cur.ch];
     var step = lesson.steps[cur.step];
     var run = ++cur.run;
+    clearTimeout(cur.timer);
     drawScene(lesson, step);
     var groups = (step.flows || []).map(function (f) { return Array.isArray(f) ? f : [f]; });
     var gi = 0;
@@ -362,19 +489,27 @@
       if (gi >= groups.length) { onStepDone(run); return; }
       var group = groups[gi++];
       var left = group.length;
+      var opts = null;
+      if (group.length > 1) {
+        var xs = [];
+        group.forEach(function (f) { if (f.from) xs.push(scene.nodes[f.from].x, scene.nodes[f.to].x); });
+        if (xs.length) opts = { grouped: true, moved: focusStage(Math.min.apply(null, xs), Math.max.apply(null, xs)) };
+      }
       group.forEach(function (f) {
-        animateFlow(f, run, function () { if (--left === 0) setTimeout(nextGroup, reduced ? 0 : 260); });
+        animateFlow(f, run, function () { if (--left === 0) setTimeout(nextGroup, reduced ? 450 : 260); }, opts);
       });
     }
-    setTimeout(nextGroup, reduced ? 0 : 350);
+    // 움직임을 줄인 환경에서도 흐름은 한꺼번에가 아니라 차례로 나타나게 간격을 둔다
+    setTimeout(nextGroup, reduced ? 100 : 350);
   }
 
-  function animateFlow(f, run, done) {
+  function animateFlow(f, run, done, opts) {
     var kind = f.kind || 'req';
     logFlow(f, f.from ? kind : 'at');
     // 노드 자리에서 일어나는 일(기록 실패, 상태 변화)
     if (!f.from) {
       pulse(f.at);
+      focusStage(scene.nodes[f.at].x);
       setState(f.at, f.then && f.then[f.at] ? f.then[f.at] : {}, true);
       applyThen(f, f.at);
       setTimeout(done, reduced ? 0 : 750);
@@ -384,10 +519,13 @@
     var p = clip(a, b), q = clip(b, a);
     var stop = f.cut ? 0.55 : 1;
     var dur = reduced ? 0 : (f.slow ? 1900 : 1150);
-    var tok = el('g', { class: 'token k-' + kind }, scene.tokenLayer);
+    var tok = el('g', { class: 'token k-' + kind, transform: 'translate(' + p.x + ',' + p.y + ')' }, scene.tokenLayer);
     el('circle', { r: 9 }, tok);
     var label = f.label ? pill(tok, 0, -24, f.label, 'pill k-' + kind, !!f.mono) : null;
     pulse(f.from);
+    // 화면을 밀었으면 다 밀린 뒤에 출발해, 움직임이 화면 밖에서 시작하지 않게 한다(묶음 흐름은 묶음이 한 번에 민다)
+    var moved = opts && opts.grouped ? opts.moved : focusStage(a.x, b.x, b.x);
+    if (moved && !reduced) tok.style.visibility = 'hidden';
     var t0 = null;
     function frame(ts) {
       if (run !== cur.run) { tok.remove(); return; }
@@ -400,11 +538,41 @@
       tok.remove();
       if (f.cut) xmark(x, y);
       else pulse(f.to);
-      if (f.label) trail(f, p, q, kind);
+      // 도착한 노드의 배지·메모를 먼저 놓고, 이름표는 남은 빈 자리에 둔다
       applyThen(f, f.to);
+      if (f.label) trail(f, p, q, kind);
       setTimeout(done, reduced ? 0 : 120);
     }
-    requestAnimationFrame(frame);
+    if (moved && !reduced) afterScroll(function () { tok.style.visibility = ''; requestAnimationFrame(frame); });
+    else requestAnimationFrame(frame);
+  }
+
+  // 좁은 화면에서 흐름도가 옆으로 넘치면, 지금 움직이는 자리로 밀어 보여 준다
+  // 부드러운 스크롤이 끝난 뒤 부른다(scrollend가 없으면 450ms 뒤)
+  function afterScroll(fn) {
+    var sc = document.querySelector('.stage-scroll'), called = false;
+    var go = function () { if (called) return; called = true; sc.removeEventListener('scrollend', go); fn(); };
+    if ('onscrollend' in window) sc.addEventListener('scrollend', go);
+    setTimeout(go, 'onscrollend' in window ? 900 : 450);
+  }
+  // 두 노드 상자와 오른쪽 위 배지까지 들어가게 맞춘다. 다 못 넣으면 도착 노드(prefer) 쪽을 다 보이게 한다. 밀었으면 true
+  function focusStage(x1, x2, prefer) {
+    var sc = document.querySelector('.stage-scroll');
+    if (!sc || sc.scrollWidth <= sc.clientWidth + 2) return false;
+    if (x2 == null) x2 = x1;
+    var k = sc.scrollWidth / 1000;
+    var lo = (Math.min(x1, x2) - NODE_W / 2 - 12) * k, hi = (Math.max(x1, x2) + NODE_W / 2 + 40) * k;
+    var left;
+    if (hi - lo > sc.clientWidth) {
+      if (prefer == null) left = (lo + hi) / 2 - sc.clientWidth / 2;
+      else if (prefer >= Math.max(x1, x2)) left = hi - sc.clientWidth;
+      else left = lo;
+    }
+    else left = sc.scrollLeft > lo ? lo : sc.scrollLeft + sc.clientWidth < hi ? hi - sc.clientWidth : sc.scrollLeft;
+    left = Math.max(0, Math.min(left, sc.scrollWidth - sc.clientWidth));
+    if (Math.abs(left - sc.scrollLeft) < 2) return false;
+    sc.scrollTo({ left: left, behavior: reduced ? 'auto' : 'smooth' });
+    return true;
   }
 
   function applyThen(f, fallback) {
@@ -418,13 +586,42 @@
     el('line', { x1: -8, y1: 8, x2: 8, y2: -8, class: 'xmark-line' }, g);
   }
 
-  // 지나간 흐름의 이름은 선 옆에 남겨 둔다. 같은 선에 여러 개면 비켜 쌓는다.
-  // 지나간 흐름의 이름은 선 가운데에 남긴다. 한 선에는 가장 최근 것 하나만 두고, 전체 순서는 아래 기록 줄에 적는다.
+  // 지나간 흐름의 이름은 선 위에 남긴다. 한 선에는 가장 최근 것 하나만 두고, 전체 순서는 아래 기록 줄에 적는다.
+  // 선 가운데가 노드·배지·메모와 겹치면 선을 따라 비키거나 선 옆으로 옮긴다.
   function trail(f, p, q, kind) {
     var key = pairKey(f.from, f.to);
     if (scene.trails[key]) scene.trails[key].remove();
-    var frac = f.cut ? 0.28 : 0.5;
-    scene.trails[key] = pill(scene.trailLayer, p.x + (q.x - p.x) * frac, p.y + (q.y - p.y) * frac, f.label, 'pill trail k-' + kind, !!f.mono);
+    release('trail:' + key);
+    scene.trailArgs[key] = [f, p, q, kind];
+    var t = pill(scene.trailLayer, 0, 0, f.label, 'pill trail k-' + kind, !!f.mono);
+    var w = Number(t.querySelector('rect').getAttribute('width'));
+    var dx = q.x - p.x, dy = q.y - p.y, len = Math.sqrt(dx * dx + dy * dy) || 1;
+    var nx = -dy / len, ny = dx / len;
+    var flat = Math.abs(dx) > Math.abs(dy);
+    var fracs = f.cut ? [0.28, 0.2, 0.36, 0.44] : [0.5, 0.38, 0.62, 0.28, 0.72];
+    var got = placePill(t, w, function (w, h) {
+      // 선 위 → 선 바로 옆 → 노드 상자 높이를 넘어선 옆 순으로 본다
+      var sides = flat ? [0, h / 2 + 10, -(h / 2 + 10), NODE_H / 2 + h / 2 + 14, -(NODE_H / 2 + h / 2 + 14)] : [0, w / 2 + 12, -(w / 2 + 12)];
+      var cands = [];
+      sides.forEach(function (sd) {
+        fracs.forEach(function (fr) {
+          var bx = p.x + dx * fr, by = p.y + dy * fr;
+          cands.push({ x: bx + nx * sd, y: by + ny * sd, bx: bx, by: by, far: Math.abs(sd) > NODE_H / 2 });
+        });
+      });
+      return bestSpot(cands, w, h, null, []);
+    });
+    var spot = got.spot;
+    t.setAttribute('transform', 'translate(' + spot.x + ',' + spot.y + ')' + (got.k === 1 ? '' : ' scale(' + got.k + ')'));
+    // 선에서 멀리 비켜 둔 이름표는 어느 선의 것인지 보이게 짧은 점선으로 잇는다
+    if (scene.leaders[key]) { scene.leaders[key].remove(); delete scene.leaders[key]; }
+    if (spot.far) {
+      var ly = spot.y + (spot.by > spot.y ? got.h / 2 : -got.h / 2);
+      scene.leaders[key] = el('line', { x1: spot.bx, y1: spot.by, x2: spot.x, y2: ly, class: 'leader k-' + kind }, scene.trailLayer);
+      scene.trailLayer.insertBefore(scene.leaders[key], scene.trailLayer.firstChild);
+    }
+    occupy('trail:' + key, null, spot.x - got.w / 2, spot.y - got.h / 2, spot.x + got.w / 2, spot.y + got.h / 2);
+    scene.trails[key] = t;
   }
 
   function logFlow(f, kind) {
@@ -449,28 +646,36 @@
 
   // ---------- 이야기로 듣기 ----------
   // talks/talkNN.js가 window.TALKS[N]에 단계마다 [{ who: 'host'|'dev', text }] 대본을 넣는다.
-  // 브라우저의 음성 읽기로 진행자와 개발자 목소리를 번갈아 읽고, 단계 대본이 끝나면 다음 단계로 넘어간다.
+  // 브라우저의 음성 읽기로 진행자와 개발자 목소리를 번갈아 읽고, 단계 대본이 끝나면 다음 단계로, 장이 끝나면 다음 장으로 넘어간다.
   var talks = window.TALKS || {};
   var synth = window.speechSynthesis;
   var SPEEDS = [0.9, 1.0, 1.15, 1.3];
   var WHO = { host: '진행자', dev: '개발자' };
-  var talk = { on: false, line: 0, token: 0, speed: 1, voices: null };
+  var prefs = loadPrefs();
+  var talk = { on: false, line: 0, part: 0, heardOnce: false, token: 0, speed: SPEEDS.indexOf(prefs.speed) >= 0 ? prefs.speed : 1, voices: null, utter: null, silent: false, ready: false };
 
   function pickVoices() {
     if (!synth) return null;
     var ko = synth.getVoices().filter(function (v) { return /^ko/i.test(v.lang); });
     if (!ko.length) return null;
-    // 목소리가 둘 이상이면 나눠 쓰고, 하나뿐이면 높낮이로 구분한다
-    return { host: ko[0], dev: ko[1] || ko[0], same: ko.length < 2 };
+    // 네트워크 목소리는 긴 문장 중간에 끊기는 일이 있어 이 기기의 목소리를 먼저 쓴다
+    ko.sort(function (a, b) { return (b.localService ? 1 : 0) - (a.localService ? 1 : 0); });
+    // '유나'와 '유나(고품질)'처럼 같은 화자가 둘로 잡히면 한 목소리로 보고 높낮이로 구분한다
+    var base = function (v) { return v.name.replace(/\s*[(（].*$/, '').trim(); };
+    var other = ko.filter(function (v) { return base(v) !== base(ko[0]); })[0];
+    return { host: ko[0], dev: other || ko[0], same: !other };
   }
   if (synth) {
     talk.voices = pickVoices();
-    synth.addEventListener && synth.addEventListener('voiceschanged', function () { talk.voices = pickVoices(); talkNote(); });
+    talk.ready = !!synth.getVoices().length;
+    synth.addEventListener && synth.addEventListener('voiceschanged', function () { talk.voices = pickVoices(); talk.ready = true; talkNote(); });
+    // 목소리 목록을 늦게 주는 브라우저가 있어, 목록이 비어 있으면 잠시 뒤에 판단한다
+    setTimeout(function () { talk.ready = true; talkNote(); }, 1200);
   }
   function talkNote() {
     var note = '';
-    if (!synth) note = '이 브라우저는 음성 읽기를 지원하지 않아 대본만 보여 드립니다.';
-    else if (!talk.voices) note = '한국어 목소리가 없어 기본 목소리로 읽습니다.';
+    if (!synth) note = '이 브라우저는 음성 읽기를 지원하지 않아 대본만 차례로 보여 드립니다.';
+    else if (talk.ready && !talk.voices) note = '한국어 목소리가 없어 소리가 나지 않거나 어색할 수 있습니다. 자막으로 따라가 주세요.';
     $('talk-note').textContent = note;
   }
 
@@ -487,6 +692,9 @@
       return '<li class="' + (l.who === 'host' ? 'host' : 'dev') + '" data-k="' + k + '"><span class="who">' + WHO[l.who === 'host' ? 'host' : 'dev'] + '</span><span class="say">' + inline(l.text) + '</span></li>';
     }).join('');
     box.scrollTop = 0;
+    talk.line = 0;
+    talk.part = 0;
+    talkButton();
     if (talk.on) {
       talk.token++;
       if (synth) synth.cancel();
@@ -496,9 +704,27 @@
     }
   }
 
-  // 코드는 읽기 좋게: 백틱을 떼고 밑줄을 띄어 읽는다
+  // 귀로 듣기 좋게: 백틱·굵게 표시를 떼고, 코드의 밑줄·괄호·점·등호와 날짜를 말로 바꾼다
   function spoken(text) {
-    return text.replace(/\*\*/g, '').replace(/`([^`]+)`/g, function (m, c) { return c.replace(/_/g, ' '); });
+    return text.replace(/\*\*/g, '').replace(/`([^`]+)`/g, function (m, c) {
+      return c.replace(/\(\)/g, '').replace(/\(([^)]*)\)/g, ' $1').replace(/\s*=\s*/g, ' ')
+        .replace(/([A-Za-z])\.([A-Za-z])/g, '$1 점 $2').replace(/_/g, ' ');
+    }).replace(/D\+(\d+)일/g, '디 플러스 $1일').replace(/(\d{4})-(\d{2})-(\d{2})/g, function (m, y, mo, d) { return y + '년 ' + Number(mo) + '월 ' + Number(d) + '일'; });
+  }
+  // 긴 줄은 문장 단위로 나눠 읽는다. 한 번에 길게 읽히면 중간에 끊기는 목소리가 있다.
+  function sentences(text) {
+    var out = [];
+    // 옛 Safari는 뒤를 보는 정규식을 몰라 스크립트 전체가 멈추므로, 앞에서부터 잘라 낸다
+    // 문장부호 뒤에 빈칸이 올 때만 끊는다. 8.4, 98.9% 같은 수 안의 점에서 끊으면 숫자를 잘못 읽는다
+    (text.match(/(?:[^.?!]|[.?!]+(?=\S))+(?:[.?!]+(?=\s|$)|$)\s*/g) || [text]).map(function (x) { return x.trim(); }).forEach(function (s) {
+      if (s.length <= 90) { if (s) out.push(s); return; }
+      var buf = '';
+      (s.match(/(?:[^,]|,(?=\S))+(?:,(?=\s)|$)\s*/g) || [s]).map(function (x) { return x.trim(); }).forEach(function (c) {
+        if (buf && (buf + ' ' + c).length > 90) { out.push(buf); buf = c; } else buf = buf ? buf + ' ' + c : c;
+      });
+      if (buf) out.push(buf);
+    });
+    return out;
   }
 
   function mark(k) {
@@ -510,86 +736,178 @@
     });
   }
 
+  // 소리 없이 끝났다는 알림만 오는 환경: 한 번 알리고 자막을 켜 둔다
+  function silentNotice() {
+    if (talk.silent) return;
+    talk.silent = true;
+    $('talk-note').textContent = '소리가 나지 않아 자막만 넘깁니다. 시스템 음량과 음성 설정을 확인해 주세요.';
+    $('talk-sub').checked = true;
+    $('talk-lines').classList.remove('off');
+  }
+
   function speak(k, token) {
     if (!talk.on || token !== talk.token) return;
     var lines = talkLines();
     if (k >= lines.length) {
+      talk.line = lines.length;
       mark(-1);
       var lesson = lessons[cur.ch];
       setTimeout(function () {
         if (!talk.on || token !== talk.token) return;
         if (cur.step < lesson.steps.length - 1) goStep(cur.step + 1);
-        else stopTalk();
+        else if (cur.ch < 12 && lessons[cur.ch + 1]) location.hash = '#ch' + (cur.ch + 1);
+        else { stopTalk(); $('talk-note').textContent = '연재 끝까지 들었습니다.'; }
       }, 900);
       return;
     }
+    if (k !== talk.line) talk.part = 0;
     talk.line = k;
     mark(k);
     var l = lines[k];
-    if (!synth) { setTimeout(function () { speak(k + 1, token); }, 2500); return; }
-    var u = new SpeechSynthesisUtterance(spoken(l.text));
+    // 자막을 읽을 만큼은 머문다(소리 없이 곧바로 끝났다고 알리는 환경도 있다)
+    var least = Math.max(1500, l.text.length * 70 / talk.speed);
+    var started = Date.now();
+    var after = function () {
+      setTimeout(function () { speak(k + 1, token); }, Math.max(250, least - (Date.now() - started)));
+    };
+    if (!synth) { setTimeout(function () { speak(k + 1, token); }, Math.max(2500, least)); return; }
+    var parts = sentences(spoken(l.text));
+    var from = talk.part;
+    talk.part = 0;
+    if (from >= parts.length) { speak(k + 1, token); return; }
+    sayParts(parts, from, l.who, token, after);
+  }
+
+  function sayParts(parts, i, who, token, done) {
+    if (!talk.on || token !== talk.token) return;
+    // 다 읽은 줄은 part를 끝으로 둔다. 다음 줄을 기다리는 틈에 멈췄다가 이어 들어도 같은 줄을 다시 읽지 않는다
+    if (i >= parts.length) { talk.part = parts.length; done(); return; }
+    talk.part = i;
+    var u = new SpeechSynthesisUtterance(parts[i]);
+    talk.utter = u; // 참조가 없으면 끝 알림 전에 치워지는 브라우저가 있다
     u.lang = 'ko-KR';
     u.rate = talk.speed;
     var v = talk.voices;
     if (v) {
-      u.voice = l.who === 'host' ? v.host : v.dev;
-      if (v.same) u.pitch = l.who === 'host' ? 1.15 : 0.85;
+      u.voice = who === 'host' ? v.host : v.dev;
+      if (v.same) u.pitch = who === 'host' ? 1.15 : 0.85;
     }
-    // 끝 알림이 오지 않는 브라우저가 있어, 글자 수로 잡은 시간의 두 배가 지나면 다음 줄로 넘어간다
-    var done = false;
-    var next = function (wait) {
-      if (done) return;
-      done = true;
-      clearTimeout(watch);
-      setTimeout(function () { speak(k + 1, token); }, wait);
+    var finished = false, heard = false, watch = null, retried = parts.retry === i;
+    var go = function (again) {
+      if (finished) return;
+      finished = true;
+      clearTimeout(watch); clearTimeout(startWatch);
+      if (talk.on && token === talk.token) sayParts(parts, again ? i : i + 1, who, token, done);
     };
-    var watch = setTimeout(function () { next(0); }, (1500 + l.text.length * 160 / talk.speed) * 2);
-    // 소리 없이 곧바로 끝났다고 알리는 환경도 있어, 자막을 읽을 만큼은 머문다
-    var started = Date.now(), least = l.text.length * 70 / talk.speed;
-    u.onend = function () { next(Math.max(250, least - (Date.now() - started))); };
+    // 읽기 시작 알림이 오지 않으면 소리가 나지 않는 것으로 본다. 다만 목소리를 불러오느라 늦는 경우가 있어,
+    // 아직 읽는 중이거나 줄에 남아 있으면 더 기다리고(한 번이라도 소리가 난 환경이면 넉넉히), 그래도 없으면 자막 시간만큼 머문 뒤 넘어간다.
+    var waited = 0;
+    var check = function () {
+      if (heard || finished) return;
+      waited += 1;
+      // 이미 소리 없음을 알린 환경이면 더 기다리지 않는다
+      var limit = talk.silent ? 1 : talk.heardOnce ? 4 : 3;
+      if ((synth.speaking || synth.pending) && waited < limit) { startWatch = setTimeout(check, 2000); return; }
+      finished = true;
+      synth.cancel();
+      silentNotice();
+      finished = false;
+      go();
+    };
+    var startWatch = setTimeout(check, 2500);
+    u.onstart = function () {
+      heard = true;
+      talk.heardOnce = true;
+      clearTimeout(startWatch);
+      // 끝 알림이 오지 않는 경우를 대비해, 읽기 시작한 뒤 글자 수로 잡은 시간이 넉넉히 지나면 넘어간다
+      watch = setTimeout(go, (1500 + parts[i].length * 160 / talk.speed) * 1.3);
+    };
+    u.onend = function () { if (!heard) silentNotice(); go(); };
     u.onerror = function (e) {
-      if (e.error === 'interrupted' || e.error === 'canceled') { done = true; clearTimeout(watch); return; }
+      if (!talk.on || token !== talk.token) { finished = true; clearTimeout(watch); clearTimeout(startWatch); return; }
       if (e.error === 'not-allowed') {
-        done = true; clearTimeout(watch);
+        finished = true; clearTimeout(watch); clearTimeout(startWatch);
         stopTalk();
         $('talk-note').textContent = '브라우저가 음성 재생을 막았습니다. 듣기 버튼을 한 번 더 눌러 주세요.';
         return;
       }
-      // 읽기에 실패한 줄은 읽는 데 걸렸을 시간만큼 자막을 보여 주고 넘어간다
-      next(1500 + l.text.length * 120 / talk.speed);
+      // 다른 탭이나 시스템이 끊은 문장은 한 번 다시 읽고, 또 끊기거나 읽기에 실패하면 건너뛴다
+      if ((e.error === 'interrupted' || e.error === 'canceled') && !retried) { parts.retry = i; go(true); return; }
+      go();
     };
     synth.speak(u);
+  }
+
+  function talkButton() {
+    var b = $('talk-play');
+    b.classList.toggle('on', talk.on);
+    b.setAttribute('aria-pressed', talk.on ? 'true' : 'false');
+    b.textContent = talk.on ? '❚❚ 멈춤' : talk.line > 0 && talk.line < talkLines().length ? '▶ 이어 듣기' : '▶ 듣기';
+    $('live').setAttribute('aria-live', talk.on ? 'off' : 'polite');
   }
 
   function startTalk() {
     stopPlay();
     talkNote();
+    talk.silent = false;
+    var lines = talkLines();
+    // 이 단계 대사를 다 들은 뒤라면 다음 단계부터 이어 간다
+    if (talk.line >= lines.length) {
+      talk.on = true;
+      if (cur.step < lessons[cur.ch].steps.length - 1) { goStep(cur.step + 1); return; }
+      if (cur.ch < 12 && lessons[cur.ch + 1]) { location.hash = '#ch' + (cur.ch + 1); return; }
+      talk.line = 0;
+    }
     talk.on = true;
     talk.token++;
-    var b = $('talk-play');
-    b.classList.add('on');
-    b.textContent = '❚❚ 멈춤';
+    talkButton();
     if (synth) synth.cancel();
-    speak(talk.line < talkLines().length ? talk.line : 0, talk.token);
+    speak(talk.line, talk.token);
   }
   function stopTalk() {
     talk.on = false;
     talk.token++;
     if (synth) synth.cancel();
-    var b = $('talk-play');
-    b.classList.remove('on');
-    b.textContent = '▶ 듣기';
+    talkButton();
+    mark(-1);
     $('talk-lines').classList.remove('playing');
   }
 
-  $('talk-play').addEventListener('click', function () { if (talk.on) stopTalk(); else { talk.line = 0; startTalk(); } });
+  function speedLabel() {
+    var b = $('talk-speed');
+    var t = (talk.speed === 1 ? '1.0' : String(talk.speed));
+    b.textContent = t + 'x';
+    b.setAttribute('aria-label', '읽는 빠르기 ' + t + '배');
+  }
+  speedLabel();
+  if (prefs.sub === false) { $('talk-sub').checked = false; $('talk-lines').classList.add('off'); }
+
+  $('talk-play').addEventListener('click', function () { if (talk.on) stopTalk(); else startTalk(); });
   $('talk-speed').addEventListener('click', function () {
     talk.speed = SPEEDS[(SPEEDS.indexOf(talk.speed) + 1) % SPEEDS.length];
-    this.textContent = (talk.speed === 1 ? '1.0' : String(talk.speed)) + 'x';
+    prefs.speed = talk.speed; savePrefs(prefs);
+    speedLabel();
+    talk.part = 0;
     if (talk.on) startTalk();
   });
-  $('talk-sub').addEventListener('change', function () { $('talk-lines').classList.toggle('off', !this.checked); });
-  window.addEventListener('pagehide', function () { if (synth) synth.cancel(); });
+  $('talk-sub').addEventListener('change', function () {
+    $('talk-lines').classList.toggle('off', !this.checked);
+    prefs.sub = this.checked; savePrefs(prefs);
+  });
+  // 페이지를 떠나거나 탭을 가리면 멈춘다. 숨긴 탭에서는 타이머와 그림이 늦어져 대사와 흐름도가 어긋난다.
+  window.addEventListener('pagehide', function () { if (talk.on) stopTalk(); else if (synth) synth.cancel(); });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) { talk.on = false; talkButton(); } });
+  // 잠깐 가려지는 것(창 전환, 다른 창이 덮음)으로는 멈추지 않고, 2초 넘게 숨겨져 있을 때만 멈춘다
+  var hideTimer = null;
+  document.addEventListener('visibilitychange', function () {
+    clearTimeout(hideTimer);
+    if (!document.hidden || !talk.on) return;
+    hideTimer = setTimeout(function () {
+      if (!document.hidden || !talk.on) return;
+      stopTalk();
+      $('talk-note').textContent = '탭을 벗어나 듣기를 멈췄습니다. 이어 듣기를 누르면 이어 갑니다.';
+    }, 2000);
+  });
   talkNote();
 
   // ---------- 조작 ----------
@@ -617,17 +935,39 @@
     else location.hash = '#ch' + (cur.ch < 12 ? cur.ch + 1 : 1);
   }
   function prev() { if (cur.step > 0) goStep(cur.step - 1); }
+  // 설명이 흐름도 아래에 있는 좁은 화면에서는, 단계를 넘기면 흐름도로 올라가 움직임을 보게 한다
+  function showStage() {
+    if (window.innerWidth > 820) return;
+    document.querySelector('.stage-card').scrollIntoView({ block: 'start', behavior: reduced ? 'auto' : 'smooth' });
+  }
 
-  $('next').addEventListener('click', function () { stopPlay(); next(); });
-  $('prev').addEventListener('click', function () { stopPlay(); prev(); });
+  $('next').addEventListener('click', function () { stopPlay(); next(); showStage(); });
+  $('prev').addEventListener('click', function () { stopPlay(); prev(); showStage(); });
+  $('m-next').addEventListener('click', function () { stopPlay(); next(); });
+  $('m-prev').addEventListener('click', function () { stopPlay(); prev(); });
   $('replay').addEventListener('click', function () { if (lessons[cur.ch]) playStep(); });
   $('play').addEventListener('click', function () { if (lessons[cur.ch]) togglePlay(); });
+  function closeCourse(focusBack) {
+    var c = document.querySelector('.course');
+    if (!c.classList.contains('open')) return false;
+    c.classList.remove('open');
+    var h = document.querySelector('.course-head');
+    h.setAttribute('aria-expanded', 'false');
+    if (focusBack) h.focus();
+    return true;
+  }
   document.querySelector('.course-head').addEventListener('click', function () {
-    document.querySelector('.course').classList.toggle('open');
+    var open = document.querySelector('.course').classList.toggle('open');
+    this.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
+  // 펼친 장 목록은 Esc나 바깥을 누르면 닫는다
+  document.addEventListener('click', function (e) { if (!e.target.closest('.course')) closeCourse(false); });
+  $('x-next').addEventListener('click', function () { stopPlay(); next(); });
+  $('x-prev').addEventListener('click', function () { stopPlay(); prev(); });
   document.addEventListener('keydown', function (e) {
     if (e.target.closest && e.target.closest('input, textarea, select')) return;
     if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === 'Escape') { if (closeCourse(true)) e.preventDefault(); return; }
     if (e.key === 'ArrowRight') { stopPlay(); next(); }
     else if (e.key === 'ArrowLeft') { stopPlay(); prev(); }
     else if (e.key === 'r' || e.key === 'R') { if (lessons[cur.ch]) playStep(); }
@@ -640,11 +980,17 @@
     var ch = m ? Number(m[1]) : (progress.last || 1);
     var step = m && m[2] ? Number(m[2]) - 1 : 0;
     if (ch < 1 || ch > 12) ch = 1;
+    if (lessons[ch]) step = Math.max(0, Math.min(step, lessons[ch].steps.length - 1));
     progress.last = ch;
     saveProgress();
     if (ch !== cur.ch) openChapter(ch, step);
     else if (lessons[ch] && step !== cur.step) goStep(step);
+    else if (lessons[ch]) {
+      var want = '#ch' + ch + (step ? '/' + (step + 1) : '');
+      if (location.hash !== want) history.replaceState(null, '', want);
+    }
     document.querySelector('.course').classList.remove('open');
+    document.querySelector('.course-head').setAttribute('aria-expanded', 'false');
   }
   window.addEventListener('hashchange', route);
   route();

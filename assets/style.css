@@ -224,6 +224,8 @@ a { color: var(--ink); text-decoration: none; }
 /* 전체 글 보기 링크 */
 .more-link { display: block; text-align: center; padding: 22px 0 30px; font: 700 13.5px var(--mono); color: var(--accent); border-top: 1px solid var(--line); }
 .more-link:hover { color: var(--accent-strong); }
+.old-blog { text-align: center; margin: -18px 0 30px; font-size: 13px; color: var(--muted); }
+.old-blog a { color: var(--accent-strong); text-decoration: underline; text-underline-offset: 3px; }
 
 /* 전체 글 페이지 */
 .arc-section { padding: 26px 0 4px; border-bottom: 1px solid var(--line); }
@@ -276,6 +278,8 @@ a { color: var(--ink); text-decoration: none; }
 .learn-desc { font-size: 13px; color: var(--muted); line-height: 1.6; }
 .learn-go { margin-left: auto; flex: none; font: 700 13px var(--mono); color: var(--accent-strong); }
 .ser-intro + .learn-link, .cat-header > .learn-link { max-width: 760px; }
+.learn-mini { display: inline-block; margin-top: 12px; font-size: 13px; font-weight: 600; color: var(--accent-strong); border: 1px dashed var(--accent); border-radius: 7px; padding: 5px 11px; }
+.learn-mini:hover { background: color-mix(in oklch, var(--accent) 8%, transparent); }
 @media (max-width: 640px) { .learn-link { flex-wrap: wrap; } .learn-go { margin-left: 0; } }
 .series-name a { color: inherit; }
 .series-name a:hover { color: var(--accent-strong); }

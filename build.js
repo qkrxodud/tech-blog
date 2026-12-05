@@ -802,7 +802,8 @@ function buildHome() {
     if (items.length >= HOME_LIMIT) break;
   }
   const rows = items.join('\n');
-  const more = `<a class="more-link" href="${rel}archive/">전체 글 ${posts.length}편 보기 →</a>`;
+  const more = `<a class="more-link" href="${rel}archive/">전체 글 ${posts.length}편 보기 →</a>`
+    + (config.oldBlog ? `\n<p class="old-blog">이 블로그 전에 쓴 글은 <a href="${esc(config.oldBlog)}" rel="noopener">예전 블로그(${esc(config.oldBlog.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))}) ↗</a>에 있습니다.</p>` : '');
   const listCmd = `<div class="cmd"><span class="sig">$</span> ls -lt posts/ <span class="cmt">| head -${items.length}  # 연재는 첫 편만</span></div>`;
   const content = `${projectSection(rel)}\n${popularSection(rel)}\n${homeTabs(rel, null)}\n${topicPanel(rel)}\n${listCmd}\n<div class="post-list">${rows}</div>\n${more}`;
   write('index.html', page({ rel, title: config.siteTitle, description: config.description, canonicalPath: '', content, isHome: true, ogImage: ogForPage(config.siteTitle, "blog", `글 ${posts.length}편`, "home") }));
@@ -1037,6 +1038,7 @@ function buildPosts() {
   ${p.tags.length ? `<div class="post-tags">${p.tags.map(t => tagLinked.has(t)
       ? `<a class="tag" href="${rel}tag/${tagHref(t)}/">#${esc(t)}</a>`
       : `<span class="tag plain">#${esc(t)}</span>`).join(' ')}</div>` : ''}
+  ${p.series && LEARN_PAGES[p.series] ? `<a class="learn-mini" href="${rel}${LEARN_PAGES[p.series]}#ch${p.seriesOrder}">움직이는 흐름도와 대화로 이 장 따라가기 →</a>` : ''}
 </div>
 <div class="post-main">${tocBox(anchored.toc)}<div class="post-body">${bodyHtml}</div></div>`;
     if (p.series) content += '\n' + seriesBox(p.series, rel, p.slug, true);

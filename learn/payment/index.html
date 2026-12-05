@@ -16,12 +16,12 @@
     <a class="brand" href="../../">~/tech-blog</a>
     <span class="crumb-sep">/</span>
     <span class="brand-sub">결제 시스템 챌린지 학습</span>
-    <a class="top-link" href="../../series/">연재 글 목록</a>
+    <a class="top-link" href="../../series/payment-challenge/">결제 연재 글</a>
     <button id="theme-toggle" class="icon-btn" type="button" aria-label="화면 테마 바꾸기">☀</button>
   </header>
 
   <aside class="course" aria-label="장 목록">
-    <div class="course-head"><span>장 목록</span><span class="muted" id="course-count"></span></div>
+    <button type="button" class="course-head" aria-expanded="false" aria-controls="course-nav"><span>장 목록</span><span class="muted" id="course-count"></span></button>
     <nav id="course-nav"></nav>
     <div class="progress"><span>다 본 장</span><span id="progress-count">0 / 12</span></div>
   </aside>
@@ -44,15 +44,25 @@
           <button class="btn primary" id="play" type="button">▶ 자동 재생</button>
         </div>
       </div>
-      <div class="stage-scroll"><svg id="stage" viewBox="0 0 1000 560" role="img" aria-label="단계 흐름도"></svg></div>
+      <p class="hint"><span class="wide">→ 키나 <b>다음</b>으로</span><span class="narrow">흐름도 아래 <b>다음 →</b>으로</span> 한 단계씩 넘기고, <b>▶ 자동 재생</b>은 끝까지 넘겨 보여 줍니다. 아래 <b>▶ 듣기</b>는 대화를 읽으며 단계를 넘깁니다.</p>
+      <div class="stage-scroll"><svg id="stage" viewBox="0 0 1000 560" role="img" aria-label="단계 흐름도" aria-describedby="flowlog"></svg></div>
+      <div class="stage-nav">
+        <button class="btn" id="m-prev" type="button" aria-label="이전 단계">←</button>
+        <div class="m-head"><span id="m-pos"></span><b id="m-title"></b></div>
+        <button class="btn primary" id="m-next" type="button">다음 →</button>
+      </div>
       <div class="legend" id="legend"></div>
       <ol class="flowlog" id="flowlog" aria-label="이 단계에서 지나간 흐름"></ol>
     </section>
 
+    <section class="steps-card">
+      <div class="steps-head"><span>이 장의 단계</span><span class="muted" id="steps-pos"></span></div>
+      <div class="stepbar-wrap"><ol class="stepbar" id="stepbar" aria-label="이 장의 단계"></ol></div>
+    </section>
     <section class="talk-card" id="talk" hidden>
       <div class="talk-bar">
         <span class="talk-title">이야기로 듣기</span>
-        <button class="btn primary" id="talk-play" type="button">▶ 듣기</button>
+        <button class="btn primary" id="talk-play" type="button" aria-pressed="false">▶ 듣기</button>
         <button class="btn" id="talk-speed" type="button" aria-label="읽는 빠르기">1.0x</button>
         <label class="talk-sub"><input type="checkbox" id="talk-sub" checked> 자막</label>
         <span class="talk-note" id="talk-note"></span>
@@ -60,15 +70,12 @@
       <ol class="talk-lines" id="talk-lines"></ol>
     </section>
 
-    <section class="steps-card">
-      <div class="steps-head"><span>이 장의 단계</span><span class="muted" id="steps-pos"></span></div>
-      <ol class="stepbar" id="stepbar"></ol>
-    </section>
   </main>
 
-  <aside class="explain" aria-live="polite">
+  <aside class="explain">
+    <div class="sr-only" id="live" aria-live="polite"></div>
     <div class="explain-card">
-      <div class="explain-top"><span id="step-pos"></span><span class="tag" id="step-tag"></span></div>
+      <div class="explain-top"><span id="step-pos"></span><span class="tag" id="step-tag"></span><span class="mini-nav"><button class="icon-btn" id="x-prev" type="button" aria-label="이전 단계">←</button><button class="icon-btn" id="x-next" type="button" aria-label="다음 단계">→</button></span></div>
       <h2 id="step-title"></h2>
       <div class="step-body" id="step-body"></div>
       <div class="note" id="step-note" hidden>
