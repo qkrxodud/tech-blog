@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 366" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>롤링 업데이트에서 v1 3개, v2 0개로 시작해 v2를 하나 늘리고 Ready가 되면 v1을 하나 줄이는 교체를 세 번 반복한다. 파드 수는 v1 3 v2 0, v1 3 v2 1, v1 2 v2 1, v1 2 v2 2, v1 1 v2 2, v1 1 v2 3, v1 0 v2 3 순서로 바뀐다.</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14px; font-weight: 700; fill: #1f2937; }
+    .t2 { font-size: 12.5px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 11px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .lbl { font-size: 11.5px; fill: #374151; }
+    .halo { paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; }
+    .tm { font-size: 11px; fill: #6b7280; font-family: Menlo, Consolas, monospace; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 11px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 12.5px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 12.5px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .gt { font-size: 12.5px; font-weight: 700; fill: #6b7280; }
+    .gs { font-size: 11.5px; fill: #6b7280; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .life { stroke: #9ca3af; stroke-width: 1.2; stroke-dasharray: 4 4; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <marker id="agy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker>
+    <marker id="abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="apu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="pkt2">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#fdba74" stroke="#c2410c" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#c2410c" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="gmark"><circle r="9" fill="#9ca3af"/><path d="M-4,0 L4,0" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+  </defs>
+  <rect width="760" height="366" fill="#ffffff"/>
+  <text x="24" y="28" class="h">하나 늘리고, Ready 확인하고, 하나 줄이기</text>
+  <rect x="20" y="80" width="84" height="196" rx="10" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.5"/>
+  <text x="62" y="102" class="t2" text-anchor="middle">시작</text>
+  <text x="46" y="124" class="gs m" text-anchor="middle" style="font-size: 10.5px">v1</text>
+  <text x="80" y="124" class="oks m" text-anchor="middle" style="font-size: 10.5px">v2</text>
+  <g transform="translate(33,132) scale(0.92)"><path d="M14,2 L26,8 L26,21 L14,27 L2,21 L2,8 Z" fill="#e5e7eb" class="o"/><path d="M2,8 L14,14 L26,8 M14,14 V27" fill="none" class="o"/></g>
+  <g transform="translate(33,168) scale(0.92)"><path d="M14,2 L26,8 L26,21 L14,27 L2,21 L2,8 Z" fill="#e5e7eb" class="o"/><path d="M2,8 L14,14 L26,8 M14,14 V27" fill="none" class="o"/></g>
+  <g transform="translate(33,204) scale(0.92)"><path d="M14,2 L26,8 L26,21 L14,27 L2,21 L2,8 Z" fill="#e5e7eb" class="o"/><path d="M2,8 L14,14 L26,8 M14,14 V27" fill="none" class="o"/></g>
+  <text x="62" y="260" class="tm" text-anchor="middle">v1 3 · v2 0</text>
+  <line x1="106" y1="178" x2="122" y2="178" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <text x="114" y="300" class="oks" text-anchor="middle" style="font-size: 11px">v2 +1</text>
+  <rect x="124" y="80" width="84" height="196" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <text x="166" y="102" class="t2" text-anchor="middle">1</text>
+  <text x="150" y="124" class="gs m" text-anchor="middle" style="font-size: 10.5px">v1</text>
+  <text x="184" y="124" class="oks m" text-anchor="middle" style="font-size: 10.5px">v2</text>
+  <g transform="translate(137,132) scale(0.92)"><path d="M14,2 L26,8 L26,21 L14,27 L2,21 L2,8 Z" fill="#e5e7eb" class="o"/><path d="M2,8 L14,14 L26,8 M14,14 V27" fill="none" class="o"/></g>
+  <g transform="translate(171,132) scale(0.92)"><path d="M14,2 L26,8 L26,21 L14,27 L2,21 L2,8 Z" fill="#86efac" class="o"/><path d="M2,8 L14,14 L26,8 M14,14 V27" fill="none" class="o"/></g>
+  <g transform="translate(137,168) scale(0.92)"><path d="M14,2 L26,8 L26,21 L14,27 L2,21 L2,8 Z" fill="#e5e7eb" class="o"/><path d="M2,8 L14,14 L26,8 M14,14 V27" fill="none" class="o"/></g>
+  <g transform="translate(137,204) scale(0.92)"><path d="M14,2 L26,8 L26,21 L14,27 L2,21 L2,8 Z" fill="#e5e7eb" class="o"/><path d="M2,8 L14,14 L26,8 M14,14 V27" fill="none" class="o"/></g>
+  <text x="166" y="260" class="tm" text-anchor="middle">v1 3 · v2 1</text>
+  <line x1="210" y1="178" x2="226" y2="178" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <text x="218" y="318" class="lbl" text-anchor="middle" style="font-size: 11px">Ready → v1 −1</text>
+  <rect x="228" y="80" width="84" height="196" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <text x="270" y="102" class="t2" text-anchor="middle">2</text>
+  <text x="254" y="124" class="gs m" text-anchor="middle" style="font-size: 10.5px">v1</text>
+  <text x="288" y="124" class="oks m" text-anchor="middle" style="font-size: 10.5px">v2</text>
+  <g transform="translate(241,132) scale(0.92)"><path d="M14,2 L26,8 L26,21 L14,27 L2,21 L2,8 Z" fill="#e5e7eb" class="o"/><path d="M2,8 L14,14 L26,8 M14,14 V27" fill="none" class="o"/></g>
+  <g transform="translate(275,132) scale(0.92)"><path d="M14,2 L26,8 L26,21 L14,27 L2,21 L2,8 Z" fill="#86efac" class="o"/><path d="M2,8 L14,14 L26,8 M14,14 V27" fill="none" class="o"/></g>
+  <g transform="translate(241,168) scale(0.92)"><path d="M14,2 L26,8 L26,21 L14,27 L2,21 L2,8 Z" fill="#e5e7eb" class="o"/><path d="M2,8 L14,14 L26,8 M14,14 V27" fill="none" class="o"/></g>
+  <text x="270" y="260" class="tm" text-anchor="middle">v1 2 · v2 1</text>
+  <line x1="314" y1="178" x2="330" y2="178" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <text x="322" y="300" class="oks" text-anchor="middle" style="font-size: 11px">v2 +1</text>
+  <rect x="332" y="80" width="84" height="196" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <text x="374" y="102" class="t2" text-anchor="middle">3</text>
+  <text x="358" y="124" class="gs m" text-anchor="middle" style="font-size: 10.5px">v1</text>
+  <text x="392" y="124" class="oks m" text-anchor="middle" style="font-size: 10.5px">v2</text>
+  <g transform="translate(345,132) scale(0.92)"><path d="M14,2 L26,8 L26,21 L14,27 L2,21 L2,8 Z" fill="#e5e7eb" class="o"/><path d="M2,8 L14,14 L26,8 M14,14 V27" fill="none" class="o"/></g>
+  <g transform="translate(379,132) scale(0.92)"><path d="M14,2 L26,8 L26,21 L14,27 L2,21 L2,8 Z" fill="#86efac" class="o"/><path d="M2,8 L14,14 L26,8 M14,14 V27" fill="none" class="o"/></g>
+  <g transform="translate(345,168) scale(0.92)"><path d="M14,2 L26,8 L26,21 L14,27 L2,21 L2,8 Z" fill="#e5e7eb" class="o"/><path d="M2,8 L14,14 L26,8 M14,14 V27" fill="none" class="o"/></g>
+  <g transform="translate(379,168) scale(0.92)"><path d="M14,2 L26,8 L26,21 L14,27 L2,21 L2,8 Z" fill="#86efac" class="o"/><path d="M2,8 L14,14 L26,8 M14,14 V27" fill="none" class="o"/></g>
+  <text x="374" y="260" class="tm" text-anchor="middle">v1 2 · v2 2</text>
+  <line x1="418" y1="178" x2="434" y2="178" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <text x="426" y="318" class="lbl" text-anchor="middle" style="font-size: 11px">Ready → v1 −1</text>
+  <rect x="436" y="80" width="84" height="196" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <text x="478" y="102" class="t2" text-anchor="middle">4</text>
+  <text x="462" y="124" class="gs m" text-anchor="middle" style="font-size: 10.5px">v1</text>
+  <text x="496" y="124" class="oks m" text-anchor="middle" style="font-size: 10.5px">v2</text>
+  <g transform="translate(449,132) scale(0.92)"><path d="M14,2 L26,8 L26,21 L14,27 L2,21 L2,8 Z" fill="#e5e7eb" class="o"/><path d="M2,8 L14,14 L26,8 M14,14 V27" fill="none" class="o"/></g>
+  <g transform="translate(483,132) scale(0.92)"><path d="M14,2 L26,8 L26,21 L14,27 L2,21 L2,8 Z" fill="#86efac" class="o"/><path d="M2,8 L14,14 L26,8 M14,14 V27" fill="none" class="o"/></g>
+  <g transform="translate(483,168) scale(0.92)"><path d="M14,2 L26,8 L26,21 L14,27 L2,21 L2,8 Z" fill="#86efac" class="o"/><path d="M2,8 L14,14 L26,8 M14,14 V27" fill="none" class="o"/></g>
+  <text x="478" y="260" class="tm" text-anchor="middle">v1 1 · v2 2</text>
+  <line x1="522" y1="178" x2="538" y2="178" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <text x="530" y="300" class="oks" text-anchor="middle" style="font-size: 11px">v2 +1</text>
+  <rect x="540" y="80" width="84" height="196" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <text x="582" y="102" class="t2" text-anchor="middle">5</text>
+  <text x="566" y="124" class="gs m" text-anchor="middle" style="font-size: 10.5px">v1</text>
+  <text x="600" y="124" class="oks m" text-anchor="middle" style="font-size: 10.5px">v2</text>
+  <g transform="translate(553,132) scale(0.92)"><path d="M14,2 L26,8 L26,21 L14,27 L2,21 L2,8 Z" fill="#e5e7eb" class="o"/><path d="M2,8 L14,14 L26,8 M14,14 V27" fill="none" class="o"/></g>
+  <g transform="translate(587,132) scale(0.92)"><path d="M14,2 L26,8 L26,21 L14,27 L2,21 L2,8 Z" fill="#86efac" class="o"/><path d="M2,8 L14,14 L26,8 M14,14 V27" fill="none" class="o"/></g>
+  <g transform="translate(587,168) scale(0.92)"><path d="M14,2 L26,8 L26,21 L14,27 L2,21 L2,8 Z" fill="#86efac" class="o"/><path d="M2,8 L14,14 L26,8 M14,14 V27" fill="none" class="o"/></g>
+  <g transform="translate(587,204) scale(0.92)"><path d="M14,2 L26,8 L26,21 L14,27 L2,21 L2,8 Z" fill="#86efac" class="o"/><path d="M2,8 L14,14 L26,8 M14,14 V27" fill="none" class="o"/></g>
+  <text x="582" y="260" class="tm" text-anchor="middle">v1 1 · v2 3</text>
+  <line x1="626" y1="178" x2="642" y2="178" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <text x="634" y="318" class="lbl" text-anchor="middle" style="font-size: 11px">Ready → v1 −1</text>
+  <rect x="644" y="80" width="84" height="196" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <text x="686" y="102" class="t2" text-anchor="middle">완료</text>
+  <text x="670" y="124" class="gs m" text-anchor="middle" style="font-size: 10.5px">v1</text>
+  <text x="704" y="124" class="oks m" text-anchor="middle" style="font-size: 10.5px">v2</text>
+  <g transform="translate(691,132) scale(0.92)"><path d="M14,2 L26,8 L26,21 L14,27 L2,21 L2,8 Z" fill="#86efac" class="o"/><path d="M2,8 L14,14 L26,8 M14,14 V27" fill="none" class="o"/></g>
+  <g transform="translate(691,168) scale(0.92)"><path d="M14,2 L26,8 L26,21 L14,27 L2,21 L2,8 Z" fill="#86efac" class="o"/><path d="M2,8 L14,14 L26,8 M14,14 V27" fill="none" class="o"/></g>
+  <g transform="translate(691,204) scale(0.92)"><path d="M14,2 L26,8 L26,21 L14,27 L2,21 L2,8 Z" fill="#86efac" class="o"/><path d="M2,8 L14,14 L26,8 M14,14 V27" fill="none" class="o"/></g>
+  <text x="686" y="260" class="tm" text-anchor="middle">v1 0 · v2 3</text>
+  <text x="24" y="350" class="gs" style="font-size: 11px">회색 파드는 v1(9f8e7d6), 초록 파드는 v2(a1b2c3d)입니다. 새 파드가 Ready가 되어야 옛 파드를 하나 줄입니다.</text>
+</svg>

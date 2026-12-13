@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 410" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>메모리가 limits 512Mi를 넘으면 커널 OOM killer가 프로세스를 죽여 종료 코드 137 OOMKilled로 끝나고 kubelet이 같은 파드 안에서 재시작하며 반복되면 CrashLoopBackOff가 되고, CPU가 limits를 넘으면 죽이지 않고 쓸 시간을 깎는 스로틀링이 되는 비교</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14px; font-weight: 700; fill: #1f2937; }
+    .hn { font-size: 13px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .hs { font-size: 10.5px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .ml { font-size: 12px; fill: #1f2937; paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; }
+    .al { font-size: 12px; fill: #1f2937; }
+    .tm { font-family: Menlo, Consolas, monospace; font-size: 10.5px; fill: #6b7280; }
+    .lbl { font-size: 12px; fill: #4b5563; }
+    .lg { font-size: 11.5px; fill: #4b5563; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 11px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 13px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .spine { stroke: #1f2937; stroke-width: 1.5; fill: none; }
+    .life { stroke: #cbd5e1; stroke-width: 1.5; stroke-dasharray: 4 4; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="apu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </defs>
+  <rect width="760" height="410" fill="#ffffff"/>
+  <text x="24" y="32" class="h">limits를 넘으면 — 메모리는 OOMKilled, CPU는 스로틀링</text>
+  <rect x="16" y="50" width="728" height="190" rx="12" fill="#fafafa" stroke="#e5e7eb"/>
+  <rect x="16" y="256" width="728" height="110" rx="12" fill="#fafafa" stroke="#e5e7eb"/>
+  <text x="32" y="78" class="hn">메모리 — limits <tspan font-family="Menlo, Consolas, monospace" font-size="11">512Mi</tspan></text>
+  <rect x="32" y="92" width="160" height="56" rx="10" fill="#fde8e8" stroke="#e08a8a" stroke-width="1.5"/>
+  <g transform="translate(44,105)"><path d="M17,1 L5,17 H13 L10,29 L25,11 H16 Z" fill="#fca5a5" class="o"/></g>
+  <text x="84" y="117" class="t">사용량 초과</text>
+  <text x="84" y="134" class="s"><tspan font-family="Menlo, Consolas, monospace" font-size="11">&gt; 512Mi</tspan></text>
+  <circle cx="32" cy="92" r="11" fill="#111827"/><text x="32" y="96" class="num" text-anchor="middle">1</text>
+  <line x1="194" y1="120" x2="214" y2="120" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <rect x="218" y="92" width="164" height="56" rx="10" fill="#ece8fb" stroke="#9b88d6" stroke-width="1.5"/>
+  <g transform="translate(230,105)"><rect x="5" y="1" width="20" height="28" rx="3" fill="#cbd5e1" class="o"/><path d="M9,7 h12 M9,12 h12" stroke="#475569" stroke-width="1.5" stroke-linecap="round"/><circle cx="15" cy="22" r="2.6" fill="#22c55e"/></g>
+  <text x="270" y="117" class="t">OOM killer</text>
+  <text x="270" y="134" class="s">커널이 종료</text>
+  <circle cx="218" cy="92" r="11" fill="#111827"/><text x="218" y="96" class="num" text-anchor="middle">2</text>
+  <line x1="384" y1="120" x2="404" y2="120" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <rect x="408" y="96" width="148" height="48" rx="8" fill="#fde8e8" stroke="#e08a8a" stroke-width="1.2"/>
+  <use href="#xmark" x="425" y="120"/>
+  <text x="442" y="117" class="badt"><tspan font-family="Menlo, Consolas, monospace">OOMKilled</tspan></text>
+  <text x="442" y="133" class="bads">종료 코드 137</text>
+  <line x1="558" y1="120" x2="578" y2="120" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <rect x="582" y="92" width="150" height="56" rx="10" fill="#ece8fb" stroke="#9b88d6" stroke-width="1.5"/>
+  <g transform="translate(594,105)"><rect x="3" y="6" width="24" height="20" rx="5" fill="#86efac" class="o"/><circle cx="11" cy="15" r="2.6" fill="#1f2937"/><circle cx="19" cy="15" r="2.6" fill="#1f2937"/><path d="M11,21 h8" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/><path d="M15,6 v-4" class="o"/><circle cx="15" cy="2" r="2" fill="#f87171" class="o" stroke-width="1"/></g>
+  <text x="634" y="117" class="t">재시작</text>
+  <text x="634" y="134" class="s">같은 파드 안</text>
+  <circle cx="582" cy="92" r="11" fill="#111827"/><text x="582" y="96" class="num" text-anchor="middle">3</text>
+  <path d="M657,150 V186 H120 V152" fill="none" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+  <text x="388" y="204" class="bads" text-anchor="middle">반복되면 재시작 간격을 늘림 — <tspan font-family="Menlo, Consolas, monospace" font-size="11">CrashLoopBackOff</tspan></text>
+  <text x="32" y="228" class="lbl">restartPolicy를 따릅니다(Deployment 파드는 Always).</text>
+  <text x="32" y="284" class="hn">CPU — limits <tspan font-family="Menlo, Consolas, monospace" font-size="11">"1"</tspan></text>
+  <rect x="32" y="298" width="160" height="52" rx="10" fill="#fdf3d7" stroke="#d4a845" stroke-width="1.5"/>
+  <g transform="translate(44,309)"><path d="M17,1 L5,17 H13 L10,29 L25,11 H16 Z" fill="#fca5a5" class="o"/></g>
+  <text x="84" y="321" class="t">사용량 초과</text>
+  <text x="84" y="338" class="s"><tspan font-family="Menlo, Consolas, monospace" font-size="11">&gt; 1</tspan></text>
+  <line x1="194" y1="324" x2="214" y2="324" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <rect x="218" y="300" width="360" height="48" rx="8" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.2"/>
+  <use href="#vmark" x="235" y="324"/>
+  <text x="252" y="321" class="okt">죽이지 않고 쓸 수 있는 시간을 깎음</text>
+  <text x="252" y="337" class="oks">스로틀링 — 컨테이너는 계속 돎</text>
+  <text x="32" y="392" class="s">스케줄러는 requests로 배치하고, limits는 실행 중에 노드의 커널이 cgroup으로 강제합니다.</text>
+</svg>

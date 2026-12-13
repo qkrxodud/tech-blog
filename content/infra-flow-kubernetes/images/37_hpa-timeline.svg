@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 428" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>CPU 사용률이 90%로 오르자 T+75s에 ceil(2×90/50)=4로 확장하고, 40%로 내려간 T+135s에는 계산값이 4라 그대로 두며, 10%로 떨어진 T+10m에는 계산값 1을 minReplicas 2로 올려 잡지만 안정화 창 300초 동안 4를 유지하다 T+15m에 2로 줄이는 타임라인</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14px; font-weight: 700; fill: #1f2937; }
+    .hn { font-size: 13px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .hs { font-size: 10.5px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .ml { font-size: 12px; fill: #1f2937; paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; }
+    .al { font-size: 12px; fill: #1f2937; }
+    .tm { font-family: Menlo, Consolas, monospace; font-size: 10.5px; fill: #6b7280; }
+    .lbl { font-size: 12px; fill: #4b5563; }
+    .lg { font-size: 11.5px; fill: #4b5563; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 11px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 13px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .spine { stroke: #1f2937; stroke-width: 1.5; fill: none; }
+    .life { stroke: #cbd5e1; stroke-width: 1.5; stroke-dasharray: 4 4; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="apu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </defs>
+  <rect width="760" height="428" fill="#ffffff"/>
+  <text x="24" y="32" class="h">HPA — 늘릴 때는 바로, 줄일 때는 300초 지켜본 뒤</text>
+  <rect x="16" y="50" width="728" height="312" rx="12" fill="#fafafa" stroke="#e5e7eb"/>
+  <text x="30" y="86" class="hn">시각</text>
+  <text x="30" y="124" class="hn">CPU 사용률</text>
+  <text x="30" y="140" class="hs">목표 50%</text>
+  <text x="30" y="180" class="hn">계산값</text>
+  <text x="30" y="236" class="hn">replicas</text>
+  <text x="30" y="290" class="hn">결과</text>
+  <rect x="534" y="62" width="198" height="288" fill="#fdf3d7" opacity="0.7"/>
+  <text x="633" y="342" class="lbl" text-anchor="middle">축소 안정화 창 300초</text>
+  <text x="187.5" y="86" class="tm" text-anchor="middle"><tspan font-family="Menlo, Consolas, monospace" font-size="11">T+60s</tspan></text>
+  <rect x="157.5" y="110" width="60" height="18" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <rect x="157.5" y="110" width="54" height="18" rx="4" fill="#fca5a5" stroke="#1f2937" stroke-width="1"/>
+  <text x="187.5" y="146" class="al" text-anchor="middle">90%</text>
+  <text x="187.5" y="184" class="al" text-anchor="middle">—</text>
+  <g transform="translate(163.5,210) scale(0.62)"><polygon points="15,1 28,8 28,22 15,29 2,22 2,8" fill="#93c5fd" stroke="#1f2937" stroke-width="2.2" stroke-linejoin="round"/></g>
+  <g transform="translate(189.5,210) scale(0.62)"><polygon points="15,1 28,8 28,22 15,29 2,22 2,8" fill="#93c5fd" stroke="#1f2937" stroke-width="2.2" stroke-linejoin="round"/></g>
+  <text x="187.5" y="292" class="al" text-anchor="middle">부하 증가</text>
+  <text x="286.5" y="86" class="tm" text-anchor="middle"><tspan font-family="Menlo, Consolas, monospace" font-size="11">T+75s</tspan></text>
+  <rect x="256.5" y="110" width="60" height="18" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <rect x="256.5" y="110" width="54" height="18" rx="4" fill="#fca5a5" stroke="#1f2937" stroke-width="1"/>
+  <text x="286.5" y="146" class="al" text-anchor="middle">90%</text>
+  <text x="286.5" y="176" class="al" text-anchor="middle"><tspan font-family="Menlo, Consolas, monospace" font-size="11">ceil(2×90/50)</tspan></text>
+  <text x="286.5" y="194" class="al" text-anchor="middle">= 4</text>
+  <g transform="translate(262.5,210) scale(0.62)"><polygon points="15,1 28,8 28,22 15,29 2,22 2,8" fill="#93c5fd" stroke="#1f2937" stroke-width="2.2" stroke-linejoin="round"/></g>
+  <g transform="translate(288.5,210) scale(0.62)"><polygon points="15,1 28,8 28,22 15,29 2,22 2,8" fill="#93c5fd" stroke="#1f2937" stroke-width="2.2" stroke-linejoin="round"/></g>
+  <g transform="translate(262.5,232) scale(0.62)"><polygon points="15,1 28,8 28,22 15,29 2,22 2,8" fill="#5eead4" stroke="#1f2937" stroke-width="2.2" stroke-linejoin="round"/></g>
+  <g transform="translate(288.5,232) scale(0.62)"><polygon points="15,1 28,8 28,22 15,29 2,22 2,8" fill="#5eead4" stroke="#1f2937" stroke-width="2.2" stroke-linejoin="round"/></g>
+  <text x="286.5" y="292" class="okt" text-anchor="middle">4로 확장</text>
+  <text x="385.5" y="86" class="tm" text-anchor="middle"><tspan font-family="Menlo, Consolas, monospace" font-size="11">T+120s</tspan></text>
+  <rect x="355.5" y="110" width="60" height="18" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <rect x="355.5" y="110" width="24" height="18" rx="4" fill="#86efac" stroke="#1f2937" stroke-width="1"/>
+  <text x="385.5" y="146" class="al" text-anchor="middle">40%</text>
+  <text x="385.5" y="184" class="al" text-anchor="middle">—</text>
+  <g transform="translate(361.5,210) scale(0.62)"><polygon points="15,1 28,8 28,22 15,29 2,22 2,8" fill="#93c5fd" stroke="#1f2937" stroke-width="2.2" stroke-linejoin="round"/></g>
+  <g transform="translate(387.5,210) scale(0.62)"><polygon points="15,1 28,8 28,22 15,29 2,22 2,8" fill="#93c5fd" stroke="#1f2937" stroke-width="2.2" stroke-linejoin="round"/></g>
+  <g transform="translate(361.5,232) scale(0.62)"><polygon points="15,1 28,8 28,22 15,29 2,22 2,8" fill="#5eead4" stroke="#1f2937" stroke-width="2.2" stroke-linejoin="round"/></g>
+  <g transform="translate(387.5,232) scale(0.62)"><polygon points="15,1 28,8 28,22 15,29 2,22 2,8" fill="#5eead4" stroke="#1f2937" stroke-width="2.2" stroke-linejoin="round"/></g>
+  <text x="385.5" y="292" class="al" text-anchor="middle">부하 분산</text>
+  <text x="484.5" y="86" class="tm" text-anchor="middle"><tspan font-family="Menlo, Consolas, monospace" font-size="11">T+135s</tspan></text>
+  <rect x="454.5" y="110" width="60" height="18" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <rect x="454.5" y="110" width="24" height="18" rx="4" fill="#86efac" stroke="#1f2937" stroke-width="1"/>
+  <text x="484.5" y="146" class="al" text-anchor="middle">40%</text>
+  <text x="484.5" y="176" class="al" text-anchor="middle"><tspan font-family="Menlo, Consolas, monospace" font-size="11">ceil(4×40/50)</tspan></text>
+  <text x="484.5" y="194" class="al" text-anchor="middle">= 4</text>
+  <g transform="translate(460.5,210) scale(0.62)"><polygon points="15,1 28,8 28,22 15,29 2,22 2,8" fill="#93c5fd" stroke="#1f2937" stroke-width="2.2" stroke-linejoin="round"/></g>
+  <g transform="translate(486.5,210) scale(0.62)"><polygon points="15,1 28,8 28,22 15,29 2,22 2,8" fill="#93c5fd" stroke="#1f2937" stroke-width="2.2" stroke-linejoin="round"/></g>
+  <g transform="translate(460.5,232) scale(0.62)"><polygon points="15,1 28,8 28,22 15,29 2,22 2,8" fill="#5eead4" stroke="#1f2937" stroke-width="2.2" stroke-linejoin="round"/></g>
+  <g transform="translate(486.5,232) scale(0.62)"><polygon points="15,1 28,8 28,22 15,29 2,22 2,8" fill="#5eead4" stroke="#1f2937" stroke-width="2.2" stroke-linejoin="round"/></g>
+  <text x="484.5" y="292" class="al" text-anchor="middle">변화 없음</text>
+  <text x="583.5" y="86" class="tm" text-anchor="middle"><tspan font-family="Menlo, Consolas, monospace" font-size="11">T+10m</tspan></text>
+  <rect x="553.5" y="110" width="60" height="18" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <rect x="553.5" y="110" width="6" height="18" rx="4" fill="#86efac" stroke="#1f2937" stroke-width="1"/>
+  <text x="583.5" y="146" class="al" text-anchor="middle">10%</text>
+  <text x="583.5" y="184" class="al" text-anchor="middle">1 → min 2</text>
+  <g transform="translate(559.5,210) scale(0.62)"><polygon points="15,1 28,8 28,22 15,29 2,22 2,8" fill="#93c5fd" stroke="#1f2937" stroke-width="2.2" stroke-linejoin="round"/></g>
+  <g transform="translate(585.5,210) scale(0.62)"><polygon points="15,1 28,8 28,22 15,29 2,22 2,8" fill="#93c5fd" stroke="#1f2937" stroke-width="2.2" stroke-linejoin="round"/></g>
+  <g transform="translate(559.5,232) scale(0.62)"><polygon points="15,1 28,8 28,22 15,29 2,22 2,8" fill="#5eead4" stroke="#1f2937" stroke-width="2.2" stroke-linejoin="round"/></g>
+  <g transform="translate(585.5,232) scale(0.62)"><polygon points="15,1 28,8 28,22 15,29 2,22 2,8" fill="#5eead4" stroke="#1f2937" stroke-width="2.2" stroke-linejoin="round"/></g>
+  <text x="583.5" y="292" class="al" text-anchor="middle">안정화 대기</text>
+  <text x="682.5" y="86" class="tm" text-anchor="middle"><tspan font-family="Menlo, Consolas, monospace" font-size="11">T+15m</tspan></text>
+  <rect x="652.5" y="110" width="60" height="18" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <rect x="652.5" y="110" width="6" height="18" rx="4" fill="#86efac" stroke="#1f2937" stroke-width="1"/>
+  <text x="682.5" y="146" class="al" text-anchor="middle">10%</text>
+  <text x="682.5" y="184" class="al" text-anchor="middle">2</text>
+  <g transform="translate(658.5,210) scale(0.62)"><polygon points="15,1 28,8 28,22 15,29 2,22 2,8" fill="#93c5fd" stroke="#1f2937" stroke-width="2.2" stroke-linejoin="round"/></g>
+  <g transform="translate(684.5,210) scale(0.62)"><polygon points="15,1 28,8 28,22 15,29 2,22 2,8" fill="#93c5fd" stroke="#1f2937" stroke-width="2.2" stroke-linejoin="round"/></g>
+  <text x="682.5" y="292" class="okt" text-anchor="middle">2로 축소</text>
+  <text x="16" y="388" class="s">확장에는 기본 안정화 창이 없고, 축소는 최근 300초 권고값 중 가장 큰 값을 따릅니다.</text>
+  <text x="16" y="410" class="s">계산값이 현재와 거의 같으면(허용 오차 10%) 바꾸지 않고, minReplicas보다 작으면 minReplicas로 올려 잡습니다.</text>
+</svg>

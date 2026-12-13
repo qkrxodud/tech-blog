@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>헬스 상태가 starting에서 10초의 첫 검사 exit 0으로 healthy가 되고, PID 1이 exit 1로 끝나면 unless-stopped 정책으로 0.1초 뒤 재시작되어 starting으로 돌아갔다가 다시 healthy가 되며, 검사가 retries 3번 연속 실패하면 unhealthy가 되고 데몬은 재시작하지 않는다</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14.5px; font-weight: 700; fill: #1f2937; }
+    .t2 { font-size: 13px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .lbl { font-size: 12px; fill: #4b5563; }
+    .lblb { font-size: 12px; font-weight: 700; fill: #1f2937; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 13px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .vt { font-size: 12px; font-weight: 700; fill: #6d28d9; }
+    .ot { font-size: 12px; font-weight: 700; fill: #c2410c; }
+    .gt { font-size: 12px; fill: #9ca3af; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <marker id="abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="agy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9ca3af"/></marker>
+    <marker id="avi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <g id="pkt"><rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/><path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/></g>
+    <g id="pkt2"><rect x="-11" y="-8" width="22" height="16" rx="3" fill="#fdba74" stroke="#c2410c" stroke-width="1.5"/><path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#c2410c" stroke-width="1.5"/></g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </defs>
+  <rect width="760" height="400" fill="#ffffff"/>
+  <text x="24" y="32" class="h">헬스 상태와 재시작이 오가는 길</text>
+  <rect x="30" y="110" width="170" height="60" rx="10" fill="#fdf3d7" stroke="#d4a845" stroke-width="1.5"/>
+  <rect x="30" y="110" width="170" height="60" rx="10" fill="none" stroke="#d97706" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;0.01;0.02;0.07;0.08;0.5061;0.5161;0.5661;0.5761;1"/></rect>
+  <g transform="translate(43,125)"><circle cx="15" cy="15" r="13" fill="#fde68a" class="o"/><path d="M15,7 V15 L21,18" fill="none" class="o" stroke-width="2"/></g>
+  <text x="83" y="137" class="t">starting</text>
+  <text x="83" y="154" class="s">run 직후 · 재시작 직후</text>
+  <rect x="300" y="110" width="170" height="60" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <rect x="300" y="110" width="170" height="60" rx="10" fill="none" stroke="#16a34a" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;0.1469;0.1569;0.2669;0.2769;0.6431;0.6531;0.7631;0.7731;1"/></rect>
+  <g transform="translate(313,125)"><path d="M15,27 C3,18 1,12 4,7 C7,2 13,3 15,8 C17,3 23,2 26,7 C29,12 27,18 15,27 Z" fill="#f87171" class="o"/><path d="M6,15 h5 l2,-4 l3,8 l2,-4 h5" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round"/></g>
+  <text x="353" y="137" class="t">healthy</text>
+  <text x="353" y="154" class="s">10초마다 다시 검사</text>
+  <rect x="570" y="110" width="170" height="60" rx="10" fill="#fde8e8" stroke="#e08a8a" stroke-width="1.5"/>
+  <rect x="570" y="110" width="170" height="60" rx="10" fill="none" stroke="#dc2626" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.84;0.85;0.95;0.96;1"/></rect>
+  <use href="#xmark" x="590" y="140"/>
+  <text x="608" y="137" class="badt">unhealthy</text>
+  <text x="608" y="154" class="s">표시만 바뀜</text>
+  <rect x="300" y="270" width="170" height="60" rx="10" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.5"/>
+  <rect x="300" y="270" width="170" height="60" rx="10" fill="none" stroke="#4b5563" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.2881;0.2981;0.3481;0.3581;1"/></rect>
+  <g transform="translate(313,285)"><path d="M3,9 L15,3 L27,9 L27,22 L15,28 L3,22 Z" fill="#4ade80" class="o"/><path d="M3,9 L15,15 L27,9 L15,3 Z" fill="#bbf7d0" class="o"/><path d="M15,15 V28" fill="none" class="o"/></g>
+  <text x="353" y="297" class="t">Exited (1)</text>
+  <text x="353" y="314" class="s">PID 1이 끝남</text>
+  <path d="M200,132 L298,132" fill="none" stroke="#16a34a" stroke-width="1.5" marker-end="url(#agr)"/>
+  <text x="249" y="124" class="oks" text-anchor="middle">검사 exit 0</text>
+  <text x="249" y="154" class="lbl m" text-anchor="middle" style="font-size: 11px">10s</text>
+  <path d="M470,132 L568,132" fill="none" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+  <text x="519" y="124" class="bads" text-anchor="middle">3번 연속 실패</text>
+  <text x="519" y="154" class="lbl m" text-anchor="middle" style="font-size: 11px">33s</text>
+  <path d="M385,170 L385,268" fill="none" stroke="#dc2626" stroke-width="1.5" marker-end="url(#arr)"/>
+  <text x="395" y="214" class="bads">처리 못 한 예외</text>
+  <text x="395" y="230" class="bads"><tspan class="m">exit 1</tspan></text>
+  <path d="M300,300 L115,300 L115,172" fill="none" stroke="#16a34a" stroke-width="1.5" marker-end="url(#agr)"/>
+  <text x="128" y="292" class="oks">unless-stopped · 0.1s 뒤</text>
+  <text x="128" y="354" class="gt">반복되면 간격을 100ms부터 두 배씩</text>
+  <rect x="545" y="196" width="195" height="56" rx="10" fill="#ffffff" stroke="#e08a8a" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <rect x="545" y="196" width="195" height="56" rx="10" fill="none" stroke="#dc2626" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.84;0.85;0.95;0.96;1"/></rect>
+  <text x="642.5" y="221" class="badt" text-anchor="middle">데몬은 재시작 안 함</text>
+  <text x="642.5" y="238" class="s" text-anchor="middle">프로세스가 살아 있음</text>
+  <text x="30" y="92" class="lbl">HEALTHCHECK <tspan class="m">--interval=10s --timeout=3s --retries=3</tspan></text>
+  <text x="545" y="290" class="lbl">교착처럼 살아 있는데</text>
+  <text x="545" y="308" class="lbl">응답 못 하는 경우</text>
+  <g class="anim" opacity="0">
+    <use href="#pkt"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" path="M115,140 H385 V300 H115 V140 H655" keyPoints="0;0;0;0.1929;0.1929;0.3071;0.6143;0.8071;0.8071;1;1;1;1" keyTimes="0;0.02;0.02;0.1569;0.2169;0.2981;0.5161;0.6531;0.7131;0.85;0.9;0.9;1"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.015;0.02;0.9;0.91;1"/>
+  </g>
+</svg>

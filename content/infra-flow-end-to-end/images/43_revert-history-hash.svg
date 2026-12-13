@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 390" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>Git에는 이전 상태 위에 image a1b2c3d로 바꾼 c9, 그 위에 c9를 되돌려 image 9f8e7d6으로 돌린 c10이 쌓이고 c9도 이력에 남는다. 클러스터에서는 파드 템플릿 이미지가 9f8e7d6으로 돌아가 템플릿 해시가 v1과 같아지므로, 새 ReplicaSet을 만들지 않고 replicas 0으로 남아 있던 v1을 0에서 3으로 늘리고 v2를 3에서 0으로 줄인다.</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14px; font-weight: 700; fill: #1f2937; }
+    .t2 { font-size: 12.5px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 11px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .lbl { font-size: 11.5px; fill: #374151; }
+    .halo { paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; }
+    .tm { font-size: 11px; fill: #6b7280; font-family: Menlo, Consolas, monospace; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 11px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 12.5px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 12.5px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .gt { font-size: 12.5px; font-weight: 700; fill: #6b7280; }
+    .gs { font-size: 11.5px; fill: #6b7280; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .life { stroke: #9ca3af; stroke-width: 1.2; stroke-dasharray: 4 4; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <marker id="agy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker>
+    <marker id="abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="apu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="pkt2">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#fdba74" stroke="#c2410c" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#c2410c" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="gmark"><circle r="9" fill="#9ca3af"/><path d="M-4,0 L4,0" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+  </defs>
+  <rect width="760" height="390" fill="#ffffff"/>
+  <text x="24" y="28" class="h">revert 커밋과 템플릿 해시 — 새 ReplicaSet 없이 v1을 다시 쓴다</text>
+  <rect x="16" y="60" width="320" height="290" rx="16" fill="#f3f6fb" stroke="#9fb3d1" stroke-width="1.5"/><rect x="32" y="48" width="189.8" height="24" rx="6" fill="#5b7194"/><text x="46" y="65" class="tab">Git — 매니페스트 저장소</text>
+  <line x1="56" y1="110" x2="56" y2="290" stroke="#1f2937" stroke-width="2"/>
+  <circle cx="56" cy="110" r="11" fill="#e5e7eb" stroke="#1f2937" stroke-width="1.5"/>
+  <rect x="80" y="88" width="236" height="46" rx="8" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.5"/>
+  <text x="94" y="107" class="t2" style="font-size: 12px">이전 — <tspan class="m">image: 9f8e7d6</tspan></text>
+  <text x="94" y="124" class="s" style="font-size: 10.5px">v1이 배포되어 있던 상태</text>
+  <circle cx="56" cy="188" r="11" fill="#fca5a5" stroke="#1f2937" stroke-width="1.5"/>
+  <rect x="80" y="166" width="236" height="46" rx="8" fill="#fde8e8" stroke="#e08a8a" stroke-width="1.5"/>
+  <text x="94" y="185" class="t2" style="font-size: 12px">c9 — <tspan class="m">image: a1b2c3d</tspan></text>
+  <text x="94" y="202" class="s" style="font-size: 10.5px">v2 배포 커밋 — 이력에 그대로 남음</text>
+  <circle cx="56" cy="266" r="11" fill="#86efac" stroke="#1f2937" stroke-width="1.5"/>
+  <rect x="80" y="244" width="236" height="46" rx="8" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <text x="94" y="263" class="t2" style="font-size: 12px">c10 — revert c9</text>
+  <text x="94" y="280" class="s" style="font-size: 10.5px"><tspan class="m">image: 9f8e7d6</tspan> · 새 원하는 상태</text>
+  <text x="176" y="328" class="gs" text-anchor="middle" style="font-size: 11px">c10은 c9를 지우지 않고 위에 쌓입니다</text>
+  <line x1="340" y1="266" x2="370" y2="266" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#apu)"/>
+  <rect x="376" y="60" width="368" height="290" rx="16" fill="#f3f6fb" stroke="#9fb3d1" stroke-width="1.5"/><rect x="392" y="48" width="209.0" height="24" rx="6" fill="#5b7194"/><text x="406" y="65" class="tab">클러스터 — Deployment web</text>
+  <rect x="396" y="92" width="328" height="50" rx="8" fill="#ece8fb" stroke="#9b88d6" stroke-width="1.5"/>
+  <text x="412" y="113" class="t2" style="font-size: 12px">파드 템플릿 이미지 → <tspan class="m">9f8e7d6</tspan></text>
+  <text x="412" y="131" class="s" style="font-size: 10.5px">템플릿이 이전 리비전과 같아져 템플릿 해시도 v1과 같음</text>
+  <rect x="396" y="156" width="328" height="56" rx="8" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <g transform="translate(410,170)"><rect x="7" y="1" width="20" height="16" rx="3" fill="#e5e7eb" class="o"/><rect x="4" y="5" width="20" height="16" rx="3" fill="#d1d5db" class="o"/><rect x="1" y="9" width="20" height="16" rx="3" fill="#9ca3af" class="o"/></g>
+  <text x="450" y="179" class="t2" style="font-size: 12.5px">ReplicaSet v1 · <tspan class="m">9f8e7d6</tspan></text>
+  <text x="450" y="198" class="s" style="font-size: 10.5px">replicas 0으로 남아 있던 것을 다시 씀</text>
+  <text x="708" y="190" class="t2 m" text-anchor="end" style="font-size: 13px">0 → 3</text>
+  <rect x="396" y="222" width="328" height="56" rx="8" fill="#fde8e8" stroke="#e08a8a" stroke-width="1.5"/>
+  <g transform="translate(410,236)"><rect x="7" y="1" width="20" height="16" rx="3" fill="#fee2e2" class="o"/><rect x="4" y="5" width="20" height="16" rx="3" fill="#fecaca" class="o"/><rect x="1" y="9" width="20" height="16" rx="3" fill="#fca5a5" class="o"/></g>
+  <text x="450" y="245" class="t2" style="font-size: 12.5px">ReplicaSet v2 · <tspan class="m">a1b2c3d</tspan></text>
+  <text x="450" y="264" class="s" style="font-size: 10.5px">하나씩 줄여 0으로</text>
+  <text x="708" y="256" class="t2 m" text-anchor="end" style="font-size: 13px">3 → 0</text>
+  <rect x="396" y="288" width="328" height="44" rx="8" fill="#ffffff" stroke="#9ca3af" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <text x="560" y="315" class="gt" text-anchor="middle" style="font-size: 12px">새 ReplicaSet은 만들지 않음</text>
+  <text x="24" y="374" class="gs" style="font-size: 11px">이전 이미지는 노드에 남아 있는 경우가 많아 pull 없이 바로 뜨고, 복구가 빠릅니다.</text>
+</svg>

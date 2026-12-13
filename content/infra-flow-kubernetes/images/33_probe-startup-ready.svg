@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 527" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>kubelet이 web-a에 startupProbe를 보내 503이 나오면 10초 간격으로 다시 검사하다 T+40s에 200이 오면 멈추고, T+45s readinessProbe가 200을 받아 Ready=True를 보고하면 EndpointSlice 컨트롤러가 web-a를 Service web의 ready 엔드포인트로 넣는 흐름</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14px; font-weight: 700; fill: #1f2937; }
+    .hn { font-size: 13px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .hs { font-size: 10.5px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .ml { font-size: 12px; fill: #1f2937; paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; }
+    .al { font-size: 12px; fill: #1f2937; }
+    .tm { font-family: Menlo, Consolas, monospace; font-size: 10.5px; fill: #6b7280; }
+    .lbl { font-size: 12px; fill: #4b5563; }
+    .lg { font-size: 11.5px; fill: #4b5563; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 11px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 13px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .spine { stroke: #1f2937; stroke-width: 1.5; fill: none; }
+    .life { stroke: #cbd5e1; stroke-width: 1.5; stroke-dasharray: 4 4; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="apu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </defs>
+  <rect width="760" height="527" fill="#ffffff"/>
+  <text x="24" y="32" class="h">startupProbe가 기다려 주고, readiness가 엔드포인트에 넣는다</text>
+  <line x1="145.2" y1="122" x2="145.2" y2="460" class="life"/>
+  <line x1="279.6" y1="122" x2="279.6" y2="460" class="life"/>
+  <line x1="414" y1="122" x2="414" y2="460" class="life"/>
+  <line x1="548.4000000000001" y1="122" x2="548.4000000000001" y2="460" class="life"/>
+  <line x1="682.8000000000001" y1="122" x2="682.8000000000001" y2="460" class="life"/>
+  <rect x="82" y="50" width="126.4" height="72" rx="10" fill="#ece8fb" stroke="#9b88d6" stroke-width="1.5"/>
+  <g transform="translate(130.2,56)"><rect x="3" y="6" width="24" height="20" rx="5" fill="#86efac" class="o"/><circle cx="11" cy="15" r="2.6" fill="#1f2937"/><circle cx="19" cy="15" r="2.6" fill="#1f2937"/><path d="M11,21 h8" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/><path d="M15,6 v-4" class="o"/><circle cx="15" cy="2" r="2" fill="#f87171" class="o" stroke-width="1"/></g>
+  <text x="145.2" y="102" class="hn" text-anchor="middle">kubelet</text>
+  <text x="145.2" y="116" class="hs" text-anchor="middle">worker-1</text>
+  <rect x="216.4" y="50" width="126.4" height="72" rx="10" fill="#e0f7f4" stroke="#4fb3a6" stroke-width="1.5"/>
+  <g transform="translate(264.6,56)"><polygon points="15,1 28,8 28,22 15,29 2,22 2,8" fill="#5eead4" class="o"/><rect x="10" y="10" width="10" height="10" rx="1.5" fill="#ffffff" class="o"/></g>
+  <text x="279.6" y="102" class="hn" text-anchor="middle">web-a</text>
+  <text x="279.6" y="116" class="hs" text-anchor="middle">시작 중</text>
+  <rect x="350.8" y="50" width="126.4" height="72" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <g transform="translate(399,56)"><rect x="1" y="1" width="28" height="12" rx="3" fill="#93c5fd" class="o"/><rect x="1" y="16" width="28" height="12" rx="3" fill="#93c5fd" class="o"/><circle cx="7" cy="7" r="2" fill="#22c55e"/><circle cx="7" cy="22" r="2" fill="#22c55e"/><path d="M13,7 h11 M13,22 h11" stroke="#1e3a8a" stroke-width="1.5" stroke-linecap="round"/></g>
+  <text x="414" y="102" class="hn" text-anchor="middle">API 서버</text>
+  <text x="414" y="116" class="hs" text-anchor="middle">kube-apiserver</text>
+  <rect x="485.2" y="50" width="126.4" height="72" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <g transform="translate(533.4000000000001,56)"><rect x="2" y="2" width="26" height="26" rx="4" fill="#bae6fd" class="o"/><circle cx="8" cy="9" r="2" fill="#16a34a"/><circle cx="8" cy="15" r="2" fill="#16a34a"/><circle cx="8" cy="21" r="2" fill="#ef4444"/><path d="M13,9 h10 M13,15 h10 M13,21 h10" stroke="#0369a1" stroke-width="1.5" stroke-linecap="round"/></g>
+  <text x="548.4000000000001" y="102" class="hn" text-anchor="middle">EndpointSlice</text>
+  <text x="548.4000000000001" y="116" class="hs" text-anchor="middle">컨트롤러</text>
+  <rect x="619.6" y="50" width="126.4" height="72" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+  <g transform="translate(667.8000000000001,56)"><circle cx="7" cy="15" r="5.5" fill="#f9a8d4" class="o"/><path d="M12,15 L22,5 M12,15 H22 M12,15 L22,25" class="o" fill="none"/><circle cx="24" cy="5" r="3.5" fill="#5eead4" class="o"/><circle cx="24" cy="15" r="3.5" fill="#5eead4" class="o"/><circle cx="24" cy="25" r="3.5" fill="#5eead4" class="o"/></g>
+  <text x="682.8000000000001" y="102" class="hn" text-anchor="middle">Service web</text>
+  <text x="10" y="158" class="tm">0s</text>
+  <circle cx="62" cy="154" r="10" fill="#111827"/><text x="62" y="158" class="num" text-anchor="middle">1</text>
+  <line x1="149.2" y1="154" x2="273.6" y2="154" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <text x="212.4" y="147" class="ml" text-anchor="middle">startup <tspan font-family="Menlo, Consolas, monospace">GET /healthz</tspan></text>
+  <text x="10" y="194" class="tm">T+0.1s</text>
+  <circle cx="62" cy="190" r="10" fill="#111827"/><text x="62" y="194" class="num" text-anchor="middle">2</text>
+  <line x1="275.6" y1="190" x2="151.2" y2="190" stroke="#dc2626" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="212.4" y="183" class="ml" text-anchor="middle" style="fill:#b91c1c; font-weight:700"><tspan font-family="Menlo, Consolas, monospace">503</tspan> — 30회까지 기다림</text>
+  <text x="10" y="230" class="tm">T+40s</text>
+  <circle cx="62" cy="226" r="10" fill="#111827"/><text x="62" y="230" class="num" text-anchor="middle">3</text>
+  <line x1="149.2" y1="226" x2="273.6" y2="226" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <text x="212.4" y="219" class="ml" text-anchor="middle">startup (10초 간격)</text>
+  <text x="10" y="266" class="tm">T+40.1s</text>
+  <circle cx="62" cy="262" r="10" fill="#111827"/><text x="62" y="266" class="num" text-anchor="middle">4</text>
+  <line x1="275.6" y1="262" x2="151.2" y2="262" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#agr)"/>
+  <text x="212.4" y="255" class="ml" text-anchor="middle"><tspan font-family="Menlo, Consolas, monospace">200</tspan> — startup 끝</text>
+  <text x="10" y="302" class="tm">T+45s</text>
+  <circle cx="62" cy="298" r="10" fill="#111827"/><text x="62" y="302" class="num" text-anchor="middle">5</text>
+  <line x1="149.2" y1="298" x2="273.6" y2="298" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <text x="212.4" y="291" class="ml" text-anchor="middle">readiness <tspan font-family="Menlo, Consolas, monospace">GET /ready</tspan></text>
+  <text x="10" y="338" class="tm">T+45s</text>
+  <circle cx="62" cy="334" r="10" fill="#111827"/><text x="62" y="338" class="num" text-anchor="middle">6</text>
+  <line x1="275.6" y1="334" x2="151.2" y2="334" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#agr)"/>
+  <text x="212.4" y="327" class="ml" text-anchor="middle"><tspan font-family="Menlo, Consolas, monospace">200</tspan></text>
+  <text x="10" y="374" class="tm">T+45s</text>
+  <circle cx="62" cy="370" r="10" fill="#111827"/><text x="62" y="374" class="num" text-anchor="middle">7</text>
+  <line x1="149.2" y1="370" x2="408" y2="370" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <text x="279.6" y="363" class="ml" text-anchor="middle"><tspan font-family="Menlo, Consolas, monospace">Ready=True</tspan></text>
+  <text x="10" y="410" class="tm">T+45s</text>
+  <circle cx="62" cy="406" r="10" fill="#111827"/><text x="62" y="410" class="num" text-anchor="middle">8</text>
+  <line x1="418" y1="406" x2="542.4" y2="406" stroke="#2563eb" stroke-width="1.6" marker-end="url(#abl)"/>
+  <text x="481.2" y="399" class="ml" text-anchor="middle">파드 변경</text>
+  <text x="10" y="446" class="tm">T+45s</text>
+  <circle cx="62" cy="442" r="10" fill="#111827"/><text x="62" y="446" class="num" text-anchor="middle">9</text>
+  <line x1="552.4" y1="442" x2="676.8" y2="442" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#apu)"/>
+  <text x="615.6" y="435" class="ml" text-anchor="middle">web-a 엔드포인트 추가</text>
+  <text x="24" y="486" class="lg">화살표:</text>
+  <line x1="74" y1="482" x2="100" y2="482" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <text x="106" y="486" class="lg">요청</text>
+  <line x1="147" y1="482" x2="173" y2="482" stroke="#2563eb" stroke-width="1.6" marker-end="url(#abl)"/>
+  <text x="179" y="486" class="lg">watch로 받음</text>
+  <line x1="266.575" y1="482" x2="292.575" y2="482" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#apu)"/>
+  <text x="298.575" y="486" class="lg">컨트롤러가 바꿈</text>
+  <line x1="400.525" y1="482" x2="426.525" y2="482" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#agr)"/>
+  <text x="432.525" y="486" class="lg">응답</text>
+  <line x1="473.525" y1="482" x2="499.525" y2="482" stroke="#dc2626" stroke-width="1.6" marker-end="url(#arr)"/>
+  <text x="505.525" y="486" class="lg">실패·장애</text>
+  <text x="24" y="508" class="s">startupProbe가 성공하기 전에는 liveness와 readiness 검사가 돌지 않습니다.</text>
+  <rect x="135.58" y="130" width="153.64" height="34" rx="8" fill="none" stroke="#2563eb" stroke-width="2.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.0293;0.0373;0.16;0.17;1"/></rect>
+  <rect x="137.2" y="166" width="150.4" height="34" rx="8" fill="none" stroke="#dc2626" stroke-width="2.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1215;0.1295;0.2522;0.2622;1"/></rect>
+  <rect x="137.2" y="202" width="150.4" height="34" rx="8" fill="none" stroke="#2563eb" stroke-width="2.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.2136;0.2216;0.3443;0.3543;1"/></rect>
+  <rect x="137.2" y="238" width="150.4" height="34" rx="8" fill="none" stroke="#16a34a" stroke-width="2.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.3058;0.3138;0.4365;0.4465;1"/></rect>
+  <rect x="136.3" y="274" width="152.2" height="34" rx="8" fill="none" stroke="#2563eb" stroke-width="2.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.398;0.406;0.5287;0.5387;1"/></rect>
+  <rect x="137.2" y="310" width="150.4" height="34" rx="8" fill="none" stroke="#16a34a" stroke-width="2.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.4901;0.4981;0.6208;0.6308;1"/></rect>
+  <rect x="137.2" y="346" width="284.8" height="34" rx="8" fill="none" stroke="#2563eb" stroke-width="2.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.5823;0.5903;0.7857;0.7957;1"/></rect>
+  <rect x="406" y="382" width="150.4" height="34" rx="8" fill="none" stroke="#2563eb" stroke-width="2.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.7471;0.7551;0.8778;0.8878;1"/></rect>
+  <rect x="540.4" y="418" width="150.4" height="34" rx="8" fill="none" stroke="#7c3aed" stroke-width="2.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.8393;0.8473;0.97;0.98;1"/></rect>
+  <g class="anim" opacity="0">
+    <use href="#pkt"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear"
+      path="M145.2,122 L145.2,154 L279.6,154 L279.6,190 L145.2,190 L145.2,226 L279.6,226 L279.6,262 L145.2,262 L145.2,298 L279.6,298 L279.6,334 L145.2,334 L145.2,370 L414,370 L414,406 L548.4,406 L548.4,442 L682.8,442"
+      keyPoints="0;0;0.0192;0.1;0.1216;0.2024;0.224;0.3048;0.3264;0.4072;0.4288;0.5096;0.5313;0.612;0.6337;0.7952;0.8168;0.8976;0.9192;1;1;1" keyTimes="0;0.02;0.0373;0.11;0.1295;0.2022;0.2216;0.2943;0.3138;0.3865;0.406;0.4787;0.4981;0.5708;0.5903;0.7357;0.7551;0.8278;0.8473;0.92;0.92;1"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.015;0.02;0.92;0.93;1"/>
+  </g>
+</svg>

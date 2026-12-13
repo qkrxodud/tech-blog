@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 506" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>cpu 500m을 요청하는 파드 web은 여유 CPU 200m인 node-1이 필터에서 빠지고 node-2와 node-3이 통과해 여유가 큰 node-3이 높은 점수로 선택되며, cpu 8을 요청하는 파드 big은 세 노드가 모두 제외되어 FailedScheduling 이벤트와 함께 Pending에 남는 비교</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14px; font-weight: 700; fill: #1f2937; }
+    .hn { font-size: 13px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .hs { font-size: 10.5px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .ml { font-size: 12px; fill: #1f2937; paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; }
+    .al { font-size: 12px; fill: #1f2937; }
+    .tm { font-family: Menlo, Consolas, monospace; font-size: 10.5px; fill: #6b7280; }
+    .lbl { font-size: 12px; fill: #4b5563; }
+    .lg { font-size: 11.5px; fill: #4b5563; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 11px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 13px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .spine { stroke: #1f2937; stroke-width: 1.5; fill: none; }
+    .life { stroke: #cbd5e1; stroke-width: 1.5; stroke-dasharray: 4 4; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="apu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </defs>
+  <rect width="760" height="506" fill="#ffffff"/>
+  <text x="24" y="32" class="h">스케줄러는 requests로 거르고 점수를 매긴다</text>
+  <rect x="16" y="50" width="728" height="268" rx="12" fill="#fafafa" stroke="#e5e7eb"/>
+  <rect x="16" y="334" width="728" height="156" rx="12" fill="#fafafa" stroke="#e5e7eb"/>
+  <rect x="32" y="66" width="220" height="50" rx="10" fill="#e0f7f4" stroke="#4fb3a6" stroke-width="1.5"/>
+  <g transform="translate(44,76)"><polygon points="15,1 28,8 28,22 15,29 2,22 2,8" fill="#5eead4" class="o"/><rect x="10" y="10" width="10" height="10" rx="1.5" fill="#ffffff" class="o"/></g>
+  <text x="84" y="88" class="t">파드 web</text>
+  <text x="84" y="105" class="s"><tspan font-family="Menlo, Consolas, monospace" font-size="11">requests cpu 500m</tspan></text>
+  <text x="272" y="96" class="lbl">NodeResourcesFit 필터 → Score(LeastAllocated) → Binding</text>
+  <rect x="32" y="134" width="170" height="48" rx="10" fill="#ece8fb" stroke="#9b88d6" stroke-width="1.5"/>
+  <g transform="translate(44,143)"><rect x="5" y="1" width="20" height="28" rx="3" fill="#cbd5e1" class="o"/><path d="M9,7 h12 M9,12 h12" stroke="#475569" stroke-width="1.5" stroke-linecap="round"/><circle cx="15" cy="22" r="2.6" fill="#22c55e"/></g>
+  <text x="84" y="155" class="t">node-1</text>
+  <text x="84" y="172" class="s">여유 CPU <tspan font-family="Menlo, Consolas, monospace" font-size="11">200m</tspan></text>
+  <rect x="220" y="150" width="240" height="16" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <rect x="220" y="150" width="16" height="16" rx="4" fill="#fca5a5" stroke="#1f2937" stroke-width="1"/>
+  <line x1="260" y1="144" x2="260" y2="172" stroke="#1f2937" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <text x="260" y="142" class="hs" text-anchor="middle">요청 500m</text>
+  <rect x="490" y="138" width="236" height="40" rx="8" fill="#fde8e8" stroke="#e08a8a" stroke-width="1.2"/>
+  <use href="#xmark" x="507" y="158"/>
+  <text x="524" y="155" class="badt">필터에서 제외</text>
+  <text x="524" y="171" class="bads"><tspan font-family="Menlo, Consolas, monospace" font-size="10.5">200m &lt; 500m</tspan></text>
+  <rect x="32" y="194" width="170" height="48" rx="10" fill="#ece8fb" stroke="#9b88d6" stroke-width="1.5"/>
+  <g transform="translate(44,203)"><rect x="5" y="1" width="20" height="28" rx="3" fill="#cbd5e1" class="o"/><path d="M9,7 h12 M9,12 h12" stroke="#475569" stroke-width="1.5" stroke-linecap="round"/><circle cx="15" cy="22" r="2.6" fill="#22c55e"/></g>
+  <text x="84" y="215" class="t">node-2</text>
+  <text x="84" y="232" class="s">여유 CPU <tspan font-family="Menlo, Consolas, monospace" font-size="11">1.5</tspan></text>
+  <rect x="220" y="210" width="240" height="16" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <rect x="220" y="210" width="120" height="16" rx="4" fill="#86efac" stroke="#1f2937" stroke-width="1"/>
+  <line x1="260" y1="204" x2="260" y2="232" stroke="#1f2937" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <rect x="490" y="198" width="236" height="40" rx="8" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.2"/>
+  <use href="#vmark" x="507" y="218"/>
+  <text x="524" y="215" class="okt">통과 — 점수 낮음</text>
+  <text x="524" y="231" class="oks">여유가 더 작음</text>
+  <rect x="32" y="254" width="170" height="48" rx="10" fill="#ece8fb" stroke="#9b88d6" stroke-width="1.5"/>
+  <g transform="translate(44,263)"><rect x="5" y="1" width="20" height="28" rx="3" fill="#cbd5e1" class="o"/><path d="M9,7 h12 M9,12 h12" stroke="#475569" stroke-width="1.5" stroke-linecap="round"/><circle cx="15" cy="22" r="2.6" fill="#22c55e"/></g>
+  <text x="84" y="275" class="t">node-3</text>
+  <text x="84" y="292" class="s">여유 CPU <tspan font-family="Menlo, Consolas, monospace" font-size="11">3</tspan></text>
+  <rect x="220" y="270" width="240" height="16" rx="4" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <rect x="220" y="270" width="240" height="16" rx="4" fill="#86efac" stroke="#1f2937" stroke-width="1"/>
+  <line x1="260" y1="264" x2="260" y2="292" stroke="#1f2937" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <rect x="490" y="258" width="236" height="40" rx="8" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.2"/>
+  <use href="#vmark" x="507" y="278"/>
+  <text x="524" y="275" class="okt">통과 — 점수 가장 높음</text>
+  <text x="524" y="291" class="oks"><tspan font-family="Menlo, Consolas, monospace" font-size="10.5">Binding</tspan> → node-3</text>
+  <rect x="32" y="350" width="220" height="50" rx="10" fill="#fde8e8" stroke="#e08a8a" stroke-width="1.5"/>
+  <g transform="translate(44,360)"><polygon points="15,1 28,8 28,22 15,29 2,22 2,8" fill="#fca5a5" class="o"/><rect x="10" y="10" width="10" height="10" rx="1.5" fill="#ffffff" class="o"/></g>
+  <text x="84" y="372" class="t">파드 big</text>
+  <text x="84" y="389" class="s"><tspan font-family="Menlo, Consolas, monospace" font-size="11">requests cpu 8</tspan></text>
+  <line x1="254" y1="375" x2="296" y2="375" stroke="#dc2626" stroke-width="1.6" marker-end="url(#arr)"/>
+  <rect x="300" y="360" width="140" height="30" rx="6" fill="#fde8e8" stroke="#e08a8a" stroke-width="1.2"/>
+  <text x="370" y="379.5" class="al" text-anchor="middle">세 노드 모두 제외</text>
+  <line x1="442" y1="375" x2="486" y2="375" stroke="#dc2626" stroke-width="1.6" marker-end="url(#arr)"/>
+  <rect x="490" y="352" width="236" height="46" rx="8" fill="#fde8e8" stroke="#e08a8a" stroke-width="1.2"/>
+  <use href="#xmark" x="507" y="375"/>
+  <text x="524" y="372" class="badt">Pending</text>
+  <text x="524" y="388" class="bads"><tspan font-family="Menlo, Consolas, monospace" font-size="10.5">FailedScheduling</tspan></text>
+  <text x="32" y="428" class="s"><tspan font-family="Menlo, Consolas, monospace" font-size="11">0/3 nodes are available: 3 Insufficient cpu.</tspan> — 자원이 생기면 다시 시도합니다.</text>
+  <text x="32" y="452" class="s">실제 사용량이 낮아도 requests 합이 차 있으면 노드는 꽉 찬 것으로 봅니다.</text>
+  <text x="32" y="474" class="s">스케줄러는 limits도, 실제 사용량도 보지 않습니다.</text>
+</svg>

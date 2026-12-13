@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 527" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>0초 요청이 초당 800건으로 늘어 Service가 web-1과 web-2에 나눠 보낸다. 10초 두 파드 모두 180m을 써서 requests 200m 대비 90%가 되고, 15초 metrics-server가 kubelet에서 두 파드의 CPU 사용량을 가져온다. 15초 HPA가 Metrics API에 사용량을 묻고 평균 90%를 받아 ceil(2×90/50)=4를 계산하고 scale 서브리소스로 Deployment의 replicas를 4로 바꾼다. 16초 ReplicaSet 컨트롤러가 web-3과 web-4를 만들지만 둘 다 아직 노드가 없는 Pending이다.</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14px; font-weight: 700; fill: #1f2937; }
+    .t2 { font-size: 12.5px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 11px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .lbl { font-size: 11.5px; fill: #374151; }
+    .halo { paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; }
+    .tm { font-size: 11px; fill: #6b7280; font-family: Menlo, Consolas, monospace; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 11px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 12.5px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 12.5px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .gt { font-size: 12.5px; font-weight: 700; fill: #6b7280; }
+    .gs { font-size: 11.5px; fill: #6b7280; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .life { stroke: #9ca3af; stroke-width: 1.2; stroke-dasharray: 4 4; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <marker id="agy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker>
+    <marker id="abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="apu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="pkt2">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#fdba74" stroke="#c2410c" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#c2410c" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="gmark"><circle r="9" fill="#9ca3af"/><path d="M-4,0 L4,0" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+  </defs>
+  <rect width="760" height="527" fill="#ffffff"/>
+  <text x="24" y="28" class="h">요청이 몰려 HPA가 replicas를 바꾸기까지</text>
+  <line x1="127" y1="112" x2="127" y2="495" class="life"/>
+  <line x1="240" y1="112" x2="240" y2="495" class="life"/>
+  <line x1="353" y1="112" x2="353" y2="495" class="life"/>
+  <line x1="466" y1="112" x2="466" y2="495" class="life"/>
+  <line x1="579" y1="112" x2="579" y2="495" class="life"/>
+  <line x1="692" y1="112" x2="692" y2="495" class="life"/>
+  <rect x="75.5" y="44" width="103.0" height="68" rx="10" fill="#f9fafb" stroke="#374151" stroke-width="1.5"/>
+  <g transform="translate(113,50)"><circle cx="9" cy="9" r="5" fill="#fcd34d" class="o"/><path d="M1,25 a8,8 0 0 1 16,0 z" fill="#fcd34d" class="o"/><circle cx="20" cy="9" r="5" fill="#fde68a" class="o"/><path d="M12,25 a8,8 0 0 1 16,0 z" fill="#fde68a" class="o"/></g>
+  <text x="127" y="93" class="t2" text-anchor="middle">사용자 요청</text>
+  <text x="127" y="106" class="s" text-anchor="middle" style="font-size: 10.5px">초당 200 → 800</text>
+  <rect x="188.5" y="44" width="103.0" height="68" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <rect x="188.5" y="44" width="103.0" height="68" rx="10" fill="none" stroke="#2563eb" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1056;0.1136;0.1636;0.1716;1"/></rect>
+  <g transform="translate(226,50)"><circle cx="14" cy="6" r="4.5" fill="#fde68a" class="o"/><circle cx="5" cy="22" r="4.5" fill="#fde68a" class="o"/><circle cx="23" cy="22" r="4.5" fill="#fde68a" class="o"/><path d="M12,10 L7,18 M16,10 L21,18 M9.5,22 h9" fill="none" class="o"/></g>
+  <text x="240" y="93" class="t2" text-anchor="middle">Service web</text>
+  <text x="240" y="106" class="s" text-anchor="middle" style="font-size: 10.5px">엔드포인트 2개</text>
+  <rect x="301.5" y="44" width="103.0" height="68" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <rect x="301.5" y="44" width="103.0" height="68" rx="10" fill="none" stroke="#2563eb" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.2306;0.2386;0.2886;0.2966;1"/></rect>
+  <g transform="translate(339,50)"><path d="M14,2 L26,8 L26,21 L14,27 L2,21 L2,8 Z" fill="#93c5fd" class="o"/><path d="M2,8 L14,14 L26,8 M14,14 V27" fill="none" class="o"/></g>
+  <text x="353" y="93" class="t2" text-anchor="middle">web-1 · web-2</text>
+  <text x="353" y="106" class="s" text-anchor="middle" style="font-size: 10.5px">requests 200m</text>
+  <rect x="414.5" y="44" width="103.0" height="68" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <rect x="414.5" y="44" width="103.0" height="68" rx="10" fill="none" stroke="#16a34a" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;0.4254;0.4334;0.4834;0.4914;0.5190;0.5270;0.5770;0.5850;1"/></rect>
+  <g transform="translate(452,50)"><rect x="1" y="2" width="26" height="24" rx="3" fill="#bbf7d0" class="o"/><rect x="5" y="15" width="4" height="7" fill="#16a34a"/><rect x="12" y="10" width="4" height="12" fill="#16a34a"/><rect x="19" y="6" width="4" height="16" fill="#16a34a"/></g>
+  <text x="466" y="93" class="t2" text-anchor="middle">메트릭 API</text>
+  <text x="466" y="106" class="s" text-anchor="middle" style="font-size: 10.5px">metrics-server</text>
+  <rect x="527.5" y="44" width="103.0" height="68" rx="10" fill="#fdf3d7" stroke="#d4a845" stroke-width="1.5"/>
+  <rect x="527.5" y="44" width="103.0" height="68" rx="10" fill="none" stroke="#d97706" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.6440;0.6520;0.7020;0.7100;1"/></rect>
+  <g transform="translate(565,50)"><rect x="1" y="2" width="26" height="24" rx="5" fill="#fde68a" class="o"/><path d="M9,20 V8 l-4,4 M9,8 l4,4 M19,8 V20 l-4,-4 M19,20 l4,-4" fill="none" class="o"/></g>
+  <text x="579" y="93" class="t2" text-anchor="middle">HPA</text>
+  <text x="579" y="106" class="s" text-anchor="middle" style="font-size: 10.5px">CPU 50% · 2–6</text>
+  <rect x="640.5" y="44" width="103.0" height="68" rx="10" fill="#ede9fe" stroke="#9b88d6" stroke-width="1.5"/>
+  <rect x="640.5" y="44" width="103.0" height="68" rx="10" fill="none" stroke="#7c3aed" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.8305;0.8385;0.8885;0.8965;1"/></rect>
+  <g transform="translate(678,50)"><rect x="7" y="1" width="20" height="16" rx="3" fill="#dbeafe" class="o"/><rect x="4" y="5" width="20" height="16" rx="3" fill="#bfdbfe" class="o"/><rect x="1" y="9" width="20" height="16" rx="3" fill="#93c5fd" class="o"/></g>
+  <text x="692" y="93" class="t2" text-anchor="middle">Deployment</text>
+  <text x="692" y="106" class="s" text-anchor="middle" style="font-size: 10.5px">web · replicas 2</text>
+  <text x="12" y="146" class="tm">0s</text>
+  <line x1="137" y1="142" x2="237" y2="142" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <circle cx="127" cy="142" r="9" fill="#111827"/><text x="127" y="146" class="num" text-anchor="middle">1</text>
+  <text x="184" y="135" class="lbl halo" text-anchor="middle" style="fill: #374151">초당 800건</text>
+  <text x="12" y="184" class="tm">0s</text>
+  <line x1="250" y1="180" x2="350" y2="180" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <circle cx="240" cy="180" r="9" fill="#111827"/><text x="240" y="184" class="num" text-anchor="middle">2</text>
+  <text x="302" y="173" class="lbl halo" text-anchor="middle" style="fill: #374151"><tspan class="m">GET /items</tspan> 나눔</text>
+  <text x="12" y="222" class="tm">10s</text>
+  <rect x="279.9" y="205" width="146.1" height="36" rx="7" fill="#fde8e8" stroke="#e08a8a" stroke-width="1.3"/>
+  <rect x="279.9" y="205" width="146.1" height="36" rx="7" fill="none" stroke="#dc2626" stroke-width="3" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.2621;0.2701;0.3501;0.3581;1"/></rect>
+  <circle cx="279.9" cy="207" r="9" fill="#111827"/><text x="279.9" y="211" class="num" text-anchor="middle">3</text>
+  <use href="#xmark" x="324.8" y="218"/>
+  <text x="363.0" y="222" class="t2" text-anchor="middle" style="fill: #b91c1c; font-size: 12px">CPU 90%</text>
+  <text x="353.0" y="236" class="s" text-anchor="middle" style="font-size: 10.5px">180m / requests 200m</text>
+  <text x="12" y="270" class="tm">15s</text>
+  <line x1="363" y1="266" x2="463" y2="266" stroke="#2563eb" stroke-width="1.6" marker-end="url(#abl)"/>
+  <circle cx="353" cy="266" r="9" fill="#111827"/><text x="353" y="270" class="num" text-anchor="middle">4</text>
+  <text x="423" y="259" class="lbl halo" text-anchor="middle" style="fill: #1d4ed8">kubelet → 180m ×2</text>
+  <text x="12" y="308" class="tm">15s</text>
+  <line x1="569" y1="304" x2="469" y2="304" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <circle cx="579" cy="304" r="9" fill="#111827"/><text x="579" y="308" class="num" text-anchor="middle">5</text>
+  <text x="523" y="297" class="lbl halo" text-anchor="middle" style="fill: #374151">PodMetrics</text>
+  <text x="12" y="346" class="tm">15s</text>
+  <line x1="476" y1="342" x2="576" y2="342" stroke="#6b7280" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#agy)"/>
+  <circle cx="466" cy="342" r="9" fill="#111827"/><text x="466" y="346" class="num" text-anchor="middle">6</text>
+  <text x="523" y="335" class="lbl halo" text-anchor="middle" style="fill: #374151">평균 90%</text>
+  <text x="12" y="384" class="tm">15s</text>
+  <rect x="503.4" y="367" width="151.1" height="26" rx="7" fill="#fdf3d7" stroke="#d4a845" stroke-width="1.3"/>
+  <rect x="503.4" y="367" width="151.1" height="26" rx="7" fill="none" stroke="#d97706" stroke-width="3" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.6755;0.6835;0.7635;0.7715;1"/></rect>
+  <circle cx="503.4" cy="369" r="9" fill="#111827"/><text x="503.4" y="373" class="num" text-anchor="middle">7</text>
+  <text x="579.0" y="384" class="t2" text-anchor="middle" style="fill: #1f2937; font-size: 12px">ceil(2×90/50) = 4</text>
+  <text x="12" y="422" class="tm">15s</text>
+  <line x1="589" y1="418" x2="689" y2="418" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#apu)"/>
+  <circle cx="579" cy="418" r="9" fill="#111827"/><text x="579" y="422" class="num" text-anchor="middle">8</text>
+  <text x="636" y="411" class="lbl halo" text-anchor="middle" style="fill: #6d28d9">replicas 2→4</text>
+  <text x="12" y="460" class="tm">16s</text>
+  <rect x="585.2" y="443" width="160.8" height="36" rx="7" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.3"/>
+  <rect x="585.2" y="443" width="160.8" height="36" rx="7" fill="none" stroke="#2563eb" stroke-width="3" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.8620;0.8700;0.9500;0.9580;1"/></rect>
+  <circle cx="585.2" cy="445" r="9" fill="#111827"/><text x="585.2" y="449" class="num" text-anchor="middle">9</text>
+  <text x="665.6" y="460" class="t2" text-anchor="middle" style="fill: #1f2937; font-size: 12px">web-3 · web-4 생성</text>
+  <text x="665.6" y="474" class="s" text-anchor="middle" style="font-size: 10.5px">아직 노드 없음 — Pending</text>
+  <text x="16" y="515" class="gs">metrics-server는 기본 15초마다 kubelet(cAdvisor)의 리소스 메트릭을 긁고, HPA도 기본 15초마다 계산합니다.</text>
+  <g class="anim" opacity="0">
+    <use href="#pkt"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" path="M127,142 H240 V180 H353 V218 V266 H466 M579,304 H466 V342 H579 V380 V418 H692 V456" keyPoints="0.0000;0.0000;0.1184;0.2767;0.3166;0.3166;0.4853;0.6038;0.7621;0.8019;0.8019;0.9602;1.0000;1.0000;1.0000" keyTimes="0.0000;0.0200;0.1136;0.2386;0.2701;0.3001;0.4334;0.5270;0.6520;0.6835;0.7135;0.8385;0.8700;0.9000;1.0000"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.0150;0.0200;0.9000;0.9100;1"/>
+  </g>
+  
+</svg>

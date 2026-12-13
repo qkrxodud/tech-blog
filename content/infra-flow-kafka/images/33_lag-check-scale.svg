@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 610" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>CLI가 billing 그룹의 커밋 오프셋과 파티션들의 LEO를 받아 합계 랙 72,000을 보여 준다. c2와 c3가 참가해 리밸런스로 파티션을 하나씩 맡고 약 30초 뒤 세 파티션 모두 로그 끝을 따라잡는다. c4가 참가해도 받을 파티션이 없어 처리량은 그대로다</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14px; font-weight: 700; fill: #1f2937; }
+    .pn { font-size: 13px; font-weight: 700; fill: #1f2937; }
+    .ps { font-size: 11px; fill: #4b5563; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .s2 { font-size: 11.5px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .lbl { font-size: 12px; fill: #1f2937; }
+    .tm { font-family: Menlo, Consolas, monospace; font-size: 10.5px; fill: #9ca3af; }
+    .dv { font-size: 12px; font-weight: 700; fill: #5b7194; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 11px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 13px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .gs { font-size: 11.5px; fill: #6b7280; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .life { stroke: #9ca3af; stroke-width: 1.2; stroke-dasharray: 4 4; }
+    .hl { paint-order: stroke; stroke: #ffffff; stroke-width: 3.5px; stroke-linejoin: round; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <marker id="abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="apu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <marker id="agy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9ca3af"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="xs"><circle r="7" fill="#ef4444"/><path d="M-3,-3 L3,3 M3,-3 L-3,3" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></g>
+    <g id="vs"><circle r="7" fill="#22c55e"/><path d="M-3.5,0 L-1,2.8 L3.5,-2.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="is"><circle r="7" fill="#6b7280"/><text x="0" y="3.5" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">i</text></g>
+    <g id="i-app"><rect x="0" y="0" width="30" height="30" rx="5" fill="#93c5fd" class="o"/><path d="M0,9 h30" class="o" fill="none"/><circle cx="5" cy="4.5" r="1.4" fill="#1f2937"/><circle cx="10" cy="4.5" r="1.4" fill="#1f2937"/><path d="M7,16 h16 M7,22 h11" stroke="#1e3a8a" stroke-width="1.6" stroke-linecap="round"/></g>
+    <g id="i-appg"><rect x="0" y="0" width="30" height="30" rx="5" fill="#86efac" class="o"/><path d="M0,9 h30" class="o" fill="none"/><circle cx="5" cy="4.5" r="1.4" fill="#1f2937"/><circle cx="10" cy="4.5" r="1.4" fill="#1f2937"/><path d="M7,16 h16 M7,22 h11" stroke="#14532d" stroke-width="1.6" stroke-linecap="round"/></g>
+    <g id="i-db"><path d="M1,5 v20 a13,5 0 0 0 26,0 v-20 a13,5 0 0 1 -26,0 z" fill="#60a5fa" class="o"/><path d="M1,15 a13,5 0 0 0 26,0" fill="none" class="o"/><ellipse cx="14" cy="5" rx="13" ry="5" fill="#bfdbfe" class="o"/></g>
+    <g id="i-server"><rect x="0" y="0" width="32" height="13" rx="3" fill="#cbd5e1" class="o"/><rect x="0" y="16" width="32" height="13" rx="3" fill="#cbd5e1" class="o"/><circle cx="7" cy="6.5" r="2.2" fill="#22c55e"/><circle cx="7" cy="22.5" r="2.2" fill="#22c55e"/><path d="M13,6.5 h14 M13,22.5 h14" stroke="#64748b" stroke-width="1.5" stroke-linecap="round"/></g>
+    <g id="i-kafka"><rect x="0" y="2" width="30" height="8" rx="2" fill="#fde68a" class="o"/><rect x="0" y="12" width="30" height="8" rx="2" fill="#fdba74" class="o"/><rect x="0" y="22" width="30" height="8" rx="2" fill="#fde68a" class="o"/><path d="M8,2 v8 M16,2 v8 M8,12 v8 M16,12 v8 M22,12 v8 M8,22 v8" stroke="#1f2937" stroke-width="1"/></g>
+    <g id="i-log"><rect x="0" y="9" width="30" height="13" rx="2" fill="#fde68a" class="o"/><path d="M7.5,9 v13 M15,9 v13 M22.5,9 v13" stroke="#1f2937" stroke-width="1"/><path d="M24,4 l6,0 M27,1 l3,3 l-3,3" fill="none" stroke="#b45309" stroke-width="1.6" stroke-linecap="round"/></g>
+    <g id="i-table"><rect x="0" y="2" width="30" height="26" rx="3" fill="#ffffff" class="o"/><rect x="0" y="2" width="30" height="7" rx="3" fill="#60a5fa" class="o"/><path d="M0,15.5 h30 M0,22 h30 M11,9 v19" stroke="#1f2937" stroke-width="1.2"/></g>
+    <g id="i-chips"><rect x="0" y="8" width="13" height="14" rx="4" fill="#e5e7eb" class="o"/><rect x="17" y="8" width="13" height="14" rx="4" fill="#c4b5fd" class="o"/><circle cx="15" cy="3" r="3" fill="#7c3aed"/><path d="M15,6 v3" class="o"/></g>
+    <g id="i-bolt"><path d="M15,1 L3,17 H12 L9,29 L23,11 H14 Z" fill="#c4b5fd" class="o"/></g>
+    <g id="i-search"><circle cx="11" cy="11" r="9" fill="#bae6fd" class="o"/><path d="M18,18 L27,27" stroke="#1f2937" stroke-width="3" stroke-linecap="round"/></g>
+    <g id="i-box"><path d="M2,9 L15,3 L28,9 V23 L15,29 L2,23 Z" fill="#fcd34d" class="o"/><path d="M2,9 L15,15 L28,9 M15,15 V29" fill="none" class="o"/></g>
+    <g id="i-plane"><path d="M1,13 L31,1 L23,29 L15,19 Z" fill="#fdba74" class="o"/><path d="M15,19 L31,1 L11,16 Z" fill="#fb923c" class="o"/></g>
+    <g id="i-doc"><path d="M2,0 h18 l8,8 v22 h-26 z" fill="#ffffff" class="o"/><path d="M20,0 v8 h8" fill="#e5e7eb" class="o"/><path d="M7,12 h12 M7,18 h14 M7,24 h9" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"/></g>
+    <g id="i-clock"><circle cx="15" cy="15" r="13" fill="#fde68a" class="o"/><path d="M15,8 V15 L21,19" fill="none" stroke="#1f2937" stroke-width="2" stroke-linecap="round"/></g>
+  </defs>
+  <rect width="760" height="610" fill="#ffffff"/>
+  <text x="20" y="28" class="h">랙 확인과 컨슈머 늘리기 — 상한은 파티션 수</text>
+  <line x1="116.25" y1="118" x2="116.25" y2="590" class="life"/>
+  <line x1="200.75" y1="118" x2="200.75" y2="590" class="life"/>
+  <line x1="285.25" y1="118" x2="285.25" y2="590" class="life"/>
+  <line x1="369.75" y1="118" x2="369.75" y2="590" class="life"/>
+  <line x1="454.25" y1="118" x2="454.25" y2="590" class="life"/>
+  <line x1="538.75" y1="118" x2="538.75" y2="590" class="life"/>
+  <line x1="623.25" y1="118" x2="623.25" y2="590" class="life"/>
+  <line x1="707.75" y1="118" x2="707.75" y2="590" class="life"/>
+  <rect x="78.0" y="44" width="76.5" height="74" rx="10" fill="#f9fafb" stroke="#374151" stroke-width="1.5"/>
+  <use href="#i-search" x="101.3" y="51"/>
+  <text x="116.3" y="98" class="pn" text-anchor="middle">CLI</text>
+  <text x="116.3" y="112" class="ps" text-anchor="middle">랙 조회</text>
+  <rect x="162.5" y="44" width="76.5" height="74" rx="10" fill="#fdf3d7" stroke="#d4a845" stroke-width="1.5"/>
+  <use href="#i-log" x="185.8" y="51"/>
+  <text x="200.8" y="98" class="pn" text-anchor="middle">orders-0</text>
+  <rect x="247.0" y="44" width="76.5" height="74" rx="10" fill="#fdf3d7" stroke="#d4a845" stroke-width="1.5"/>
+  <use href="#i-log" x="270.3" y="51"/>
+  <text x="285.3" y="98" class="pn" text-anchor="middle">orders-1</text>
+  <rect x="331.5" y="44" width="76.5" height="74" rx="10" fill="#fdf3d7" stroke="#d4a845" stroke-width="1.5"/>
+  <use href="#i-log" x="354.8" y="51"/>
+  <text x="369.8" y="98" class="pn" text-anchor="middle">orders-2</text>
+  <rect x="416.0" y="44" width="76.5" height="74" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <use href="#i-appg" x="439.3" y="51"/>
+  <text x="454.3" y="98" class="pn" text-anchor="middle">c1</text>
+  <text x="454.3" y="112" class="ps" text-anchor="middle">1,800/s</text>
+  <rect x="500.5" y="44" width="76.5" height="74" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <use href="#i-appg" x="523.8" y="51"/>
+  <text x="538.8" y="98" class="pn" text-anchor="middle">c2</text>
+  <text x="538.8" y="112" class="ps" text-anchor="middle">1,800/s</text>
+  <rect x="585.0" y="44" width="76.5" height="74" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <use href="#i-appg" x="608.3" y="51"/>
+  <text x="623.3" y="98" class="pn" text-anchor="middle">c3</text>
+  <text x="623.3" y="112" class="ps" text-anchor="middle">1,800/s</text>
+  <rect x="669.5" y="44" width="76.5" height="74" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <use href="#i-appg" x="692.8" y="51"/>
+  <text x="707.8" y="98" class="pn" text-anchor="middle">c4</text>
+  <text x="707.8" y="112" class="ps" text-anchor="middle">1,800/s</text>
+  <line x1="14" y1="146" x2="746" y2="146" stroke="#c7d2e3" stroke-width="1" stroke-dasharray="3 3"/>
+  <rect x="14" y="136" width="83" height="20" rx="5" fill="#eef2f8"/>
+  <text x="22" y="150" class="dv">3 — 랙 확인</text>
+  <text x="66" y="182" class="tm" text-anchor="end">T+60s</text>
+  <line x1="128.3" y1="178" x2="281.3" y2="178" stroke="#1f2937" stroke-width="1.7" marker-end="url(#ak)"/>
+  <text x="200.8" y="171" class="lbl hl" style="fill:#1f2937" text-anchor="middle">describe</text>
+  <circle cx="116.3" cy="178" r="10" fill="#111827"/><text x="116.3" y="182" class="num" text-anchor="middle">1</text>
+  <text x="66" y="216" class="tm" text-anchor="end">T+60s</text>
+  <line x1="273.3" y1="212" x2="120.3" y2="212" stroke="#16a34a" stroke-width="1.7" stroke-dasharray="5 4" marker-end="url(#agr)"/>
+  <text x="200.8" y="205" class="lbl hl" style="fill:#15803d" text-anchor="middle">LEO · 커밋</text>
+  <circle cx="285.3" cy="212" r="10" fill="#111827"/><text x="285.3" y="216" class="num" text-anchor="middle">2</text>
+  <text x="66" y="246" class="tm" text-anchor="end">T+60s</text>
+  <rect x="84.0" y="230" width="120.6" height="24" rx="7" fill="#fdf3d7" stroke="#d4a845" stroke-width="1.3"/>
+  <text x="148.3" y="246" class="lbl" style="fill:#78350f" text-anchor="middle">합계 LAG 72,000</text>
+  <circle cx="84.0" cy="242" r="10" fill="#111827"/><text x="84.0" y="246" class="num" text-anchor="middle">3</text>
+  <line x1="14" y1="276" x2="746" y2="276" stroke="#c7d2e3" stroke-width="1" stroke-dasharray="3 3"/>
+  <rect x="14" y="266" width="171" height="20" rx="5" fill="#eef2f8"/>
+  <text x="22" y="280" class="dv">4 — 컨슈머를 늘려 따라잡기</text>
+  <text x="66" y="308" class="tm" text-anchor="end">T+60s</text>
+  <rect x="443.1" y="292" width="191.2" height="24" rx="7" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.3"/>
+  <text x="542.8" y="308" class="lbl" style="fill:#1e3a8a" text-anchor="middle">c2·c3 JoinGroup → 리밸런스</text>
+  <circle cx="443.1" cy="304" r="10" fill="#111827"/><text x="443.1" y="308" class="num" text-anchor="middle">4</text>
+  <text x="66" y="344" class="tm" text-anchor="end">T+62s</text>
+  <line x1="212.8" y1="340" x2="450.3" y2="340" stroke="#7c3aed" stroke-width="1.7" stroke-dasharray="5 4" marker-end="url(#apu)"/>
+  <text x="327.5" y="333" class="lbl hl" style="fill:#6d28d9" text-anchor="middle">P0만 c1</text>
+  <circle cx="200.8" cy="340" r="10" fill="#111827"/><text x="200.8" y="344" class="num" text-anchor="middle">5</text>
+  <text x="66" y="378" class="tm" text-anchor="end">T+62s</text>
+  <line x1="297.3" y1="374" x2="534.8" y2="374" stroke="#7c3aed" stroke-width="1.7" stroke-dasharray="5 4" marker-end="url(#apu)"/>
+  <text x="412.0" y="367" class="lbl hl" style="fill:#6d28d9" text-anchor="middle">P1 → c2</text>
+  <circle cx="285.3" cy="374" r="10" fill="#111827"/><text x="285.3" y="378" class="num" text-anchor="middle">6</text>
+  <text x="66" y="412" class="tm" text-anchor="end">T+62s</text>
+  <line x1="381.8" y1="408" x2="619.3" y2="408" stroke="#7c3aed" stroke-width="1.7" stroke-dasharray="5 4" marker-end="url(#apu)"/>
+  <text x="496.5" y="401" class="lbl hl" style="fill:#6d28d9" text-anchor="middle">P2 → c3</text>
+  <circle cx="369.8" cy="408" r="10" fill="#111827"/><text x="369.8" y="412" class="num" text-anchor="middle">7</text>
+  <text x="66" y="442" class="tm" text-anchor="end">T+92s</text>
+  <rect x="455.4" y="426" width="166.6" height="24" rx="7" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.3"/>
+  <text x="542.8" y="442" class="lbl" style="fill:#15803d" text-anchor="middle">약 30초 뒤 세 파티션 랙 0</text>
+  <circle cx="455.4" cy="438" r="10" fill="#111827"/><text x="455.4" y="442" class="num" text-anchor="middle">8</text>
+  <line x1="14" y1="472" x2="746" y2="472" stroke="#c7d2e3" stroke-width="1" stroke-dasharray="3 3"/>
+  <rect x="14" y="462" width="135" height="20" rx="5" fill="#eef2f8"/>
+  <text x="22" y="476" class="dv">5 — 상한은 파티션 수</text>
+  <text x="66" y="504" class="tm" text-anchor="end">T+120s</text>
+  <rect x="643.5" y="488" width="106.5" height="24" rx="7" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.3"/>
+  <text x="700.7" y="504" class="lbl" style="fill:#1e3a8a" text-anchor="middle">c4 JoinGroup</text>
+  <circle cx="643.5" cy="500" r="10" fill="#111827"/><text x="643.5" y="504" class="num" text-anchor="middle">9</text>
+  <text x="66" y="536" class="tm" text-anchor="end">T+122s</text>
+  <rect x="668.8" y="520" width="78.0" height="24" rx="7" fill="#fde8e8" stroke="#e08a8a" stroke-width="1.3"/>
+  <text x="711.8" y="536" class="lbl" style="fill:#b91c1c" text-anchor="middle">배정 없음</text>
+  <circle cx="668.8" cy="532" r="10" fill="#111827"/><text x="668.8" y="536" class="num" text-anchor="middle">10</text>
+  <text x="66" y="572" class="tm" text-anchor="end">T+122s</text>
+  <line x1="128.3" y1="568" x2="281.3" y2="568" stroke="#1f2937" stroke-width="1.7" marker-end="url(#ak)"/>
+  <text x="230.8" y="561" class="lbl hl" style="fill:#1f2937" text-anchor="middle">describe — c4는 어디에도 없음</text>
+  <circle cx="116.3" cy="568" r="10" fill="#111827"/><text x="116.3" y="572" class="num" text-anchor="middle">11</text>
+  <rect x="102.3" y="155" width="191.0" height="33" rx="8" fill="none" stroke="#1f2937" stroke-width="2.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.0569;0.0669;0.1169;0.1269;1"/></rect>
+  <rect x="102.3" y="189" width="191.0" height="33" rx="8" fill="none" stroke="#16a34a" stroke-width="2.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1593;0.1693;0.2193;0.2293;1"/></rect>
+  <rect x="81.0" y="227" width="126.6" height="30" rx="9" fill="none" stroke="#d97706" stroke-width="3" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.2127;0.2227;0.3027;0.3127;1"/></rect>
+  <rect x="440.1" y="289" width="197.2" height="30" rx="9" fill="none" stroke="#2563eb" stroke-width="3" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.2548;0.2648;0.3448;0.3548;1"/></rect>
+  <rect x="186.8" y="317" width="275.5" height="33" rx="8" fill="none" stroke="#7c3aed" stroke-width="2.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.3612;0.3712;0.4212;0.4312;1"/></rect>
+  <rect x="271.3" y="351" width="275.5" height="33" rx="8" fill="none" stroke="#7c3aed" stroke-width="2.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.4891;0.4991;0.5491;0.5591;1"/></rect>
+  <rect x="355.8" y="385" width="275.5" height="33" rx="8" fill="none" stroke="#7c3aed" stroke-width="2.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.6169;0.6269;0.6769;0.6869;1"/></rect>
+  <rect x="452.4" y="423" width="172.6" height="30" rx="9" fill="none" stroke="#16a34a" stroke-width="3" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.6805;0.6905;0.7705;0.7805;1"/></rect>
+  <rect x="640.5" y="485" width="112.5" height="30" rx="9" fill="none" stroke="#2563eb" stroke-width="3" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.7226;0.7326;0.8126;0.8226;1"/></rect>
+  <rect x="665.8" y="517" width="84.0" height="30" rx="9" fill="none" stroke="#dc2626" stroke-width="3" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.7687;0.7787;0.8587;0.8687;1"/></rect>
+  <rect x="102.3" y="545" width="227.2" height="33" rx="8" fill="none" stroke="#1f2937" stroke-width="2.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.8516;0.8616;0.9116;0.9216;1"/></rect>
+  <g class="anim" opacity="0"><use href="#pkt"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" path="M116.3,178 H285.3 V212 H116.3 V230 V254 M538.8,292 V316 M200.8,340 H454.3 M285.3,374 H538.8 M369.8,408 H623.3 M538.8,426 V450 M707.8,488 V512 V520 V544 M116.3,568 H285.3" keyPoints="0;0;0.0642;0.2045;0.2777;0.2777;0.2943;0.2943;0.3989;0.574;0.7492;0.8363;0.8363;0.8528;0.8528;0.875;0.875;0.9475;1;1" keyTimes="0;0.02;0.0669;0.1693;0.2227;0.2527;0.2648;0.2948;0.3712;0.4991;0.6269;0.6905;0.7205;0.7326;0.7626;0.7787;0.8087;0.8616;0.9;1"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.015;0.02;0.9;0.91;1"/></g>
+</svg>

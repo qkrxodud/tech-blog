@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 505" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>T+5m 컨트롤러 매니저가 v1을 1로 늘리고, 이미지가 캐시돼 있어 몇 초 만에 Ready가 되어 엔드포인트에 들어간다. v2를 하나 줄여 그 파드는 엔드포인트에서 빠진 뒤 종료된다. T+6m 같은 교체를 반복해 v1은 3개, v2는 0개가 된다. T+7m 주문 요청이 v1 파드로 가서 201로 정상 처리되고, T+10m 5xx 비율이 0.1%로 돌아와 경보가 풀린다.</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14px; font-weight: 700; fill: #1f2937; }
+    .t2 { font-size: 12.5px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 11px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .lbl { font-size: 11.5px; fill: #374151; }
+    .halo { paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; }
+    .tm { font-size: 11px; fill: #6b7280; font-family: Menlo, Consolas, monospace; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 11px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 12.5px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 12.5px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .gt { font-size: 12.5px; font-weight: 700; fill: #6b7280; }
+    .gs { font-size: 11.5px; fill: #6b7280; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .life { stroke: #9ca3af; stroke-width: 1.2; stroke-dasharray: 4 4; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <marker id="agy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker>
+    <marker id="abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="apu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="pkt2">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#fdba74" stroke="#c2410c" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#c2410c" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="gmark"><circle r="9" fill="#9ca3af"/><path d="M-4,0 L4,0" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+  </defs>
+  <rect width="760" height="505" fill="#ffffff"/>
+  <text x="24" y="28" class="h">v1을 늘리고 v2를 줄인다 — 오류율이 돌아오기까지</text>
+  <line x1="127" y1="112" x2="127" y2="473" class="life"/>
+  <line x1="240" y1="112" x2="240" y2="473" class="life"/>
+  <line x1="353" y1="112" x2="353" y2="473" class="life"/>
+  <line x1="466" y1="112" x2="466" y2="473" class="life"/>
+  <line x1="579" y1="112" x2="579" y2="473" class="life"/>
+  <line x1="692" y1="112" x2="692" y2="473" class="life"/>
+  <rect x="75.5" y="44" width="103.0" height="68" rx="10" fill="#ede9fe" stroke="#9b88d6" stroke-width="1.5"/>
+  <g transform="translate(113,50)"><path d="M12,1 h4 l1,4 l3,1.5 l3.5,-2 l3,3 l-2,3.5 l1.5,3 l4,1 v4 l-4,1 l-1.5,3 l2,3.5 l-3,3 l-3.5,-2 l-3,1.5 l-1,4 h-4 l-1,-4 l-3,-1.5 l-3.5,2 l-3,-3 l2,-3.5 l-1.5,-3 l-4,-1 v-4 l4,-1 l1.5,-3 l-2,-3.5 l3,-3 l3.5,2 l3,-1.5 z" transform="translate(14,14) scale(0.82) translate(-14,-14)" fill="#c4b5fd" class="o"/><circle cx="14" cy="14" r="4.5" fill="#f5f3ff" class="o"/></g>
+  <text x="127" y="93" class="t2" text-anchor="middle">컨트롤러 매니저</text>
+  <text x="127" y="106" class="s" text-anchor="middle" style="font-size: 10.5px">Deployment · RS</text>
+  <rect x="188.5" y="44" width="103.0" height="68" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <rect x="188.5" y="44" width="103.0" height="68" rx="10" fill="none" stroke="#16a34a" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0;1;1;0;0;1;1;0;0" keyTimes="0;0.0828;0.0908;0.1408;0.1488;0.4605;0.4685;0.5185;0.5265;0.6966;0.7046;0.7546;0.7626;1"/></rect>
+  <g transform="translate(226,50)"><rect x="7" y="1" width="20" height="16" rx="3" fill="#e5e7eb" class="o"/><rect x="4" y="5" width="20" height="16" rx="3" fill="#d1d5db" class="o"/><rect x="1" y="9" width="20" height="16" rx="3" fill="#9ca3af" class="o"/></g>
+  <text x="240" y="93" class="t2" text-anchor="middle">ReplicaSet v1</text>
+  <text x="240" y="106" class="s" text-anchor="middle" style="font-size: 10.5px">9f8e7d6 · 0</text>
+  <rect x="301.5" y="44" width="103.0" height="68" rx="10" fill="#fde8e8" stroke="#e08a8a" stroke-width="1.5"/>
+  <rect x="301.5" y="44" width="103.0" height="68" rx="10" fill="none" stroke="#dc2626" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.3897;0.3977;0.4477;0.4557;1"/></rect>
+  <g transform="translate(339,50)"><rect x="7" y="1" width="20" height="16" rx="3" fill="#fee2e2" class="o"/><rect x="4" y="5" width="20" height="16" rx="3" fill="#fecaca" class="o"/><rect x="1" y="9" width="20" height="16" rx="3" fill="#fca5a5" class="o"/></g>
+  <text x="353" y="93" class="t2" text-anchor="middle">ReplicaSet v2</text>
+  <text x="353" y="106" class="s" text-anchor="middle" style="font-size: 10.5px">a1b2c3d · 3</text>
+  <rect x="414.5" y="44" width="103.0" height="68" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <rect x="414.5" y="44" width="103.0" height="68" rx="10" fill="none" stroke="#2563eb" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0;1;1;0;0;1;1;0;0" keyTimes="0;0.2481;0.2561;0.3061;0.3141;0.5313;0.5393;0.5893;0.5973;0.8620;0.8700;0.9200;0.9280;1"/></rect>
+  <g transform="translate(452,50)"><circle cx="14" cy="6" r="4.5" fill="#fde68a" class="o"/><circle cx="5" cy="22" r="4.5" fill="#fde68a" class="o"/><circle cx="23" cy="22" r="4.5" fill="#fde68a" class="o"/><path d="M12,10 L7,18 M16,10 L21,18 M9.5,22 h9" fill="none" class="o"/></g>
+  <text x="466" y="93" class="t2" text-anchor="middle">Service</text>
+  <text x="466" y="106" class="s" text-anchor="middle" style="font-size: 10.5px">엔드포인트</text>
+  <rect x="527.5" y="44" width="103.0" height="68" rx="10" fill="#f9fafb" stroke="#374151" stroke-width="1.5"/>
+  <g transform="translate(565,50)"><circle cx="9" cy="9" r="5" fill="#fcd34d" class="o"/><path d="M1,25 a8,8 0 0 1 16,0 z" fill="#fcd34d" class="o"/><circle cx="20" cy="9" r="5" fill="#fde68a" class="o"/><path d="M12,25 a8,8 0 0 1 16,0 z" fill="#fde68a" class="o"/></g>
+  <text x="579" y="93" class="t2" text-anchor="middle">사용자 요청</text>
+  <text x="579" y="106" class="s" text-anchor="middle" style="font-size: 10.5px">POST /orders</text>
+  <rect x="640.5" y="44" width="103.0" height="68" rx="10" fill="#fdf3d7" stroke="#d4a845" stroke-width="1.5"/>
+  <g transform="translate(678,50)"><rect x="1" y="2" width="26" height="19" rx="3" fill="#fecaca" class="o"/><path d="M4,16 l5,-5 l4,3 l5,-7 l6,4" fill="none" stroke="#b91c1c" stroke-width="1.8" stroke-linejoin="round"/><path d="M10,26 h8 M14,21 v5" class="o"/></g>
+  <text x="692" y="93" class="t2" text-anchor="middle">모니터링</text>
+  <text x="692" y="106" class="s" text-anchor="middle" style="font-size: 10.5px">5xx 비율</text>
+  <text x="12" y="146" class="tm">T+5m</text>
+  <line x1="137" y1="142" x2="237" y2="142" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#apu)"/>
+  <circle cx="127" cy="142" r="9" fill="#111827"/><text x="127" y="146" class="num" text-anchor="middle">1</text>
+  <text x="184" y="135" class="lbl halo" text-anchor="middle" style="fill: #6d28d9">replicas 1</text>
+  <text x="12" y="184" class="tm">T+5m</text>
+  <line x1="250" y1="180" x2="463" y2="180" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#agr)"/>
+  <circle cx="240" cy="180" r="9" fill="#111827"/><text x="240" y="184" class="num" text-anchor="middle">2</text>
+  <text x="353" y="173" class="lbl halo" text-anchor="middle" style="fill: #15803d">엔드포인트 +1 · 몇 초</text>
+  <text x="12" y="222" class="tm">T+5m</text>
+  <line x1="137" y1="218" x2="350" y2="218" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#apu)"/>
+  <circle cx="127" cy="218" r="9" fill="#111827"/><text x="127" y="222" class="num" text-anchor="middle">3</text>
+  <text x="240" y="211" class="lbl halo" text-anchor="middle" style="fill: #6d28d9">replicas 2 — 빠진 뒤 종료</text>
+  <text x="12" y="260" class="tm">T+6m</text>
+  <line x1="137" y1="256" x2="237" y2="256" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#agr)"/>
+  <circle cx="127" cy="256" r="9" fill="#111827"/><text x="127" y="260" class="num" text-anchor="middle">4</text>
+  <text x="192" y="249" class="lbl halo" text-anchor="middle" style="fill: #15803d">반복 → v1 3 · v2 0</text>
+  <rect x="12" y="283" width="736" height="24" rx="6" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.1"/>
+  <text x="24" y="299" class="t2" style="fill: #15803d; font-size: 12px">엔드포인트에는 v1 파드만 남음</text>
+  <text x="12" y="334" class="tm">T+7m</text>
+  <line x1="569" y1="330" x2="469" y2="330" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <circle cx="579" cy="330" r="9" fill="#111827"/><text x="579" y="334" class="num" text-anchor="middle">5</text>
+  <text x="523" y="323" class="lbl halo" text-anchor="middle" style="fill: #374151"><tspan class="m">POST /orders</tspan></text>
+  <text x="12" y="372" class="tm">T+7m</text>
+  <line x1="456" y1="368" x2="243" y2="368" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <circle cx="466" cy="368" r="9" fill="#111827"/><text x="466" y="372" class="num" text-anchor="middle">6</text>
+  <text x="353" y="361" class="lbl halo" text-anchor="middle" style="fill: #374151">v1 파드로</text>
+  <text x="12" y="410" class="tm">T+7m</text>
+  <line x1="250" y1="406" x2="463" y2="406" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#agr)"/>
+  <circle cx="240" cy="406" r="9" fill="#111827"/><text x="240" y="410" class="num" text-anchor="middle">7</text>
+  <text x="353" y="399" class="lbl halo" text-anchor="middle" style="fill: #15803d"><tspan class="m">201</tspan></text>
+  <text x="12" y="448" class="tm">T+10m</text>
+  <rect x="570.6" y="431" width="175.4" height="26" rx="7" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.3"/>
+  <rect x="570.6" y="431" width="175.4" height="26" rx="7" fill="none" stroke="#16a34a" stroke-width="3" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.8620;0.8700;0.9500;0.9580;1"/></rect>
+  <circle cx="570.6" cy="433" r="9" fill="#111827"/><text x="570.6" y="437" class="num" text-anchor="middle">8</text>
+  <use href="#vmark" x="595.6" y="444"/>
+  <text x="668.3" y="448" class="t2" text-anchor="middle" style="fill: #15803d; font-size: 12px">5xx 0.1% · 경보 해제</text>
+  <text x="16" y="493" class="gs">Argo CD는 Synced · Healthy가 되고, Git에는 c9와 c10이 모두 남습니다.</text>
+  <g class="anim" opacity="0">
+    <use href="#pkt"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" path="M127,142 H240 V180 H466 M127,218 H353 M127,256 H240 M579,330 H466 V368 H240 V406 H466 M692,444" keyPoints="0.0000;0.0000;0.0833;0.2778;0.4444;0.5276;0.6109;0.8055;1.0000;1.0000;1.0000" keyTimes="0.0000;0.0200;0.0908;0.2561;0.3977;0.4685;0.5393;0.7046;0.8700;0.9000;1.0000"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.0150;0.0200;0.9000;0.9100;1"/>
+  </g>
+  
+</svg>

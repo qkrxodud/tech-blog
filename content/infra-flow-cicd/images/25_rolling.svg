@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 408" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>CD 파이프라인이 app-1을 로드밸런서에서 빼고 v2로 바꿔 띄우면 준비된 app-1이 다시 트래픽을 받고, 60초에 app-2, 90초에 app-3까지 같은 방식으로 바꿔 전환을 끝낸다</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 13.5px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 11.5px; fill: #4b5563; }
+    .tm { font-size: 11.5px; fill: #6b7280; }
+    .lbl { font-size: 12.5px; font-weight: 600; fill: #1f2937; }
+    .nt { font-size: 11px; fill: #6b7280; }
+    .num { font-size: 11.5px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 12.5px; font-weight: 700; fill: #b91c1c; }
+    .okt { font-size: 12.5px; font-weight: 700; fill: #15803d; }
+    .wrt { font-size: 12.5px; font-weight: 700; fill: #92400e; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .life { stroke: #c4c8ce; stroke-width: 1.2; stroke-dasharray: 4 4; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4b5563"/></marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="8" fill="#ef4444"/><path d="M-3.5,-3.5 L3.5,3.5 M3.5,-3.5 L-3.5,3.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="8" fill="#22c55e"/><path d="M-4,0 L-1.3,3 L4,-3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </defs>
+  <rect width="760" height="408" fill="#ffffff"/>
+  <text x="24" y="30" class="h">롤링 — 인스턴스를 하나씩 빼고, 바꾸고, 다시 넣는다</text>
+  <line x1="167.2" y1="128" x2="167.2" y2="368" class="life"/>
+  <rect x="107.99999999999999" y="46" width="118.4" height="82" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <g transform="translate(167.2,65)"><path d="M-6,0 h3 M6,0 h-3" class="o" fill="none"/><rect x="-14" y="-5" width="9" height="10" rx="2" fill="#93c5fd" class="o"/><rect x="-4.5" y="-5" width="9" height="10" rx="2" fill="#60a5fa" class="o"/><rect x="5" y="-5" width="9" height="10" rx="2" fill="#86efac" class="o"/><path d="M-12,-11 h22 l-3,-3 M10,-11 l-3,3" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M-12,11 h24" stroke="#9ca3af" stroke-width="1.2" stroke-dasharray="2 2"/></g>
+  <text x="167.2" y="99" class="t" text-anchor="middle">CD 파이프라인</text>
+  <line x1="297.59999999999997" y1="128" x2="297.59999999999997" y2="368" class="life"/>
+  <rect x="238.39999999999998" y="46" width="118.4" height="82" rx="10" fill="#ece8fb" stroke="#9b88d6" stroke-width="1.5"/>
+  <g transform="translate(297.59999999999997,65)"><circle cx="-9" cy="0" r="4" fill="#c4b5fd" class="o"/><path d="M-5,0 L6,-8 M-5,0 L6,0 M-5,0 L6,8" fill="none" class="o"/><circle cx="9" cy="-8" r="3" fill="#ddd6fe" class="o"/><circle cx="9" cy="0" r="3" fill="#ddd6fe" class="o"/><circle cx="9" cy="8" r="3" fill="#ddd6fe" class="o"/></g>
+  <text x="297.59999999999997" y="99" class="t" text-anchor="middle">로드밸런서</text>
+  <line x1="427.99999999999994" y1="128" x2="427.99999999999994" y2="368" class="life"/>
+  <rect x="368.79999999999995" y="46" width="118.4" height="82" rx="10" fill="#ece8fb" stroke="#9b88d6" stroke-width="1.5"/>
+  <g transform="translate(427.99999999999994,65)"><path d="M0,-12 L11,-6 V7 L0,13 L-11,7 V-6 Z" fill="#c4b5fd" class="o"/><path d="M-11,-6 L0,0 L11,-6 M0,0 V13" fill="none" class="o"/></g>
+  <text x="427.99999999999994" y="99" class="t" text-anchor="middle">app-1</text>
+  <text x="427.99999999999994" y="122" class="s" text-anchor="middle">v1 → v2</text>
+  <line x1="558.3999999999999" y1="128" x2="558.3999999999999" y2="368" class="life"/>
+  <rect x="499.1999999999999" y="46" width="118.4" height="82" rx="10" fill="#ece8fb" stroke="#9b88d6" stroke-width="1.5"/>
+  <g transform="translate(558.3999999999999,65)"><path d="M0,-12 L11,-6 V7 L0,13 L-11,7 V-6 Z" fill="#c4b5fd" class="o"/><path d="M-11,-6 L0,0 L11,-6 M0,0 V13" fill="none" class="o"/></g>
+  <text x="558.3999999999999" y="99" class="t" text-anchor="middle">app-2</text>
+  <text x="558.3999999999999" y="122" class="s" text-anchor="middle">v1 → v2</text>
+  <line x1="688.8" y1="128" x2="688.8" y2="368" class="life"/>
+  <rect x="629.5999999999999" y="46" width="118.4" height="82" rx="10" fill="#ece8fb" stroke="#9b88d6" stroke-width="1.5"/>
+  <g transform="translate(688.8,65)"><path d="M0,-12 L11,-6 V7 L0,13 L-11,7 V-6 Z" fill="#c4b5fd" class="o"/><path d="M-11,-6 L0,0 L11,-6 M0,0 V13" fill="none" class="o"/></g>
+  <text x="688.8" y="99" class="t" text-anchor="middle">app-3</text>
+  <text x="688.8" y="122" class="s" text-anchor="middle">v1 → v2</text>
+  <rect x="14" y="141" width="732" height="42" rx="10" fill="#2563eb" fill-opacity="0.05" stroke="#2563eb" stroke-width="2.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.018;0.03;0.1416;0.1516;1"/></rect>
+  <rect x="14" y="187" width="732" height="42" rx="10" fill="#2563eb" fill-opacity="0.05" stroke="#2563eb" stroke-width="2.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.0946;0.1066;0.2949;0.3049;1"/></rect>
+  <rect x="14" y="233" width="732" height="42" rx="10" fill="#2563eb" fill-opacity="0.05" stroke="#2563eb" stroke-width="2.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.2749;0.2869;0.3986;0.4086;1"/></rect>
+  <rect x="14" y="279" width="732" height="42" rx="10" fill="#2563eb" fill-opacity="0.05" stroke="#2563eb" stroke-width="2.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.3516;0.3636;0.6285;0.6385;1"/></rect>
+  <rect x="14" y="325" width="732" height="42" rx="10" fill="#2563eb" fill-opacity="0.05" stroke="#2563eb" stroke-width="2.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.5815;0.5935;0.935;0.945;1"/></rect>
+  <circle cx="30" cy="162" r="11" fill="#111827"/><text x="30" y="166" class="num" text-anchor="middle">1</text>
+  <text x="48" y="166" class="tm">0s</text>
+  <line x1="167.2" y1="162" x2="294.59999999999997" y2="162" stroke="#4b5563" stroke-width="1.8" marker-end="url(#ag)"/>
+  <rect x="195.39999999999998" y="141" width="74" height="17" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+  <text x="232.39999999999998" y="154" class="lbl" text-anchor="middle">app-1 제외</text>
+  <rect x="179.45" y="166" width="105.89999999999999" height="15" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+  <text x="232.39999999999998" y="177" class="nt" text-anchor="middle">진행 중 요청 마무리</text>
+  <circle cx="30" cy="208" r="11" fill="#111827"/><text x="30" y="212" class="num" text-anchor="middle">2</text>
+  <text x="48" y="212" class="tm">20s</text>
+  <line x1="167.2" y1="208" x2="424.99999999999994" y2="208" stroke="#2563eb" stroke-width="1.8" marker-end="url(#ab)"/>
+  <rect x="285.84999999999997" y="187" width="23.5" height="17" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+  <text x="297.59999999999997" y="200" class="lbl" text-anchor="middle">v2</text>
+  <circle cx="30" cy="254" r="11" fill="#111827"/><text x="30" y="258" class="num" text-anchor="middle">3</text>
+  <text x="48" y="258" class="tm">30s</text>
+  <line x1="427.99999999999994" y1="254" x2="300.59999999999997" y2="254" stroke="#16a34a" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#agr)"/>
+  <rect x="340.67499999999995" y="233" width="44.24999999999999" height="17" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+  <text x="362.79999999999995" y="246" class="lbl" text-anchor="middle">ready</text>
+  <rect x="316.99999999999994" y="258" width="91.6" height="15" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+  <text x="362.79999999999995" y="269" class="nt" text-anchor="middle">다시 트래픽 받음</text>
+  <circle cx="30" cy="300" r="11" fill="#111827"/><text x="30" y="304" class="num" text-anchor="middle">4</text>
+  <text x="48" y="304" class="tm">60s</text>
+  <line x1="167.2" y1="300" x2="555.3999999999999" y2="300" stroke="#2563eb" stroke-width="1.8" marker-end="url(#ab)"/>
+  <rect x="351.04999999999995" y="279" width="23.5" height="17" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+  <text x="362.79999999999995" y="292" class="lbl" text-anchor="middle">v2</text>
+  <circle cx="30" cy="346" r="11" fill="#111827"/><text x="30" y="350" class="num" text-anchor="middle">5</text>
+  <text x="48" y="350" class="tm">90s</text>
+  <line x1="167.2" y1="346" x2="685.8" y2="346" stroke="#2563eb" stroke-width="1.8" marker-end="url(#ab)"/>
+  <rect x="416.25" y="325" width="23.5" height="17" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+  <text x="428" y="338" class="lbl" text-anchor="middle">v2</text>
+  <rect x="358.55" y="350" width="138.89999999999998" height="15" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+  <text x="428" y="361" class="nt" text-anchor="middle">마지막까지 바꾸면 전환 끝</text>
+  <text x="24" y="390" class="s">app-1이 다시 들어온 30초부터 app-3가 바뀌는 90초까지는 v1과 v2가 함께 응답한다.</text>
+  <g class="anim" opacity="0">
+    <use href="#pkt"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear"
+      path="M167.2,162 H297.59999999999997 M167.2,208 H427.99999999999994 V254 H297.59999999999997 M167.2,300 H558.3999999999999 M167.2,346 H688.8"
+      keyPoints="0;0;0;0.0881;0.0881;0.2643;0.2953;0.3834;0.3834;0.6477;0.6477;1;1;1" keyTimes="0;0.03;0.03;0.1066;0.1066;0.2599;0.2869;0.3636;0.3636;0.5935;0.5935;0.9;0.9;1"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.025;0.03;0.9;0.91;1"/>
+  </g>
+</svg>

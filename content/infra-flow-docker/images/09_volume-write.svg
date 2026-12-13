@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>CLI의 volume create로 데몬이 local 드라이버로 notes 볼륨을 만들어 이름을 돌려주고, docker run으로 writer 컨테이너를 만들어 notes를 /data에 마운트한 뒤 sh가 hello.txt를 볼륨에 쓰고 exit 0으로 끝난다</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14.5px; font-weight: 700; fill: #1f2937; }
+    .t2 { font-size: 13px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .lbl { font-size: 12px; fill: #4b5563; }
+    .lblb { font-size: 12px; font-weight: 700; fill: #1f2937; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 13px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .vt { font-size: 12px; font-weight: 700; fill: #6d28d9; }
+    .ot { font-size: 12px; font-weight: 700; fill: #c2410c; }
+    .gt { font-size: 12px; fill: #9ca3af; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <marker id="abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="agy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9ca3af"/></marker>
+    <marker id="avi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <g id="pkt"><rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/><path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/></g>
+    <g id="pkt2"><rect x="-11" y="-8" width="22" height="16" rx="3" fill="#fdba74" stroke="#c2410c" stroke-width="1.5"/><path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#c2410c" stroke-width="1.5"/></g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </defs>
+  <rect width="760" height="400" fill="#ffffff"/>
+  <text x="24" y="32" class="h">볼륨을 만들고 writer 컨테이너가 파일을 쓰기까지</text>
+  <rect x="20" y="60" width="130" height="84" rx="10" fill="#f9fafb" stroke="#374151" stroke-width="1.5"/>
+  <rect x="20" y="60" width="130" height="84" rx="10" fill="none" stroke="#111827" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;0.01;0.02;0.07;0.08;0.4728;0.4828;0.5328;0.5428;1"/></rect>
+  <g transform="translate(33,87)"><rect x="0" y="3" width="30" height="24" rx="4" fill="#374151" class="o"/><path d="M6,11 l5,4 l-5,4" stroke="#5eead4" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M14,20 h9" stroke="#5eead4" stroke-width="2" stroke-linecap="round"/></g>
+  <text x="73" y="107" class="t">CLI</text>
+  <rect x="270" y="60" width="180" height="84" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <rect x="270" y="60" width="180" height="84" rx="10" fill="none" stroke="#2563eb" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0;1;1;0;0;1;1;0;0" keyTimes="0;0.1126;0.1226;0.1726;0.1826;0.5754;0.5854;0.6354;0.6454;0.89;0.9;0.95;0.96;1"/></rect>
+  <g transform="translate(283,87)"><polygon points="15,1 27,8 27,22 15,29 3,22 3,8" fill="#60a5fa" class="o"/><circle cx="15" cy="15" r="5.5" fill="#dbeafe" class="o"/></g>
+  <text x="323" y="99" class="t">Docker 데몬</text>
+  <text x="323" y="116" class="s m">dockerd</text>
+  <path d="M150,78 L268,78" fill="none" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+  <text x="156" y="72" class="lbl" style="font-size: 11px">① volume create</text>
+  <path d="M270,102 L152,102" fill="none" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#agr)"/>
+  <text x="156" y="96" class="oks">③ notes</text>
+  <path d="M150,126 L268,126" fill="none" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+  <text x="156" y="120" class="lbl" style="font-size: 11px">④ run -v notes:/data</text>
+  <rect x="540" y="60" width="200" height="144" rx="10" fill="#f0f9f1" stroke="#6aab78" stroke-width="1.5"/>
+  <rect x="540" y="60" width="200" height="144" rx="10" fill="none" stroke="#16a34a" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.6837;0.6937;0.7437;0.7537;1"/></rect>
+  <g transform="translate(553,72)"><path d="M3,9 L15,3 L27,9 L27,22 L15,28 L3,22 Z" fill="#4ade80" class="o"/><path d="M3,9 L15,15 L27,9 L15,3 Z" fill="#bbf7d0" class="o"/><path d="M15,15 V28" fill="none" class="o"/></g>
+  <text x="593" y="92" class="t2">컨테이너 writer</text>
+  <text x="593" y="110" class="s">alpine · sh -c …</text>
+  <rect x="556" y="152" width="168" height="34" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.2"/><text x="640" y="174" class="s" text-anchor="middle"><tspan class="m">/data</tspan> ← notes 마운트</text>
+  <path d="M450,92 L538,92" fill="none" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+  <text x="456" y="84" class="lbl" style="font-size: 11px">⑤ mount</text>
+  <rect x="500" y="290" width="240" height="64" rx="10" fill="#fdf3d7" stroke="#d4a845" stroke-width="1.5"/>
+  <rect x="500" y="290" width="240" height="64" rx="10" fill="none" stroke="#d97706" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;0.4055;0.4155;0.4655;0.4755;0.8022;0.8122;0.8622;0.8722;1"/></rect>
+  <g transform="translate(513,307)"><path d="M2,6 v18 a13,5 0 0 0 26,0 v-18" fill="#fbbf24" class="o"/><path d="M2,15 a13,5 0 0 0 26,0" fill="none" class="o"/><ellipse cx="15" cy="6" rx="13" ry="5" fill="#fde68a" class="o"/></g>
+  <text x="553" y="319" class="t">볼륨 notes</text>
+  <text x="553" y="336" class="s">local 드라이버</text>
+  <text x="620" y="376" class="lbl m" text-anchor="middle" style="font-size: 10.5px">/var/lib/docker/volumes/notes/_data</text>
+  <path d="M330,144 L330,322 L498,322" fill="none" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+  <text x="340" y="312" class="lbl">② 디렉터리 생성</text>
+  <path d="M640,204 L640,288" fill="none" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+  <text x="650" y="244" class="lbl">⑥ hello.txt</text>
+  <path d="M540,180 L420,180 L420,146" fill="none" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#agr)"/>
+  <text x="430" y="200" class="oks">⑦ exit 0</text>
+  <text x="24" y="186" class="lbl">쓴 파일은 쓰기 레이어가</text>
+  <text x="24" y="204" class="lbl">아니라 볼륨에 저장</text>
+  <text x="24" y="232" class="gt">sh가 끝나면 PID 1이</text>
+  <text x="24" y="250" class="gt">사라져 바로 Exited</text>
+  <g class="anim" opacity="0">
+    <use href="#pkt"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" path="M150,78 H330 V322 H600 M270,102 H152 M150,126 H330 M450,92 H640 V169 V300 M540,180 H420 V146" keyPoints="0;0;0;0.1166;0.4495;0.5259;0.6425;0.7655;0.9003;1;1;1" keyTimes="0;0.02;0.02;0.1226;0.4155;0.4828;0.5854;0.6937;0.8122;0.9;0.9;1"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.015;0.02;0.9;0.91;1"/>
+  </g>
+</svg>

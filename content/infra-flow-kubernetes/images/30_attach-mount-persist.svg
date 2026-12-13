@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 491" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>디스크 vol-1을 worker-1에 붙이고 kubelet이 CSI 노드 플러그인으로 포맷·마운트해 db 파드의 /data에 연결하면 파드가 orders.db를 쓰고, 5분 뒤 파드가 지워져도 새 파드가 같은 노드에서 같은 디스크를 다시 마운트해 orders.db를 그대로 읽는 흐름</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14px; font-weight: 700; fill: #1f2937; }
+    .hn { font-size: 13px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .hs { font-size: 10.5px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .ml { font-size: 12px; fill: #1f2937; paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; }
+    .al { font-size: 12px; fill: #1f2937; }
+    .tm { font-family: Menlo, Consolas, monospace; font-size: 10.5px; fill: #6b7280; }
+    .lbl { font-size: 12px; fill: #4b5563; }
+    .lg { font-size: 11.5px; fill: #4b5563; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 11px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 13px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .spine { stroke: #1f2937; stroke-width: 1.5; fill: none; }
+    .life { stroke: #cbd5e1; stroke-width: 1.5; stroke-dasharray: 4 4; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="apu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </defs>
+  <rect width="760" height="491" fill="#ffffff"/>
+  <text x="24" y="32" class="h">디스크를 붙이고 마운트 — 파드가 바뀌어도 데이터는 남는다</text>
+  <line x1="145.2" y1="122" x2="145.2" y2="424" class="life"/>
+  <line x1="279.6" y1="122" x2="279.6" y2="424" class="life"/>
+  <line x1="414" y1="122" x2="414" y2="424" class="life"/>
+  <line x1="548.4000000000001" y1="122" x2="548.4000000000001" y2="424" class="life"/>
+  <line x1="682.8000000000001" y1="122" x2="682.8000000000001" y2="424" class="life"/>
+  <rect x="82" y="50" width="126.4" height="72" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <g transform="translate(130.2,56)"><rect x="1" y="1" width="28" height="12" rx="3" fill="#93c5fd" class="o"/><rect x="1" y="16" width="28" height="12" rx="3" fill="#93c5fd" class="o"/><circle cx="7" cy="7" r="2" fill="#22c55e"/><circle cx="7" cy="22" r="2" fill="#22c55e"/><path d="M13,7 h11 M13,22 h11" stroke="#1e3a8a" stroke-width="1.5" stroke-linecap="round"/></g>
+  <text x="145.2" y="102" class="hn" text-anchor="middle">API 서버</text>
+  <text x="145.2" y="116" class="hs" text-anchor="middle">kube-apiserver</text>
+  <rect x="216.4" y="50" width="126.4" height="72" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <g transform="translate(264.6,56)"><circle cx="15" cy="15" r="13" fill="#c4b5fd" class="o"/><circle cx="15" cy="15" r="6" fill="#ffffff" class="o"/><path d="M15,2 l6,-1 l-3,5 z" fill="#7c3aed" class="o" stroke-width="1"/><path d="M15,28 l-6,1 l3,-5 z" fill="#7c3aed" class="o" stroke-width="1"/></g>
+  <text x="279.6" y="102" class="hn" text-anchor="middle">CSI 컨트롤러</text>
+  <rect x="350.8" y="50" width="126.4" height="72" rx="10" fill="#ece8fb" stroke="#9b88d6" stroke-width="1.5"/>
+  <g transform="translate(399,56)"><rect x="3" y="6" width="24" height="20" rx="5" fill="#86efac" class="o"/><circle cx="11" cy="15" r="2.6" fill="#1f2937"/><circle cx="19" cy="15" r="2.6" fill="#1f2937"/><path d="M11,21 h8" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/><path d="M15,6 v-4" class="o"/><circle cx="15" cy="2" r="2" fill="#f87171" class="o" stroke-width="1"/></g>
+  <text x="414" y="102" class="hn" text-anchor="middle">worker-1</text>
+  <text x="414" y="116" class="hs" text-anchor="middle">kubelet · CSI 노드</text>
+  <rect x="485.2" y="50" width="126.4" height="72" rx="10" fill="#e0f7f4" stroke="#4fb3a6" stroke-width="1.5"/>
+  <g transform="translate(533.4000000000001,56)"><polygon points="15,1 28,8 28,22 15,29 2,22 2,8" fill="#5eead4" class="o"/><rect x="10" y="10" width="10" height="10" rx="1.5" fill="#ffffff" class="o"/></g>
+  <text x="548.4000000000001" y="102" class="hn" text-anchor="middle">db 파드</text>
+  <text x="548.4000000000001" y="116" class="hs" text-anchor="middle"><tspan font-family="Menlo, Consolas, monospace" font-size="10">/data</tspan></text>
+  <rect x="619.6" y="50" width="126.4" height="72" rx="10" fill="#fbebdd" stroke="#d99a6c" stroke-width="1.5"/>
+  <g transform="translate(667.8000000000001,56)"><path d="M2,6 v18 a13,5 0 0 0 26,0 v-18 a13,5 0 0 1 -26,0 z" fill="#94a3b8" class="o"/><path d="M2,15 a13,5 0 0 0 26,0" fill="none" class="o"/><ellipse cx="15" cy="6" rx="13" ry="5" fill="#e2e8f0" class="o"/></g>
+  <text x="682.8000000000001" y="102" class="hn" text-anchor="middle">클라우드 디스크</text>
+  <text x="682.8000000000001" y="116" class="hs" text-anchor="middle"><tspan font-family="Menlo, Consolas, monospace" font-size="10">vol-1</tspan></text>
+  <text x="10" y="158" class="tm">T+13s</text>
+  <circle cx="62" cy="154" r="10" fill="#111827"/><text x="62" y="158" class="num" text-anchor="middle">1</text>
+  <line x1="283.6" y1="154" x2="676.8" y2="154" stroke="#c2410c" stroke-width="1.6" stroke-dasharray="5 4" class="run" marker-end="url(#aor)"/>
+  <text x="481.2" y="147" class="ml" text-anchor="middle"><tspan font-family="Menlo, Consolas, monospace">attach</tspan> → worker-1</text>
+  <text x="10" y="194" class="tm">T+20s</text>
+  <circle cx="62" cy="190" r="10" fill="#111827"/><text x="62" y="194" class="num" text-anchor="middle">2</text>
+  <rect x="365.5" y="177" width="97" height="26" rx="7" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.3"/>
+  <text x="414" y="194.5" class="al" text-anchor="middle">포맷 · <tspan font-family="Menlo, Consolas, monospace">mount</tspan></text>
+  <text x="10" y="230" class="tm">T+21s</text>
+  <circle cx="62" cy="226" r="10" fill="#111827"/><text x="62" y="230" class="num" text-anchor="middle">3</text>
+  <line x1="678.8" y1="226" x2="554.4" y2="226" stroke="#c2410c" stroke-width="1.6" stroke-dasharray="5 4" class="run" marker-end="url(#aor)"/>
+  <text x="615.6" y="219" class="ml" text-anchor="middle"><tspan font-family="Menlo, Consolas, monospace">/data</tspan> 연결 · 실행</text>
+  <text x="10" y="266" class="tm">T+30s</text>
+  <circle cx="62" cy="262" r="10" fill="#111827"/><text x="62" y="266" class="num" text-anchor="middle">4</text>
+  <line x1="552.4" y1="262" x2="676.8" y2="262" stroke="#c2410c" stroke-width="1.6" stroke-dasharray="5 4" class="run" marker-end="url(#aor)"/>
+  <text x="615.6" y="255" class="ml" text-anchor="middle"><tspan font-family="Menlo, Consolas, monospace">write orders.db</tspan></text>
+  <text x="10" y="302" class="tm">T+5m</text>
+  <circle cx="62" cy="298" r="10" fill="#111827"/><text x="62" y="302" class="num" text-anchor="middle">5</text>
+  <rect x="472.6" y="285" width="151.6" height="26" rx="7" fill="#fde8e8" stroke="#e08a8a" stroke-width="1.3"/>
+  <text x="548.4" y="302.5" class="al" text-anchor="middle" fill="#b91c1c" style="fill:#b91c1c; font-weight:700">파드 삭제 · 마운트 해제</text>
+  <text x="10" y="338" class="tm">T+5m</text>
+  <circle cx="62" cy="334" r="10" fill="#111827"/><text x="62" y="338" class="num" text-anchor="middle">6</text>
+  <line x1="149.2" y1="334" x2="408" y2="334" stroke="#2563eb" stroke-width="1.6" marker-end="url(#abl)"/>
+  <text x="279.6" y="327" class="ml" text-anchor="middle">새 파드 — 같은 노드</text>
+  <text x="10" y="374" class="tm">T+5m</text>
+  <circle cx="62" cy="370" r="10" fill="#111827"/><text x="62" y="374" class="num" text-anchor="middle">7</text>
+  <line x1="678.8" y1="370" x2="554.4" y2="370" stroke="#c2410c" stroke-width="1.6" stroke-dasharray="5 4" class="run" marker-end="url(#aor)"/>
+  <text x="615.6" y="363" class="ml" text-anchor="middle">같은 디스크 <tspan font-family="Menlo, Consolas, monospace">/data</tspan></text>
+  <text x="10" y="410" class="tm">T+5m</text>
+  <circle cx="62" cy="406" r="10" fill="#111827"/><text x="62" y="410" class="num" text-anchor="middle">8</text>
+  <rect x="466.36" y="393" width="164.08" height="26" rx="7" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.3"/>
+  <text x="548.4" y="410.5" class="al" text-anchor="middle"><tspan font-family="Menlo, Consolas, monospace">read orders.db</tspan> 그대로</text>
+  <text x="24" y="450" class="lg">화살표:</text>
+  <line x1="74" y1="446" x2="100" y2="446" stroke="#2563eb" stroke-width="1.6" marker-end="url(#abl)"/>
+  <text x="106" y="450" class="lg">watch로 받음</text>
+  <line x1="193.575" y1="446" x2="219.575" y2="446" stroke="#c2410c" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#aor)"/>
+  <text x="225.575" y="450" class="lg">바깥 시스템</text>
+  <rect x="304.525" y="438" width="22" height="16" rx="4" fill="#e6edfa" stroke="#7b93c9"/><text x="332.525" y="450" class="lg">안에서 처리</text>
+  <text x="24" y="472" class="s">PV에 디스크가 있는 존이 nodeAffinity로 적혀 있어, 새 파드는 디스크를 붙일 수 있는 노드로 갑니다.</text>
+  <rect x="271.6" y="130" width="419.2" height="34" rx="8" fill="none" stroke="#ea580c" stroke-width="2.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.02;0.028;0.2288;0.2388;1"/></rect>
+  <rect x="362.5" y="174" width="103" height="32" rx="8" fill="none" stroke="#2563eb" stroke-width="2.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.2385;0.2465;0.3185;0.3285;1"/></rect>
+  <rect x="540.4" y="202" width="150.4" height="34" rx="8" fill="none" stroke="#ea580c" stroke-width="2.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.3283;0.3363;0.4699;0.4799;1"/></rect>
+  <rect x="540.4" y="238" width="150.4" height="34" rx="8" fill="none" stroke="#ea580c" stroke-width="2.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.4209;0.4289;0.5625;0.5725;1"/></rect>
+  <rect x="469.6" y="282" width="157.6" height="32" rx="8" fill="none" stroke="#dc2626" stroke-width="2.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.5393;0.5473;0.6193;0.6293;1"/></rect>
+  <rect x="137.2" y="310" width="284.8" height="34" rx="8" fill="none" stroke="#2563eb" stroke-width="2.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.6625;0.6705;0.7876;0.7976;1"/></rect>
+  <rect x="540.4" y="346" width="150.4" height="34" rx="8" fill="none" stroke="#ea580c" stroke-width="2.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.7974;0.8054;0.939;0.949;1"/></rect>
+  <rect x="463.36" y="390" width="170.08" height="32" rx="8" fill="none" stroke="#16a34a" stroke-width="2.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.89;0.898;0.97;0.98;1"/></rect>
+  <g class="anim" opacity="0">
+    <use href="#pkt"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear"
+      path="M279.6,122 L279.6,154 L682.8,154 L414,190 L682.8,226 L548.4,226 L548.4,262 L682.8,262 L548.4,298 L145.2,334 L414,334 L682.8,370 L548.4,370 L548.4,406"
+      keyPoints="0;0;0.0126;0.1716;0.1716;0.2785;0.2785;0.3854;0.4384;0.4384;0.4525;0.5055;0.5055;0.5604;0.5604;0.72;0.8259;0.9328;0.9858;0.9858;1;1;1;1" keyTimes="0;0.02;0.028;0.1288;0.1788;0.2465;0.2685;0.3363;0.3699;0.4199;0.4289;0.4625;0.5125;0.5473;0.5693;0.6705;0.7376;0.8054;0.839;0.889;0.898;0.92;0.92;1"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.015;0.02;0.92;0.93;1"/>
+  </g>
+</svg>

@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 416" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>toleration이 없는 파드 api2는 node-1이 CPU 부족으로, node-2가 dedicated=gpu:NoSchedule taint로 후보에서 빠지고 node-3에 배치되며, toleration은 갈 수 있게만 하고 특정 노드로 보내려면 nodeAffinity를 함께 쓴다는 정리</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14px; font-weight: 700; fill: #1f2937; }
+    .hn { font-size: 13px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .hs { font-size: 10.5px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .ml { font-size: 12px; fill: #1f2937; paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; }
+    .al { font-size: 12px; fill: #1f2937; }
+    .tm { font-family: Menlo, Consolas, monospace; font-size: 10.5px; fill: #6b7280; }
+    .lbl { font-size: 12px; fill: #4b5563; }
+    .lg { font-size: 11.5px; fill: #4b5563; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 11px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 13px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .spine { stroke: #1f2937; stroke-width: 1.5; fill: none; }
+    .life { stroke: #cbd5e1; stroke-width: 1.5; stroke-dasharray: 4 4; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="apu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </defs>
+  <rect width="760" height="416" fill="#ffffff"/>
+  <text x="24" y="32" class="h">taint — 노드가 받을 파드를 고른다</text>
+  <rect x="16" y="50" width="728" height="238" rx="12" fill="#fafafa" stroke="#e5e7eb"/>
+  <rect x="32" y="132" width="200" height="60" rx="10" fill="#e0f7f4" stroke="#4fb3a6" stroke-width="1.5"/>
+  <g transform="translate(44,147)"><polygon points="15,1 28,8 28,22 15,29 2,22 2,8" fill="#5eead4" class="o"/><rect x="10" y="10" width="10" height="10" rx="1.5" fill="#ffffff" class="o"/></g>
+  <text x="84" y="159" class="t">파드 api2</text>
+  <text x="84" y="176" class="s">toleration 없음</text>
+  <path d="M234,162 C260,162 260,92 286,92" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+  <rect x="290" y="66" width="252" height="52" rx="10" fill="#ece8fb" stroke="#9b88d6" stroke-width="1.5"/>
+  <g transform="translate(302,77)"><rect x="5" y="1" width="20" height="28" rx="3" fill="#cbd5e1" class="o"/><path d="M9,7 h12 M9,12 h12" stroke="#475569" stroke-width="1.5" stroke-linecap="round"/><circle cx="15" cy="22" r="2.6" fill="#22c55e"/></g>
+  <text x="342" y="89" class="t">node-1</text>
+  <text x="342" y="106" class="s">CPU 여유 부족</text>
+  <line x1="544" y1="92" x2="560" y2="92" stroke="#dc2626" stroke-width="1.6" marker-end="url(#arr)"/>
+  <rect x="564" y="70" width="170" height="44" rx="8" fill="#fde8e8" stroke="#e08a8a" stroke-width="1.2"/>
+  <use href="#xmark" x="581" y="92"/>
+  <text x="598" y="89" class="badt">CPU 부족 — 제외</text>
+  <text x="598" y="105" class="bads"><tspan font-family="Menlo, Consolas, monospace" font-size="10.5">NodeResourcesFit</tspan></text>
+  <path d="M234,162 C260,162 260,164 286,164" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+  <rect x="290" y="138" width="252" height="52" rx="10" fill="#fdf3d7" stroke="#d4a845" stroke-width="1.5"/>
+  <g transform="translate(302,149)"><path d="M2,4 h13 l13,11 l-11,13 l-15,-12 z" fill="#fde68a" class="o"/><circle cx="8" cy="9" r="2.4" fill="#ffffff" class="o" stroke-width="1"/></g>
+  <text x="342" y="161" class="t">node-2</text>
+  <text x="342" y="178" class="s"><tspan font-family="Menlo, Consolas, monospace" font-size="11">dedicated=gpu:NoSchedule</tspan></text>
+  <line x1="544" y1="164" x2="560" y2="164" stroke="#dc2626" stroke-width="1.6" marker-end="url(#arr)"/>
+  <rect x="564" y="142" width="170" height="44" rx="8" fill="#fde8e8" stroke="#e08a8a" stroke-width="1.2"/>
+  <use href="#xmark" x="581" y="164"/>
+  <text x="598" y="161" class="badt">taint — 제외</text>
+  <text x="598" y="177" class="bads"><tspan font-family="Menlo, Consolas, monospace" font-size="10.5">TaintToleration</tspan></text>
+  <path d="M234,162 C260,162 260,236 286,236" fill="none" stroke="#16a34a" stroke-width="1.6" marker-end="url(#agr)"/>
+  <rect x="290" y="210" width="252" height="52" rx="10" fill="#ece8fb" stroke="#9b88d6" stroke-width="1.5"/>
+  <g transform="translate(302,221)"><rect x="5" y="1" width="20" height="28" rx="3" fill="#cbd5e1" class="o"/><path d="M9,7 h12 M9,12 h12" stroke="#475569" stroke-width="1.5" stroke-linecap="round"/><circle cx="15" cy="22" r="2.6" fill="#22c55e"/></g>
+  <text x="342" y="241" class="t">node-3</text>
+  <line x1="544" y1="236" x2="560" y2="236" stroke="#16a34a" stroke-width="1.6" marker-end="url(#agr)"/>
+  <rect x="564" y="214" width="170" height="44" rx="8" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.2"/>
+  <use href="#vmark" x="581" y="236"/>
+  <text x="598" y="233" class="okt">배치 — 실행</text>
+  <text x="598" y="249" class="oks">2.5s</text>
+  <rect x="16" y="304" width="356" height="64" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+  <g transform="translate(28,321)"><circle cx="8" cy="15" r="7" fill="#fcd34d" class="o"/><circle cx="8" cy="15" r="2.4" fill="#ffffff" class="o" stroke-width="1"/><path d="M15,13 h13 v4 h-3 v4 h-3 v-4 h-7 z" fill="#fbbf24" class="o"/></g>
+  <text x="68" y="333" class="t">toleration</text>
+  <text x="68" y="350" class="s">taint 걸린 노드에 갈 수 있게만 함</text>
+  <rect x="388" y="304" width="356" height="64" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+  <g transform="translate(400,321)"><path d="M2,4 h13 l13,11 l-11,13 l-15,-12 z" fill="#fde68a" class="o"/><circle cx="8" cy="9" r="2.4" fill="#ffffff" class="o" stroke-width="1"/></g>
+  <text x="440" y="333" class="t">nodeAffinity</text>
+  <text x="440" y="350" class="s">특정 노드로 보내려면 함께 씀</text>
+  <text x="16" y="398" class="s">NoSchedule은 이미 돌던 파드를 내쫓지 않습니다. 내쫓으려면 NoExecute를 씁니다.</text>
+</svg>

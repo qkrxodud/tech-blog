@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>replicas 3에서 maxSurge 1, maxUnavailable 0으로 ReplicaSet v2를 하나 늘리고 새 파드가 Ready가 되면 v1을 하나 줄이는 교체를 0.05s부터 9.7s까지 반복해, 파드 수는 3~4개, Ready 파드는 늘 3개로 유지되며 v1 0개, v2 3개가 되는 격자</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14px; font-weight: 700; fill: #1f2937; }
+    .hn { font-size: 13px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .hs { font-size: 10.5px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .ml { font-size: 12px; fill: #1f2937; paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; }
+    .al { font-size: 12px; fill: #1f2937; }
+    .tm { font-family: Menlo, Consolas, monospace; font-size: 10.5px; fill: #6b7280; }
+    .lbl { font-size: 12px; fill: #4b5563; }
+    .lg { font-size: 11.5px; fill: #4b5563; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 11px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 13px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .spine { stroke: #1f2937; stroke-width: 1.5; fill: none; }
+    .life { stroke: #cbd5e1; stroke-width: 1.5; stroke-dasharray: 4 4; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="apu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </defs>
+  <rect width="760" height="440" fill="#ffffff"/>
+  <text x="24" y="32" class="h">롤링 업데이트 — 파드는 최대 4개, Ready는 늘 3개 이상</text>
+  <rect x="16" y="50" width="728" height="300" rx="12" fill="#fafafa" stroke="#e5e7eb"/>
+  <text x="30" y="82" class="hn">시각</text>
+  <text x="30" y="108" class="hn">컨트롤러가 한 일</text>
+  <text x="30" y="150" class="hn">RS v1</text>
+  <text x="30" y="166" class="hs"><tspan font-family="Menlo, Consolas, monospace" font-size="11">nginx:1.26</tspan></text>
+  <text x="30" y="206" class="hn">RS v2</text>
+  <text x="30" y="222" class="hs"><tspan font-family="Menlo, Consolas, monospace" font-size="11">nginx:1.27</tspan></text>
+  <text x="30" y="260" class="hn">파드 수(최대 4)</text>
+  <text x="30" y="298" class="hn">Ready(3 이상)</text>
+  <rect x="140" y="62" width="84" height="276" fill="#f1f5f9"/>
+  <text x="182" y="82" class="tm" text-anchor="middle"><tspan font-family="Menlo, Consolas, monospace" font-size="11">0.03s</tspan></text>
+  <text x="182" y="108" class="al" text-anchor="middle">v2 생성</text>
+  <g transform="translate(151,140) scale(0.62)"><polygon points="15,1 28,8 28,22 15,29 2,22 2,8" fill="#93c5fd" stroke="#1f2937" stroke-width="2.2" stroke-linejoin="round"/></g>
+  <g transform="translate(173,140) scale(0.62)"><polygon points="15,1 28,8 28,22 15,29 2,22 2,8" fill="#93c5fd" stroke="#1f2937" stroke-width="2.2" stroke-linejoin="round"/></g>
+  <g transform="translate(195,140) scale(0.62)"><polygon points="15,1 28,8 28,22 15,29 2,22 2,8" fill="#93c5fd" stroke="#1f2937" stroke-width="2.2" stroke-linejoin="round"/></g>
+  <text x="182" y="264" class="al" text-anchor="middle">3개</text>
+  <use href="#vmark" x="168" y="294"/>
+  <text x="186" y="299" class="okt">3</text>
+  <text x="266" y="82" class="tm" text-anchor="middle"><tspan font-family="Menlo, Consolas, monospace" font-size="11">0.05s</tspan></text>
+  <text x="266" y="108" class="al" text-anchor="middle">v2 → 1</text>
+  <g transform="translate(235,140) scale(0.62)"><polygon points="15,1 28,8 28,22 15,29 2,22 2,8" fill="#93c5fd" stroke="#1f2937" stroke-width="2.2" stroke-linejoin="round"/></g>
+  <g transform="translate(257,140) scale(0.62)"><polygon points="15,1 28,8 28,22 15,29 2,22 2,8" fill="#93c5fd" stroke="#1f2937" stroke-width="2.2" stroke-linejoin="round"/></g>
+  <g transform="translate(279,140) scale(0.62)"><polygon points="15,1 28,8 28,22 15,29 2,22 2,8" fill="#93c5fd" stroke="#1f2937" stroke-width="2.2" stroke-linejoin="round"/></g>
+  <g transform="translate(257,196) scale(0.62)"><polygon points="15,1 28,8 28,22 15,29 2,22 2,8" fill="#e0f7f4" stroke="#1f2937" stroke-width="1.6" stroke-dasharray="4 3" stroke-linejoin="round"/></g>
+  <text x="266" y="264" class="badt" text-anchor="middle">4개</text>
+  <use href="#vmark" x="252" y="294"/>
+  <text x="270" y="299" class="okt">3</text>
+  <rect x="308" y="62" width="84" height="276" fill="#f1f5f9"/>
+  <text x="350" y="82" class="tm" text-anchor="middle"><tspan font-family="Menlo, Consolas, monospace" font-size="11">3.3s</tspan></text>
+  <text x="350" y="108" class="al" text-anchor="middle">v1 → 2</text>
+  <g transform="translate(330,140) scale(0.62)"><polygon points="15,1 28,8 28,22 15,29 2,22 2,8" fill="#93c5fd" stroke="#1f2937" stroke-width="2.2" stroke-linejoin="round"/></g>
+  <g transform="translate(352,140) scale(0.62)"><polygon points="15,1 28,8 28,22 15,29 2,22 2,8" fill="#93c5fd" stroke="#1f2937" stroke-width="2.2" stroke-linejoin="round"/></g>
+  <g transform="translate(341,196) scale(0.62)"><polygon points="15,1 28,8 28,22 15,29 2,22 2,8" fill="#5eead4" stroke="#1f2937" stroke-width="2.2" stroke-linejoin="round"/></g>
+  <text x="350" y="264" class="al" text-anchor="middle">3개</text>
+  <use href="#vmark" x="336" y="294"/>
+  <text x="354" y="299" class="okt">3</text>
+  <text x="434" y="82" class="tm" text-anchor="middle"><tspan font-family="Menlo, Consolas, monospace" font-size="11">3.4s</tspan></text>
+  <text x="434" y="108" class="al" text-anchor="middle">v2 → 2</text>
+  <g transform="translate(414,140) scale(0.62)"><polygon points="15,1 28,8 28,22 15,29 2,22 2,8" fill="#93c5fd" stroke="#1f2937" stroke-width="2.2" stroke-linejoin="round"/></g>
+  <g transform="translate(436,140) scale(0.62)"><polygon points="15,1 28,8 28,22 15,29 2,22 2,8" fill="#93c5fd" stroke="#1f2937" stroke-width="2.2" stroke-linejoin="round"/></g>
+  <g transform="translate(414,196) scale(0.62)"><polygon points="15,1 28,8 28,22 15,29 2,22 2,8" fill="#5eead4" stroke="#1f2937" stroke-width="2.2" stroke-linejoin="round"/></g>
+  <g transform="translate(436,196) scale(0.62)"><polygon points="15,1 28,8 28,22 15,29 2,22 2,8" fill="#e0f7f4" stroke="#1f2937" stroke-width="1.6" stroke-dasharray="4 3" stroke-linejoin="round"/></g>
+  <text x="434" y="264" class="badt" text-anchor="middle">4개</text>
+  <use href="#vmark" x="420" y="294"/>
+  <text x="438" y="299" class="okt">3</text>
+  <rect x="476" y="62" width="84" height="276" fill="#f1f5f9"/>
+  <text x="518" y="82" class="tm" text-anchor="middle"><tspan font-family="Menlo, Consolas, monospace" font-size="11">6.5s</tspan></text>
+  <text x="518" y="108" class="al" text-anchor="middle">v1 → 1</text>
+  <g transform="translate(509,140) scale(0.62)"><polygon points="15,1 28,8 28,22 15,29 2,22 2,8" fill="#93c5fd" stroke="#1f2937" stroke-width="2.2" stroke-linejoin="round"/></g>
+  <g transform="translate(498,196) scale(0.62)"><polygon points="15,1 28,8 28,22 15,29 2,22 2,8" fill="#5eead4" stroke="#1f2937" stroke-width="2.2" stroke-linejoin="round"/></g>
+  <g transform="translate(520,196) scale(0.62)"><polygon points="15,1 28,8 28,22 15,29 2,22 2,8" fill="#5eead4" stroke="#1f2937" stroke-width="2.2" stroke-linejoin="round"/></g>
+  <text x="518" y="264" class="al" text-anchor="middle">3개</text>
+  <use href="#vmark" x="504" y="294"/>
+  <text x="522" y="299" class="okt">3</text>
+  <text x="602" y="82" class="tm" text-anchor="middle"><tspan font-family="Menlo, Consolas, monospace" font-size="11">6.6s</tspan></text>
+  <text x="602" y="108" class="al" text-anchor="middle">v2 → 3</text>
+  <g transform="translate(593,140) scale(0.62)"><polygon points="15,1 28,8 28,22 15,29 2,22 2,8" fill="#93c5fd" stroke="#1f2937" stroke-width="2.2" stroke-linejoin="round"/></g>
+  <g transform="translate(571,196) scale(0.62)"><polygon points="15,1 28,8 28,22 15,29 2,22 2,8" fill="#5eead4" stroke="#1f2937" stroke-width="2.2" stroke-linejoin="round"/></g>
+  <g transform="translate(593,196) scale(0.62)"><polygon points="15,1 28,8 28,22 15,29 2,22 2,8" fill="#5eead4" stroke="#1f2937" stroke-width="2.2" stroke-linejoin="round"/></g>
+  <g transform="translate(615,196) scale(0.62)"><polygon points="15,1 28,8 28,22 15,29 2,22 2,8" fill="#e0f7f4" stroke="#1f2937" stroke-width="1.6" stroke-dasharray="4 3" stroke-linejoin="round"/></g>
+  <text x="602" y="264" class="badt" text-anchor="middle">4개</text>
+  <use href="#vmark" x="588" y="294"/>
+  <text x="606" y="299" class="okt">3</text>
+  <rect x="644" y="62" width="84" height="276" fill="#f1f5f9"/>
+  <text x="686" y="82" class="tm" text-anchor="middle"><tspan font-family="Menlo, Consolas, monospace" font-size="11">9.7s</tspan></text>
+  <text x="686" y="108" class="al" text-anchor="middle">v1 → 0</text>
+  <g transform="translate(655,196) scale(0.62)"><polygon points="15,1 28,8 28,22 15,29 2,22 2,8" fill="#5eead4" stroke="#1f2937" stroke-width="2.2" stroke-linejoin="round"/></g>
+  <g transform="translate(677,196) scale(0.62)"><polygon points="15,1 28,8 28,22 15,29 2,22 2,8" fill="#5eead4" stroke="#1f2937" stroke-width="2.2" stroke-linejoin="round"/></g>
+  <g transform="translate(699,196) scale(0.62)"><polygon points="15,1 28,8 28,22 15,29 2,22 2,8" fill="#5eead4" stroke="#1f2937" stroke-width="2.2" stroke-linejoin="round"/></g>
+  <text x="686" y="264" class="al" text-anchor="middle">3개</text>
+  <use href="#vmark" x="672" y="294"/>
+  <text x="690" y="299" class="okt">3</text>
+  <g transform="translate(30,362) scale(0.62)"><polygon points="15,1 28,8 28,22 15,29 2,22 2,8" fill="#93c5fd" stroke="#1f2937" stroke-width="2.2" stroke-linejoin="round"/></g>
+  <text x="54" y="375" class="lg">v1 파드</text>
+  <g transform="translate(120,362) scale(0.62)"><polygon points="15,1 28,8 28,22 15,29 2,22 2,8" fill="#5eead4" stroke="#1f2937" stroke-width="2.2" stroke-linejoin="round"/></g>
+  <text x="144" y="375" class="lg">v2 파드(Ready)</text>
+  <g transform="translate(250,362) scale(0.62)"><polygon points="15,1 28,8 28,22 15,29 2,22 2,8" fill="#e0f7f4" stroke="#1f2937" stroke-width="1.6" stroke-dasharray="4 3" stroke-linejoin="round"/></g>
+  <text x="274" y="375" class="lg">v2 파드(아직 Ready 아님)</text>
+  <text x="30" y="404" class="s">maxSurge 1 · maxUnavailable 0 — 하나 늘리고, Ready를 확인하고, 하나 줄이기를 반복합니다.</text>
+  <text x="30" y="424" class="s">9.7s 뒤 Deployment status에 업데이트된 파드 3개, 사용 가능 3개가 기록되고 rolled out이 출력됩니다.</text>
+</svg>

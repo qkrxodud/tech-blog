@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 432" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>orders-0에는 B1·B2가 오프셋 0·1로, orders-1에는 A1–A4가 0–3으로, orders-2에는 C1이 0으로 쌓인다. 컨슈머는 orders-1의 A1–A4를 먼저, 이어서 C1, 마지막으로 B1·B2를 받아 파티션 안 순서는 지켜지지만 발행 순서와는 다르다</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14px; font-weight: 700; fill: #1f2937; }
+    .pn { font-size: 13px; font-weight: 700; fill: #1f2937; }
+    .ps { font-size: 11px; fill: #4b5563; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .s2 { font-size: 11.5px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .lbl { font-size: 12px; fill: #1f2937; }
+    .tm { font-family: Menlo, Consolas, monospace; font-size: 10.5px; fill: #9ca3af; }
+    .dv { font-size: 12px; font-weight: 700; fill: #5b7194; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 11px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 13px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .gs { font-size: 11.5px; fill: #6b7280; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .life { stroke: #9ca3af; stroke-width: 1.2; stroke-dasharray: 4 4; }
+    .hl { paint-order: stroke; stroke: #ffffff; stroke-width: 3.5px; stroke-linejoin: round; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <marker id="abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="apu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <marker id="agy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9ca3af"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="xs"><circle r="7" fill="#ef4444"/><path d="M-3,-3 L3,3 M3,-3 L-3,3" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></g>
+    <g id="vs"><circle r="7" fill="#22c55e"/><path d="M-3.5,0 L-1,2.8 L3.5,-2.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="is"><circle r="7" fill="#6b7280"/><text x="0" y="3.5" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">i</text></g>
+    <g id="i-app"><rect x="0" y="0" width="30" height="30" rx="5" fill="#93c5fd" class="o"/><path d="M0,9 h30" class="o" fill="none"/><circle cx="5" cy="4.5" r="1.4" fill="#1f2937"/><circle cx="10" cy="4.5" r="1.4" fill="#1f2937"/><path d="M7,16 h16 M7,22 h11" stroke="#1e3a8a" stroke-width="1.6" stroke-linecap="round"/></g>
+    <g id="i-appg"><rect x="0" y="0" width="30" height="30" rx="5" fill="#86efac" class="o"/><path d="M0,9 h30" class="o" fill="none"/><circle cx="5" cy="4.5" r="1.4" fill="#1f2937"/><circle cx="10" cy="4.5" r="1.4" fill="#1f2937"/><path d="M7,16 h16 M7,22 h11" stroke="#14532d" stroke-width="1.6" stroke-linecap="round"/></g>
+    <g id="i-db"><path d="M1,5 v20 a13,5 0 0 0 26,0 v-20 a13,5 0 0 1 -26,0 z" fill="#60a5fa" class="o"/><path d="M1,15 a13,5 0 0 0 26,0" fill="none" class="o"/><ellipse cx="14" cy="5" rx="13" ry="5" fill="#bfdbfe" class="o"/></g>
+    <g id="i-server"><rect x="0" y="0" width="32" height="13" rx="3" fill="#cbd5e1" class="o"/><rect x="0" y="16" width="32" height="13" rx="3" fill="#cbd5e1" class="o"/><circle cx="7" cy="6.5" r="2.2" fill="#22c55e"/><circle cx="7" cy="22.5" r="2.2" fill="#22c55e"/><path d="M13,6.5 h14 M13,22.5 h14" stroke="#64748b" stroke-width="1.5" stroke-linecap="round"/></g>
+    <g id="i-kafka"><rect x="0" y="2" width="30" height="8" rx="2" fill="#fde68a" class="o"/><rect x="0" y="12" width="30" height="8" rx="2" fill="#fdba74" class="o"/><rect x="0" y="22" width="30" height="8" rx="2" fill="#fde68a" class="o"/><path d="M8,2 v8 M16,2 v8 M8,12 v8 M16,12 v8 M22,12 v8 M8,22 v8" stroke="#1f2937" stroke-width="1"/></g>
+    <g id="i-log"><rect x="0" y="9" width="30" height="13" rx="2" fill="#fde68a" class="o"/><path d="M7.5,9 v13 M15,9 v13 M22.5,9 v13" stroke="#1f2937" stroke-width="1"/><path d="M24,4 l6,0 M27,1 l3,3 l-3,3" fill="none" stroke="#b45309" stroke-width="1.6" stroke-linecap="round"/></g>
+    <g id="i-table"><rect x="0" y="2" width="30" height="26" rx="3" fill="#ffffff" class="o"/><rect x="0" y="2" width="30" height="7" rx="3" fill="#60a5fa" class="o"/><path d="M0,15.5 h30 M0,22 h30 M11,9 v19" stroke="#1f2937" stroke-width="1.2"/></g>
+    <g id="i-chips"><rect x="0" y="8" width="13" height="14" rx="4" fill="#e5e7eb" class="o"/><rect x="17" y="8" width="13" height="14" rx="4" fill="#c4b5fd" class="o"/><circle cx="15" cy="3" r="3" fill="#7c3aed"/><path d="M15,6 v3" class="o"/></g>
+    <g id="i-bolt"><path d="M15,1 L3,17 H12 L9,29 L23,11 H14 Z" fill="#c4b5fd" class="o"/></g>
+    <g id="i-search"><circle cx="11" cy="11" r="9" fill="#bae6fd" class="o"/><path d="M18,18 L27,27" stroke="#1f2937" stroke-width="3" stroke-linecap="round"/></g>
+    <g id="i-box"><path d="M2,9 L15,3 L28,9 V23 L15,29 L2,23 Z" fill="#fcd34d" class="o"/><path d="M2,9 L15,15 L28,9 M15,15 V29" fill="none" class="o"/></g>
+    <g id="i-plane"><path d="M1,13 L31,1 L23,29 L15,19 Z" fill="#fdba74" class="o"/><path d="M15,19 L31,1 L11,16 Z" fill="#fb923c" class="o"/></g>
+    <g id="i-doc"><path d="M2,0 h18 l8,8 v22 h-26 z" fill="#ffffff" class="o"/><path d="M20,0 v8 h8" fill="#e5e7eb" class="o"/><path d="M7,12 h12 M7,18 h14 M7,24 h9" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"/></g>
+    <g id="i-clock"><circle cx="15" cy="15" r="13" fill="#fde68a" class="o"/><path d="M15,8 V15 L21,19" fill="none" stroke="#1f2937" stroke-width="2" stroke-linecap="round"/></g>
+  </defs>
+  <rect width="760" height="432" fill="#ffffff"/>
+  <text x="20" y="28" class="h">파티션마다 따로 쌓인 로그와 컨슈머가 받은 순서</text>
+  <rect x="12" y="44" width="376" height="230" rx="12" fill="#fafafa" stroke="#e5e7eb" stroke-width="1.5"/>
+  <rect x="400" y="44" width="348" height="230" rx="12" fill="#fafafa" stroke="#e5e7eb" stroke-width="1.5"/>
+  <rect x="28" y="56" width="150" height="24" rx="6" fill="#5b7194"/><text x="103" y="73" class="tab" text-anchor="middle">파티션별 로그</text>
+  <rect x="416" y="56" width="170" height="24" rx="6" fill="#5b7194"/><text x="501" y="73" class="tab" text-anchor="middle">컨슈머가 받은 순서</text>
+  <text x="28" y="122" class="pn m">orders-0</text>
+  <rect x="118" y="96" width="56" height="42" rx="7" fill="#fdf3d7" stroke="#d4a845" stroke-width="1.5"/><text x="146" y="115" class="pn" text-anchor="middle">B1</text><text x="146" y="131" class="ps m" text-anchor="middle">#0</text>
+  <rect x="182" y="96" width="56" height="42" rx="7" fill="#fdf3d7" stroke="#d4a845" stroke-width="1.5"/><text x="210" y="115" class="pn" text-anchor="middle">B2</text><text x="210" y="131" class="ps m" text-anchor="middle">#1</text>
+  <text x="28" y="180" class="pn m">orders-1</text>
+  <rect x="118" y="154" width="56" height="42" rx="7" fill="#fdf3d7" stroke="#d4a845" stroke-width="1.5"/><text x="146" y="173" class="pn" text-anchor="middle">A1</text><text x="146" y="189" class="ps m" text-anchor="middle">#0</text>
+  <rect x="182" y="154" width="56" height="42" rx="7" fill="#fdf3d7" stroke="#d4a845" stroke-width="1.5"/><text x="210" y="173" class="pn" text-anchor="middle">A2</text><text x="210" y="189" class="ps m" text-anchor="middle">#1</text>
+  <rect x="246" y="154" width="56" height="42" rx="7" fill="#fdf3d7" stroke="#d4a845" stroke-width="1.5"/><text x="274" y="173" class="pn" text-anchor="middle">A3</text><text x="274" y="189" class="ps m" text-anchor="middle">#2</text>
+  <rect x="310" y="154" width="56" height="42" rx="7" fill="#fdf3d7" stroke="#d4a845" stroke-width="1.5"/><text x="338" y="173" class="pn" text-anchor="middle">A4</text><text x="338" y="189" class="ps m" text-anchor="middle">#3</text>
+  <text x="28" y="238" class="pn m">orders-2</text>
+  <rect x="118" y="212" width="56" height="42" rx="7" fill="#fdf3d7" stroke="#d4a845" stroke-width="1.5"/><text x="146" y="231" class="pn" text-anchor="middle">C1</text><text x="146" y="247" class="ps m" text-anchor="middle">#0</text>
+  <text x="416" y="114" class="ps m">T+32ms</text>
+  <text x="416" y="130" class="ps m">orders-1</text>
+  <rect x="492" y="96" width="54" height="42" rx="7" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/><text x="519" y="115" class="pn" text-anchor="middle">A1</text>
+  <rect x="554" y="96" width="54" height="42" rx="7" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/><text x="581" y="115" class="pn" text-anchor="middle">A2</text>
+  <rect x="616" y="96" width="54" height="42" rx="7" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/><text x="643" y="115" class="pn" text-anchor="middle">A3</text>
+  <rect x="678" y="96" width="54" height="42" rx="7" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/><text x="705" y="115" class="pn" text-anchor="middle">A4</text>
+  <text x="416" y="172" class="ps m">T+33ms</text>
+  <text x="416" y="188" class="ps m">orders-2</text>
+  <rect x="492" y="154" width="54" height="42" rx="7" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/><text x="519" y="173" class="pn" text-anchor="middle">C1</text>
+  <text x="416" y="230" class="ps m">T+35ms</text>
+  <text x="416" y="246" class="ps m">orders-0</text>
+  <rect x="492" y="212" width="54" height="42" rx="7" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/><text x="519" y="231" class="pn" text-anchor="middle">B1</text>
+  <rect x="554" y="212" width="54" height="42" rx="7" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/><text x="581" y="231" class="pn" text-anchor="middle">B2</text>
+  <line x1="500" y1="146" x2="720" y2="146" stroke="#16a34a" stroke-width="1.6" marker-end="url(#agr)"/>
+  <line x1="14" y1="290" x2="746" y2="290" stroke="#d1d5db" stroke-width="1"/>
+  <use href="#vs" x="26" y="308"/><text x="42" y="312" class="oks">파티션 안 순서는 지켜짐 — A1→A2→A3→A4, B1→B2</text>
+  <use href="#xs" x="26" y="330"/><text x="42" y="334" class="bads">파티션 사이 순서는 맞추지 않음 — B1은 A2보다 먼저 발행됐지만 A4보다 늦게 도착</text>
+  <use href="#is" x="26" y="352"/><text x="42" y="356" class="gs">메시지 위치는 (토픽, 파티션, 오프셋) — P0 #1(B2)과 P1 #1(A2)은 서로 다른 메시지</text>
+  <use href="#is" x="26" y="374"/><text x="42" y="378" class="gs">오프셋은 늘기만 하고 재사용되지 않음 — 토픽 전체 순서가 필요하면 파티션 1개(병렬성을 잃음)</text>
+</svg>

@@ -1,0 +1,356 @@
+[
+ {
+  "id": "cicd-why",
+  "category": "cicd",
+  "order": 0,
+  "title": "왜 CI/CD인가"
+ },
+ {
+  "id": "cicd-ci-pipeline",
+  "category": "cicd",
+  "order": 1,
+  "title": "CI 파이프라인"
+ },
+ {
+  "id": "cicd-build-cache-artifact",
+  "category": "cicd",
+  "order": 2,
+  "title": "빌드 캐시와 아티팩트"
+ },
+ {
+  "id": "cicd-nexus-repositories",
+  "category": "cicd",
+  "order": 3,
+  "title": "Nexus 저장소 구조"
+ },
+ {
+  "id": "cicd-nexus-release-docker",
+  "category": "cicd",
+  "order": 4,
+  "title": "Nexus 버전 정책과 Docker"
+ },
+ {
+  "id": "cicd-deploy-strategies",
+  "category": "cicd",
+  "order": 5,
+  "title": "배포 전략"
+ },
+ {
+  "id": "cicd-gitops",
+  "category": "cicd",
+  "order": 6,
+  "title": "GitOps: push와 pull"
+ },
+ {
+  "id": "cicd-argocd-sync",
+  "category": "cicd",
+  "order": 7,
+  "title": "Argo CD 동기화"
+ },
+ {
+  "id": "cicd-argocd-selfheal-rollback",
+  "category": "cicd",
+  "order": 8,
+  "title": "Argo CD 자가 치유와 롤백"
+ },
+ {
+  "id": "cicd-end-to-end",
+  "category": "cicd",
+  "order": 9,
+  "title": "전체 파이프라인"
+ },
+ {
+  "id": "docker-why",
+  "category": "docker",
+  "order": 0,
+  "title": "왜 도커인가"
+ },
+ {
+  "id": "docker-image-container",
+  "category": "docker",
+  "order": 1,
+  "title": "이미지와 컨테이너"
+ },
+ {
+  "id": "docker-dockerfile-build",
+  "category": "docker",
+  "order": 2,
+  "title": "Dockerfile 빌드"
+ },
+ {
+  "id": "docker-volume",
+  "category": "docker",
+  "order": 3,
+  "title": "볼륨"
+ },
+ {
+  "id": "docker-network",
+  "category": "docker",
+  "order": 4,
+  "title": "네트워크"
+ },
+ {
+  "id": "docker-compose",
+  "category": "docker",
+  "order": 5,
+  "title": "Docker Compose"
+ },
+ {
+  "id": "docker-registry",
+  "category": "docker",
+  "order": 6,
+  "title": "레지스트리"
+ },
+ {
+  "id": "docker-multistage-build",
+  "category": "docker",
+  "order": 7,
+  "title": "멀티스테이지 빌드"
+ },
+ {
+  "id": "docker-isolation",
+  "category": "docker",
+  "order": 8,
+  "title": "격리 원리"
+ },
+ {
+  "id": "docker-restart-healthcheck",
+  "category": "docker",
+  "order": 9,
+  "title": "재시작 정책과 헬스체크"
+ },
+ {
+  "id": "docker-resource-limits",
+  "category": "docker",
+  "order": 10,
+  "title": "리소스 제한"
+ },
+ {
+  "id": "flows-request",
+  "category": "flows",
+  "order": 1,
+  "title": "요청 하나의 일생"
+ },
+ {
+  "id": "flows-deploy",
+  "category": "flows",
+  "order": 2,
+  "title": "배포 흐름"
+ },
+ {
+  "id": "flows-event",
+  "category": "flows",
+  "order": 3,
+  "title": "주문 이벤트의 일생"
+ },
+ {
+  "id": "flows-scale",
+  "category": "flows",
+  "order": 4,
+  "title": "트래픽이 몰릴 때"
+ },
+ {
+  "id": "flows-failure",
+  "category": "flows",
+  "order": 5,
+  "title": "장애와 자가 복구"
+ },
+ {
+  "id": "flows-config",
+  "category": "flows",
+  "order": 6,
+  "title": "설정 변경"
+ },
+ {
+  "id": "flows-rollback",
+  "category": "flows",
+  "order": 7,
+  "title": "롤백 흐름"
+ },
+ {
+  "id": "k8s-why",
+  "category": "k8s",
+  "order": 0,
+  "title": "왜 쿠버네티스인가"
+ },
+ {
+  "id": "k8s-apply-to-pod",
+  "category": "k8s",
+  "order": 1,
+  "title": "apply가 파드가 되기까지"
+ },
+ {
+  "id": "k8s-deployment-selfheal",
+  "category": "k8s",
+  "order": 2,
+  "title": "Deployment와 자가 치유"
+ },
+ {
+  "id": "k8s-rolling-update",
+  "category": "k8s",
+  "order": 3,
+  "title": "롤링 업데이트와 롤백"
+ },
+ {
+  "id": "k8s-scheduling",
+  "category": "k8s",
+  "order": 4,
+  "title": "스케줄링과 리소스"
+ },
+ {
+  "id": "k8s-service",
+  "category": "k8s",
+  "order": 5,
+  "title": "Service"
+ },
+ {
+  "id": "k8s-ingress",
+  "category": "k8s",
+  "order": 6,
+  "title": "Ingress"
+ },
+ {
+  "id": "k8s-configmap-secret",
+  "category": "k8s",
+  "order": 7,
+  "title": "ConfigMap과 Secret"
+ },
+ {
+  "id": "k8s-pv-pvc",
+  "category": "k8s",
+  "order": 8,
+  "title": "PV와 PVC"
+ },
+ {
+  "id": "k8s-probes",
+  "category": "k8s",
+  "order": 9,
+  "title": "프로브"
+ },
+ {
+  "id": "k8s-hpa",
+  "category": "k8s",
+  "order": 10,
+  "title": "HPA"
+ },
+ {
+  "id": "kafka-why",
+  "category": "kafka",
+  "order": 0,
+  "title": "왜 카프카인가"
+ },
+ {
+  "id": "kafka-produce-consume",
+  "category": "kafka",
+  "order": 1,
+  "title": "프로듀서 → 토픽 → 컨슈머"
+ },
+ {
+  "id": "kafka-partition-offset",
+  "category": "kafka",
+  "order": 2,
+  "title": "파티션과 오프셋"
+ },
+ {
+  "id": "kafka-consumer-group",
+  "category": "kafka",
+  "order": 3,
+  "title": "컨슈머 그룹과 리밸런싱"
+ },
+ {
+  "id": "kafka-replication-isr",
+  "category": "kafka",
+  "order": 4,
+  "title": "복제와 ISR"
+ },
+ {
+  "id": "kafka-acks",
+  "category": "kafka",
+  "order": 5,
+  "title": "acks=0 / 1 / all"
+ },
+ {
+  "id": "kafka-retention",
+  "category": "kafka",
+  "order": 6,
+  "title": "리텐션"
+ },
+ {
+  "id": "kafka-delivery-semantics",
+  "category": "kafka",
+  "order": 7,
+  "title": "전달 보장과 오프셋 커밋"
+ },
+ {
+  "id": "kafka-idempotence-transactions",
+  "category": "kafka",
+  "order": 8,
+  "title": "멱등 프로듀서와 트랜잭션"
+ },
+ {
+  "id": "kafka-batching-compression",
+  "category": "kafka",
+  "order": 9,
+  "title": "배치와 압축"
+ },
+ {
+  "id": "kafka-consumer-lag",
+  "category": "kafka",
+  "order": 10,
+  "title": "컨슈머 랙"
+ },
+ {
+  "id": "nginx-why",
+  "category": "nginx",
+  "order": 0,
+  "title": "왜 Nginx인가"
+ },
+ {
+  "id": "nginx-architecture",
+  "category": "nginx",
+  "order": 1,
+  "title": "요청 처리 구조"
+ },
+ {
+  "id": "nginx-server-location",
+  "category": "nginx",
+  "order": 2,
+  "title": "server·location 매칭"
+ },
+ {
+  "id": "nginx-static-cache",
+  "category": "nginx",
+  "order": 3,
+  "title": "정적 파일과 캐시 헤더"
+ },
+ {
+  "id": "nginx-reverse-proxy",
+  "category": "nginx",
+  "order": 4,
+  "title": "리버스 프록시"
+ },
+ {
+  "id": "nginx-load-balancing",
+  "category": "nginx",
+  "order": 5,
+  "title": "로드 밸런싱"
+ },
+ {
+  "id": "nginx-tls",
+  "category": "nginx",
+  "order": 6,
+  "title": "TLS 종료"
+ },
+ {
+  "id": "nginx-rate-limit",
+  "category": "nginx",
+  "order": 7,
+  "title": "요청 제한"
+ },
+ {
+  "id": "nginx-proxy-cache",
+  "category": "nginx",
+  "order": 8,
+  "title": "프록시 캐시"
+ }
+]

@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 489" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>63초 Git 서버가 Argo CD에 push 웹훅을 보내고, 63.2초 Argo CD가 새 커밋을 가져와 매니페스트를 렌더링하고, 64초 이미지 태그만 달라 OutOfSync로 판정한다. 64.1초 자동 동기화가 Deployment를 API 서버에 적용하고, 64.2초 Deployment 컨트롤러가 watch로 템플릿 변경을 받아 64.3초 ReplicaSet v2를 replicas 1로 만든다. 64.4초 스케줄러가 노드가 정해지지 않은 새 파드를 보고 64.5초 요청 자원이 들어가는 노드 2에 배정한다.</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14px; font-weight: 700; fill: #1f2937; }
+    .t2 { font-size: 12.5px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 11px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .lbl { font-size: 11.5px; fill: #374151; }
+    .halo { paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; }
+    .tm { font-size: 11px; fill: #6b7280; font-family: Menlo, Consolas, monospace; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 11px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 12.5px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 12.5px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .gt { font-size: 12.5px; font-weight: 700; fill: #6b7280; }
+    .gs { font-size: 11.5px; fill: #6b7280; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .life { stroke: #9ca3af; stroke-width: 1.2; stroke-dasharray: 4 4; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <marker id="agy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker>
+    <marker id="abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="apu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="pkt2">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#fdba74" stroke="#c2410c" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#c2410c" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="gmark"><circle r="9" fill="#9ca3af"/><path d="M-4,0 L4,0" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+  </defs>
+  <rect width="760" height="489" fill="#ffffff"/>
+  <text x="24" y="28" class="h">Argo CD에서 스케줄러까지 — 감지, diff, apply, 배정</text>
+  <line x1="138" y1="112" x2="138" y2="457" class="life"/>
+  <line x1="273" y1="112" x2="273" y2="457" class="life"/>
+  <line x1="409" y1="112" x2="409" y2="457" class="life"/>
+  <line x1="545" y1="112" x2="545" y2="457" class="life"/>
+  <line x1="680" y1="112" x2="680" y2="457" class="life"/>
+  <rect x="75.2" y="44" width="125.6" height="68" rx="10" fill="#f9fafb" stroke="#374151" stroke-width="1.5"/>
+  <rect x="75.2" y="44" width="125.6" height="68" rx="10" fill="none" stroke="#16a34a" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.2391;0.2471;0.2971;0.3051;1"/></rect>
+  <g transform="translate(124,50)"><circle cx="7" cy="5" r="4" fill="#f9a8d4" class="o"/><circle cx="7" cy="23" r="4" fill="#f9a8d4" class="o"/><circle cx="21" cy="12" r="4" fill="#f472b6" class="o"/><path d="M7,9 V19 M7,16 C7,12 17,14 18,13" fill="none" class="o"/></g>
+  <text x="138" y="93" class="t2" text-anchor="middle">매니페스트 저장소</text>
+  <text x="138" y="106" class="s" text-anchor="middle" style="font-size: 10.5px">deploy-config</text>
+  <rect x="210.2" y="44" width="125.6" height="68" rx="10" fill="#fbebdd" stroke="#d99a6c" stroke-width="1.5"/>
+  <rect x="210.2" y="44" width="125.6" height="68" rx="10" fill="none" stroke="#ea580c" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.0940;0.1020;0.1920;0.2000;1"/></rect>
+  <g transform="translate(259,50)"><circle cx="14" cy="14" r="12" fill="#fdba74" class="o"/><path d="M8,12 a6.5,6.5 0 0 1 11.5,-2.5 M20,16 a6.5,6.5 0 0 1 -11.5,2.5" fill="none" class="o" stroke-width="1.8"/><path d="M20,5.5 v4.5 h-4.5 M8,22.5 v-4.5 h4.5" fill="none" class="o" stroke-width="1.8"/></g>
+  <text x="273" y="93" class="t2" text-anchor="middle">Argo CD</text>
+  <text x="273" y="106" class="s" text-anchor="middle" style="font-size: 10.5px">Synced · Healthy</text>
+  <rect x="346.2" y="44" width="125.6" height="68" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <rect x="346.2" y="44" width="125.6" height="68" rx="10" fill="none" stroke="#2563eb" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;0.3809;0.3889;0.4389;0.4469;0.8920;0.9000;0.9500;0.9580;1"/></rect>
+  <g transform="translate(395,50)"><circle cx="14" cy="14" r="12" fill="#93c5fd" class="o"/><circle cx="14" cy="14" r="4" fill="#ffffff" class="o"/><path d="M14,2 V10 M14,18 V26 M2,14 H10 M18,14 H26 M5.5,5.5 L11,11 M17,17 L22.5,22.5 M22.5,5.5 L17,11 M11,17 L5.5,22.5" class="o" stroke-width="1.2"/></g>
+  <text x="409" y="93" class="t2" text-anchor="middle">API 서버</text>
+  <text x="409" y="106" class="s" text-anchor="middle" style="font-size: 10.5px">kube-apiserver</text>
+  <rect x="482.2" y="44" width="125.6" height="68" rx="10" fill="#ede9fe" stroke="#9b88d6" stroke-width="1.5"/>
+  <rect x="482.2" y="44" width="125.6" height="68" rx="10" fill="none" stroke="#7c3aed" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.4866;0.4946;0.5446;0.5526;1"/></rect>
+  <g transform="translate(531,50)"><path d="M12,1 h4 l1,4 l3,1.5 l3.5,-2 l3,3 l-2,3.5 l1.5,3 l4,1 v4 l-4,1 l-1.5,3 l2,3.5 l-3,3 l-3.5,-2 l-3,1.5 l-1,4 h-4 l-1,-4 l-3,-1.5 l-3.5,2 l-3,-3 l2,-3.5 l-1.5,-3 l-4,-1 v-4 l4,-1 l1.5,-3 l-2,-3.5 l3,-3 l3.5,2 l3,-1.5 z" transform="translate(14,14) scale(0.82) translate(-14,-14)" fill="#c4b5fd" class="o"/><circle cx="14" cy="14" r="4.5" fill="#f5f3ff" class="o"/></g>
+  <text x="545" y="93" class="t2" text-anchor="middle">컨트롤러 매니저</text>
+  <text x="545" y="106" class="s" text-anchor="middle" style="font-size: 10.5px">Deployment · RS</text>
+  <rect x="617.2" y="44" width="125.6" height="68" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <rect x="617.2" y="44" width="125.6" height="68" rx="10" fill="none" stroke="#16a34a" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.7043;0.7123;0.7623;0.7703;1"/></rect>
+  <g transform="translate(666,50)"><rect x="2" y="4" width="24" height="22" rx="3" fill="#a7f3d0" class="o"/><path d="M2,10 h24" class="o"/><path d="M8,1 v6 M20,1 v6" class="o"/><rect x="7" y="14" width="5" height="4" fill="#059669"/><rect x="16" y="14" width="5" height="4" fill="#ffffff" class="o" stroke-width="1"/></g>
+  <text x="680" y="93" class="t2" text-anchor="middle">스케줄러</text>
+  <text x="680" y="106" class="s" text-anchor="middle" style="font-size: 10.5px">kube-scheduler</text>
+  <text x="12" y="146" class="tm">63s</text>
+  <line x1="148" y1="142" x2="270" y2="142" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#apu)"/>
+  <circle cx="138" cy="142" r="9" fill="#111827"/><text x="138" y="146" class="num" text-anchor="middle">1</text>
+  <text x="206" y="135" class="lbl halo" text-anchor="middle" style="fill: #6d28d9">push 웹훅</text>
+  <text x="12" y="184" class="tm">63.2s</text>
+  <line x1="263" y1="180" x2="141" y2="180" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <circle cx="273" cy="180" r="9" fill="#111827"/><text x="273" y="184" class="num" text-anchor="middle">2</text>
+  <text x="206" y="173" class="lbl halo" text-anchor="middle" style="fill: #374151">git fetch · 렌더링</text>
+  <text x="12" y="222" class="tm">64s</text>
+  <rect x="202.0" y="205" width="142.0" height="36" rx="7" fill="#fdf3d7" stroke="#d4a845" stroke-width="1.3"/>
+  <rect x="202.0" y="205" width="142.0" height="36" rx="7" fill="none" stroke="#d97706" stroke-width="3" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.2391;0.2471;0.3271;0.3351;1"/></rect>
+  <circle cx="202.0" cy="207" r="9" fill="#111827"/><text x="202.0" y="211" class="num" text-anchor="middle">3</text>
+  <text x="273.0" y="222" class="t2" text-anchor="middle" style="fill: #1f2937; font-size: 12px">diff: image만 다름</text>
+  <text x="273.0" y="236" class="s" text-anchor="middle" style="font-size: 10.5px">→ OutOfSync</text>
+  <text x="12" y="270" class="tm">64.1s</text>
+  <line x1="283" y1="266" x2="406" y2="266" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <circle cx="273" cy="266" r="9" fill="#111827"/><text x="273" y="270" class="num" text-anchor="middle">4</text>
+  <text x="341" y="259" class="lbl halo" text-anchor="middle" style="fill: #374151">apply (자동 동기화)</text>
+  <text x="12" y="308" class="tm">64.2s</text>
+  <line x1="419" y1="304" x2="542" y2="304" stroke="#2563eb" stroke-width="1.6" marker-end="url(#abl)"/>
+  <circle cx="409" cy="304" r="9" fill="#111827"/><text x="409" y="308" class="num" text-anchor="middle">5</text>
+  <text x="477" y="297" class="lbl halo" text-anchor="middle" style="fill: #1d4ed8">watch: 템플릿 변경</text>
+  <text x="12" y="346" class="tm">64.3s</text>
+  <rect x="447.4" y="329" width="195.3" height="36" rx="7" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.3"/>
+  <rect x="447.4" y="329" width="195.3" height="36" rx="7" fill="none" stroke="#2563eb" stroke-width="3" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.5097;0.5177;0.5977;0.6057;1"/></rect>
+  <circle cx="447.4" cy="331" r="9" fill="#111827"/><text x="447.4" y="335" class="num" text-anchor="middle">6</text>
+  <text x="545.0" y="346" class="t2" text-anchor="middle" style="fill: #1f2937; font-size: 12px">ReplicaSet v2 · replicas 1</text>
+  <text x="545.0" y="360" class="s" text-anchor="middle" style="font-size: 10.5px">새 파드 하나가 만들어짐</text>
+  <text x="12" y="394" class="tm">64.4s</text>
+  <line x1="419" y1="390" x2="677" y2="390" stroke="#2563eb" stroke-width="1.6" marker-end="url(#abl)"/>
+  <circle cx="409" cy="390" r="9" fill="#111827"/><text x="409" y="394" class="num" text-anchor="middle">7</text>
+  <text x="545" y="383" class="lbl halo" text-anchor="middle" style="fill: #1d4ed8">watch: 노드 없는 새 파드</text>
+  <text x="12" y="432" class="tm">64.5s</text>
+  <line x1="670" y1="428" x2="412" y2="428" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#agr)"/>
+  <circle cx="680" cy="428" r="9" fill="#111827"/><text x="680" y="432" class="num" text-anchor="middle">8</text>
+  <text x="545" y="421" class="lbl halo" text-anchor="middle" style="fill: #15803d">bind 노드 2 — 요청 자원이 들어감</text>
+  <text x="16" y="477" class="gs">웹훅이 없으면 Argo CD는 약 3분 주기의 새로 고침에서 새 커밋을 알아챕니다.</text>
+  <g class="anim" opacity="0">
+    <use href="#pkt"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" path="M138,142 H273 V180 H138 M273,218 V266 H409 V304 H545 V342 M409,390 H680 V428 H409" keyPoints="0.0000;0.0000;0.1051;0.1051;0.2399;0.2399;0.3832;0.5187;0.5483;0.5483;0.7593;1.0000;1.0000" keyTimes="0.0000;0.0200;0.1020;0.1420;0.2471;0.2771;0.3889;0.4946;0.5177;0.5477;0.7123;0.9000;1.0000"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.0150;0.0200;0.9000;0.9100;1"/>
+  </g>
+  
+</svg>

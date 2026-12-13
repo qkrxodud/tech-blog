@@ -636,3 +636,12 @@ a { color: var(--ink); text-decoration: none; }
   /* 종이에서는 누를 수 없으니 주소를 적어 준다 (글 안의 닻 링크는 뺀다) */
   .post-body a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 9pt; color: #555; word-break: break-all; }
 }
+
+/* 인프라 흐름 공부 — 글과 흐름도(learn/infra/) 보기 전환 */
+.view-switch { display: inline-flex; margin-top: 14px; border: 1px solid var(--line); border-radius: 9px; padding: 3px; font-size: 13.5px; font-weight: 700; }
+.view-switch span, .view-switch a { padding: 6px 14px; border-radius: 7px; }
+.view-switch span { background: var(--accent); color: var(--card); }
+.view-switch a { color: var(--muted); }
+.view-switch a:hover { color: var(--accent-strong); background: color-mix(in oklch, var(--accent) 8%, transparent); }
+.post-body .flow-jump { display: inline-block; margin: -4px 0 14px; font-size: 13px; font-weight: 600; color: var(--accent-strong); border: 1px dashed var(--accent); border-radius: 7px; padding: 4px 10px; text-decoration: none; }
+.post-body .flow-jump:hover { background: color-mix(in oklch, var(--accent) 8%, transparent); }

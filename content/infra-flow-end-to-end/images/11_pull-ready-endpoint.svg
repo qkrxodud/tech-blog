@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 403" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>64.6초 노드 2 kubelet이 watch로 새 파드를 받고, 64.7초 containerd가 Nexus에 web:a1b2c3d를 요청해 66초 노드에 없던 앱 레이어만 받는다. 67초 컨테이너가 뜨고 readiness 프로브가 돌기 시작하며, 72초 /healthz/ready가 성공해 파드가 Ready가 되고, 72.1초 EndpointSlice에 들어가 트래픽을 받기 시작한다.</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14px; font-weight: 700; fill: #1f2937; }
+    .t2 { font-size: 12.5px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 11px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .lbl { font-size: 11.5px; fill: #374151; }
+    .halo { paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; }
+    .tm { font-size: 11px; fill: #6b7280; font-family: Menlo, Consolas, monospace; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 11px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 12.5px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 12.5px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .gt { font-size: 12.5px; font-weight: 700; fill: #6b7280; }
+    .gs { font-size: 11.5px; fill: #6b7280; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .life { stroke: #9ca3af; stroke-width: 1.2; stroke-dasharray: 4 4; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <marker id="agy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker>
+    <marker id="abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="apu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="pkt2">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#fdba74" stroke="#c2410c" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#c2410c" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="gmark"><circle r="9" fill="#9ca3af"/><path d="M-4,0 L4,0" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+  </defs>
+  <rect width="760" height="403" fill="#ffffff"/>
+  <text x="24" y="28" class="h">새 파드가 트래픽을 받기까지 — pull, 시작, readiness</text>
+  <line x1="138" y1="112" x2="138" y2="371" class="life"/>
+  <line x1="273" y1="112" x2="273" y2="371" class="life"/>
+  <line x1="409" y1="112" x2="409" y2="371" class="life"/>
+  <line x1="545" y1="112" x2="545" y2="371" class="life"/>
+  <line x1="680" y1="112" x2="680" y2="371" class="life"/>
+  <rect x="75.2" y="44" width="125.6" height="68" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <g transform="translate(124,50)"><circle cx="14" cy="14" r="12" fill="#93c5fd" class="o"/><circle cx="14" cy="14" r="4" fill="#ffffff" class="o"/><path d="M14,2 V10 M14,18 V26 M2,14 H10 M18,14 H26 M5.5,5.5 L11,11 M17,17 L22.5,22.5 M22.5,5.5 L17,11 M11,17 L5.5,22.5" class="o" stroke-width="1.2"/></g>
+  <text x="138" y="93" class="t2" text-anchor="middle">API 서버</text>
+  <text x="138" y="106" class="s" text-anchor="middle" style="font-size: 10.5px">kube-apiserver</text>
+  <rect x="210.2" y="44" width="125.6" height="68" rx="10" fill="#f9fafb" stroke="#374151" stroke-width="1.5"/>
+  <rect x="210.2" y="44" width="125.6" height="68" rx="10" fill="none" stroke="#16a34a" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;0.1252;0.1332;0.1832;0.1912;0.4169;0.4249;0.4749;0.4829;1"/></rect>
+  <g transform="translate(259,50)"><rect x="1" y="1" width="26" height="12" rx="3" fill="#cbd5e1" class="o"/><rect x="1" y="15" width="26" height="12" rx="3" fill="#cbd5e1" class="o"/><circle cx="6" cy="7" r="2" fill="#22c55e"/><circle cx="6" cy="21" r="2" fill="#22c55e"/><path d="M12,7 h11 M12,21 h11" stroke="#64748b" stroke-width="1.5" stroke-linecap="round"/></g>
+  <text x="273" y="93" class="t2" text-anchor="middle">노드 2 kubelet</text>
+  <text x="273" y="106" class="s" text-anchor="middle" style="font-size: 10.5px">containerd</text>
+  <rect x="346.2" y="44" width="125.6" height="68" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <rect x="346.2" y="44" width="125.6" height="68" rx="10" fill="none" stroke="#16a34a" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.2710;0.2790;0.3290;0.3370;1"/></rect>
+  <g transform="translate(395,50)"><path d="M14,2 L26,7 V21 L14,26 L2,21 V7 Z" fill="#fcd34d" class="o"/><path d="M2,7 L14,12 L26,7 M14,12 V26 M8,4.5 L20,9.5" fill="none" class="o"/></g>
+  <text x="409" y="93" class="t2" text-anchor="middle">Nexus</text>
+  <text x="409" y="106" class="s" text-anchor="middle" style="font-size: 10.5px">docker-hosted</text>
+  <rect x="482.2" y="44" width="125.6" height="68" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <rect x="482.2" y="44" width="125.6" height="68" rx="10" fill="none" stroke="#16a34a" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.6767;0.6847;0.7347;0.7427;1"/></rect>
+  <g transform="translate(531,50)"><path d="M14,2 L26,8 L26,21 L14,27 L2,21 L2,8 Z" fill="#86efac" class="o"/><path d="M2,8 L14,14 L26,8 M14,14 V27" fill="none" class="o"/></g>
+  <text x="545" y="93" class="t2" text-anchor="middle">새 파드</text>
+  <text x="545" y="106" class="s" text-anchor="middle" style="font-size: 10.5px">ReplicaSet v2</text>
+  <rect x="617.2" y="44" width="125.6" height="68" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <rect x="617.2" y="44" width="125.6" height="68" rx="10" fill="none" stroke="#2563eb" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.8920;0.9000;0.9500;0.9580;1"/></rect>
+  <g transform="translate(666,50)"><circle cx="14" cy="6" r="4.5" fill="#fde68a" class="o"/><circle cx="5" cy="22" r="4.5" fill="#fde68a" class="o"/><circle cx="23" cy="22" r="4.5" fill="#fde68a" class="o"/><path d="M12,10 L7,18 M16,10 L21,18 M9.5,22 h9" fill="none" class="o"/></g>
+  <text x="680" y="93" class="t2" text-anchor="middle">Service</text>
+  <text x="680" y="106" class="s" text-anchor="middle" style="font-size: 10.5px">EndpointSlice</text>
+  <text x="12" y="146" class="tm">64.6s</text>
+  <line x1="148" y1="142" x2="270" y2="142" stroke="#2563eb" stroke-width="1.6" marker-end="url(#abl)"/>
+  <circle cx="138" cy="142" r="9" fill="#111827"/><text x="138" y="146" class="num" text-anchor="middle">1</text>
+  <text x="206" y="135" class="lbl halo" text-anchor="middle" style="fill: #1d4ed8">watch: 새 파드</text>
+  <text x="12" y="184" class="tm">64.7s</text>
+  <line x1="283" y1="180" x2="406" y2="180" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <circle cx="273" cy="180" r="9" fill="#111827"/><text x="273" y="184" class="num" text-anchor="middle">2</text>
+  <text x="357" y="173" class="lbl halo" text-anchor="middle" style="fill: #374151">image pull <tspan class="m">web:a1b2c3d</tspan></text>
+  <text x="12" y="222" class="tm">66s</text>
+  <line x1="399" y1="218" x2="276" y2="218" stroke="#2563eb" stroke-width="1.6" marker-end="url(#abl)"/>
+  <circle cx="409" cy="218" r="9" fill="#111827"/><text x="409" y="222" class="num" text-anchor="middle">3</text>
+  <text x="341" y="211" class="lbl halo" text-anchor="middle" style="fill: #1d4ed8">없던 앱 레이어만</text>
+  <text x="12" y="260" class="tm">67s</text>
+  <line x1="283" y1="256" x2="542" y2="256" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#apu)"/>
+  <circle cx="273" cy="256" r="9" fill="#111827"/><text x="273" y="260" class="num" text-anchor="middle">4</text>
+  <text x="400" y="249" class="lbl halo" text-anchor="middle" style="fill: #6d28d9">컨테이너 시작</text>
+  <text x="12" y="298" class="tm">72s</text>
+  <rect x="460.1" y="281" width="169.9" height="36" rx="7" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.3"/>
+  <rect x="460.1" y="281" width="169.9" height="36" rx="7" fill="none" stroke="#16a34a" stroke-width="3" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.7086;0.7166;0.7966;0.8046;1"/></rect>
+  <circle cx="460.1" cy="283" r="9" fill="#111827"/><text x="460.1" y="287" class="num" text-anchor="middle">5</text>
+  <use href="#vmark" x="498.0" y="294"/>
+  <text x="555.0" y="298" class="t2" text-anchor="middle" style="fill: #15803d; font-size: 12px">readiness 성공</text>
+  <text x="545.0" y="312" class="s" text-anchor="middle" style="font-size: 10.5px"><tspan class="m">/healthz/ready</tspan> → Ready</text>
+  <text x="12" y="346" class="tm">72.1s</text>
+  <line x1="555" y1="342" x2="677" y2="342" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#agr)"/>
+  <circle cx="545" cy="342" r="9" fill="#111827"/><text x="545" y="346" class="num" text-anchor="middle">6</text>
+  <text x="613" y="335" class="lbl halo" text-anchor="middle" style="fill: #15803d">엔드포인트 +1</text>
+  <text x="16" y="391" class="gs">67초부터 72초까지는 컨테이너가 떠 있어도 엔드포인트에 없어 요청이 오지 않습니다.</text>
+  <g class="anim" opacity="0">
+    <use href="#pkt"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" path="M138,142 H273 V180 H409 V218 H273 V256 H545 V294 V342 H680" keyPoints="0.0000;0.0000;0.1331;0.3047;0.4763;0.7821;0.8195;0.8195;1.0000;1.0000" keyTimes="0.0000;0.0200;0.1332;0.2790;0.4249;0.6847;0.7166;0.7466;0.9000;1.0000"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.0150;0.0200;0.9000;0.9100;1"/>
+  </g>
+  
+</svg>

@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 334" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>12분에 가중치를 50%로 올리고 22분에 지표가 정상인 것을 확인한 뒤, 23분에 100%로 올려 모든 트래픽을 v2로 보내고 25분에 트래픽이 없는 v1 인스턴스를 내린다</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 13.5px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 11.5px; fill: #4b5563; }
+    .tm { font-size: 11.5px; fill: #6b7280; }
+    .lbl { font-size: 12.5px; font-weight: 600; fill: #1f2937; }
+    .nt { font-size: 11px; fill: #6b7280; }
+    .num { font-size: 11.5px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 12.5px; font-weight: 700; fill: #b91c1c; }
+    .okt { font-size: 12.5px; font-weight: 700; fill: #15803d; }
+    .wrt { font-size: 12.5px; font-weight: 700; fill: #92400e; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .life { stroke: #c4c8ce; stroke-width: 1.2; stroke-dasharray: 4 4; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4b5563"/></marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="8" fill="#ef4444"/><path d="M-3.5,-3.5 L3.5,3.5 M3.5,-3.5 L-3.5,3.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="8" fill="#22c55e"/><path d="M-4,0 L-1.3,3 L4,-3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </defs>
+  <rect width="760" height="334" fill="#ffffff"/>
+  <text x="24" y="30" class="h">50%를 거쳐 100%로 — 넓힐 때마다 지표를 다시 본다</text>
+  <line x1="193" y1="128" x2="193" y2="322" class="life"/>
+  <rect x="108" y="46" width="170" height="82" rx="10" fill="#ece8fb" stroke="#9b88d6" stroke-width="1.5"/>
+  <g transform="translate(193,65)"><circle cx="-9" cy="0" r="4" fill="#c4b5fd" class="o"/><path d="M-5,0 L6,-8 M-5,0 L6,0 M-5,0 L6,8" fill="none" class="o"/><circle cx="9" cy="-8" r="3" fill="#ddd6fe" class="o"/><circle cx="9" cy="0" r="3" fill="#ddd6fe" class="o"/><circle cx="9" cy="8" r="3" fill="#ddd6fe" class="o"/></g>
+  <text x="193" y="99" class="t" text-anchor="middle">로드밸런서</text>
+  <line x1="428" y1="128" x2="428" y2="322" class="life"/>
+  <rect x="343" y="46" width="170" height="82" rx="10" fill="#ece8fb" stroke="#9b88d6" stroke-width="1.5"/>
+  <g transform="translate(428,65)"><path d="M0,-12 L11,-6 V7 L0,13 L-11,7 V-6 Z" fill="#c4b5fd" class="o"/><path d="M-11,-6 L0,0 L11,-6 M0,0 V13" fill="none" class="o"/></g>
+  <text x="428" y="99" class="t" text-anchor="middle">v1 인스턴스</text>
+  <text x="428" y="122" class="s" text-anchor="middle">app-2</text>
+  <line x1="663" y1="128" x2="663" y2="322" class="life"/>
+  <rect x="578" y="46" width="170" height="82" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <g transform="translate(663,65)"><path d="M-6,0 h3 M6,0 h-3" class="o" fill="none"/><rect x="-14" y="-5" width="9" height="10" rx="2" fill="#93c5fd" class="o"/><rect x="-4.5" y="-5" width="9" height="10" rx="2" fill="#60a5fa" class="o"/><rect x="5" y="-5" width="9" height="10" rx="2" fill="#86efac" class="o"/><path d="M-12,-11 h22 l-3,-3 M10,-11 l-3,3" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M-12,11 h24" stroke="#9ca3af" stroke-width="1.2" stroke-dasharray="2 2"/></g>
+  <text x="663" y="99" class="t" text-anchor="middle">CD 파이프라인</text>
+  <rect x="14" y="141" width="732" height="42" rx="10" fill="#2563eb" fill-opacity="0.05" stroke="#2563eb" stroke-width="2.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.018;0.03;0.3804;0.3904;1"/></rect>
+  <rect x="14" y="187" width="732" height="42" rx="10" fill="#2563eb" fill-opacity="0.05" stroke="#2563eb" stroke-width="2.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.3334;0.3454;0.4304;0.4404;1"/></rect>
+  <rect x="14" y="233" width="732" height="42" rx="10" fill="#2563eb" fill-opacity="0.05" stroke="#2563eb" stroke-width="2.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.4149;0.4269;0.7773;0.7873;1"/></rect>
+  <rect x="14" y="279" width="732" height="42" rx="10" fill="#2563eb" fill-opacity="0.05" stroke="#2563eb" stroke-width="2.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.7303;0.7423;0.935;0.945;1"/></rect>
+  <circle cx="30" cy="162" r="11" fill="#111827"/><text x="30" y="166" class="num" text-anchor="middle">1</text>
+  <text x="48" y="166" class="tm">12m</text>
+  <line x1="663" y1="162" x2="196" y2="162" stroke="#4b5563" stroke-width="1.8" marker-end="url(#ag)"/>
+  <rect x="388.5" y="141" width="78.99999999999999" height="17" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+  <text x="428" y="154" class="lbl" text-anchor="middle">weight 50%</text>
+  <circle cx="30" cy="208" r="11" fill="#111827"/><text x="30" y="212" class="num" text-anchor="middle">2</text>
+  <text x="48" y="212" class="tm">22m</text>
+  <rect x="619.375" y="194" width="87.25" height="28" rx="8" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.3"/>
+  <use href="#vmark" x="635.375" y="208"/>
+  <text x="673" y="212.5" class="okt" text-anchor="middle">지표 ✓</text>
+  <rect x="522.175" y="199" width="89.2" height="18" rx="4" fill="#ffffff"/>
+  <text x="527.175" y="212" class="nt">50%에서도 정상</text>
+  <circle cx="30" cy="254" r="11" fill="#111827"/><text x="30" y="258" class="num" text-anchor="middle">3</text>
+  <text x="48" y="258" class="tm">23m</text>
+  <line x1="663" y1="254" x2="196" y2="254" stroke="#4b5563" stroke-width="1.8" marker-end="url(#ag)"/>
+  <rect x="384.375" y="233" width="87.25" height="17" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+  <text x="428" y="246" class="lbl" text-anchor="middle">weight 100%</text>
+  <rect x="375.38" y="258" width="105.24" height="15" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+  <text x="428" y="269" class="nt" text-anchor="middle">모든 트래픽을 v2로</text>
+  <circle cx="30" cy="300" r="11" fill="#111827"/><text x="30" y="304" class="num" text-anchor="middle">4</text>
+  <text x="48" y="304" class="tm">25m</text>
+  <line x1="663" y1="300" x2="431" y2="300" stroke="#4b5563" stroke-width="1.8" marker-end="url(#ag)"/>
+  <rect x="519.375" y="279" width="52.25" height="17" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+  <text x="545.5" y="292" class="lbl" text-anchor="middle">v1 정리</text>
+  <rect x="485.73" y="304" width="119.53999999999999" height="15" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+  <text x="545.5" y="315" class="nt" text-anchor="middle">트래픽 없는 v1을 내림</text>
+  <g class="anim" opacity="0">
+    <use href="#pkt"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear"
+      path="M663,162 H193 M663,208 H663.5 V254 H193 M663,300 H428"
+      keyPoints="0;0;0;0.3846;0.3846;0.3846;0.4231;0.8077;0.8077;1;1;1" keyTimes="0;0.03;0.03;0.3454;0.3454;0.3954;0.4269;0.7423;0.7423;0.9;0.9;1"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.025;0.03;0.9;0.91;1"/>
+  </g>
+</svg>

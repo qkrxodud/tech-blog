@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>노트북에서 docker build로 이미지를 만들고 20초에 docker push로 레지스트리에 올린 뒤, 테스트 서버가 0초에, 운영 서버가 5초에 같은 이미지를 pull해 run하고 6초에 운영 서버에서 정상 동작한다</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14.5px; font-weight: 700; fill: #1f2937; }
+    .t2 { font-size: 13px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .lbl { font-size: 12px; fill: #4b5563; }
+    .lblb { font-size: 12px; font-weight: 700; fill: #1f2937; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 13px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .vt { font-size: 12px; font-weight: 700; fill: #6d28d9; }
+    .ot { font-size: 12px; font-weight: 700; fill: #c2410c; }
+    .gt { font-size: 12px; fill: #9ca3af; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <marker id="abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="agy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9ca3af"/></marker>
+    <marker id="avi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <g id="pkt"><rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/><path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/></g>
+    <g id="pkt2"><rect x="-11" y="-8" width="22" height="16" rx="3" fill="#fdba74" stroke="#c2410c" stroke-width="1.5"/><path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#c2410c" stroke-width="1.5"/></g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </defs>
+  <rect width="760" height="420" fill="#ffffff"/>
+  <text x="24" y="32" class="h">이미지 하나를 레지스트리로 나눠 모든 서버에서 실행</text>
+  <rect x="20" y="60" width="170" height="60" rx="10" fill="#f9fafb" stroke="#374151" stroke-width="1.5"/>
+  <rect x="20" y="60" width="170" height="60" rx="10" fill="none" stroke="#111827" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.01;0.02;0.07;0.08;1"/></rect>
+  <g transform="translate(33,75)"><rect x="4" y="4" width="22" height="16" rx="2" fill="#93c5fd" class="o"/><path d="M0,23 h30 l-3,4 h-24 z" fill="#d1d5db" class="o"/></g>
+  <text x="73" y="87" class="t">개발자 노트북</text>
+  <text x="73" y="104" class="s">Dockerfile</text>
+  <rect x="290" y="60" width="172" height="60" rx="10" fill="#ece8fb" stroke="#9b88d6" stroke-width="1.5"/>
+  <rect x="290" y="60" width="172" height="60" rx="10" fill="none" stroke="#7c3aed" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.181;0.191;0.241;0.251;1"/></rect>
+  <g transform="translate(303,75)"><path d="M2,20 L15,26 L28,20 L15,14 Z" fill="#7c3aed" class="o"/><path d="M2,14.5 L15,20.5 L28,14.5 L15,8.5 Z" fill="#a78bfa" class="o"/><path d="M2,9 L15,15 L28,9 L15,3 Z" fill="#ddd6fe" class="o"/></g>
+  <text x="343" y="87" class="t">이미지</text>
+  <text x="343" y="104" class="s">app:1.0 · 수백 MB</text>
+  <rect x="565" y="60" width="175" height="60" rx="10" fill="#fbebdd" stroke="#d99a6c" stroke-width="1.5"/>
+  <rect x="565" y="60" width="175" height="60" rx="10" fill="none" stroke="#ea580c" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.3571;0.3671;0.4571;0.4671;1"/></rect>
+  <g transform="translate(578,75)"><rect x="1" y="2" width="28" height="12" rx="3" fill="#fdba74" class="o"/><rect x="1" y="16" width="28" height="12" rx="3" fill="#fdba74" class="o"/><circle cx="7" cy="8" r="2" fill="#16a34a"/><circle cx="7" cy="22" r="2" fill="#16a34a"/><path d="M13,8 h11 M13,22 h11" stroke="#7c2d12" stroke-width="1.5"/></g>
+  <text x="618" y="87" class="t">레지스트리</text>
+  <text x="618" y="104" class="s">app:1.0</text>
+  <path d="M190,90 L288,90" fill="none" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+  <text x="239" y="82" class="lbl m" text-anchor="middle" style="font-size: 11px">docker build</text>
+  <text x="239" y="108" class="lblb" text-anchor="middle">0s</text>
+  <path d="M462,90 L563,90" fill="none" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+  <text x="512" y="82" class="lbl m" text-anchor="middle" style="font-size: 11px">docker push</text>
+  <text x="512" y="108" class="lblb" text-anchor="middle">20s</text>
+  <text x="105" y="142" class="lbl" text-anchor="middle">런타임 · 라이브러리 · 코드를 묶음</text>
+  <rect x="20" y="180" width="720" height="230" rx="16" fill="#f3f6fb" stroke="#9fb3d1" stroke-width="1.5"/>
+  <rect x="36" y="168" width="210" height="26" rx="6" fill="#5b7194"/>
+  <text x="141" y="186" class="tab" text-anchor="middle">서버 — 도커 엔진만 있으면 됨</text>
+  <rect x="280" y="210" width="185" height="56" rx="10" fill="#f9fafb" stroke="#374151" stroke-width="1.5"/>
+  <rect x="280" y="210" width="185" height="56" rx="10" fill="none" stroke="#111827" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.6217;0.6317;0.6817;0.6917;1"/></rect>
+  <g transform="translate(293,223)"><rect x="1" y="2" width="28" height="12" rx="3" fill="#cbd5e1" class="o"/><rect x="1" y="16" width="28" height="12" rx="3" fill="#cbd5e1" class="o"/><circle cx="7" cy="8" r="2" fill="#22c55e"/><circle cx="7" cy="22" r="2" fill="#22c55e"/><path d="M13,8 h11 M13,22 h11" stroke="#475569" stroke-width="1.5"/></g>
+  <text x="333" y="235" class="t">테스트 서버</text>
+  <text x="333" y="252" class="s">pull + run · 0s</text>
+  <rect x="535" y="210" width="185" height="56" rx="10" fill="#f9fafb" stroke="#374151" stroke-width="1.5"/>
+  <rect x="535" y="210" width="185" height="56" rx="10" fill="none" stroke="#111827" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.7442;0.7542;0.8042;0.8142;1"/></rect>
+  <g transform="translate(548,223)"><rect x="1" y="2" width="28" height="12" rx="3" fill="#cbd5e1" class="o"/><rect x="1" y="16" width="28" height="12" rx="3" fill="#cbd5e1" class="o"/><circle cx="7" cy="8" r="2" fill="#22c55e"/><circle cx="7" cy="22" r="2" fill="#22c55e"/><path d="M13,8 h11 M13,22 h11" stroke="#475569" stroke-width="1.5"/></g>
+  <text x="588" y="235" class="t">운영 서버</text>
+  <text x="588" y="252" class="s">pull + run · 5s</text>
+  <path d="M610,120 L610,156 L372,156 L372,208" fill="none" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+  <path d="M690,120 L690,208" fill="none" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+  <rect x="280" y="290" width="185" height="48" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <rect x="280" y="290" width="185" height="48" rx="10" fill="none" stroke="#16a34a" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.6697;0.6797;0.7297;0.7397;1"/></rect>
+  <g transform="translate(293,299)"><path d="M3,9 L15,3 L27,9 L27,22 L15,28 L3,22 Z" fill="#4ade80" class="o"/><path d="M3,9 L15,15 L27,9 L15,3 Z" fill="#bbf7d0" class="o"/><path d="M15,15 V28" fill="none" class="o"/></g>
+  <text x="333" y="311" class="t">컨테이너</text>
+  <text x="333" y="328" class="s">app:1.0</text>
+  <rect x="535" y="290" width="185" height="48" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <rect x="535" y="290" width="185" height="48" rx="10" fill="none" stroke="#16a34a" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.7921;0.8021;0.8521;0.8621;1"/></rect>
+  <g transform="translate(548,299)"><path d="M3,9 L15,3 L27,9 L27,22 L15,28 L3,22 Z" fill="#4ade80" class="o"/><path d="M3,9 L15,15 L27,9 L15,3 Z" fill="#bbf7d0" class="o"/><path d="M15,15 V28" fill="none" class="o"/></g>
+  <text x="588" y="311" class="t">컨테이너</text>
+  <text x="588" y="328" class="s">app:1.0</text>
+  <path d="M372,266 L372,288" fill="none" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+  <path d="M627,266 L627,288" fill="none" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+  <rect x="535" y="352" width="185" height="44" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <rect x="535" y="352" width="185" height="44" rx="10" fill="none" stroke="#16a34a" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.83;0.84;0.93;0.94;1"/></rect>
+  <use href="#vmark" x="555" y="374"/>
+  <text x="573" y="371" class="okt">6s 정상 동작</text>
+  <text x="573" y="388" class="s">테스트와 같은 환경</text>
+  <path d="M627,338 L627,350" fill="none" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+  <rect x="40" y="290" width="210" height="48" rx="10" fill="#ffffff" stroke="#9ca3af" stroke-width="1.5"/>
+  
+  <text x="145" y="311" class="t2" text-anchor="middle">서버의 Node 버전은</text>
+  <text x="145" y="328" class="s" text-anchor="middle">더 이상 상관없음</text>
+  <g class="anim" opacity="0">
+    <use href="#pkt"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" path="M105,90 H655 M610,120 V156 H372 V238 V314 M690,120 V238 V314 V374" keyPoints="0;0;0;0.2193;0.445;0.445;0.733;0.7945;0.89;0.9515;1;1;1;1" keyTimes="0;0.02;0.02;0.191;0.3671;0.4071;0.6317;0.6797;0.7542;0.8021;0.84;0.88;0.88;1"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.015;0.02;0.88;0.89;1"/>
+  </g>
+</svg>

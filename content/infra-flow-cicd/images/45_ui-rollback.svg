@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>운영자가 자동 동기화를 끄고 Sync 이력의 c8로 롤백하면 컨트롤러가 c8 시점 매니페스트를 다시 적용해 파드가 1.27로 돌아와 Healthy가 되지만, Git HEAD는 여전히 c9이라 OutOfSync로 남는다</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 13.5px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 11.5px; fill: #4b5563; }
+    .tm { font-size: 11.5px; fill: #6b7280; }
+    .lbl { font-size: 12.5px; font-weight: 600; fill: #1f2937; }
+    .nt { font-size: 11px; fill: #6b7280; }
+    .num { font-size: 11.5px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 12.5px; font-weight: 700; fill: #b91c1c; }
+    .okt { font-size: 12.5px; font-weight: 700; fill: #15803d; }
+    .wrt { font-size: 12.5px; font-weight: 700; fill: #92400e; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .life { stroke: #c4c8ce; stroke-width: 1.2; stroke-dasharray: 4 4; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4b5563"/></marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="8" fill="#ef4444"/><path d="M-3.5,-3.5 L3.5,3.5 M3.5,-3.5 L-3.5,3.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="8" fill="#22c55e"/><path d="M-4,0 L-1.3,3 L4,-3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </defs>
+  <rect width="760" height="380" fill="#ffffff"/>
+  <text x="24" y="30" class="h">UI 롤백 — 자동 동기화를 끄고, Git과 어긋난 채로 남는다</text>
+  <line x1="183.5" y1="128" x2="183.5" y2="368" class="life"/>
+  <rect x="108" y="46" width="151" height="82" rx="10" fill="#f9fafb" stroke="#374151" stroke-width="1.5"/>
+  <g transform="translate(183.5,65)"><circle cx="0" cy="-6" r="6" fill="#fcd34d" class="o"/><path d="M-11,12 a11,10 0 0 1 22,0 z" fill="#60a5fa" class="o"/></g>
+  <text x="183.5" y="99" class="t" text-anchor="middle">운영자</text>
+  <text x="183.5" y="122" class="s" text-anchor="middle">kubectl · argocd</text>
+  <line x1="346.5" y1="128" x2="346.5" y2="368" class="life"/>
+  <rect x="271" y="46" width="151" height="82" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <g transform="translate(346.5,65)"><path d="M-9,-3 a10,10 0 0 1 18,-3" fill="none" class="o" stroke-width="2.5" stroke="#2563eb"/><path d="M9,3 a10,10 0 0 1 -18,3" fill="none" class="o" stroke-width="2.5" stroke="#2563eb"/><path d="M11,-12 L10,-5 L4,-7 Z" fill="#2563eb"/><path d="M-11,12 L-10,5 L-4,7 Z" fill="#2563eb"/><circle cx="0" cy="0" r="4" fill="#93c5fd" class="o"/></g>
+  <text x="346.5" y="94" class="t" text-anchor="middle">애플리케이션</text>
+  <text x="346.5" y="109" class="t" text-anchor="middle">컨트롤러</text>
+  <line x1="509.5" y1="128" x2="509.5" y2="368" class="life"/>
+  <rect x="434" y="46" width="151" height="82" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <g transform="translate(509.5,65)"><path d="M0,-13 L11,-6.5 V6.5 L0,13 L-11,6.5 V-6.5 Z" fill="#93c5fd" class="o"/><circle cx="0" cy="0" r="5" fill="#ffffff" class="o"/><path d="M0,-5 V-10 M0,5 V10 M-4.5,-2.5 L-9,-5 M4.5,2.5 L9,5 M4.5,-2.5 L9,-5 M-4.5,2.5 L-9,5" class="o" fill="none" stroke-width="1.2"/></g>
+  <text x="509.5" y="99" class="t" text-anchor="middle">API 서버</text>
+  <text x="509.5" y="122" class="s" text-anchor="middle">대상 클러스터</text>
+  <line x1="672.5" y1="128" x2="672.5" y2="368" class="life"/>
+  <rect x="597" y="46" width="151" height="82" rx="10" fill="#ece8fb" stroke="#9b88d6" stroke-width="1.5"/>
+  <g transform="translate(672.5,65)"><rect x="-6" y="-12" width="17" height="13" rx="2" fill="#ddd6fe" class="o"/><rect x="-9" y="-7" width="17" height="13" rx="2" fill="#c4b5fd" class="o"/><rect x="-12" y="-2" width="17" height="13" rx="2" fill="#a78bfa" class="o"/></g>
+  <text x="672.5" y="99" class="t" text-anchor="middle">Deployment</text>
+  <text x="672.5" y="122" class="s" text-anchor="middle">web · 1.29</text>
+  <rect x="14" y="141" width="732" height="42" rx="10" fill="#2563eb" fill-opacity="0.05" stroke="#2563eb" stroke-width="2.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.018;0.03;0.2123;0.2223;1"/></rect>
+  <rect x="14" y="187" width="732" height="42" rx="10" fill="#2563eb" fill-opacity="0.05" stroke="#2563eb" stroke-width="2.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1653;0.1773;0.3596;0.3696;1"/></rect>
+  <rect x="14" y="233" width="732" height="42" rx="10" fill="#2563eb" fill-opacity="0.05" stroke="#2563eb" stroke-width="2.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.3541;0.3661;0.5484;0.5584;1"/></rect>
+  <rect x="14" y="279" width="732" height="42" rx="10" fill="#2563eb" fill-opacity="0.05" stroke="#2563eb" stroke-width="2.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.5014;0.5134;0.843;0.853;1"/></rect>
+  <rect x="14" y="325" width="732" height="42" rx="10" fill="#2563eb" fill-opacity="0.05" stroke="#2563eb" stroke-width="2.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.8375;0.8495;0.9345;0.9445;1"/></rect>
+  <circle cx="30" cy="162" r="11" fill="#111827"/><text x="30" y="166" class="num" text-anchor="middle">1</text>
+  <text x="48" y="166" class="tm">0.0s</text>
+  <line x1="183.5" y1="162" x2="343.5" y2="162" stroke="#1f2937" stroke-width="1.8" marker-end="url(#ak)"/>
+  <rect x="220.25" y="141" width="89.49999999999999" height="17" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+  <text x="265" y="154" class="lbl" text-anchor="middle">auto-sync 끔</text>
+  <circle cx="30" cy="208" r="11" fill="#111827"/><text x="30" y="212" class="num" text-anchor="middle">2</text>
+  <text x="48" y="212" class="tm">5s</text>
+  <line x1="183.5" y1="208" x2="343.5" y2="208" stroke="#1f2937" stroke-width="1.8" marker-end="url(#ak)"/>
+  <rect x="222.375" y="187" width="85.24999999999999" height="17" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+  <text x="265" y="200" class="lbl" text-anchor="middle">rollback c8</text>
+  <rect x="224.15" y="212" width="81.7" height="15" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+  <text x="265" y="223" class="nt" text-anchor="middle">Sync 이력에서</text>
+  <circle cx="30" cy="254" r="11" fill="#111827"/><text x="30" y="258" class="num" text-anchor="middle">3</text>
+  <text x="48" y="258" class="tm">5.1s</text>
+  <line x1="346.5" y1="254" x2="506.5" y2="254" stroke="#1f2937" stroke-width="1.8" marker-end="url(#ak)"/>
+  <rect x="396.25" y="233" width="63.49999999999999" height="17" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+  <text x="428" y="246" class="lbl" text-anchor="middle">apply c8</text>
+  <circle cx="30" cy="300" r="11" fill="#111827"/><text x="30" y="304" class="num" text-anchor="middle">4</text>
+  <text x="48" y="304" class="tm">25s</text>
+  <line x1="672.5" y1="300" x2="349.5" y2="300" stroke="#16a34a" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#agr)"/>
+  <rect x="479.625" y="279" width="59.75" height="17" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+  <text x="509.5" y="292" class="lbl" text-anchor="middle">Healthy</text>
+  <rect x="473.27" y="304" width="72.46" height="15" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+  <text x="509.5" y="315" class="nt" text-anchor="middle">파드는 1.27</text>
+  <circle cx="30" cy="346" r="11" fill="#111827"/><text x="30" y="350" class="num" text-anchor="middle">5</text>
+  <text x="48" y="350" class="tm">25s</text>
+  <rect x="299.375" y="332" width="94.25" height="28" rx="8" fill="#fdf3d7" stroke="#d4a845" stroke-width="1.3"/>
+  <text x="346.5" y="350.5" class="wrt" text-anchor="middle">OutOfSync</text>
+  <rect x="401.625" y="337" width="157.83999999999997" height="18" rx="4" fill="#ffffff"/>
+  <text x="406.625" y="350" class="nt">HEAD는 c9 · 다시 켜면 1.29</text>
+  <g class="anim" opacity="0">
+    <use href="#pkt"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear"
+      path="M183.5,162 H346.5 M183.5,208 H346.5 V254 H509.5 M672.5,300 H346.5 V346 H347"
+      keyPoints="0;0;0;0.1796;0.1796;0.3592;0.4099;0.5895;0.5895;0.9488;0.9994;0.9994;1;1" keyTimes="0;0.03;0.03;0.1773;0.1773;0.3246;0.3661;0.5134;0.5134;0.808;0.8495;0.8995;0.9;1"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.025;0.03;0.9;0.91;1"/>
+  </g>
+</svg>

@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 451" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>20ms o-1050 배치를 PID 4001 시퀀스 7로 보내 리더가 오프셋 1043에 쓴다. 22ms 응답이 가기 전에 연결이 끊겨 프로듀서는 성공 여부를 모른다. 122ms retry.backoff.ms 100ms 뒤 같은 PID와 시퀀스로 다시 보내면, 리더가 PID 4001의 orders-0 시퀀스 7은 이미 썼으므로 로그에 다시 붙이지 않고, 124ms 팔로워 복제가 끝나 HW가 1044가 되자 처음 쓴 오프셋 1043으로 성공을 응답한다. 로그에는 o-1050이 한 건뿐이다.</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14px; font-weight: 700; fill: #1f2937; }
+    .t2 { font-size: 12.5px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 11px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .lbl { font-size: 11.5px; fill: #374151; }
+    .halo { paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; }
+    .tm { font-size: 11px; fill: #6b7280; font-family: Menlo, Consolas, monospace; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 11px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 12.5px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 12.5px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .gt { font-size: 12.5px; font-weight: 700; fill: #6b7280; }
+    .gs { font-size: 11.5px; fill: #6b7280; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .life { stroke: #9ca3af; stroke-width: 1.2; stroke-dasharray: 4 4; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <marker id="agy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker>
+    <marker id="abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="apu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="pkt2">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#fdba74" stroke="#c2410c" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#c2410c" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="gmark"><circle r="9" fill="#9ca3af"/><path d="M-4,0 L4,0" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+  </defs>
+  <rect width="760" height="451" fill="#ffffff"/>
+  <text x="24" y="28" class="h">재시도해도 한 번만 쓰인다 — PID와 시퀀스 번호</text>
+  <line x1="183" y1="112" x2="183" y2="419" class="life"/>
+  <line x1="409" y1="112" x2="409" y2="419" class="life"/>
+  <line x1="635" y1="112" x2="635" y2="419" class="life"/>
+  <rect x="108.0" y="44" width="150.0" height="68" rx="10" fill="#ede9fe" stroke="#9b88d6" stroke-width="1.5"/>
+  <rect x="108.0" y="44" width="150.0" height="68" rx="10" fill="none" stroke="#7c3aed" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;0.4620;0.4700;0.5200;0.5280;0.9420;0.9500;0.9900;0.9980;1"/></rect>
+  <g transform="translate(169,50)"><rect x="1" y="6" width="26" height="17" rx="3" fill="#e9d5ff" class="o"/><rect x="4" y="10" width="5" height="9" fill="#a78bfa" class="o" stroke-width="1"/><rect x="11" y="10" width="5" height="9" fill="#a78bfa" class="o" stroke-width="1"/><rect x="18" y="10" width="5" height="9" fill="#ffffff" class="o" stroke-width="1"/></g>
+  <text x="183" y="93" class="t2" text-anchor="middle">배치 버퍼</text>
+  <text x="183" y="106" class="s" text-anchor="middle" style="font-size: 10.5px">PID 4001</text>
+  <rect x="334.0" y="44" width="150.0" height="68" rx="10" fill="#fbebdd" stroke="#d99a6c" stroke-width="1.5"/>
+  <rect x="334.0" y="44" width="150.0" height="68" rx="10" fill="none" stroke="#ea580c" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;0.1414;0.1494;0.2394;0.2474;0.6632;0.6712;0.7612;0.7692;1"/></rect>
+  <g transform="translate(395,50)"><rect x="1" y="3" width="26" height="6" rx="2" fill="#fdba74" class="o"/><rect x="1" y="11" width="26" height="6" rx="2" fill="#fdba74" class="o"/><rect x="1" y="19" width="26" height="6" rx="2" fill="#fed7aa" class="o"/></g>
+  <text x="409" y="93" class="t2" text-anchor="middle">브로커 1</text>
+  <text x="409" y="106" class="s" text-anchor="middle" style="font-size: 10.5px">orders-0 리더</text>
+  <rect x="560.0" y="44" width="150.0" height="68" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <rect x="560.0" y="44" width="150.0" height="68" rx="10" fill="none" stroke="#16a34a" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.3326;0.3406;0.3906;0.3986;1"/></rect>
+  <g transform="translate(621,50)"><path d="M4,1 h14 l6,6 v20 h-20 z" fill="#fef08a" class="o"/><path d="M18,1 v6 h6" fill="none" class="o"/><path d="M8,13 h12 M8,18 h12 M8,23 h8" class="o" stroke-width="1.2"/></g>
+  <text x="635" y="93" class="t2" text-anchor="middle">orders-0 로그</text>
+  <text x="635" y="106" class="s" text-anchor="middle" style="font-size: 10.5px">1043부터</text>
+  <text x="12" y="146" class="tm">20ms</text>
+  <line x1="193" y1="142" x2="406" y2="142" stroke="#c2410c" stroke-width="1.6" class="run" marker-end="url(#aor)"/>
+  <circle cx="183" cy="142" r="9" fill="#111827"/><text x="183" y="146" class="num" text-anchor="middle">1</text>
+  <text x="296" y="135" class="lbl halo" text-anchor="middle" style="fill: #c2410c">o-1050 · PID 4001 · seq 7</text>
+  <text x="12" y="184" class="tm">20ms</text>
+  <line x1="419" y1="180" x2="632" y2="180" stroke="#2563eb" stroke-width="1.6" marker-end="url(#abl)"/>
+  <circle cx="409" cy="180" r="9" fill="#111827"/><text x="409" y="184" class="num" text-anchor="middle">2</text>
+  <text x="522" y="173" class="lbl halo" text-anchor="middle" style="fill: #1d4ed8">오프셋 1043에 씀</text>
+  <text x="12" y="222" class="tm">22ms</text>
+  <line x1="399" y1="218" x2="186" y2="218" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+  <circle cx="409" cy="218" r="9" fill="#111827"/><text x="409" y="222" class="num" text-anchor="middle">3</text>
+  <text x="296" y="211" class="lbl halo" text-anchor="middle" style="fill: #b91c1c">연결 끊김 — 응답을 못 받음</text>
+  <rect x="12" y="245" width="736" height="24" rx="6" fill="#fbebdd" stroke="#d99a6c" stroke-width="1.1"/>
+  <use href="#pkt2" x="30" y="257"/>
+  <text x="50" y="261" class="t2" style="fill: #9a3412; font-size: 12px"><tspan class="m">retry.backoff.ms</tspan>(100ms) 뒤 같은 PID · 같은 시퀀스로 재시도</text>
+  <text x="12" y="296" class="tm">122ms</text>
+  <line x1="193" y1="292" x2="406" y2="292" stroke="#c2410c" stroke-width="1.6" class="run" marker-end="url(#aor)"/>
+  <circle cx="183" cy="292" r="9" fill="#111827"/><text x="183" y="296" class="num" text-anchor="middle">4</text>
+  <text x="296" y="285" class="lbl halo" text-anchor="middle" style="fill: #c2410c">재시도 · PID 4001 · seq 7</text>
+  <text x="12" y="334" class="tm">122ms</text>
+  <rect x="334.8" y="317" width="148.4" height="36" rx="7" fill="#ece8fb" stroke="#9b88d6" stroke-width="1.3"/>
+  <rect x="334.8" y="317" width="148.4" height="36" rx="7" fill="none" stroke="#7c3aed" stroke-width="3" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.7287;0.7367;0.8167;0.8247;1"/></rect>
+  <circle cx="334.8" cy="319" r="9" fill="#111827"/><text x="334.8" y="323" class="num" text-anchor="middle">5</text>
+  <text x="409.0" y="334" class="t2" text-anchor="middle" style="fill: #1f2937; font-size: 12px">seq 7은 이미 씀</text>
+  <text x="409.0" y="348" class="s" text-anchor="middle" style="font-size: 10.5px">로그에 다시 붙이지 않음</text>
+  <text x="12" y="382" class="tm">124ms</text>
+  <line x1="399" y1="378" x2="186" y2="378" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#agr)"/>
+  <circle cx="409" cy="378" r="9" fill="#111827"/><text x="409" y="382" class="num" text-anchor="middle">6</text>
+  <text x="296" y="371" class="lbl halo" text-anchor="middle" style="fill: #15803d">ack 1043 — 처음 쓴 오프셋</text>
+  <text x="296" y="393" class="gs halo" text-anchor="middle" style="font-size: 10.5px">팔로워 복제 뒤 HW 1044</text>
+  <text x="16" y="439" class="gs">로그에는 o-1050이 한 건뿐입니다. 순서를 지키려면 <tspan class="m">max.in.flight.requests.per.connection</tspan> ≤ 5.</text>
+  <g class="anim" opacity="0">
+    <use href="#pkt"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" path="M183,142 H409 V180 H635 M409,218 H183" keyPoints="0.0000;0.0000;0.3156;0.3156;0.6844;1.0000;1.0000" keyTimes="0.0000;0.0200;0.1494;0.1894;0.3406;0.4700;1.0000"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.0150;0.0200;0.4700;0.4800;1"/>
+  </g>
+  <g class="anim" opacity="0">
+    <use href="#pkt2"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" path="M183,292 H409 V330 V378 H183" keyPoints="0.0000;0.0000;0.4201;0.4201;0.4907;0.4907;1.0000;1.0000" keyTimes="0.0000;0.5200;0.6712;0.7112;0.7367;0.7667;0.9500;1.0000"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.5150;0.5200;0.9500;0.9600;1"/>
+  </g>
+</svg>

@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>BuildKit이 0.10초에 Docker Hub에 node:22-alpine을 요청해 3.20초에 베이스 레이어를 받고, WORKDIR 3.25초, COPY package 3.30초, RUN npm ci 21.4초, COPY . . 21.6초 순으로 레이어를 쌓은 뒤 CMD를 설정에 남기고 app:1.0 태그를 붙인다</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14.5px; font-weight: 700; fill: #1f2937; }
+    .t2 { font-size: 13px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .lbl { font-size: 12px; fill: #4b5563; }
+    .lblb { font-size: 12px; font-weight: 700; fill: #1f2937; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 13px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .vt { font-size: 12px; font-weight: 700; fill: #6d28d9; }
+    .ot { font-size: 12px; font-weight: 700; fill: #c2410c; }
+    .gt { font-size: 12px; fill: #9ca3af; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <marker id="abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="agy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9ca3af"/></marker>
+    <marker id="avi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <g id="pkt"><rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/><path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/></g>
+    <g id="pkt2"><rect x="-11" y="-8" width="22" height="16" rx="3" fill="#fdba74" stroke="#c2410c" stroke-width="1.5"/><path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#c2410c" stroke-width="1.5"/></g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </defs>
+  <rect width="760" height="440" fill="#ffffff"/>
+  <text x="24" y="32" class="h">첫 빌드 — 명령 하나가 끝날 때마다 레이어가 쌓인다</text>
+  <rect x="20" y="110" width="200" height="64" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <rect x="20" y="110" width="200" height="64" rx="10" fill="none" stroke="#2563eb" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.01;0.02;0.07;0.08;1"/></rect>
+  <g transform="translate(33,127)"><polygon points="15,1 27,8 27,22 15,29 3,22 3,8" fill="#60a5fa" class="o"/><circle cx="15" cy="15" r="5.5" fill="#dbeafe" class="o"/></g>
+  <text x="73" y="139" class="t">BuildKit</text>
+  <text x="73" y="156" class="s">명령마다 레이어</text>
+  <rect x="20" y="350" width="200" height="60" rx="10" fill="#fbebdd" stroke="#d99a6c" stroke-width="1.5"/>
+  <rect x="20" y="350" width="200" height="60" rx="10" fill="none" stroke="#ea580c" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1734;0.1834;0.2934;0.3034;1"/></rect>
+  <g transform="translate(33,365)"><rect x="1" y="2" width="28" height="12" rx="3" fill="#fdba74" class="o"/><rect x="1" y="16" width="28" height="12" rx="3" fill="#fdba74" class="o"/><circle cx="7" cy="8" r="2" fill="#16a34a"/><circle cx="7" cy="22" r="2" fill="#16a34a"/><path d="M13,8 h11 M13,22 h11" stroke="#7c2d12" stroke-width="1.5"/></g>
+  <text x="73" y="377" class="t">Docker Hub</text>
+  <text x="73" y="394" class="s m">node:22-alpine</text>
+  <path d="M120,174 L120,348" fill="none" stroke="#c2410c" stroke-width="1.5" marker-end="url(#aor)"/>
+  <text x="130" y="250" class="ot">0.10s pull</text>
+  <text x="130" y="268" class="lbl">로컬에 없음</text>
+  <path d="M220,380 L318,380" fill="none" stroke="#c2410c" stroke-width="1.5" marker-end="url(#aor)"/>
+  <text x="269" y="372" class="ot" text-anchor="middle">3.20s</text>
+  <path d="M220,142 L318,142" fill="none" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+  <rect x="300" y="64" width="440" height="360" rx="16" fill="#f3f6fb" stroke="#9fb3d1" stroke-width="1.5"/>
+  <rect x="316" y="52" width="120" height="26" rx="6" fill="#5b7194"/>
+  <text x="376" y="70" class="tab" text-anchor="middle">이미지 app:1.0</text>
+  <rect x="320" y="360" width="280" height="40" rx="10" fill="#ece8fb" stroke="#9b88d6" stroke-width="1.5"/>
+  <rect x="320" y="360" width="280" height="40" rx="10" fill="none" stroke="#7c3aed" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.4561;0.4661;0.5161;0.5261;1"/></rect>
+  <text x="334" y="385" class="t2">베이스 <tspan class="m">node:22-alpine</tspan></text>
+  <text x="616" y="385" class="lblb">3.20s</text>
+  <rect x="320" y="312" width="280" height="40" rx="10" fill="#ece8fb" stroke="#9b88d6" stroke-width="1.5"/>
+  <rect x="320" y="312" width="280" height="40" rx="10" fill="none" stroke="#7c3aed" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.5007;0.5107;0.5607;0.5707;1"/></rect>
+  <text x="334" y="337" class="t2"><tspan class="m">WORKDIR /app</tspan></text>
+  <text x="616" y="337" class="lblb">3.25s</text>
+  <rect x="320" y="264" width="280" height="40" rx="10" fill="#ece8fb" stroke="#9b88d6" stroke-width="1.5"/>
+  <rect x="320" y="264" width="280" height="40" rx="10" fill="none" stroke="#7c3aed" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.5452;0.5552;0.6052;0.6152;1"/></rect>
+  <text x="334" y="289" class="t2"><tspan class="m">COPY package*.json ./</tspan></text>
+  <text x="616" y="289" class="lblb">3.30s</text>
+  <rect x="320" y="216" width="280" height="40" rx="10" fill="#ece8fb" stroke="#9b88d6" stroke-width="1.5"/>
+  <rect x="320" y="216" width="280" height="40" rx="10" fill="none" stroke="#7c3aed" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.5898;0.5998;0.8498;0.8598;1"/></rect>
+  <text x="334" y="241" class="t2"><tspan class="m">RUN npm ci</tspan></text>
+  <text x="616" y="241" class="lblb">21.4s</text>
+  <rect x="320" y="168" width="280" height="40" rx="10" fill="#ece8fb" stroke="#9b88d6" stroke-width="1.5"/>
+  <rect x="320" y="168" width="280" height="40" rx="10" fill="none" stroke="#7c3aed" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.8343;0.8443;0.8943;0.9043;1"/></rect>
+  <text x="334" y="193" class="t2"><tspan class="m">COPY . .</tspan></text>
+  <text x="616" y="193" class="lblb">21.6s</text>
+  <text x="668" y="241" class="bads">가장 오래 걸림</text>
+  <rect x="320" y="106" width="280" height="44" rx="10" fill="#ffffff" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <rect x="320" y="106" width="280" height="44" rx="10" fill="none" stroke="#4b5563" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.89;0.9;0.95;0.96;1"/></rect>
+  <text x="334" y="133" class="t2"><tspan class="m">CMD</tspan> — 파일은 그대로, 설정에만</text>
+  <text x="616" y="133" class="lblb">21.6s</text>
+  <g class="anim" opacity="0">
+    <use href="#pkt"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" path="M120,174 V350 M220,380 H460 V128" keyPoints="0;0;0;0.2635;0.2635;0.6228;0.6946;0.7665;0.8383;0.8383;0.9102;1;1;1" keyTimes="0;0.02;0.02;0.1834;0.2434;0.4661;0.5107;0.5552;0.5998;0.7998;0.8443;0.9;0.9;1"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.015;0.02;0.9;0.91;1"/>
+  </g>
+</svg>

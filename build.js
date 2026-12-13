@@ -229,7 +229,7 @@ const HL_LANG = {
   typescript: 'typescript', ts: 'typescript', tsx: 'typescript',
   bash: 'bash', sh: 'bash', shell: 'bash', properties: 'properties', gradle: 'gradle',
   dockerfile: 'dockerfile', python: 'python', c: 'c', cpp: 'cpp', swift: 'swift',
-  markdown: 'markdown', md: 'markdown', diff: 'diff', ini: 'ini', toml: 'ini',
+  markdown: 'markdown', md: 'markdown', diff: 'diff', ini: 'ini', toml: 'ini', nginx: 'nginx',
 };
 
 const unesc = s => s
@@ -840,17 +840,49 @@ ${sections.join('\n')}`;
 
 // ---------- 카테고리 ----------
 // 연재를 단계별 흐름도와 대화로 따라가는 학습 페이지(learn/). 있는 연재만 카테고리·연재 페이지에 입구를 단다.
-const LEARN_PAGES = { '결제 시스템 챌린지': 'learn/payment/' };
+const LEARN_PAGES = {
+  '결제 시스템 챌린지': { href: 'learn/payment/', desc: n => `${n}장을 단계마다 요청·응답이 움직이는 흐름도로 보여 주고, 진행자와 개발자의 대화를 음성과 자막으로 들려줍니다.` },
+  '인프라 흐름 공부': { href: 'learn/infra/', desc: () => '같은 내용을 노드 사이로 요청과 메시지가 움직이는 흐름도로 봅니다. 단계를 넘길 때마다 설명과 이벤트 표가 함께 바뀝니다.' },
+};
 function learnLink(seriesName, rel) {
-  const href = LEARN_PAGES[seriesName];
-  if (!href) return '';
+  const page = LEARN_PAGES[seriesName];
+  if (!page) return '';
   const n = seriesMap[seriesName].length;
-  return `<a class="learn-link" href="${rel}${href}">
+  return `<a class="learn-link" href="${rel}${page.href}">
   <span class="learn-badge">학습 페이지</span>
   <span class="learn-main"><span class="learn-title">글이 어렵다면, 흐름도로 먼저 따라가 보세요</span>
-  <span class="learn-desc">${n}장을 단계마다 요청·응답이 움직이는 흐름도로 보여 주고, 진행자와 개발자의 대화를 음성과 자막으로 들려줍니다.</span></span>
+  <span class="learn-desc">${page.desc(n)}</span></span>
   <span class="learn-go">열기 →</span>
 </a>`;
+}
+
+// "인프라 흐름 공부" 글은 같은 레슨을 움직이는 흐름도로 보는 앱(learn/infra/)과 짝이다. 글의 절 "N. …"은
+// 앱 레슨 순서 N, 번호 없는 소개 절은 순서 0에 맞춘다. 레슨 목록은 scripts/sync-flow.js가 적어 둔다.
+// 절마다 앱으로 가는 링크를 달고, 반대로 앱 쪽 "글로 보기"가 쓸 레슨 → 절 주소를 map.json으로 남긴다.
+const FLOW_POSTS = {
+  'infra-flow-docker': 'docker', 'infra-flow-kafka': 'kafka', 'infra-flow-kubernetes': 'k8s',
+  'infra-flow-nginx': 'nginx', 'infra-flow-cicd': 'cicd', 'infra-flow-end-to-end': 'flows',
+};
+const flowLessons = (() => {
+  try { return JSON.parse(fs.readFileSync(path.join(ROOT, 'learn', 'infra', 'lessons.json'), 'utf8')); } catch { return []; }
+})();
+const flowMap = {};
+function flowSections(p, html, rel) {
+  const cat = FLOW_POSTS[p.slug];
+  if (!cat) return { html, first: null };
+  const byOrder = new Map(flowLessons.filter(l => l.category === cat).map(l => [l.order, l]));
+  let first = null;
+  const out = html.replace(/<h2 id="(s\d+)">([\s\S]*?)<\/h2>/g, (whole, id, inner) => {
+    const text = unesc(inner.replace(/<[^>]+>/g, '')).trim();
+    const num = text.match(/^(\d+)\.\s/);
+    const lesson = num ? byOrder.get(Number(num[1])) : (first ? null : byOrder.get(0));
+    if (!lesson) return whole;
+    first = first || lesson;
+    flowMap[lesson.id] = { url: `${p.url}#${id}`, title: lesson.title };
+    return `${whole}\n<a class="flow-jump" href="${rel}learn/infra/#/${lesson.id}">▶ 이 절을 흐름도로 보기</a>`;
+  });
+  if (!first) console.warn(`  흐름도 짝 없음: ${p.slug} — learn/infra/lessons.json이 없거나 절 번호가 레슨과 안 맞음`);
+  return { html: out, first };
 }
 
 function seriesBox(seriesName, rel, currentSlug, compact) {
@@ -1030,7 +1062,8 @@ function buildPosts() {
     const crumbLabel = p.series ? p.series : p.catName;
     const crumbHref = p.series ? `series/${seriesSlug(p.series)}/` : `category/${p.category}/`;
     const anchored = headingAnchors(highlightCode(codeBlocks(zoomableImages(marked.parse(p.body), p.slug))));
-    const bodyHtml = anchored.html;
+    const flow = flowSections(p, anchored.html, rel);
+    const bodyHtml = flow.html;
     let content = `<div class="post-header">
   <div class="crumbs"><a href="${rel}">홈</a> <span class="sep">/</span> <a href="${rel}${crumbHref}">${esc(crumbLabel.toUpperCase())}</a>${p.series ? ` <span class="sep">· ${p.seriesOrder}/${seriesMap[p.series].length}</span>` : ''}</div>
   <h1 class="post-title">${esc(p.title)}</h1>
@@ -1038,7 +1071,8 @@ function buildPosts() {
   ${p.tags.length ? `<div class="post-tags">${p.tags.map(t => tagLinked.has(t)
       ? `<a class="tag" href="${rel}tag/${tagHref(t)}/">#${esc(t)}</a>`
       : `<span class="tag plain">#${esc(t)}</span>`).join(' ')}</div>` : ''}
-  ${p.series && LEARN_PAGES[p.series] ? `<a class="learn-mini" href="${rel}${LEARN_PAGES[p.series]}#ch${p.seriesOrder}">움직이는 흐름도와 대화로 이 장 따라가기 →</a>` : ''}
+  ${p.series === '결제 시스템 챌린지' ? `<a class="learn-mini" href="${rel}${LEARN_PAGES[p.series].href}#ch${p.seriesOrder}">움직이는 흐름도와 대화로 이 장 따라가기 →</a>` : ''}
+  ${flow.first ? `<nav class="view-switch" aria-label="보기 전환"><span aria-current="page">글로 보기</span><a href="${rel}learn/infra/#/${flow.first.id}">흐름도로 보기</a></nav>` : ''}
 </div>
 <div class="post-main">${tocBox(anchored.toc)}<div class="post-body">${bodyHtml}</div></div>`;
     if (p.series) content += '\n' + seriesBox(p.series, rel, p.slug, true);
@@ -1262,6 +1296,7 @@ fs.cpSync(path.join(ROOT, 'learn'), path.join(DIST, 'learn'), { recursive: true 
   buildSeries();
   buildTags();
   buildPosts();
+  if (Object.keys(flowMap).length) write('learn/infra/map.json', JSON.stringify(flowMap));
   buildAbout();
   buildAux();
 

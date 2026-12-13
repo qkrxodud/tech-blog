@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 455" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>25분 뒤 저장본이 만료된 상태에서 GET /products가 오자 nginx가 백엔드에 새 응답을 요청하지만 502로 연결이 실패하고, 설정에 따라 만료된 저장본을 꺼내 오류 대신 X-Cache-Status: STALE로 200을 보낸다</title>
+
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14.5px; font-weight: 700; fill: #1f2937; }
+    .t2 { font-size: 13px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .s2 { font-size: 11px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .lbl { font-size: 12px; fill: #1f2937; paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; }
+    .sub { font-size: 11px; fill: #6b7280; paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; }
+    .tm { font-family: Menlo, Consolas, monospace; font-size: 10.5px; fill: #6b7280; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 11px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 13px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .gt { font-size: 13px; font-weight: 700; fill: #6b7280; }
+    .gs { font-size: 11.5px; fill: #6b7280; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .spine { stroke: #1f2937; stroke-width: 1.5; fill: none; }
+    .life { stroke: #9ca3af; stroke-width: 1.2; stroke-dasharray: 4 4; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <marker id="abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="apu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <marker id="agy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </defs>
+  <rect width="760" height="455" fill="#ffffff"/>
+  <text x="24" y="30" class="h">백엔드 장애 — 만료된 저장본을 STALE로</text>
+  <line x1="150" y1="98" x2="150" y2="368" class="life"/>
+  <line x1="321" y1="98" x2="321" y2="368" class="life"/>
+  <line x1="492" y1="98" x2="492" y2="368" class="life"/>
+  <line x1="663" y1="98" x2="663" y2="368" class="life"/>
+  <rect x="75" y="46" width="150" height="52" rx="10" fill="#f9fafb" stroke="#374151" stroke-width="1.5"/>
+  <rect x="75" y="46" width="150" height="52" rx="10" fill="none" stroke="#16a34a" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.89;0.9;0.94;0.95;1"/></rect>
+  <g transform="translate(83,57)"><rect x="3" y="3" width="26" height="18" rx="3" fill="#bae6fd" class="o"/><rect x="7" y="7" width="18" height="10" rx="1" fill="#e0f2fe"/><path d="M0,26 h32 l-3,-5 h-26 z" fill="#cbd5e1" class="o"/></g>
+  <text x="121" y="77" class="t2">클라이언트</text>
+  <rect x="246" y="46" width="150" height="52" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <rect x="246" y="46" width="150" height="52" rx="10" fill="none" stroke="#2563eb" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0;1;1;0;0;1;1;0;0" keyTimes="0;0.1304;0.1404;0.1804;0.1904;0.6368;0.6468;0.6868;0.6968;0.7473;0.7573;0.7973;0.8073;1"/></rect>
+  <g transform="translate(254,57)"><rect x="1" y="1" width="30" height="28" rx="6" fill="#93c5fd" class="o"/><path d="M7,10 h14 l-4,-4 M25,20 h-14 l4,4" fill="none" stroke="#1e3a8a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="292" y="69" class="t2">nginx</text>
+  <text x="292" y="86" class="s2" style="font-size: 10.5px">proxy_cache</text>
+  <rect x="409.5" y="46" width="165" height="52" rx="10" fill="#ece8fb" stroke="#9b88d6" stroke-width="1.5"/>
+  <g transform="translate(417.5,57)"><rect x="1" y="3" width="30" height="24" rx="5" fill="#ddd6fe" class="o"/><path d="M18,6 l-8,11 h6 l-2,8 l8,-11 h-6 z" fill="#facc15" class="o"/></g>
+  <text x="455.5" y="69" class="t2">캐시</text>
+  <text x="455.5" y="86" class="s2" style="font-size: 10.5px"><tspan class="m">/var/cache/nginx</tspan></text>
+  <rect x="588" y="46" width="150" height="52" rx="10" fill="#fbebdd" stroke="#d99a6c" stroke-width="1.5"/>
+  <rect x="588" y="46" width="150" height="52" rx="10" fill="none" stroke="#ea580c" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.3836;0.3936;0.4336;0.4436;1"/></rect>
+  <g transform="translate(596,57)"><rect x="0" y="0" width="34" height="13" rx="3" fill="#fdba74" class="o"/><rect x="0" y="16" width="34" height="13" rx="3" fill="#fdba74" class="o"/><circle cx="7" cy="6.5" r="2.2" fill="#22c55e"/><circle cx="7" cy="22.5" r="2.2" fill="#22c55e"/><path d="M14,6.5 h15 M14,22.5 h15" stroke="#7c2d12" stroke-width="1.5" stroke-linecap="round"/></g>
+  <text x="634" y="69" class="t2">app</text>
+  <text x="634" y="86" class="s2" style="font-size: 10.5px">응답 120ms</text>
+  <text x="10" y="136" class="tm">T+25m</text>
+  <line x1="160" y1="132" x2="319" y2="132" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <line x1="160" y1="132" x2="313" y2="132" stroke="#2563eb" stroke-width="5" stroke-linecap="round" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;0.35;0.35;0;0" keyTimes="0;0.028;0.03;0.1904;0.2004;1"/></line>
+  <circle cx="150" cy="132" r="9" fill="#111827"/><text x="150" y="136" class="num" text-anchor="middle">1</text>
+  <text x="235.5" y="125" class="lbl" text-anchor="middle" style="fill: #1f2937; font-weight: 700"><tspan class="m">GET /products</tspan></text>
+  <text x="235.5" y="148" class="sub" text-anchor="middle">저장본이 만료된 뒤</text>
+  <text x="10" y="186" class="tm">T+25m</text>
+  <line x1="331" y1="182" x2="661" y2="182" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <line x1="331" y1="182" x2="655" y2="182" stroke="#2563eb" stroke-width="5" stroke-linecap="round" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;0.35;0.35;0;0" keyTimes="0;0.1707;0.1727;0.4436;0.4536;1"/></line>
+  <circle cx="321" cy="182" r="9" fill="#111827"/><text x="321" y="186" class="num" text-anchor="middle">2</text>
+  <text x="576" y="175" class="lbl" text-anchor="middle" style="fill: #1f2937; font-weight: 700"><tspan class="m">GET /products</tspan></text>
+  <text x="576" y="198" class="sub" text-anchor="middle">새 응답 요청</text>
+  <text x="10" y="236" class="tm">T+25m</text>
+  <line x1="653" y1="232" x2="323" y2="232" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+  <line x1="653" y1="232" x2="329" y2="232" stroke="#dc2626" stroke-width="5" stroke-linecap="round" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;0.35;0.35;0;0" keyTimes="0;0.4239;0.4259;0.6968;0.7068;1"/></line>
+  <circle cx="663" cy="232" r="9" fill="#111827"/><text x="663" y="236" class="num" text-anchor="middle">3</text>
+  <text x="576" y="225" class="lbl" text-anchor="middle" style="fill: #b91c1c; font-weight: 700">502</text>
+  <text x="576" y="248" class="sub" text-anchor="middle" style="fill: #b91c1c">연결 실패</text>
+  <text x="10" y="286" class="tm">T+25m</text>
+  <line x1="482" y1="282" x2="323" y2="282" stroke="#2563eb" stroke-width="1.6" marker-end="url(#abl)"/>
+  <line x1="482" y1="282" x2="329" y2="282" stroke="#2563eb" stroke-width="5" stroke-linecap="round" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;0.35;0.35;0;0" keyTimes="0;0.6448;0.6468;0.8073;0.8173;1"/></line>
+  <circle cx="492" cy="282" r="9" fill="#111827"/><text x="492" y="286" class="num" text-anchor="middle">4</text>
+  <text x="406.5" y="275" class="lbl" text-anchor="middle" style="fill: #1d4ed8; font-weight: 700">stale 사용</text>
+  <text x="406.5" y="298" class="sub" text-anchor="middle">만료된 저장본</text>
+  <text x="10" y="336" class="tm">T+25m</text>
+  <line x1="311" y1="332" x2="152" y2="332" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#agr)"/>
+  <line x1="311" y1="332" x2="158" y2="332" stroke="#16a34a" stroke-width="5" stroke-linecap="round" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;0.35;0.35;0;0" keyTimes="0;0.7876;0.7896;0.95;0.96;1"/></line>
+  <circle cx="321" cy="332" r="9" fill="#111827"/><text x="321" y="336" class="num" text-anchor="middle">5</text>
+  <text x="235.5" y="325" class="lbl" text-anchor="middle" style="fill: #15803d; font-weight: 700">200 STALE</text>
+  <text x="235.5" y="348" class="sub" text-anchor="middle"><tspan class="m">X-Cache-Status: STALE</tspan></text>
+  <line x1="12" y1="382" x2="748" y2="382" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="24" y="402" class="gs"><tspan class="m">proxy_cache_use_stale error timeout updating http_502 http_504</tspan></text>
+  <text x="24" y="421" class="gs">updating과 <tspan class="m">proxy_cache_background_update on</tspan>을 함께 주면 만료된 저장본을 바로 보내고 갱신은 뒤에서 한다</text>
+  <text x="24" y="440" class="bads">캐시는 장애를 감추기도 한다 — X-Cache-Status와 로그로 STALE이 늘어나는지 지켜본다</text>
+  <g class="anim" opacity="0">
+    <use href="#pkt"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" path="M150,132 H321 V182 H663 V232 H321 M492,282 H321 V332 H150" keyPoints="0;0;1;1" keyTimes="0;0.03;0.9;1"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.025;0.03;0.9;0.91;1"/>
+  </g>
+</svg>

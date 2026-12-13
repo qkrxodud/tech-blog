@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>재시작 정책 no, on-failure, always, unless-stopped를 행으로, exit 0 종료, exit 1 종료, docker stop, docker stop 뒤 데몬 재시작을 열로 두고 다시 띄우는 칸과 띄우지 않는 칸을 표시한다. no와 on-failure의 데몬 재시작 칸은 이 글에서 다루지 않아 비워 둔다</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14.5px; font-weight: 700; fill: #1f2937; }
+    .t2 { font-size: 13px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .lbl { font-size: 12px; fill: #4b5563; }
+    .lblb { font-size: 12px; font-weight: 700; fill: #1f2937; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 13px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .vt { font-size: 12px; font-weight: 700; fill: #6d28d9; }
+    .ot { font-size: 12px; font-weight: 700; fill: #c2410c; }
+    .gt { font-size: 12px; fill: #9ca3af; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <marker id="abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="agy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9ca3af"/></marker>
+    <marker id="avi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <g id="pkt"><rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/><path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/></g>
+    <g id="pkt2"><rect x="-11" y="-8" width="22" height="16" rx="3" fill="#fdba74" stroke="#c2410c" stroke-width="1.5"/><path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#c2410c" stroke-width="1.5"/></g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </defs>
+  <rect width="760" height="400" fill="#ffffff"/>
+  <text x="24" y="32" class="h">재시작 정책마다 다시 띄우는 경우</text>
+  <rect x="212" y="52" width="124" height="52" rx="10" fill="#f9fafb" stroke="#374151" stroke-width="1.5"/>
+  
+  <text x="274" y="75" class="t2" text-anchor="middle">PID 1이</text>
+  <text x="274" y="92" class="s" text-anchor="middle">exit 0으로 끝남</text>
+  <rect x="344" y="52" width="124" height="52" rx="10" fill="#f9fafb" stroke="#374151" stroke-width="1.5"/>
+  
+  <text x="406" y="75" class="t2" text-anchor="middle">PID 1이</text>
+  <text x="406" y="92" class="s" text-anchor="middle">exit 1로 끝남</text>
+  <rect x="476" y="52" width="124" height="52" rx="10" fill="#f9fafb" stroke="#374151" stroke-width="1.5"/>
+  
+  <text x="538" y="75" class="t2" text-anchor="middle"><tspan class="m">docker stop</tspan>으로</text>
+  <text x="538" y="92" class="s" text-anchor="middle">직접 멈춤</text>
+  <rect x="608" y="52" width="124" height="52" rx="10" fill="#f9fafb" stroke="#374151" stroke-width="1.5"/>
+  
+  <text x="670" y="75" class="t2" text-anchor="middle">직접 멈춘 뒤</text>
+  <text x="670" y="92" class="s" text-anchor="middle">데몬 재시작</text>
+  <rect x="20" y="116" width="180" height="46" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  
+  <text x="34" y="144" class="t2"><tspan class="m" style="font-size: 13px">no</tspan></text>
+  <rect x="212" y="116" width="124" height="46" rx="10" fill="#fde8e8" stroke="#e08a8a" stroke-width="1.5"/>
+  
+  <use href="#xmark" x="232" y="139"/>
+  <text x="250" y="144" class="badt">안 띄움</text>
+  <rect x="344" y="116" width="124" height="46" rx="10" fill="#fde8e8" stroke="#e08a8a" stroke-width="1.5"/>
+  
+  <use href="#xmark" x="364" y="139"/>
+  <text x="382" y="144" class="badt">안 띄움</text>
+  <rect x="476" y="116" width="124" height="46" rx="10" fill="#fde8e8" stroke="#e08a8a" stroke-width="1.5"/>
+  
+  <use href="#xmark" x="496" y="139"/>
+  <text x="514" y="144" class="badt">안 띄움</text>
+  <rect x="608" y="116" width="124" height="46" rx="10" fill="#ffffff" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="6 4"/>
+  
+  <text x="670" y="144" class="t" text-anchor="middle">—</text>
+  <rect x="20" y="170" width="180" height="46" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  
+  <text x="34" y="198" class="t2"><tspan class="m" style="font-size: 13px">on-failure</tspan></text>
+  <rect x="212" y="170" width="124" height="46" rx="10" fill="#fde8e8" stroke="#e08a8a" stroke-width="1.5"/>
+  
+  <use href="#xmark" x="232" y="193"/>
+  <text x="250" y="198" class="badt">안 띄움</text>
+  <rect x="344" y="170" width="124" height="46" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  
+  <use href="#vmark" x="364" y="193"/>
+  <text x="382" y="198" class="okt">다시 띄움</text>
+  <rect x="476" y="170" width="124" height="46" rx="10" fill="#fde8e8" stroke="#e08a8a" stroke-width="1.5"/>
+  
+  <use href="#xmark" x="496" y="193"/>
+  <text x="514" y="198" class="badt">안 띄움</text>
+  <rect x="608" y="170" width="124" height="46" rx="10" fill="#ffffff" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="6 4"/>
+  
+  <text x="670" y="198" class="t" text-anchor="middle">—</text>
+  <rect x="20" y="224" width="180" height="46" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  
+  <text x="34" y="252" class="t2"><tspan class="m" style="font-size: 13px">always</tspan></text>
+  <rect x="212" y="224" width="124" height="46" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  
+  <use href="#vmark" x="232" y="247"/>
+  <text x="250" y="252" class="okt">다시 띄움</text>
+  <rect x="344" y="224" width="124" height="46" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  
+  <use href="#vmark" x="364" y="247"/>
+  <text x="382" y="252" class="okt">다시 띄움</text>
+  <rect x="476" y="224" width="124" height="46" rx="10" fill="#fde8e8" stroke="#e08a8a" stroke-width="1.5"/>
+  
+  <use href="#xmark" x="496" y="247"/>
+  <text x="514" y="252" class="badt">안 띄움</text>
+  <rect x="608" y="224" width="124" height="46" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  
+  <use href="#vmark" x="628" y="247"/>
+  <text x="646" y="252" class="okt">다시 띄움</text>
+  <rect x="20" y="278" width="180" height="46" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  
+  <text x="34" y="306" class="t2"><tspan class="m" style="font-size: 13px">unless-stopped</tspan></text>
+  <rect x="212" y="278" width="124" height="46" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  
+  <use href="#vmark" x="232" y="301"/>
+  <text x="250" y="306" class="okt">다시 띄움</text>
+  <rect x="344" y="278" width="124" height="46" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  
+  <use href="#vmark" x="364" y="301"/>
+  <text x="382" y="306" class="okt">다시 띄움</text>
+  <rect x="476" y="278" width="124" height="46" rx="10" fill="#fde8e8" stroke="#e08a8a" stroke-width="1.5"/>
+  
+  <use href="#xmark" x="496" y="301"/>
+  <text x="514" y="306" class="badt">안 띄움</text>
+  <rect x="608" y="278" width="124" height="46" rx="10" fill="#fde8e8" stroke="#e08a8a" stroke-width="1.5"/>
+  
+  <use href="#xmark" x="628" y="301"/>
+  <text x="646" y="306" class="badt">안 띄움</text>
+  <text x="24" y="352" class="lbl">on-failure는 종료 코드가 0이 아닐 때만, always와 unless-stopped는 종료 코드와 상관없이 다시 띄운다</text>
+  <text x="24" y="374" class="gt">— 칸은 이 글에서 다루지 않은 경우</text>
+  
+</svg>

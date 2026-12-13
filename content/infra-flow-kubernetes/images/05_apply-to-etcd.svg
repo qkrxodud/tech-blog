@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 591" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>kubectl이 POST pods를 보내면 API 서버가 인증·인가와 어드미션·검증을 거쳐 etcd에 저장하고 201 Created를 돌려주며, 스케줄러가 watch로 노드 미정 파드를 받아 필터·점수로 worker-1을 골라 Binding하면 nodeName이 etcd에 기록되는 흐름</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14px; font-weight: 700; fill: #1f2937; }
+    .hn { font-size: 13px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .hs { font-size: 10.5px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .ml { font-size: 12px; fill: #1f2937; paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; }
+    .al { font-size: 12px; fill: #1f2937; }
+    .tm { font-family: Menlo, Consolas, monospace; font-size: 10.5px; fill: #6b7280; }
+    .lbl { font-size: 12px; fill: #4b5563; }
+    .lg { font-size: 11.5px; fill: #4b5563; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 11px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 13px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .spine { stroke: #1f2937; stroke-width: 1.5; fill: none; }
+    .life { stroke: #cbd5e1; stroke-width: 1.5; stroke-dasharray: 4 4; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="apu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </defs>
+  <rect width="760" height="591" fill="#ffffff"/>
+  <text x="24" y="32" class="h">kubectl apply — 검사, etcd 저장, 스케줄러의 바인딩까지</text>
+  <rect x="249" y="66" width="498" height="466" rx="16" fill="#f3f6fb" stroke="#9fb3d1" stroke-width="1.5"/>
+  <rect x="263" y="54" width="102.75" height="24" rx="6" fill="#5b7194"/>
+  <text x="314.375" y="70.5" class="tab" text-anchor="middle">컨트롤 플레인</text>
+  <line x1="162" y1="150" x2="162" y2="524" class="life"/>
+  <line x1="330" y1="150" x2="330" y2="524" class="life"/>
+  <line x1="498" y1="150" x2="498" y2="524" class="life"/>
+  <line x1="666" y1="150" x2="666" y2="524" class="life"/>
+  <rect x="94" y="78" width="136" height="72" rx="10" fill="#f9fafb" stroke="#374151" stroke-width="1.5"/>
+  <g transform="translate(147,84)"><rect x="1" y="3" width="28" height="23" rx="4" fill="#334155" class="o"/><path d="M6,11 l5,4 l-5,4" fill="none" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M14,20 h8" stroke="#4ade80" stroke-width="2" stroke-linecap="round"/></g>
+  <text x="162" y="130" class="hn" text-anchor="middle">kubectl</text>
+  <rect x="262" y="78" width="136" height="72" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <g transform="translate(315,84)"><rect x="1" y="1" width="28" height="12" rx="3" fill="#93c5fd" class="o"/><rect x="1" y="16" width="28" height="12" rx="3" fill="#93c5fd" class="o"/><circle cx="7" cy="7" r="2" fill="#22c55e"/><circle cx="7" cy="22" r="2" fill="#22c55e"/><path d="M13,7 h11 M13,22 h11" stroke="#1e3a8a" stroke-width="1.5" stroke-linecap="round"/></g>
+  <text x="330" y="130" class="hn" text-anchor="middle">API 서버</text>
+  <text x="330" y="144" class="hs" text-anchor="middle">kube-apiserver</text>
+  <rect x="430" y="78" width="136" height="72" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <g transform="translate(483,84)"><path d="M2,6 v18 a13,5 0 0 0 26,0 v-18 a13,5 0 0 1 -26,0 z" fill="#4ade80" class="o"/><path d="M2,15 a13,5 0 0 0 26,0" fill="none" class="o"/><ellipse cx="15" cy="6" rx="13" ry="5" fill="#bbf7d0" class="o"/></g>
+  <text x="498" y="130" class="hn" text-anchor="middle">etcd</text>
+  <text x="498" y="144" class="hs" text-anchor="middle">상태 저장소</text>
+  <rect x="598" y="78" width="136" height="72" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <g transform="translate(651,84)"><rect x="1" y="4" width="28" height="24" rx="4" fill="#fde68a" class="o"/><rect x="1" y="4" width="28" height="7" rx="3" fill="#f59e0b" class="o"/><circle cx="8" cy="17" r="2" fill="#92400e"/><circle cx="15" cy="17" r="2" fill="#92400e"/><circle cx="22" cy="17" r="2.6" fill="#dc2626"/><circle cx="8" cy="23" r="2" fill="#92400e"/><circle cx="15" cy="23" r="2" fill="#92400e"/></g>
+  <text x="666" y="130" class="hn" text-anchor="middle">스케줄러</text>
+  <text x="666" y="144" class="hs" text-anchor="middle">kube-scheduler</text>
+  <text x="10" y="186" class="tm">0ms</text>
+  <circle cx="62" cy="182" r="10" fill="#111827"/><text x="62" y="186" class="num" text-anchor="middle">1</text>
+  <line x1="166" y1="182" x2="324" y2="182" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <text x="246" y="175" class="ml" text-anchor="middle"><tspan font-family="Menlo, Consolas, monospace">POST pods</tspan> — Pod web</text>
+  <text x="10" y="222" class="tm">2ms</text>
+  <circle cx="62" cy="218" r="10" fill="#111827"/><text x="62" y="222" class="num" text-anchor="middle">2</text>
+  <rect x="265.24" y="205" width="129.52" height="26" rx="7" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.3"/>
+  <text x="330" y="222.5" class="al" text-anchor="middle">인증 · 인가(RBAC)</text>
+  <text x="10" y="258" class="tm">4ms</text>
+  <circle cx="62" cy="254" r="10" fill="#111827"/><text x="62" y="258" class="num" text-anchor="middle">3</text>
+  <rect x="256" y="241" width="148" height="26" rx="7" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.3"/>
+  <text x="330" y="258.5" class="al" text-anchor="middle">어드미션 · 스키마 검증</text>
+  <text x="10" y="294" class="tm">6ms</text>
+  <circle cx="62" cy="290" r="10" fill="#111827"/><text x="62" y="294" class="num" text-anchor="middle">4</text>
+  <line x1="334" y1="290" x2="492" y2="290" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <text x="414" y="283" class="ml" text-anchor="middle">Pod 저장</text>
+  <text x="10" y="330" class="tm">9ms</text>
+  <circle cx="62" cy="326" r="10" fill="#111827"/><text x="62" y="330" class="num" text-anchor="middle">5</text>
+  <line x1="494" y1="326" x2="336" y2="326" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#agr)"/>
+  <text x="414" y="319" class="ml" text-anchor="middle">저장 완료</text>
+  <text x="10" y="366" class="tm">10ms</text>
+  <circle cx="62" cy="362" r="10" fill="#111827"/><text x="62" y="366" class="num" text-anchor="middle">6</text>
+  <line x1="326" y1="362" x2="168" y2="362" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#agr)"/>
+  <text x="246" y="355" class="ml" text-anchor="middle"><tspan font-family="Menlo, Consolas, monospace">201 Created</tspan> — Pending</text>
+  <text x="10" y="402" class="tm">15ms</text>
+  <circle cx="62" cy="398" r="10" fill="#111827"/><text x="62" y="402" class="num" text-anchor="middle">7</text>
+  <line x1="334" y1="398" x2="660" y2="398" stroke="#2563eb" stroke-width="1.6" marker-end="url(#abl)"/>
+  <text x="498" y="391" class="ml" text-anchor="middle">watch — 새 파드</text>
+  <text x="10" y="438" class="tm">17ms</text>
+  <circle cx="62" cy="434" r="10" fill="#111827"/><text x="62" y="438" class="num" text-anchor="middle">8</text>
+  <rect x="589.36" y="421" width="153.28" height="26" rx="7" fill="#fdf3d7" stroke="#d4a845" stroke-width="1.3"/>
+  <text x="666" y="438.5" class="al" text-anchor="middle">필터 · 점수 → worker-1</text>
+  <text x="10" y="474" class="tm">19ms</text>
+  <circle cx="62" cy="470" r="10" fill="#111827"/><text x="62" y="474" class="num" text-anchor="middle">9</text>
+  <line x1="662" y1="470" x2="336" y2="470" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <text x="498" y="463" class="ml" text-anchor="middle"><tspan font-family="Menlo, Consolas, monospace">Binding</tspan></text>
+  <text x="10" y="510" class="tm">22ms</text>
+  <circle cx="62" cy="506" r="10" fill="#111827"/><text x="62" y="510" class="num" text-anchor="middle">10</text>
+  <line x1="334" y1="506" x2="492" y2="506" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <text x="414" y="499" class="ml" text-anchor="middle"><tspan font-family="Menlo, Consolas, monospace">nodeName: worker-1</tspan></text>
+  <text x="24" y="550" class="lg">화살표:</text>
+  <line x1="74" y1="546" x2="100" y2="546" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <text x="106" y="550" class="lg">요청</text>
+  <line x1="147" y1="546" x2="173" y2="546" stroke="#2563eb" stroke-width="1.6" marker-end="url(#abl)"/>
+  <text x="179" y="550" class="lg">watch로 받음</text>
+  <line x1="266.575" y1="546" x2="292.575" y2="546" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#agr)"/>
+  <text x="298.575" y="550" class="lg">응답</text>
+  <rect x="339.575" y="538" width="22" height="16" rx="4" fill="#e6edfa" stroke="#7b93c9"/><text x="367.575" y="550" class="lg">안에서 처리</text>
+  <text x="24" y="572" class="s">검사 하나라도 실패하면 etcd에 아무것도 쓰지 않고 오류를 돌려줍니다.</text>
+  <rect x="154" y="158" width="184" height="34" rx="8" fill="none" stroke="#2563eb" stroke-width="2.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.0253;0.0333;0.1532;0.1632;1"/></rect>
+  <rect x="262.24" y="202" width="135.52" height="32" rx="8" fill="none" stroke="#2563eb" stroke-width="2.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1102;0.1182;0.1902;0.2002;1"/></rect>
+  <rect x="253" y="238" width="154" height="32" rx="8" fill="none" stroke="#2563eb" stroke-width="2.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1472;0.1552;0.2272;0.2372;1"/></rect>
+  <rect x="322" y="266" width="184" height="34" rx="8" fill="none" stroke="#2563eb" stroke-width="2.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1842;0.1922;0.3121;0.3221;1"/></rect>
+  <rect x="322" y="302" width="184" height="34" rx="8" fill="none" stroke="#16a34a" stroke-width="2.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.2691;0.2771;0.397;0.407;1"/></rect>
+  <rect x="154" y="338" width="184" height="34" rx="8" fill="none" stroke="#16a34a" stroke-width="2.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.354;0.362;0.4819;0.4919;1"/></rect>
+  <rect x="322" y="374" width="352" height="34" rx="8" fill="none" stroke="#2563eb" stroke-width="2.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.4954;0.5034;0.6933;0.7033;1"/></rect>
+  <rect x="586.36" y="418" width="159.28" height="32" rx="8" fill="none" stroke="#d97706" stroke-width="2.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.6503;0.6583;0.7303;0.7403;1"/></rect>
+  <rect x="322" y="446" width="352" height="34" rx="8" fill="none" stroke="#2563eb" stroke-width="2.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.6872;0.6952;0.8851;0.8951;1"/></rect>
+  <rect x="322" y="482" width="184" height="34" rx="8" fill="none" stroke="#2563eb" stroke-width="2.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.8421;0.8501;0.97;0.98;1"/></rect>
+  <g class="anim" opacity="0">
+    <use href="#pkt"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear"
+      path="M162,150 L162,182 L330,182 L330,218 L330,254 L330,290 L498,290 L498,326 L330,326 L330,362 L162,362 L330,398 L666,398 L666,434 L666,470 L330,470 L330,506 L498,506"
+      keyPoints="0;0;0.016;0.0998;0.1178;0.1178;0.1357;0.1357;0.1537;0.2375;0.2555;0.3394;0.3573;0.4412;0.5269;0.6946;0.7125;0.7125;0.7305;0.8982;0.9162;1;1;1" keyTimes="0;0.02;0.0333;0.1032;0.1182;0.1402;0.1552;0.1772;0.1922;0.2621;0.2771;0.347;0.362;0.4319;0.5034;0.6433;0.6583;0.6803;0.6952;0.8351;0.8501;0.92;0.92;1"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.015;0.02;0.92;0.93;1"/>
+  </g>
+</svg>

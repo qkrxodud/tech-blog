@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 376" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>협력적 리밸런스에서는 notify-1이 옮겨야 하는 P1만 내려놓고 P0은 계속 읽으며 notify-2의 P2도 그대로이고, P1은 notify-3에 배정된다. 예전 eager 방식에서는 모든 컨슈머가 파티션을 전부 내려놓고 다시 받는다.</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14px; font-weight: 700; fill: #1f2937; }
+    .t2 { font-size: 12.5px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 11px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .lbl { font-size: 11.5px; fill: #374151; }
+    .halo { paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; }
+    .tm { font-size: 11px; fill: #6b7280; font-family: Menlo, Consolas, monospace; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 11px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 12.5px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 12.5px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .gt { font-size: 12.5px; font-weight: 700; fill: #6b7280; }
+    .gs { font-size: 11.5px; fill: #6b7280; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .life { stroke: #9ca3af; stroke-width: 1.2; stroke-dasharray: 4 4; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <marker id="agy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker>
+    <marker id="abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="apu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="pkt2">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#fdba74" stroke="#c2410c" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#c2410c" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="gmark"><circle r="9" fill="#9ca3af"/><path d="M-4,0 L4,0" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+  </defs>
+  <rect width="760" height="376" fill="#ffffff"/>
+  <text x="24" y="28" class="h">협력적 리밸런스와 eager 방식</text>
+  <rect x="16" y="60" width="728" height="138" rx="16" fill="#f3f6fb" stroke="#9fb3d1" stroke-width="1.5"/><rect x="32" y="48" width="361.4" height="24" rx="6" fill="#5b7194"/><text x="46" y="65" class="tab">협력적 리밸런스 — cooperative-sticky · KIP-848</text>
+  <text x="150" y="90" class="gs" text-anchor="middle" style="font-size: 11px">리밸런스 전</text>
+  <text x="390" y="90" class="gs" text-anchor="middle" style="font-size: 11px">리밸런스 중</text>
+  <text x="630" y="90" class="gs" text-anchor="middle" style="font-size: 11px">리밸런스 뒤</text>
+  <text x="40" y="116" class="t2 m" style="font-size: 12px">notify-1</text>
+  <rect x="110" y="103" width="30.7" height="19" rx="9.5" fill="#e6edfa" stroke="#7b93c9" stroke-width="1"/><text x="125.4" y="116" class="s" text-anchor="middle" style="fill: #1f2937; font-size: 11.5px">P0</text>
+  <rect x="154" y="103" width="30.7" height="19" rx="9.5" fill="#e6edfa" stroke="#7b93c9" stroke-width="1"/><text x="169.4" y="116" class="s" text-anchor="middle" style="fill: #1f2937; font-size: 11.5px">P1</text>
+  <rect x="340" y="103" width="30.7" height="19" rx="9.5" fill="#e3f3e6" stroke="#6aab78" stroke-width="1"/><text x="355.4" y="116" class="s" text-anchor="middle" style="fill: #15803d; font-size: 11.5px">P0</text>
+  <rect x="384" y="103" width="80.2" height="19" rx="9.5" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1"/><text x="424.1" y="116" class="s" text-anchor="middle" style="fill: #4b5563; font-size: 11.5px">P1 내려놓음</text>
+  <rect x="580" y="103" width="30.7" height="19" rx="9.5" fill="#e3f3e6" stroke="#6aab78" stroke-width="1"/><text x="595.4" y="116" class="s" text-anchor="middle" style="fill: #15803d; font-size: 11.5px">P0</text>
+  <text x="40" y="142" class="t2 m" style="font-size: 12px">notify-2</text>
+  <rect x="110" y="129" width="30.7" height="19" rx="9.5" fill="#e6edfa" stroke="#7b93c9" stroke-width="1"/><text x="125.4" y="142" class="s" text-anchor="middle" style="fill: #1f2937; font-size: 11.5px">P2</text>
+  <rect x="340" y="129" width="30.7" height="19" rx="9.5" fill="#e3f3e6" stroke="#6aab78" stroke-width="1"/><text x="355.4" y="142" class="s" text-anchor="middle" style="fill: #15803d; font-size: 11.5px">P2</text>
+  <rect x="580" y="129" width="30.7" height="19" rx="9.5" fill="#e3f3e6" stroke="#6aab78" stroke-width="1"/><text x="595.4" y="142" class="s" text-anchor="middle" style="fill: #15803d; font-size: 11.5px">P2</text>
+  <text x="40" y="168" class="t2 m" style="font-size: 12px">notify-3</text>
+  <rect x="580" y="155" width="30.7" height="19" rx="9.5" fill="#fdf3d7" stroke="#d4a845" stroke-width="1"/><text x="595.4" y="168" class="s" text-anchor="middle" style="fill: #1f2937; font-size: 11.5px">P1</text>
+  <line x1="260" y1="142" x2="300" y2="142" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <line x1="500" y1="142" x2="540" y2="142" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <text x="40" y="188" class="gs" style="font-size: 11px">옮겨야 하는 P1만 내려놓습니다. P0과 P2는 리밸런스 중에도 계속 읽습니다.</text>
+  <rect x="16" y="222" width="728" height="138" rx="16" fill="#f3f6fb" stroke="#9fb3d1" stroke-width="1.5"/><rect x="32" y="210" width="148.3" height="24" rx="6" fill="#5b7194"/><text x="46" y="227" class="tab">예전 방식 — eager</text>
+  <text x="150" y="252" class="gs" text-anchor="middle" style="font-size: 11px">리밸런스 전</text>
+  <text x="390" y="252" class="gs" text-anchor="middle" style="font-size: 11px">리밸런스 중</text>
+  <text x="630" y="252" class="gs" text-anchor="middle" style="font-size: 11px">리밸런스 뒤</text>
+  <text x="40" y="278" class="t2 m" style="font-size: 12px">notify-1</text>
+  <rect x="110" y="265" width="30.7" height="19" rx="9.5" fill="#e6edfa" stroke="#7b93c9" stroke-width="1"/><text x="125.4" y="278" class="s" text-anchor="middle" style="fill: #1f2937; font-size: 11.5px">P0</text>
+  <rect x="154" y="265" width="30.7" height="19" rx="9.5" fill="#e6edfa" stroke="#7b93c9" stroke-width="1"/><text x="169.4" y="278" class="s" text-anchor="middle" style="fill: #1f2937; font-size: 11.5px">P1</text>
+  <rect x="340" y="265" width="88.5" height="19" rx="9.5" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1"/><text x="384.2" y="278" class="s" text-anchor="middle" style="fill: #4b5563; font-size: 11.5px">모두 내려놓음</text>
+  <rect x="580" y="265" width="88.5" height="19" rx="9.5" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1"/><text x="624.2" y="278" class="s" text-anchor="middle" style="fill: #4b5563; font-size: 11.5px">다시 배정받음</text>
+  <text x="40" y="304" class="t2 m" style="font-size: 12px">notify-2</text>
+  <rect x="110" y="291" width="30.7" height="19" rx="9.5" fill="#e6edfa" stroke="#7b93c9" stroke-width="1"/><text x="125.4" y="304" class="s" text-anchor="middle" style="fill: #1f2937; font-size: 11.5px">P2</text>
+  <rect x="340" y="291" width="88.5" height="19" rx="9.5" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1"/><text x="384.2" y="304" class="s" text-anchor="middle" style="fill: #4b5563; font-size: 11.5px">모두 내려놓음</text>
+  <rect x="580" y="291" width="88.5" height="19" rx="9.5" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1"/><text x="624.2" y="304" class="s" text-anchor="middle" style="fill: #4b5563; font-size: 11.5px">다시 배정받음</text>
+  <text x="40" y="330" class="t2 m" style="font-size: 12px">notify-3</text>
+  <rect x="580" y="317" width="88.5" height="19" rx="9.5" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1"/><text x="624.2" y="330" class="s" text-anchor="middle" style="fill: #4b5563; font-size: 11.5px">다시 배정받음</text>
+  <line x1="260" y1="304" x2="300" y2="304" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <line x1="500" y1="304" x2="540" y2="304" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <text x="40" y="350" class="gs" style="font-size: 11px">모든 컨슈머가 파티션을 전부 내려놓고 다시 받습니다.</text>
+</svg>

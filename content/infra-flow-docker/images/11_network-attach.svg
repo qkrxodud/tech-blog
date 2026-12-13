@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>CLI의 network create로 데몬이 appnet 브리지와 서브넷을 만들어 ID를 돌려주고, run db로 db가 172.18.0.2를, run api로 api가 172.18.0.3을 받으며 api에만 호스트 8080 포트 규칙이 생긴다</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14.5px; font-weight: 700; fill: #1f2937; }
+    .t2 { font-size: 13px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .lbl { font-size: 12px; fill: #4b5563; }
+    .lblb { font-size: 12px; font-weight: 700; fill: #1f2937; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 13px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .vt { font-size: 12px; font-weight: 700; fill: #6d28d9; }
+    .ot { font-size: 12px; font-weight: 700; fill: #c2410c; }
+    .gt { font-size: 12px; fill: #9ca3af; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <marker id="abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="agy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9ca3af"/></marker>
+    <marker id="avi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <g id="pkt"><rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/><path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/></g>
+    <g id="pkt2"><rect x="-11" y="-8" width="22" height="16" rx="3" fill="#fdba74" stroke="#c2410c" stroke-width="1.5"/><path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#c2410c" stroke-width="1.5"/></g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </defs>
+  <rect width="760" height="420" fill="#ffffff"/>
+  <text x="24" y="32" class="h">appnet을 만들고 db와 api를 연결</text>
+  <rect x="20" y="56" width="150" height="96" rx="10" fill="#f9fafb" stroke="#374151" stroke-width="1.5"/>
+  <rect x="20" y="56" width="150" height="96" rx="10" fill="none" stroke="#111827" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;0.01;0.02;0.07;0.08;0.3198;0.3298;0.3798;0.3898;1"/></rect>
+  <g transform="translate(33,89)"><rect x="0" y="3" width="30" height="24" rx="4" fill="#374151" class="o"/><path d="M6,11 l5,4 l-5,4" stroke="#5eead4" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M14,20 h9" stroke="#5eead4" stroke-width="2" stroke-linecap="round"/></g>
+  <text x="73" y="109" class="t">CLI</text>
+  <rect x="330" y="56" width="200" height="96" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <rect x="330" y="56" width="200" height="96" rx="10" fill="none" stroke="#2563eb" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0;1;1;0;0;1;1;0;0" keyTimes="0;0.1279;0.1379;0.1879;0.1979;0.4377;0.4477;0.4977;0.5077;0.7171;0.7271;0.7771;0.7871;1"/></rect>
+  <g transform="translate(343,89)"><polygon points="15,1 27,8 27,22 15,29 3,22 3,8" fill="#60a5fa" class="o"/><circle cx="15" cy="15" r="5.5" fill="#dbeafe" class="o"/></g>
+  <text x="383" y="101" class="t">Docker 데몬</text>
+  <text x="383" y="118" class="s m">dockerd</text>
+  <path d="M170,74 L328,74" fill="none" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+  <text x="176" y="68" class="lbl" style="font-size: 11px">① network create</text>
+  <path d="M330,104 L172,104" fill="none" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#agr)"/>
+  <text x="176" y="98" class="oks">③ 네트워크 ID</text>
+  <path d="M170,134 L328,134" fill="none" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+  <text x="176" y="128" class="lbl" style="font-size: 11px">④ run db · ⑥ run api</text>
+  <rect x="20" y="210" width="720" height="196" rx="16" fill="#f3f6fb" stroke="#9fb3d1" stroke-width="1.5"/>
+  <rect x="36" y="198" width="140" height="26" rx="6" fill="#5b7194"/>
+  <text x="106" y="216" class="tab" text-anchor="middle">appnet — bridge</text>
+  <rect x="40" y="240" width="260" height="60" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <rect x="40" y="240" width="260" height="60" rx="10" fill="none" stroke="#16a34a" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.5993;0.6093;0.6593;0.6693;1"/></rect>
+  <g transform="translate(53,255)"><path d="M3,9 L15,3 L27,9 L27,22 L15,28 L3,22 Z" fill="#4ade80" class="o"/><path d="M3,9 L15,15 L27,9 L15,3 Z" fill="#bbf7d0" class="o"/><path d="M15,15 V28" fill="none" class="o"/></g>
+  <text x="93" y="267" class="t">db</text>
+  <text x="93" y="284" class="s"><tspan class="m">postgres:17</tspan> · 172.18.0.2</text>
+  <rect x="460" y="240" width="260" height="60" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <rect x="460" y="240" width="260" height="60" rx="10" fill="none" stroke="#16a34a" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.89;0.9;0.95;0.96;1"/></rect>
+  <g transform="translate(473,255)"><path d="M3,9 L15,3 L27,9 L27,22 L15,28 L3,22 Z" fill="#4ade80" class="o"/><path d="M3,9 L15,15 L27,9 L15,3 Z" fill="#bbf7d0" class="o"/><path d="M15,15 V28" fill="none" class="o"/></g>
+  <text x="513" y="267" class="t">api</text>
+  <text x="513" y="284" class="s">172.18.0.3 · 호스트 <tspan class="m">:8080</tspan> 규칙</text>
+  <rect x="290" y="336" width="180" height="54" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <rect x="290" y="336" width="180" height="54" rx="10" fill="none" stroke="#2563eb" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.2311;0.2411;0.2911;0.3011;1"/></rect>
+  <g transform="translate(303,348)"><path d="M15,7 L6,22 M15,7 L24,22 M6,22 H24" class="o" fill="none"/><circle cx="15" cy="7" r="5" fill="#38bdf8" class="o"/><circle cx="6" cy="22" r="5" fill="#38bdf8" class="o"/><circle cx="24" cy="22" r="5" fill="#38bdf8" class="o"/></g>
+  <text x="343" y="360" class="t">브리지</text>
+  <text x="343" y="377" class="s">172.18.0.0/16</text>
+  <path d="M170,300 L170,363 L288,363" fill="none" stroke="#9ca3af" stroke-width="1.5"/>
+  <path d="M590,300 L590,363 L472,363" fill="none" stroke="#9ca3af" stroke-width="1.5"/>
+  <path d="M380,152 L380,186 L220,186 L220,238" fill="none" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+  <text x="300" y="178" class="lbl" text-anchor="middle">⑤ IP 할당</text>
+  <path d="M430,152 L430,334" fill="none" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+  <text x="438" y="196" class="lbl">② 브리지 · 서브넷</text>
+  <path d="M480,152 L480,172 L560,172 L560,238" fill="none" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+  <text x="570" y="200" class="lbl">⑦ IP + 포트 규칙</text>
+  <text x="40" y="384" class="gt">기본 bridge: 172.17.0.0/16</text>
+  <text x="560" y="384" class="gt">db에는 -p 없음</text>
+  <g class="anim" opacity="0">
+    <use href="#pkt"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" path="M170,74 H380 M430,152 V336 M330,104 H172 M170,134 H380 V186 H220 V262 M170,134 H480 V172 H560 V262" keyPoints="0;0;0;0.1339;0.2513;0.352;0.486;0.6696;0.8036;1;1;1" keyTimes="0;0.02;0.02;0.1379;0.2411;0.3298;0.4477;0.6093;0.7271;0.9;0.9;1"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.015;0.02;0.9;0.91;1"/>
+  </g>
+</svg>

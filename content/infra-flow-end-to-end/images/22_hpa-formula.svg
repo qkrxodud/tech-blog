@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 368" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>HPA는 원하는 레플리카 수를 ceil(현재 레플리카 수 × 현재 값 / 목표 값)으로 계산한다. 15초에 평균 90%면 ceil(2×90/50)=4로 늘리고, 2분 45초에 평균 45%는 목표 50%의 허용 오차 ±10% 안이라 4개를 유지하고, 20분 15초에 평균 20%면 추천은 2지만 지난 5분 최댓값 4를 따라 그대로 두었다가 25분 15초에 2로 줄인다.</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14px; font-weight: 700; fill: #1f2937; }
+    .t2 { font-size: 12.5px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 11px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .lbl { font-size: 11.5px; fill: #374151; }
+    .halo { paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; }
+    .tm { font-size: 11px; fill: #6b7280; font-family: Menlo, Consolas, monospace; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 11px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 12.5px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 12.5px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .gt { font-size: 12.5px; font-weight: 700; fill: #6b7280; }
+    .gs { font-size: 11.5px; fill: #6b7280; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .life { stroke: #9ca3af; stroke-width: 1.2; stroke-dasharray: 4 4; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <marker id="agy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker>
+    <marker id="abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="apu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="pkt2">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#fdba74" stroke="#c2410c" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#c2410c" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="gmark"><circle r="9" fill="#9ca3af"/><path d="M-4,0 L4,0" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+  </defs>
+  <rect width="760" height="368" fill="#ffffff"/>
+  <text x="24" y="28" class="h">같은 공식, 세 시점 — 늘릴 때, 늘린 뒤, 줄일 때</text>
+  <rect x="16" y="60" width="232" height="250" rx="16" fill="#f3f6fb" stroke="#9fb3d1" stroke-width="1.5"/><rect x="32" y="48" width="122.4" height="24" rx="6" fill="#5b7194"/><text x="46" y="65" class="tab">늘릴 때 — 15s</text>
+  <g transform="translate(34,84)"><rect x="1" y="2" width="26" height="24" rx="5" fill="#fde68a" class="o"/><path d="M9,20 V8 l-4,4 M9,8 l4,4 M19,8 V20 l-4,-4 M19,20 l4,-4" fill="none" class="o"/></g>
+  <text x="72" y="103" class="t2" style="font-size: 12.5px">평균 사용률 90%</text>
+  <rect x="32" y="128" width="200" height="52" rx="8" fill="#fdf3d7" stroke="#d4a845" stroke-width="1.5"/>
+  <text x="132" y="150" class="t2" text-anchor="middle" style="font-size: 12px"><tspan class="m">ceil(2 × 90 / 50)</tspan></text>
+  <text x="132" y="169" class="s" text-anchor="middle" style="font-size: 11px">= ceil(3.6) = 4</text>
+  <line x1="132" y1="182" x2="132" y2="202" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <rect x="32" y="206" width="200" height="54" rx="8" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <use href="#vmark" x="52" y="233"/>
+  <text x="70" y="228" class="okt" style="font-size: 13px">replicas 2 → 4</text>
+  <text x="70" y="248" class="s" style="font-size: 11px">scale 서브리소스로 변경</text>
+  <rect x="264" y="60" width="232" height="250" rx="16" fill="#f3f6fb" stroke="#9fb3d1" stroke-width="1.5"/><rect x="280" y="48" width="142.8" height="24" rx="6" fill="#5b7194"/><text x="294" y="65" class="tab">늘린 뒤 — 2m 45s</text>
+  <g transform="translate(282,84)"><rect x="1" y="2" width="26" height="24" rx="5" fill="#fde68a" class="o"/><path d="M9,20 V8 l-4,4 M9,8 l4,4 M19,8 V20 l-4,-4 M19,20 l4,-4" fill="none" class="o"/></g>
+  <text x="320" y="103" class="t2" style="font-size: 12.5px">평균 사용률 45%</text>
+  <rect x="280" y="128" width="200" height="52" rx="8" fill="#fdf3d7" stroke="#d4a845" stroke-width="1.5"/>
+  <text x="380" y="150" class="t2" text-anchor="middle" style="font-size: 12px"><tspan class="m">45 / 50</tspan> — 목표 근처</text>
+  <text x="380" y="169" class="s" text-anchor="middle" style="font-size: 11px">허용 오차 ±10% 안</text>
+  <line x1="380" y1="182" x2="380" y2="202" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <rect x="280" y="206" width="200" height="54" rx="8" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.5"/>
+  <use href="#gmark" x="300" y="233"/>
+  <text x="318" y="228" class="t2" style="font-size: 13px">4개 유지</text>
+  <text x="318" y="248" class="s" style="font-size: 11px">더 늘리지 않음</text>
+  <rect x="512" y="60" width="232" height="250" rx="16" fill="#f3f6fb" stroke="#9fb3d1" stroke-width="1.5"/><rect x="528" y="48" width="151.6" height="24" rx="6" fill="#5b7194"/><text x="542" y="65" class="tab">줄일 때 — 20m 15s</text>
+  <g transform="translate(530,84)"><rect x="1" y="2" width="26" height="24" rx="5" fill="#fde68a" class="o"/><path d="M9,20 V8 l-4,4 M9,8 l4,4 M19,8 V20 l-4,-4 M19,20 l4,-4" fill="none" class="o"/></g>
+  <text x="568" y="103" class="t2" style="font-size: 12.5px">평균 사용률 20%</text>
+  <rect x="528" y="128" width="200" height="52" rx="8" fill="#fdf3d7" stroke="#d4a845" stroke-width="1.5"/>
+  <text x="628" y="150" class="t2" text-anchor="middle" style="font-size: 12px"><tspan class="m">ceil(4 × 20 / 50) = 2</tspan></text>
+  <text x="628" y="169" class="s" text-anchor="middle" style="font-size: 11px">추천은 2</text>
+  <line x1="628" y1="182" x2="628" y2="202" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <rect x="528" y="206" width="200" height="54" rx="8" fill="#ece8fb" stroke="#9b88d6" stroke-width="1.5"/>
+  <use href="#gmark" x="548" y="233"/>
+  <text x="566" y="228" class="t2" style="font-size: 13px">아직 4개</text>
+  <text x="566" y="248" class="s" style="font-size: 11px">지난 5분 최댓값 4를 따름</text>
+  <text x="24" y="334" class="gs" style="font-size: 11px">원하는 레플리카 수 = ceil(현재 레플리카 수 × 현재 값 / 목표 값). 사용률은 CPU requests 대비 비율입니다.</text>
+  <text x="24" y="352" class="gs" style="font-size: 11px">줄이는 쪽은 축소 안정화 창(기본 300초) 동안의 가장 큰 추천값을 쓰므로 25m 15s에 2개로 줄어듭니다.</text>
+</svg>

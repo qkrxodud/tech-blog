@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 489" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>0ms 사용자가 POST /orders로 주문을 만들고, 1ms 주문 API가 키 o-1042와 주문 JSON을 직렬화하고 murmur2 해시를 파티션 수 3으로 나눈 나머지 0으로 orders-0을 정해 배치에 넣고 send()가 바로 돌아온다. 2ms o-1047도 orders-0 배치에, 3ms o-1043은 orders-2 배치에 쌓인다. 6ms 첫 레코드가 들어온 지 5ms가 지나 orders-0 배치가 준비되고 Sender 스레드가 리더 브로커 1에 Produce를 보낸다.</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14px; font-weight: 700; fill: #1f2937; }
+    .t2 { font-size: 12.5px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 11px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .lbl { font-size: 11.5px; fill: #374151; }
+    .halo { paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; }
+    .tm { font-size: 11px; fill: #6b7280; font-family: Menlo, Consolas, monospace; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 11px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 12.5px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 12.5px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .gt { font-size: 12.5px; font-weight: 700; fill: #6b7280; }
+    .gs { font-size: 11.5px; fill: #6b7280; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .life { stroke: #9ca3af; stroke-width: 1.2; stroke-dasharray: 4 4; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <marker id="agy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker>
+    <marker id="abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="apu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="pkt2">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#fdba74" stroke="#c2410c" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#c2410c" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="gmark"><circle r="9" fill="#9ca3af"/><path d="M-4,0 L4,0" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+  </defs>
+  <rect width="760" height="489" fill="#ffffff"/>
+  <text x="24" y="28" class="h">send()에서 Produce까지 — 파티션 결정과 배치</text>
+  <line x1="155" y1="112" x2="155" y2="457" class="life"/>
+  <line x1="324" y1="112" x2="324" y2="457" class="life"/>
+  <line x1="494" y1="112" x2="494" y2="457" class="life"/>
+  <line x1="663" y1="112" x2="663" y2="457" class="life"/>
+  <rect x="80.0" y="44" width="150.0" height="68" rx="10" fill="#f9fafb" stroke="#374151" stroke-width="1.5"/>
+  <g transform="translate(141,50)"><rect x="0" y="2" width="28" height="23" rx="3" fill="#93c5fd" class="o"/><path d="M0,8 h28" class="o"/><circle cx="4" cy="5" r="1.2" fill="#1f2937"/><circle cx="8" cy="5" r="1.2" fill="#1f2937"/><rect x="5" y="12" width="18" height="8" rx="2" fill="#fbbf24" class="o" stroke-width="1"/></g>
+  <text x="155" y="93" class="t2" text-anchor="middle">사용자 앱</text>
+  <text x="155" y="106" class="s" text-anchor="middle" style="font-size: 10.5px">POST /orders</text>
+  <rect x="249.0" y="44" width="150.0" height="68" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <rect x="249.0" y="44" width="150.0" height="68" rx="10" fill="none" stroke="#2563eb" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1318;0.1398;0.1898;0.1978;1"/></rect>
+  <g transform="translate(310,50)"><path d="M14,2 L26,8 L26,21 L14,27 L2,21 L2,8 Z" fill="#93c5fd" class="o"/><path d="M2,8 L14,14 L26,8 M14,14 V27" fill="none" class="o"/></g>
+  <text x="324" y="93" class="t2" text-anchor="middle">주문 API 파드</text>
+  <text x="324" y="106" class="s" text-anchor="middle" style="font-size: 10.5px">order-api</text>
+  <rect x="419.0" y="44" width="150.0" height="68" rx="10" fill="#ede9fe" stroke="#9b88d6" stroke-width="1.5"/>
+  <rect x="419.0" y="44" width="150.0" height="68" rx="10" fill="none" stroke="#7c3aed" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0;1;1;0;0;1;1;0;0" keyTimes="0;0.4002;0.4082;0.4582;0.4662;0.5207;0.5287;0.5787;0.5867;0.6412;0.6492;0.6992;0.7072;1"/></rect>
+  <g transform="translate(480,50)"><rect x="1" y="6" width="26" height="17" rx="3" fill="#e9d5ff" class="o"/><rect x="4" y="10" width="5" height="9" fill="#a78bfa" class="o" stroke-width="1"/><rect x="11" y="10" width="5" height="9" fill="#a78bfa" class="o" stroke-width="1"/><rect x="18" y="10" width="5" height="9" fill="#ffffff" class="o" stroke-width="1"/></g>
+  <text x="494" y="93" class="t2" text-anchor="middle">배치 버퍼</text>
+  <text x="494" y="106" class="s" text-anchor="middle" style="font-size: 10.5px">RecordAccumulator</text>
+  <rect x="588.0" y="44" width="150.0" height="68" rx="10" fill="#fbebdd" stroke="#d99a6c" stroke-width="1.5"/>
+  <rect x="588.0" y="44" width="150.0" height="68" rx="10" fill="none" stroke="#ea580c" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.8520;0.8600;0.9500;0.9580;1"/></rect>
+  <g transform="translate(649,50)"><rect x="1" y="3" width="26" height="6" rx="2" fill="#fdba74" class="o"/><rect x="1" y="11" width="26" height="6" rx="2" fill="#fdba74" class="o"/><rect x="1" y="19" width="26" height="6" rx="2" fill="#fed7aa" class="o"/></g>
+  <text x="663" y="93" class="t2" text-anchor="middle">브로커 1</text>
+  <text x="663" y="106" class="s" text-anchor="middle" style="font-size: 10.5px">orders-0 리더</text>
+  <text x="12" y="146" class="tm">0ms</text>
+  <line x1="165" y1="142" x2="321" y2="142" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <circle cx="155" cy="142" r="9" fill="#111827"/><text x="155" y="146" class="num" text-anchor="middle">1</text>
+  <text x="268" y="135" class="lbl halo" text-anchor="middle" style="fill: #374151"><tspan class="m">POST /orders</tspan> — 주문 o-1042 저장</text>
+  <text x="12" y="184" class="tm">1ms</text>
+  <rect x="249.6" y="167" width="148.9" height="36" rx="7" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.3"/>
+  <rect x="249.6" y="167" width="148.9" height="36" rx="7" fill="none" stroke="#2563eb" stroke-width="3" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1587;0.1667;0.2467;0.2547;1"/></rect>
+  <circle cx="249.6" cy="169" r="9" fill="#111827"/><text x="249.6" y="173" class="num" text-anchor="middle">2</text>
+  <text x="324.0" y="184" class="t2" text-anchor="middle" style="fill: #1f2937; font-size: 12px"><tspan class="m">send()</tspan> · 직렬화</text>
+  <text x="324.0" y="198" class="s" text-anchor="middle" style="font-size: 10.5px">키 o-1042 + 주문 JSON</text>
+  <text x="12" y="232" class="tm">1ms</text>
+  <rect x="226.2" y="215" width="195.5" height="26" rx="7" fill="#fdf3d7" stroke="#d4a845" stroke-width="1.3"/>
+  <rect x="226.2" y="215" width="195.5" height="26" rx="7" fill="none" stroke="#d97706" stroke-width="3" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.2228;0.2308;0.3108;0.3188;1"/></rect>
+  <circle cx="226.2" cy="217" r="9" fill="#111827"/><text x="226.2" y="221" class="num" text-anchor="middle">3</text>
+  <text x="324.0" y="232" class="t2" text-anchor="middle" style="fill: #1f2937; font-size: 12px">murmur2 % 3 = 0 → orders-0</text>
+  <text x="12" y="270" class="tm">1ms</text>
+  <line x1="334" y1="266" x2="491" y2="266" stroke="#2563eb" stroke-width="1.6" marker-end="url(#abl)"/>
+  <circle cx="324" cy="266" r="9" fill="#111827"/><text x="324" y="270" class="num" text-anchor="middle">4</text>
+  <text x="413" y="259" class="lbl halo" text-anchor="middle" style="fill: #1d4ed8">append — <tspan class="m">send()</tspan> 바로 반환</text>
+  <text x="12" y="308" class="tm">2ms</text>
+  <line x1="334" y1="304" x2="491" y2="304" stroke="#2563eb" stroke-width="1.6" marker-end="url(#abl)"/>
+  <circle cx="324" cy="304" r="9" fill="#111827"/><text x="324" y="308" class="num" text-anchor="middle">5</text>
+  <text x="420" y="297" class="lbl halo" text-anchor="middle" style="fill: #1d4ed8">o-1047 → orders-0 같은 배치</text>
+  <text x="12" y="346" class="tm">3ms</text>
+  <line x1="334" y1="342" x2="491" y2="342" stroke="#9ca3af" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#agy)"/>
+  <circle cx="324" cy="342" r="9" fill="#111827"/><text x="324" y="346" class="num" text-anchor="middle">6</text>
+  <text x="420" y="335" class="lbl halo" text-anchor="middle" style="fill: #6b7280">o-1043 → orders-2 다른 배치</text>
+  <text x="12" y="384" class="tm">6ms</text>
+  <rect x="381.2" y="367" width="225.5" height="36" rx="7" fill="#fdf3d7" stroke="#d4a845" stroke-width="1.3"/>
+  <rect x="381.2" y="367" width="225.5" height="36" rx="7" fill="none" stroke="#d97706" stroke-width="3" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.6682;0.6762;0.7562;0.7642;1"/></rect>
+  <circle cx="381.2" cy="369" r="9" fill="#111827"/><text x="381.2" y="373" class="num" text-anchor="middle">7</text>
+  <text x="494.0" y="384" class="t2" text-anchor="middle" style="fill: #1f2937; font-size: 12px"><tspan class="m">linger.ms</tspan> 만료</text>
+  <text x="494.0" y="398" class="s" text-anchor="middle" style="font-size: 10.5px">첫 레코드 뒤 5ms — orders-0 배치 준비</text>
+  <text x="12" y="432" class="tm">6ms</text>
+  <line x1="504" y1="428" x2="660" y2="428" stroke="#c2410c" stroke-width="1.6" class="run" marker-end="url(#aor)"/>
+  <circle cx="494" cy="428" r="9" fill="#111827"/><text x="494" y="432" class="num" text-anchor="middle">8</text>
+  <text x="604" y="421" class="lbl halo" text-anchor="middle" style="fill: #c2410c">Produce orders-0 (Sender 스레드)</text>
+  <text x="16" y="477" class="gs"><tspan class="m">batch.size</tspan>(기본 16384바이트)가 차도 배치가 준비됩니다. orders-2 배치는 그 파티션의 리더에게 따로 갑니다.</text>
+  <g class="anim" opacity="0">
+    <use href="#pkt"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" path="M155,142 H324 V180 V228 V266 H494 M324,304 H494 M324,342 H494 V380 V428 H663" keyPoints="0.0000;0.0000;0.1597;0.1957;0.1957;0.2410;0.2410;0.4376;0.5983;0.7590;0.7949;0.7949;1.0000;1.0000;1.0000" keyTimes="0.0000;0.0200;0.1398;0.1667;0.1967;0.2308;0.2608;0.4082;0.5287;0.6492;0.6762;0.7062;0.8600;0.9000;1.0000"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.0150;0.0200;0.9000;0.9100;1"/>
+  </g>
+  
+</svg>

@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 463" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>T+0 사용자의 주문 요청이 Service로 들어와 엔드포인트의 v2 파드로 가고, 새 버전의 버그로 500 응답이 나간다. T+3m 모니터링이 5xx 비율이 0.1%에서 8%로 올라 경보 기준을 넘은 것을 보고 당번 개발자에게 알린다. T+4m 개발자가 대시보드에서 오류가 a1b2c3d 배포 직후부터, v2 파드에서만 나는지 확인하고, T+5m 원인 분석을 뒤로 미루고 롤백부터 하기로 한다. readiness 프로브는 /healthz/ready만 보므로 v2 파드는 여전히 Ready다.</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14px; font-weight: 700; fill: #1f2937; }
+    .t2 { font-size: 12.5px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 11px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .lbl { font-size: 11.5px; fill: #374151; }
+    .halo { paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; }
+    .tm { font-size: 11px; fill: #6b7280; font-family: Menlo, Consolas, monospace; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 11px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 12.5px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 12.5px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .gt { font-size: 12.5px; font-weight: 700; fill: #6b7280; }
+    .gs { font-size: 11.5px; fill: #6b7280; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .life { stroke: #9ca3af; stroke-width: 1.2; stroke-dasharray: 4 4; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <marker id="agy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker>
+    <marker id="abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="apu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="pkt2">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#fdba74" stroke="#c2410c" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#c2410c" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="gmark"><circle r="9" fill="#9ca3af"/><path d="M-4,0 L4,0" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+  </defs>
+  <rect width="760" height="463" fill="#ffffff"/>
+  <text x="24" y="28" class="h">배포 직후 5xx — 알림에서 롤백 결정까지</text>
+  <line x1="138" y1="112" x2="138" y2="431" class="life"/>
+  <line x1="273" y1="112" x2="273" y2="431" class="life"/>
+  <line x1="409" y1="112" x2="409" y2="431" class="life"/>
+  <line x1="545" y1="112" x2="545" y2="431" class="life"/>
+  <line x1="680" y1="112" x2="680" y2="431" class="life"/>
+  <rect x="75.2" y="44" width="125.6" height="68" rx="10" fill="#f9fafb" stroke="#374151" stroke-width="1.5"/>
+  <g transform="translate(124,50)"><circle cx="9" cy="9" r="5" fill="#fcd34d" class="o"/><path d="M1,25 a8,8 0 0 1 16,0 z" fill="#fcd34d" class="o"/><circle cx="20" cy="9" r="5" fill="#fde68a" class="o"/><path d="M12,25 a8,8 0 0 1 16,0 z" fill="#fde68a" class="o"/></g>
+  <text x="138" y="93" class="t2" text-anchor="middle">사용자 요청</text>
+  <text x="138" y="106" class="s" text-anchor="middle" style="font-size: 10.5px">POST /orders</text>
+  <rect x="210.2" y="44" width="125.6" height="68" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <rect x="210.2" y="44" width="125.6" height="68" rx="10" fill="none" stroke="#2563eb" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;0.1439;0.1519;0.2019;0.2099;0.4841;0.4921;0.5421;0.5501;1"/></rect>
+  <g transform="translate(259,50)"><circle cx="14" cy="6" r="4.5" fill="#fde68a" class="o"/><circle cx="5" cy="22" r="4.5" fill="#fde68a" class="o"/><circle cx="23" cy="22" r="4.5" fill="#fde68a" class="o"/><path d="M12,10 L7,18 M16,10 L21,18 M9.5,22 h9" fill="none" class="o"/></g>
+  <text x="273" y="93" class="t2" text-anchor="middle">Service</text>
+  <text x="273" y="106" class="s" text-anchor="middle" style="font-size: 10.5px">엔드포인트</text>
+  <rect x="346.2" y="44" width="125.6" height="68" rx="10" fill="#fde8e8" stroke="#e08a8a" stroke-width="1.5"/>
+  <rect x="346.2" y="44" width="125.6" height="68" rx="10" fill="none" stroke="#dc2626" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.3140;0.3220;0.3720;0.3800;1"/></rect>
+  <g transform="translate(395,50)"><rect x="7" y="1" width="20" height="16" rx="3" fill="#fee2e2" class="o"/><rect x="4" y="5" width="20" height="16" rx="3" fill="#fecaca" class="o"/><rect x="1" y="9" width="20" height="16" rx="3" fill="#fca5a5" class="o"/></g>
+  <text x="409" y="93" class="t2" text-anchor="middle">ReplicaSet v2</text>
+  <text x="409" y="106" class="s" text-anchor="middle" style="font-size: 10.5px">a1b2c3d · 3</text>
+  <rect x="482.2" y="44" width="125.6" height="68" rx="10" fill="#fdf3d7" stroke="#d4a845" stroke-width="1.5"/>
+  <rect x="482.2" y="44" width="125.6" height="68" rx="10" fill="none" stroke="#d97706" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.8620;0.8700;0.9200;0.9280;1"/></rect>
+  <g transform="translate(531,50)"><rect x="1" y="2" width="26" height="19" rx="3" fill="#fecaca" class="o"/><path d="M4,16 l5,-5 l4,3 l5,-7 l6,4" fill="none" stroke="#b91c1c" stroke-width="1.8" stroke-linejoin="round"/><path d="M10,26 h8 M14,21 v5" class="o"/></g>
+  <text x="545" y="93" class="t2" text-anchor="middle">모니터링</text>
+  <text x="545" y="106" class="s" text-anchor="middle" style="font-size: 10.5px">Prometheus · 알림</text>
+  <rect x="617.2" y="44" width="125.6" height="68" rx="10" fill="#f9fafb" stroke="#374151" stroke-width="1.5"/>
+  <rect x="617.2" y="44" width="125.6" height="68" rx="10" fill="none" stroke="#16a34a" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.6929;0.7009;0.7509;0.7589;1"/></rect>
+  <g transform="translate(666,50)"><circle cx="14" cy="7" r="5.5" fill="#fcd34d" class="o"/><path d="M3,27 a11,10 0 0 1 22,0 z" fill="#93c5fd" class="o"/><rect x="9" y="17" width="10" height="7" rx="1" fill="#e5e7eb" class="o" stroke-width="1"/></g>
+  <text x="680" y="93" class="t2" text-anchor="middle">개발자</text>
+  <text x="680" y="106" class="s" text-anchor="middle" style="font-size: 10.5px">당번</text>
+  <text x="12" y="146" class="tm">T+0</text>
+  <line x1="148" y1="142" x2="270" y2="142" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <circle cx="138" cy="142" r="9" fill="#111827"/><text x="138" y="146" class="num" text-anchor="middle">1</text>
+  <text x="206" y="135" class="lbl halo" text-anchor="middle" style="fill: #374151"><tspan class="m">POST /orders</tspan></text>
+  <text x="12" y="184" class="tm">T+0</text>
+  <line x1="283" y1="180" x2="406" y2="180" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <circle cx="273" cy="180" r="9" fill="#111827"/><text x="273" y="184" class="num" text-anchor="middle">2</text>
+  <text x="341" y="173" class="lbl halo" text-anchor="middle" style="fill: #374151">v2 파드로</text>
+  <text x="12" y="222" class="tm">T+0</text>
+  <line x1="399" y1="218" x2="276" y2="218" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+  <circle cx="409" cy="218" r="9" fill="#111827"/><text x="409" y="222" class="num" text-anchor="middle">3</text>
+  <text x="337" y="211" class="lbl halo" text-anchor="middle" style="fill: #b91c1c"><tspan class="m">500</tspan> — 새 버전의 버그</text>
+  <text x="12" y="260" class="tm">T+3m</text>
+  <rect x="473.0" y="243" width="143.9" height="36" rx="7" fill="#fde8e8" stroke="#e08a8a" stroke-width="1.3"/>
+  <rect x="473.0" y="243" width="143.9" height="36" rx="7" fill="none" stroke="#dc2626" stroke-width="3" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.4841;0.4921;0.5721;0.5801;1"/></rect>
+  <circle cx="473.0" cy="245" r="9" fill="#111827"/><text x="473.0" y="249" class="num" text-anchor="middle">4</text>
+  <use href="#xmark" x="498.0" y="256"/>
+  <text x="555.0" y="260" class="t2" text-anchor="middle" style="fill: #b91c1c; font-size: 12px">5xx 0.1% → 8%</text>
+  <text x="545.0" y="274" class="s" text-anchor="middle" style="font-size: 10.5px">경보 기준을 넘음</text>
+  <text x="12" y="308" class="tm">T+3m</text>
+  <line x1="555" y1="304" x2="677" y2="304" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#apu)"/>
+  <circle cx="545" cy="304" r="9" fill="#111827"/><text x="545" y="308" class="num" text-anchor="middle">5</text>
+  <text x="613" y="297" class="lbl halo" text-anchor="middle" style="fill: #6d28d9">알림</text>
+  <text x="12" y="346" class="tm">T+4m</text>
+  <line x1="670" y1="342" x2="548" y2="342" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <circle cx="680" cy="342" r="9" fill="#111827"/><text x="680" y="346" class="num" text-anchor="middle">6</text>
+  <text x="604" y="335" class="lbl halo" text-anchor="middle" style="fill: #374151">대시보드 확인</text>
+  <text x="604" y="357" class="gs halo" text-anchor="middle" style="font-size: 10.5px">배포 직후부터? v2에서만?</text>
+  <text x="12" y="396" class="tm">T+5m</text>
+  <rect x="623.1" y="379" width="113.8" height="36" rx="7" fill="#fdf3d7" stroke="#d4a845" stroke-width="1.3"/>
+  <rect x="623.1" y="379" width="113.8" height="36" rx="7" fill="none" stroke="#d97706" stroke-width="3" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.8620;0.8700;0.9500;0.9580;1"/></rect>
+  <circle cx="623.1" cy="381" r="9" fill="#111827"/><text x="623.1" y="385" class="num" text-anchor="middle">7</text>
+  <text x="680.0" y="396" class="t2" text-anchor="middle" style="fill: #1f2937; font-size: 12px">롤백 결정</text>
+  <text x="680.0" y="410" class="s" text-anchor="middle" style="font-size: 10.5px">원인 분석은 뒤로</text>
+  <text x="16" y="451" class="gs">readiness 프로브는 <tspan class="m">/healthz/ready</tspan>만 보므로 500을 내는 v2 파드도 여전히 Ready입니다.</text>
+  <g class="anim" opacity="0">
+    <use href="#pkt"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" path="M138,142 H273 V180 H409 V218 H273 M545,256 V304 H680 V342 H545 M680,392" keyPoints="0.0000;0.0000;0.1609;0.3683;0.5757;0.5757;0.7938;1.0000;1.0000;1.0000" keyTimes="0.0000;0.0200;0.1519;0.3220;0.4921;0.5221;0.7009;0.8700;0.9000;1.0000"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.0150;0.0200;0.9000;0.9100;1"/>
+  </g>
+  
+</svg>

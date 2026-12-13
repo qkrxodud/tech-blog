@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>Compose가 0.12초에 db를 시작하고 db는 0.4초에 Started가 되며, 5.4초에 healthcheck의 pg_isready가 성공해 5.45초에 healthy가 되자 Compose가 5.51초에 api를 시작하고, api가 5.8초에 시작되자 5.81초에 web을 시작해 6.1초에 호스트 8080 포트가 열린다</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14.5px; font-weight: 700; fill: #1f2937; }
+    .t2 { font-size: 13px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .lbl { font-size: 12px; fill: #4b5563; }
+    .lblb { font-size: 12px; font-weight: 700; fill: #1f2937; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 13px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .vt { font-size: 12px; font-weight: 700; fill: #6d28d9; }
+    .ot { font-size: 12px; font-weight: 700; fill: #c2410c; }
+    .gt { font-size: 12px; fill: #9ca3af; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <marker id="abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="agy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9ca3af"/></marker>
+    <marker id="avi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <g id="pkt"><rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/><path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/></g>
+    <g id="pkt2"><rect x="-11" y="-8" width="22" height="16" rx="3" fill="#fdba74" stroke="#c2410c" stroke-width="1.5"/><path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#c2410c" stroke-width="1.5"/></g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </defs>
+  <rect width="760" height="420" fill="#ffffff"/>
+  <text x="24" y="32" class="h">db가 healthy가 될 때까지 api는 기다린다</text>
+  <path d="M150,90 H736" stroke="#e5e7eb" stroke-width="1.5"/>
+  <text x="30" y="95" class="lblb">docker compose</text>
+  <path d="M150,170 H736" stroke="#e5e7eb" stroke-width="1.5"/>
+  <text x="30" y="175" class="t">db</text>
+  <path d="M150,250 H736" stroke="#e5e7eb" stroke-width="1.5"/>
+  <text x="30" y="255" class="t">api</text>
+  <path d="M150,330 H736" stroke="#e5e7eb" stroke-width="1.5"/>
+  <text x="30" y="335" class="t">web</text>
+  <path d="M300,60 L312,380 M368,60 L380,380" stroke="#d1d5db" stroke-width="1.5" stroke-dasharray="3 4"/>
+  <text x="340" y="396" class="gt" text-anchor="middle">약 5초</text>
+  <path d="M150,372 H736" stroke="#c4c8ce" stroke-width="1.5"/>
+  <path d="M150,368 V376" stroke="#9ca3af"/>
+  <text x="150" y="392" class="lbl m" text-anchor="middle" style="font-size: 11px">0s</text>
+  <path d="M270,368 V376" stroke="#9ca3af"/>
+  <text x="270" y="392" class="lbl m" text-anchor="middle" style="font-size: 11px">0.4s</text>
+  <path d="M418,368 V376" stroke="#9ca3af"/>
+  <text x="418" y="392" class="lbl m" text-anchor="middle" style="font-size: 11px">5.4s</text>
+  <path d="M569,368 V376" stroke="#9ca3af"/>
+  <text x="569" y="392" class="lbl m" text-anchor="middle" style="font-size: 11px">5.8s</text>
+  <path d="M682,368 V376" stroke="#9ca3af"/>
+  <text x="682" y="392" class="lbl m" text-anchor="middle" style="font-size: 11px">6.1s</text>
+  <circle cx="186" cy="90" r="5" fill="#374151"/>
+  <path d="M186,96 L186,154" fill="none" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+  <circle cx="459" cy="90" r="5" fill="#374151"/>
+  <path d="M459,96 L459,234" fill="none" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+  <circle cx="573" cy="90" r="5" fill="#374151"/>
+  <path d="M573,96 L573,314" fill="none" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+  <rect x="270" y="156" width="167" height="28" rx="6" fill="#fdf3d7" stroke="#d4a845" stroke-width="1.5"/>
+  <rect x="270" y="156" width="167" height="28" rx="6" fill="none" stroke="#d97706" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.0653;0.0753;0.1253;0.1353;1"/></rect>
+  <text x="285" y="175" class="lbl">Started · 헬스체크 대기</text>
+  <rect x="437" y="156" width="299" height="28" rx="6" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <rect x="437" y="156" width="299" height="28" rx="6" fill="none" stroke="#16a34a" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.2387;0.2487;0.2987;0.3087;1"/></rect>
+  <text x="560" y="175" class="okt">healthy</text>
+  <polygon points="418,144 426,152 418,160 410,152" fill="#d97706"/>
+  <text x="406" y="138" class="lbl m" text-anchor="end" style="font-size: 11px">pg_isready</text>
+  <rect x="569" y="236" width="167" height="28" rx="6" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <rect x="569" y="236" width="167" height="28" rx="6" fill="none" stroke="#16a34a" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.4196;0.4296;0.4796;0.4896;1"/></rect>
+  <text x="579" y="255" class="okt">Started</text>
+  <rect x="682" y="316" width="54" height="28" rx="6" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <rect x="682" y="316" width="54" height="28" rx="6" fill="none" stroke="#16a34a" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.85;0.86;0.95;0.96;1"/></rect>
+  <text x="674" y="335" class="okt" text-anchor="end">Started · 8080 열림</text>
+  <text x="194" y="80" class="lbl m" style="font-size: 11px">start db</text>
+  <text x="451" y="80" class="lbl" text-anchor="end">Healthy 확인 → start api</text>
+  <text x="581" y="80" class="lbl m" style="font-size: 11px">start web</text>
+  <text x="30" y="210" class="lbl m" style="font-size: 11px">condition:</text>
+  <text x="30" y="226" class="lbl m" style="font-size: 11px">service_healthy</text>
+  <g class="anim" opacity="0">
+    <use href="#pkt"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" path="M186,90 V170 H437 V90 H459 V250 H569 V90 H573 V330 H682" keyPoints="0;0;0.0658;0.2722;0.4877;0.9104;1;1;1;1" keyTimes="0;0.02;0.0753;0.2487;0.4296;0.7847;0.86;0.9;0.9;1"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.015;0.02;0.9;0.91;1"/>
+  </g>
+</svg>

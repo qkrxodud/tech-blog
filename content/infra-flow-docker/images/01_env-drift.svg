@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>노트북에서 정상 동작하던 소스를 D+1에 테스트 서버로 옮기면 Node 18이라 실행에 실패하고, D+2에 Node 22를 손으로 설치한 뒤 D+5에 운영 서버로 배포하면 운영 서버가 Node 20이라 구성 표류로 또 실패한다</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14.5px; font-weight: 700; fill: #1f2937; }
+    .t2 { font-size: 13px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .lbl { font-size: 12px; fill: #4b5563; }
+    .lblb { font-size: 12px; font-weight: 700; fill: #1f2937; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 13px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .vt { font-size: 12px; font-weight: 700; fill: #6d28d9; }
+    .ot { font-size: 12px; font-weight: 700; fill: #c2410c; }
+    .gt { font-size: 12px; fill: #9ca3af; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <marker id="abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="agy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9ca3af"/></marker>
+    <marker id="avi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <g id="pkt"><rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/><path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/></g>
+    <g id="pkt2"><rect x="-11" y="-8" width="22" height="16" rx="3" fill="#fdba74" stroke="#c2410c" stroke-width="1.5"/><path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#c2410c" stroke-width="1.5"/></g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </defs>
+  <rect width="760" height="300" fill="#ffffff"/>
+  <text x="24" y="32" class="h">소스만 옮기면 서버마다 다른 이유로 깨진다</text>
+  <rect x="20" y="56" width="196" height="64" rx="10" fill="#f9fafb" stroke="#374151" stroke-width="1.5"/>
+  <rect x="20" y="56" width="196" height="64" rx="10" fill="none" stroke="#111827" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.01;0.02;0.07;0.08;1"/></rect>
+  <g transform="translate(33,73)"><rect x="4" y="4" width="22" height="16" rx="2" fill="#93c5fd" class="o"/><path d="M0,23 h30 l-3,4 h-24 z" fill="#d1d5db" class="o"/></g>
+  <text x="73" y="85" class="t">개발자 노트북</text>
+  <text x="73" y="102" class="s">Node 22 · OpenSSL 3</text>
+  <rect x="280" y="56" width="196" height="64" rx="10" fill="#f9fafb" stroke="#374151" stroke-width="1.5"/>
+  <rect x="280" y="56" width="196" height="64" rx="10" fill="none" stroke="#111827" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.325;0.335;0.385;0.395;1"/></rect>
+  <g transform="translate(293,73)"><rect x="1" y="2" width="28" height="12" rx="3" fill="#cbd5e1" class="o"/><rect x="1" y="16" width="28" height="12" rx="3" fill="#cbd5e1" class="o"/><circle cx="7" cy="8" r="2" fill="#22c55e"/><circle cx="7" cy="22" r="2" fill="#22c55e"/><path d="M13,8 h11 M13,22 h11" stroke="#475569" stroke-width="1.5"/></g>
+  <text x="333" y="85" class="t">테스트 서버</text>
+  <text x="333" y="102" class="s">Node 18</text>
+  <rect x="540" y="56" width="196" height="64" rx="10" fill="#f9fafb" stroke="#374151" stroke-width="1.5"/>
+  <rect x="540" y="56" width="196" height="64" rx="10" fill="none" stroke="#111827" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.7295;0.7395;0.7895;0.7995;1"/></rect>
+  <g transform="translate(553,73)"><rect x="1" y="2" width="28" height="12" rx="3" fill="#cbd5e1" class="o"/><rect x="1" y="16" width="28" height="12" rx="3" fill="#cbd5e1" class="o"/><circle cx="7" cy="8" r="2" fill="#22c55e"/><circle cx="7" cy="22" r="2" fill="#22c55e"/><path d="M13,8 h11 M13,22 h11" stroke="#475569" stroke-width="1.5"/></g>
+  <text x="593" y="85" class="t">운영 서버</text>
+  <text x="593" y="102" class="s">Node 20</text>
+  <path d="M216,88 L278,88" fill="none" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+  <text x="247" y="80" class="lblb" text-anchor="middle">D+1</text>
+  <text x="247" y="106" class="lbl" text-anchor="middle">소스 복사</text>
+  <path d="M476,88 L538,88" fill="none" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+  <text x="507" y="80" class="lblb" text-anchor="middle">D+5</text>
+  <text x="507" y="106" class="lbl" text-anchor="middle">배포</text>
+  <path d="M118,120 L118,144" fill="none" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+  <path d="M378,120 L378,144" fill="none" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+  <path d="M378,192 L378,204" fill="none" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+  <path d="M638,120 L638,144" fill="none" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+  <rect x="20" y="146" width="196" height="46" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <rect x="20" y="146" width="196" height="46" rx="10" fill="none" stroke="#16a34a" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.0705;0.0805;0.1305;0.1405;1"/></rect>
+  <use href="#vmark" x="40" y="169"/>
+  <text x="58" y="166" class="okt">D+0 npm start</text>
+  <text x="58" y="183" class="s">노트북에서 정상 동작</text>
+  <rect x="280" y="146" width="196" height="46" rx="10" fill="#fde8e8" stroke="#e08a8a" stroke-width="1.5"/>
+  <rect x="280" y="146" width="196" height="46" rx="10" fill="none" stroke="#dc2626" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.3854;0.3954;0.4454;0.4554;1"/></rect>
+  <use href="#xmark" x="300" y="169"/>
+  <text x="318" y="166" class="badt">D+1 실행 실패</text>
+  <text x="318" y="183" class="s">Node 18에 없는 API</text>
+  <rect x="280" y="206" width="196" height="46" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <rect x="280" y="206" width="196" height="46" rx="10" fill="none" stroke="#2563eb" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.4302;0.4402;0.4902;0.5002;1"/></rect>
+  <g transform="translate(293,214)"><rect x="0" y="3" width="30" height="24" rx="4" fill="#374151" class="o"/><path d="M6,11 l5,4 l-5,4" stroke="#5eead4" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M14,20 h9" stroke="#5eead4" stroke-width="2" stroke-linecap="round"/></g>
+  <text x="333" y="226" class="t2">D+2 Node 22 설치</text>
+  <text x="333" y="243" class="s">운영자가 손으로 맞춤</text>
+  <text x="378" y="274" class="bads" text-anchor="middle">OpenSSL은 그대로라 다른 기능에서 또 문제</text>
+  <rect x="540" y="146" width="196" height="46" rx="10" fill="#fde8e8" stroke="#e08a8a" stroke-width="1.5"/>
+  <rect x="540" y="146" width="196" height="46" rx="10" fill="none" stroke="#dc2626" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.79;0.8;0.91;0.92;1"/></rect>
+  <use href="#xmark" x="560" y="169"/>
+  <text x="578" y="166" class="badt">D+5 구성 표류</text>
+  <text x="578" y="183" class="s">Node 20에서 또 오류</text>
+  <g class="anim" opacity="0">
+    <use href="#pkt"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" path="M118,88 V169 V88 H378 V169 V229 V88 H638 V169" keyPoints="0;0;0;0.0775;0.4038;0.4813;0.5388;0.9225;1;1;1;1" keyTimes="0;0.02;0.02;0.0805;0.335;0.3954;0.4402;0.7395;0.8;0.86;0.86;1"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.015;0.02;0.86;0.87;1"/>
+  </g>
+</svg>

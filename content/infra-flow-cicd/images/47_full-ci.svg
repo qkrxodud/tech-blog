@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 518" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>개발자의 변경이 main에 들어와 커밋 a1b2c3d가 생기면 웹훅으로 CI가 시작돼 테스트와 docker build를 하고, Nexus에 push해 digest를 받은 뒤 매니페스트 저장소에 태그 커밋을 push하고 86초에 끝난다</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 13.5px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 11.5px; fill: #4b5563; }
+    .tm { font-size: 11.5px; fill: #6b7280; }
+    .lbl { font-size: 12.5px; font-weight: 600; fill: #1f2937; }
+    .nt { font-size: 11px; fill: #6b7280; }
+    .num { font-size: 11.5px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 12.5px; font-weight: 700; fill: #b91c1c; }
+    .okt { font-size: 12.5px; font-weight: 700; fill: #15803d; }
+    .wrt { font-size: 12.5px; font-weight: 700; fill: #92400e; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .life { stroke: #c4c8ce; stroke-width: 1.2; stroke-dasharray: 4 4; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4b5563"/></marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="8" fill="#ef4444"/><path d="M-3.5,-3.5 L3.5,3.5 M3.5,-3.5 L-3.5,3.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="8" fill="#22c55e"/><path d="M-4,0 L-1.3,3 L4,-3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </defs>
+  <rect width="760" height="518" fill="#ffffff"/>
+  <text x="24" y="30" class="h">전체 파이프라인 ① — push부터 매니페스트 태그 커밋까지</text>
+  <line x1="167.2" y1="128" x2="167.2" y2="506" class="life"/>
+  <rect x="107.99999999999999" y="46" width="118.4" height="82" rx="10" fill="#f9fafb" stroke="#374151" stroke-width="1.5"/>
+  <g transform="translate(167.2,65)"><circle cx="0" cy="-6" r="6" fill="#fcd34d" class="o"/><path d="M-11,12 a11,10 0 0 1 22,0 z" fill="#60a5fa" class="o"/></g>
+  <text x="167.2" y="99" class="t" text-anchor="middle">개발자</text>
+  <line x1="297.59999999999997" y1="128" x2="297.59999999999997" y2="506" class="life"/>
+  <rect x="238.39999999999998" y="46" width="118.4" height="82" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <g transform="translate(297.59999999999997,65)"><circle cx="-7" cy="-9" r="4" fill="#86efac" class="o"/><circle cx="-7" cy="10" r="4" fill="#86efac" class="o"/><circle cx="8" cy="-2" r="4" fill="#fbbf24" class="o"/><path d="M-7,-5 V6 M-7,2 C-7,-2 8,0 8,2" fill="none" class="o"/></g>
+  <text x="297.59999999999997" y="99" class="t" text-anchor="middle">앱 저장소</text>
+  <text x="297.59999999999997" y="122" class="s" text-anchor="middle">web · main</text>
+  <line x1="427.99999999999994" y1="128" x2="427.99999999999994" y2="506" class="life"/>
+  <rect x="368.79999999999995" y="46" width="118.4" height="82" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <g transform="translate(427.99999999999994,65)"><path d="M-6,0 h3 M6,0 h-3" class="o" fill="none"/><rect x="-14" y="-5" width="9" height="10" rx="2" fill="#93c5fd" class="o"/><rect x="-4.5" y="-5" width="9" height="10" rx="2" fill="#60a5fa" class="o"/><rect x="5" y="-5" width="9" height="10" rx="2" fill="#86efac" class="o"/><path d="M-12,-11 h22 l-3,-3 M10,-11 l-3,3" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M-12,11 h24" stroke="#9ca3af" stroke-width="1.2" stroke-dasharray="2 2"/></g>
+  <text x="427.99999999999994" y="99" class="t" text-anchor="middle">CI 파이프라인</text>
+  <line x1="558.3999999999999" y1="128" x2="558.3999999999999" y2="506" class="life"/>
+  <rect x="499.1999999999999" y="46" width="118.4" height="82" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <g transform="translate(558.3999999999999,65)"><path d="M-12,-6 L0,-12 L12,-6 V8 L0,14 L-12,8 Z" fill="#86efac" class="o"/><path d="M-12,-6 L0,0 L12,-6 M0,0 V14" fill="none" class="o"/></g>
+  <text x="558.3999999999999" y="99" class="t" text-anchor="middle">Nexus</text>
+  <text x="558.3999999999999" y="122" class="s" text-anchor="middle">docker-hosted</text>
+  <line x1="688.8" y1="128" x2="688.8" y2="506" class="life"/>
+  <rect x="629.5999999999999" y="46" width="118.4" height="82" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <g transform="translate(688.8,65)"><circle cx="-7" cy="-9" r="4" fill="#86efac" class="o"/><circle cx="-7" cy="10" r="4" fill="#86efac" class="o"/><circle cx="8" cy="-2" r="4" fill="#fbbf24" class="o"/><path d="M-7,-5 V6 M-7,2 C-7,-2 8,0 8,2" fill="none" class="o"/></g>
+  <text x="688.8" y="94" class="t" text-anchor="middle">매니페스트</text>
+  <text x="688.8" y="109" class="t" text-anchor="middle">저장소</text>
+  <text x="688.8" y="122" class="s" text-anchor="middle">deploy-config</text>
+  <rect x="14" y="141" width="732" height="42" rx="10" fill="#2563eb" fill-opacity="0.05" stroke="#2563eb" stroke-width="2.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.018;0.03;0.1537;0.1637;1"/></rect>
+  <rect x="14" y="187" width="732" height="42" rx="10" fill="#2563eb" fill-opacity="0.05" stroke="#2563eb" stroke-width="2.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1379;0.1499;0.2736;0.2836;1"/></rect>
+  <rect x="14" y="233" width="732" height="42" rx="10" fill="#2563eb" fill-opacity="0.05" stroke="#2563eb" stroke-width="2.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.2579;0.2699;0.3549;0.3649;1"/></rect>
+  <rect x="14" y="279" width="732" height="42" rx="10" fill="#2563eb" fill-opacity="0.05" stroke="#2563eb" stroke-width="2.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.3395;0.3515;0.4365;0.4465;1"/></rect>
+  <rect x="14" y="325" width="732" height="42" rx="10" fill="#2563eb" fill-opacity="0.05" stroke="#2563eb" stroke-width="2.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.4208;0.4328;0.5561;0.5661;1"/></rect>
+  <rect x="14" y="371" width="732" height="42" rx="10" fill="#2563eb" fill-opacity="0.05" stroke="#2563eb" stroke-width="2.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.5404;0.5524;0.6761;0.6861;1"/></rect>
+  <rect x="14" y="417" width="732" height="42" rx="10" fill="#2563eb" fill-opacity="0.05" stroke="#2563eb" stroke-width="2.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.6603;0.6723;0.8847;0.8947;1"/></rect>
+  <rect x="14" y="463" width="732" height="42" rx="10" fill="#2563eb" fill-opacity="0.05" stroke="#2563eb" stroke-width="2.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.8377;0.8497;0.9347;0.9447;1"/></rect>
+  <circle cx="30" cy="162" r="11" fill="#111827"/><text x="30" y="166" class="num" text-anchor="middle">1</text>
+  <text x="48" y="166" class="tm">0.0s</text>
+  <line x1="167.2" y1="162" x2="294.59999999999997" y2="162" stroke="#1f2937" stroke-width="1.8" marker-end="url(#ak)"/>
+  <rect x="197.39999999999998" y="141" width="70" height="17" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+  <text x="232.39999999999998" y="154" class="lbl" text-anchor="middle"><tspan font-family="Menlo, Consolas, monospace">git push</tspan></text>
+  <rect x="192.09999999999997" y="166" width="80.6" height="15" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+  <text x="232.39999999999998" y="177" class="nt" text-anchor="middle">커밋 a1b2c3d</text>
+  <circle cx="30" cy="208" r="11" fill="#111827"/><text x="30" y="212" class="num" text-anchor="middle">2</text>
+  <text x="48" y="212" class="tm">0.5s</text>
+  <line x1="297.59999999999997" y1="208" x2="424.99999999999994" y2="208" stroke="#4b5563" stroke-width="1.8" marker-end="url(#ag)"/>
+  <rect x="333.42499999999995" y="187" width="58.74999999999999" height="17" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+  <text x="362.79999999999995" y="200" class="lbl" text-anchor="middle">webhook</text>
+  <circle cx="30" cy="254" r="11" fill="#111827"/><text x="30" y="258" class="num" text-anchor="middle">3</text>
+  <text x="48" y="258" class="tm">10s</text>
+  <rect x="382.37499999999994" y="240" width="91.25" height="28" rx="8" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.3"/>
+  <use href="#vmark" x="398.37499999999994" y="254"/>
+  <text x="437.99999999999994" y="258.5" class="okt" text-anchor="middle">test ✓</text>
+  <rect x="481.62499999999994" y="245" width="95.8" height="18" rx="4" fill="#ffffff"/>
+  <text x="486.62499999999994" y="258" class="nt">단위·통합 테스트</text>
+  <circle cx="30" cy="300" r="11" fill="#111827"/><text x="30" y="304" class="num" text-anchor="middle">4</text>
+  <text x="48" y="304" class="tm">70s</text>
+  <rect x="368.49999999999994" y="286" width="119" height="28" rx="8" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.3"/>
+  <text x="427.99999999999994" y="304.5" class="lbl" text-anchor="middle"><tspan font-family="Menlo, Consolas, monospace">docker build</tspan></text>
+  <rect x="275.4799999999999" y="291" width="85.02000000000001" height="18" rx="4" fill="#ffffff"/>
+  <text x="280.4799999999999" y="304" class="nt"><tspan font-family="Menlo, Consolas, monospace">web:a1b2c3d</tspan></text>
+  <circle cx="30" cy="346" r="11" fill="#111827"/><text x="30" y="350" class="num" text-anchor="middle">5</text>
+  <text x="48" y="350" class="tm">75s</text>
+  <line x1="427.99999999999994" y1="346" x2="555.3999999999999" y2="346" stroke="#2563eb" stroke-width="1.8" marker-end="url(#ab)"/>
+  <rect x="446.57499999999993" y="325" width="93.25" height="17" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+  <text x="493.19999999999993" y="338" class="lbl" text-anchor="middle"><tspan font-family="Menlo, Consolas, monospace">docker push</tspan></text>
+  <circle cx="30" cy="392" r="11" fill="#111827"/><text x="30" y="396" class="num" text-anchor="middle">6</text>
+  <text x="48" y="396" class="tm">80s</text>
+  <line x1="558.3999999999999" y1="392" x2="430.99999999999994" y2="392" stroke="#16a34a" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#agr)"/>
+  <rect x="467.44999999999993" y="371" width="51.49999999999999" height="17" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+  <text x="493.19999999999993" y="384" class="lbl" text-anchor="middle">digest</text>
+  <circle cx="30" cy="438" r="11" fill="#111827"/><text x="30" y="442" class="num" text-anchor="middle">7</text>
+  <text x="48" y="442" class="tm">85s</text>
+  <line x1="427.99999999999994" y1="438" x2="685.8" y2="438" stroke="#1f2937" stroke-width="1.8" marker-end="url(#ak)"/>
+  <rect x="529.15" y="417" width="58.5" height="17" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+  <text x="558.4" y="430" class="lbl" text-anchor="middle">tag 커밋</text>
+  <rect x="507.09999999999997" y="442" width="102.6" height="15" rx="3" fill="#ffffff" fill-opacity="0.92"/>
+  <text x="558.4" y="453" class="nt" text-anchor="middle">태그를 a1b2c3d로</text>
+  <circle cx="30" cy="484" r="11" fill="#111827"/><text x="30" y="488" class="num" text-anchor="middle">8</text>
+  <text x="48" y="488" class="tm">86s</text>
+  <rect x="392.49999999999994" y="470" width="71" height="28" rx="8" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.3"/>
+  <use href="#vmark" x="408.49999999999994" y="484"/>
+  <text x="437.99999999999994" y="488.5" class="okt" text-anchor="middle">완료</text>
+  <rect x="279.9" y="475" width="104.6" height="18" rx="4" fill="#ffffff"/>
+  <text x="284.9" y="488" class="nt">클러스터 접속 없음</text>
+  <g class="anim" opacity="0">
+    <use href="#pkt"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear"
+      path="M167.2,162 H297.59999999999997 V208 H427.99999999999994 V254 H428.49999999999994 V300 H428.49999999999994 V346 H558.3999999999999 V392 H427.99999999999994 V438 H688.8 M427.99999999999994,484 H428.49999999999994"
+      keyPoints="0;0;0;0.1231;0.1666;0.2897;0.3332;0.3332;0.3771;0.3771;0.4205;0.5432;0.5866;0.7098;0.7532;0.9995;0.9995;0.9995;1;1" keyTimes="0;0.03;0.03;0.1187;0.1499;0.2386;0.2699;0.3199;0.3515;0.4015;0.4328;0.5211;0.5524;0.6411;0.6723;0.8497;0.8497;0.8997;0.9;1"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.025;0.03;0.9;0.91;1"/>
+  </g>
+</svg>

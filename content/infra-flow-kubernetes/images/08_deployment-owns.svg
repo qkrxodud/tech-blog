@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 555" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>kubectl apply로 Deployment web이 저장되면 Deployment 컨트롤러가 watch로 감지해 ReplicaSet web-7c9f8d를 만들고, ReplicaSet 컨트롤러가 다시 watch로 감지해 파드 3개를 만들어 원하는 수 3을 채우는 흐름</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14px; font-weight: 700; fill: #1f2937; }
+    .hn { font-size: 13px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .hs { font-size: 10.5px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .ml { font-size: 12px; fill: #1f2937; paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; }
+    .al { font-size: 12px; fill: #1f2937; }
+    .tm { font-family: Menlo, Consolas, monospace; font-size: 10.5px; fill: #6b7280; }
+    .lbl { font-size: 12px; fill: #4b5563; }
+    .lg { font-size: 11.5px; fill: #4b5563; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 11px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 13px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .spine { stroke: #1f2937; stroke-width: 1.5; fill: none; }
+    .life { stroke: #cbd5e1; stroke-width: 1.5; stroke-dasharray: 4 4; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="apu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </defs>
+  <rect width="760" height="555" fill="#ffffff"/>
+  <text x="24" y="32" class="h">Deployment가 ReplicaSet을, ReplicaSet이 파드 3개를 만든다</text>
+  <rect x="417" y="66" width="330" height="430" rx="16" fill="#f3f6fb" stroke="#9fb3d1" stroke-width="1.5"/>
+  <rect x="431" y="54" width="77.75" height="24" rx="6" fill="#5b7194"/>
+  <text x="469.875" y="70.5" class="tab" text-anchor="middle">소유 관계</text>
+  <line x1="134" y1="150" x2="134" y2="488" class="life"/>
+  <line x1="246" y1="150" x2="246" y2="488" class="life"/>
+  <line x1="358" y1="150" x2="358" y2="488" class="life"/>
+  <line x1="470" y1="150" x2="470" y2="488" class="life"/>
+  <line x1="582" y1="150" x2="582" y2="488" class="life"/>
+  <line x1="694" y1="150" x2="694" y2="488" class="life"/>
+  <rect x="82" y="78" width="104" height="72" rx="10" fill="#f9fafb" stroke="#374151" stroke-width="1.5"/>
+  <g transform="translate(119,84)"><rect x="1" y="3" width="28" height="23" rx="4" fill="#334155" class="o"/><path d="M6,11 l5,4 l-5,4" fill="none" stroke="#4ade80" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M14,20 h8" stroke="#4ade80" stroke-width="2" stroke-linecap="round"/></g>
+  <text x="134" y="130" class="hn" text-anchor="middle">kubectl</text>
+  <rect x="194" y="78" width="104" height="72" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <g transform="translate(231,84)"><rect x="1" y="1" width="28" height="12" rx="3" fill="#93c5fd" class="o"/><rect x="1" y="16" width="28" height="12" rx="3" fill="#93c5fd" class="o"/><circle cx="7" cy="7" r="2" fill="#22c55e"/><circle cx="7" cy="22" r="2" fill="#22c55e"/><path d="M13,7 h11 M13,22 h11" stroke="#1e3a8a" stroke-width="1.5" stroke-linecap="round"/></g>
+  <text x="246" y="130" class="hn" text-anchor="middle">API 서버</text>
+  <text x="246" y="144" class="hs" text-anchor="middle">kube-apiserver</text>
+  <rect x="306" y="78" width="104" height="72" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <g transform="translate(343,84)"><circle cx="15" cy="15" r="13" fill="#c4b5fd" class="o"/><circle cx="15" cy="15" r="6" fill="#ffffff" class="o"/><path d="M15,2 l6,-1 l-3,5 z" fill="#7c3aed" class="o" stroke-width="1"/><path d="M15,28 l-6,1 l3,-5 z" fill="#7c3aed" class="o" stroke-width="1"/></g>
+  <text x="358" y="130" class="hn" text-anchor="middle">컨트롤러 매니저</text>
+  <text x="358" y="144" class="hs" text-anchor="middle">Deployment · RS</text>
+  <rect x="418" y="78" width="104" height="72" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+  <g transform="translate(455,84)"><polygon points="15,2 28,8 15,14 2,8" fill="#c7d2fe" class="o"/><polygon points="15,9 28,15 15,21 2,15" fill="#a5b4fc" class="o"/><polygon points="15,16 28,22 15,28 2,22" fill="#818cf8" class="o"/></g>
+  <text x="470" y="130" class="hn" text-anchor="middle">Deployment</text>
+  <text x="470" y="144" class="hs" text-anchor="middle">web · replicas 3</text>
+  <rect x="530" y="78" width="104" height="72" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+  <g transform="translate(567,84)"><polygon points="15,2 28,8 15,14 2,8" fill="#c7d2fe" class="o"/><polygon points="15,9 28,15 15,21 2,15" fill="#a5b4fc" class="o"/><polygon points="15,16 28,22 15,28 2,22" fill="#818cf8" class="o"/></g>
+  <text x="582" y="130" class="hn" text-anchor="middle">ReplicaSet</text>
+  <text x="582" y="144" class="hs" text-anchor="middle">web-7c9f8d</text>
+  <rect x="642" y="78" width="104" height="72" rx="10" fill="#e0f7f4" stroke="#4fb3a6" stroke-width="1.5"/>
+  <g transform="translate(679,84)"><polygon points="15,1 28,8 28,22 15,29 2,22 2,8" fill="#5eead4" class="o"/><rect x="10" y="10" width="10" height="10" rx="1.5" fill="#ffffff" class="o"/></g>
+  <text x="694" y="130" class="hn" text-anchor="middle">파드 3개</text>
+  <text x="694" y="144" class="hs" text-anchor="middle">web-4xk2p 외</text>
+  <text x="10" y="186" class="tm">0ms</text>
+  <circle cx="62" cy="182" r="10" fill="#111827"/><text x="62" y="186" class="num" text-anchor="middle">1</text>
+  <line x1="138" y1="182" x2="240" y2="182" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <text x="190" y="175" class="ml" text-anchor="middle"><tspan font-family="Menlo, Consolas, monospace">apply</tspan> Deployment</text>
+  <text x="10" y="222" class="tm">20ms</text>
+  <circle cx="62" cy="218" r="10" fill="#111827"/><text x="62" y="222" class="num" text-anchor="middle">2</text>
+  <line x1="250" y1="218" x2="352" y2="218" stroke="#2563eb" stroke-width="1.6" marker-end="url(#abl)"/>
+  <text x="302" y="211" class="ml" text-anchor="middle">watch — 새 Deployment</text>
+  <text x="10" y="258" class="tm">25ms</text>
+  <circle cx="62" cy="254" r="10" fill="#111827"/><text x="62" y="258" class="num" text-anchor="middle">3</text>
+  <line x1="354" y1="254" x2="252" y2="254" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <text x="302" y="247" class="ml" text-anchor="middle">RS 생성(템플릿 해시)</text>
+  <text x="10" y="294" class="tm">30ms</text>
+  <circle cx="62" cy="290" r="10" fill="#111827"/><text x="62" y="294" class="num" text-anchor="middle">4</text>
+  <line x1="474" y1="290" x2="576" y2="290" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#apu)"/>
+  <text x="526" y="283" class="ml" text-anchor="middle">소유 — <tspan font-family="Menlo, Consolas, monospace">replicas 3</tspan></text>
+  <text x="10" y="330" class="tm">40ms</text>
+  <circle cx="62" cy="326" r="10" fill="#111827"/><text x="62" y="330" class="num" text-anchor="middle">5</text>
+  <line x1="250" y1="326" x2="352" y2="326" stroke="#2563eb" stroke-width="1.6" marker-end="url(#abl)"/>
+  <text x="302" y="319" class="ml" text-anchor="middle">watch — 새 RS</text>
+  <text x="10" y="366" class="tm">45ms</text>
+  <circle cx="62" cy="362" r="10" fill="#111827"/><text x="62" y="366" class="num" text-anchor="middle">6</text>
+  <line x1="354" y1="362" x2="252" y2="362" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <text x="302" y="355" class="ml" text-anchor="middle"><tspan font-family="Menlo, Consolas, monospace">Pod</tspan> ×3</text>
+  <text x="10" y="402" class="tm">2.8s</text>
+  <circle cx="62" cy="398" r="10" fill="#111827"/><text x="62" y="402" class="num" text-anchor="middle">7</text>
+  <line x1="586" y1="398" x2="688" y2="398" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#apu)"/>
+  <text x="638" y="391" class="ml" text-anchor="middle">web-4xk2p 실행</text>
+  <text x="10" y="438" class="tm">2.9s</text>
+  <circle cx="62" cy="434" r="10" fill="#111827"/><text x="62" y="438" class="num" text-anchor="middle">8</text>
+  <line x1="586" y1="434" x2="688" y2="434" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#apu)"/>
+  <text x="638" y="427" class="ml" text-anchor="middle">web-9qz7m 실행</text>
+  <text x="10" y="474" class="tm">3.0s</text>
+  <circle cx="62" cy="470" r="10" fill="#111827"/><text x="62" y="474" class="num" text-anchor="middle">9</text>
+  <line x1="586" y1="470" x2="688" y2="470" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#apu)"/>
+  <text x="638" y="463" class="ml" text-anchor="middle">web-h6d3n — 3 채움</text>
+  <text x="24" y="514" class="lg">화살표:</text>
+  <line x1="74" y1="510" x2="100" y2="510" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <text x="106" y="514" class="lg">요청</text>
+  <line x1="147" y1="510" x2="173" y2="510" stroke="#2563eb" stroke-width="1.6" marker-end="url(#abl)"/>
+  <text x="179" y="514" class="lg">watch로 받음</text>
+  <line x1="266.575" y1="510" x2="292.575" y2="510" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#apu)"/>
+  <text x="298.575" y="514" class="lg">컨트롤러가 바꿈</text>
+  <text x="24" y="536" class="s">파드 이름은 ReplicaSet 이름 뒤에 임의의 5글자를 붙입니다(그림은 줄여서 표시).</text>
+  <rect x="126" y="158" width="128" height="34" rx="8" fill="none" stroke="#2563eb" stroke-width="2.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.0246;0.0326;0.1267;0.1367;1"/></rect>
+  <rect x="228.96" y="194" width="146.08" height="34" rx="8" fill="none" stroke="#2563eb" stroke-width="2.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.0829;0.0909;0.185;0.195;1"/></rect>
+  <rect x="233.52" y="230" width="136.96" height="34" rx="8" fill="none" stroke="#2563eb" stroke-width="2.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1411;0.1491;0.2432;0.2532;1"/></rect>
+  <rect x="462" y="266" width="128" height="34" rx="8" fill="none" stroke="#7c3aed" stroke-width="2.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.2745;0.2825;0.3766;0.3866;1"/></rect>
+  <rect x="238" y="302" width="128" height="34" rx="8" fill="none" stroke="#2563eb" stroke-width="2.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.4517;0.4597;0.5538;0.5638;1"/></rect>
+  <rect x="238" y="338" width="128" height="34" rx="8" fill="none" stroke="#2563eb" stroke-width="2.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.51;0.518;0.612;0.622;1"/></rect>
+  <rect x="574" y="374" width="128" height="34" rx="8" fill="none" stroke="#7c3aed" stroke-width="2.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.6871;0.6951;0.7892;0.7992;1"/></rect>
+  <rect x="574" y="410" width="128" height="34" rx="8" fill="none" stroke="#7c3aed" stroke-width="2.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.7775;0.7855;0.8796;0.8896;1"/></rect>
+  <rect x="574" y="446" width="128" height="34" rx="8" fill="none" stroke="#7c3aed" stroke-width="2.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.8679;0.8759;0.97;0.98;1"/></rect>
+  <g class="anim" opacity="0">
+    <use href="#pkt"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear"
+      path="M134,150 L134,182 L246,182 L246,218 L358,218 L358,254 L246,254 L470,290 L582,290 L246,326 L358,326 L358,362 L246,362 L582,398 L694,398 L582,434 L694,434 L582,470 L694,470"
+      keyPoints="0;0;0.014;0.063;0.0787;0.1277;0.1435;0.1925;0.2917;0.3407;0.4885;0.5375;0.5533;0.6023;0.7501;0.7991;0.8506;0.8995;0.951;1;1;1" keyTimes="0;0.02;0.0326;0.0767;0.0909;0.135;0.1491;0.1932;0.2825;0.3266;0.4597;0.5038;0.518;0.562;0.6951;0.7392;0.7855;0.8296;0.8759;0.92;0.92;1"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.015;0.02;0.92;0.93;1"/>
+  </g>
+</svg>

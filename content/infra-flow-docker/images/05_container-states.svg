@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>컨테이너가 create로 Created, start로 Running, stop의 SIGQUIT와 exit 0으로 Exited, rm으로 삭제되는 동안 이미지 레이어 3개는 그대로 남고 쓰기 레이어만 rm에서 사라진다</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14.5px; font-weight: 700; fill: #1f2937; }
+    .t2 { font-size: 13px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .lbl { font-size: 12px; fill: #4b5563; }
+    .lblb { font-size: 12px; font-weight: 700; fill: #1f2937; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 13px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .vt { font-size: 12px; font-weight: 700; fill: #6d28d9; }
+    .ot { font-size: 12px; font-weight: 700; fill: #c2410c; }
+    .gt { font-size: 12px; fill: #9ca3af; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <marker id="abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="agy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9ca3af"/></marker>
+    <marker id="avi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <g id="pkt"><rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/><path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/></g>
+    <g id="pkt2"><rect x="-11" y="-8" width="22" height="16" rx="3" fill="#fdba74" stroke="#c2410c" stroke-width="1.5"/><path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#c2410c" stroke-width="1.5"/></g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </defs>
+  <rect width="760" height="360" fill="#ffffff"/>
+  <text x="24" y="32" class="h">컨테이너 상태가 바뀌어도 이미지 레이어는 그대로</text>
+  <rect x="20" y="66" width="146" height="46" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <rect x="20" y="66" width="146" height="46" rx="10" fill="none" stroke="#2563eb" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.03;0.04;0.19;0.2;1"/></rect>
+  <text x="93" y="94" class="t" text-anchor="middle">Created</text>
+  <rect x="211" y="66" width="146" height="46" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <rect x="211" y="66" width="146" height="46" rx="10" fill="none" stroke="#16a34a" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.2698;0.2798;0.4298;0.4398;1"/></rect>
+  <text x="284" y="94" class="t" text-anchor="middle">Running</text>
+  <rect x="402" y="66" width="146" height="46" rx="10" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.5"/>
+  <rect x="402" y="66" width="146" height="46" rx="10" fill="none" stroke="#4b5563" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.5095;0.5195;0.6695;0.6795;1"/></rect>
+  <text x="475" y="94" class="t" text-anchor="middle">Exited</text>
+  <rect x="594" y="66" width="146" height="46" rx="10" fill="#fde8e8" stroke="#e08a8a" stroke-width="1.5"/>
+  <rect x="594" y="66" width="146" height="46" rx="10" fill="none" stroke="#dc2626" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.75;0.76;0.91;0.92;1"/></rect>
+  <text x="667" y="94" class="badt" text-anchor="middle">삭제됨</text>
+  <text x="95" y="56" class="lbl m" text-anchor="middle">docker create</text>
+  <path d="M166,89 L210,89" fill="none" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+  <text x="188" y="82" class="lbl m" text-anchor="middle">start</text>
+  <path d="M357,89 L401,89" fill="none" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+  <text x="379" y="82" class="lbl m" text-anchor="middle">stop</text>
+  <path d="M548,89 L592,89" fill="none" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+  <text x="570" y="82" class="lbl m" text-anchor="middle">rm</text>
+  <text x="93" y="140" class="gt" text-anchor="middle">프로세스 없음</text>
+  <text x="284" y="140" class="lblb" text-anchor="middle">PID 1 · nginx</text>
+  <text x="475" y="140" class="lbl" text-anchor="middle">SIGQUIT → exit 0</text>
+  <text x="667" y="140" class="gt" text-anchor="middle">—</text>
+  <rect x="28" y="156" width="134" height="28" rx="5" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.2" stroke-dasharray="4 3"/><text x="95" y="175" class="s" text-anchor="middle">쓰기 레이어</text>
+  <rect x="28" y="190" width="134" height="26" rx="5" fill="#ddd6fe" stroke="#9b88d6" stroke-width="1.2"/><text x="95" y="207" class="s" text-anchor="middle">이미지 레이어 3</text>
+  <rect x="28" y="220" width="134" height="26" rx="5" fill="#ddd6fe" stroke="#9b88d6" stroke-width="1.2"/><text x="95" y="237" class="s" text-anchor="middle">이미지 레이어 2</text>
+  <rect x="28" y="250" width="134" height="26" rx="5" fill="#ddd6fe" stroke="#9b88d6" stroke-width="1.2"/><text x="95" y="267" class="s" text-anchor="middle">이미지 레이어 1</text>
+  <rect x="219" y="156" width="134" height="28" rx="5" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.2" stroke-dasharray="4 3"/><text x="286" y="175" class="s" text-anchor="middle">쓰기 레이어</text>
+  <rect x="219" y="190" width="134" height="26" rx="5" fill="#ddd6fe" stroke="#9b88d6" stroke-width="1.2"/><text x="286" y="207" class="s" text-anchor="middle">이미지 레이어 3</text>
+  <rect x="219" y="220" width="134" height="26" rx="5" fill="#ddd6fe" stroke="#9b88d6" stroke-width="1.2"/><text x="286" y="237" class="s" text-anchor="middle">이미지 레이어 2</text>
+  <rect x="219" y="250" width="134" height="26" rx="5" fill="#ddd6fe" stroke="#9b88d6" stroke-width="1.2"/><text x="286" y="267" class="s" text-anchor="middle">이미지 레이어 1</text>
+  <rect x="410" y="156" width="134" height="28" rx="5" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.2" stroke-dasharray="4 3"/><text x="477" y="175" class="s" text-anchor="middle">쓰기 레이어</text>
+  <rect x="410" y="190" width="134" height="26" rx="5" fill="#ddd6fe" stroke="#9b88d6" stroke-width="1.2"/><text x="477" y="207" class="s" text-anchor="middle">이미지 레이어 3</text>
+  <rect x="410" y="220" width="134" height="26" rx="5" fill="#ddd6fe" stroke="#9b88d6" stroke-width="1.2"/><text x="477" y="237" class="s" text-anchor="middle">이미지 레이어 2</text>
+  <rect x="410" y="250" width="134" height="26" rx="5" fill="#ddd6fe" stroke="#9b88d6" stroke-width="1.2"/><text x="477" y="267" class="s" text-anchor="middle">이미지 레이어 1</text>
+  <rect x="602" y="156" width="134" height="28" rx="5" fill="#ffffff" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="4 3"/><text x="669" y="175" class="bads" text-anchor="middle">쓰기 레이어 삭제</text>
+  <rect x="602" y="190" width="134" height="26" rx="5" fill="#ddd6fe" stroke="#9b88d6" stroke-width="1.2"/><text x="669" y="207" class="s" text-anchor="middle">이미지 레이어 3</text>
+  <rect x="602" y="220" width="134" height="26" rx="5" fill="#ddd6fe" stroke="#9b88d6" stroke-width="1.2"/><text x="669" y="237" class="s" text-anchor="middle">이미지 레이어 2</text>
+  <rect x="602" y="250" width="134" height="26" rx="5" fill="#ddd6fe" stroke="#9b88d6" stroke-width="1.2"/><text x="669" y="267" class="s" text-anchor="middle">이미지 레이어 1</text>
+  <path d="M28,290 H732" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="4 4" fill="none"/>
+  <rect x="200" y="302" width="360" height="42" rx="10" fill="#ece8fb" stroke="#9b88d6" stroke-width="1.5"/>
+  
+  <g transform="translate(213,308)"><path d="M2,20 L15,26 L28,20 L15,14 Z" fill="#7c3aed" class="o"/><path d="M2,14.5 L15,20.5 L28,14.5 L15,8.5 Z" fill="#a78bfa" class="o"/><path d="M2,9 L15,15 L28,9 L15,3 Z" fill="#ddd6fe" class="o"/></g>
+  <text x="253" y="328" class="t2">nginx:1.27 이미지 — 네 상태 내내 그대로</text>
+  <g class="anim" opacity="0">
+    <use href="#pkt"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" path="M93,89 H667" keyPoints="0;0;0;0;0.3328;0.3328;0.6655;0.6655;1;1;1;1" keyTimes="0;0.04;0.04;0.14;0.2798;0.3798;0.5195;0.6195;0.76;0.86;0.86;1"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.035;0.04;0.86;0.87;1"/>
+  </g>
+</svg>

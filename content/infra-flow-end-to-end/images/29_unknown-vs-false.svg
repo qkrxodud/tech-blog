@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>노드 컨트롤러가 노드를 볼 때 kubelet이 Ready=False를 보고했으면 not-ready NoExecute taint가 붙고, 아무 보고 없이 Lease 갱신이 끊겨 유예 40초(1.32부터 50초)가 지나면 Ready가 Unknown이 되어 NotReady로 보이고 unreachable NoExecute taint가 붙는다. 두 taint 모두 견디지 못하는 파드는 쫓겨나고 새 파드는 배치되지 않으며, 기본 toleration은 300초다.</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14px; font-weight: 700; fill: #1f2937; }
+    .t2 { font-size: 12.5px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 11px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .lbl { font-size: 11.5px; fill: #374151; }
+    .halo { paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; }
+    .tm { font-size: 11px; fill: #6b7280; font-family: Menlo, Consolas, monospace; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 11px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 12.5px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 12.5px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .gt { font-size: 12.5px; font-weight: 700; fill: #6b7280; }
+    .gs { font-size: 11.5px; fill: #6b7280; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .life { stroke: #9ca3af; stroke-width: 1.2; stroke-dasharray: 4 4; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <marker id="agy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker>
+    <marker id="abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="apu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="pkt2">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#fdba74" stroke="#c2410c" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#c2410c" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="gmark"><circle r="9" fill="#9ca3af"/><path d="M-4,0 L4,0" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+  </defs>
+  <rect width="760" height="440" fill="#ffffff"/>
+  <text x="24" y="28" class="h">Ready=False와 Ready=Unknown — 붙는 taint가 다르다</text>
+  <rect x="250" y="56" width="260" height="56" rx="10" fill="#f9fafb" stroke="#374151" stroke-width="1.5"/>
+  <g transform="translate(266,70)"><path d="M12,1 h4 l1,4 l3,1.5 l3.5,-2 l3,3 l-2,3.5 l1.5,3 l4,1 v4 l-4,1 l-1.5,3 l2,3.5 l-3,3 l-3.5,-2 l-3,1.5 l-1,4 h-4 l-1,-4 l-3,-1.5 l-3.5,2 l-3,-3 l2,-3.5 l-1.5,-3 l-4,-1 v-4 l4,-1 l1.5,-3 l-2,-3.5 l3,-3 l3.5,2 l3,-1.5 z" transform="translate(14,14) scale(0.82) translate(-14,-14)" fill="#c4b5fd" class="o"/><circle cx="14" cy="14" r="4.5" fill="#f5f3ff" class="o"/></g>
+  <text x="304" y="80" class="t2">노드 컨트롤러</text>
+  <text x="304" y="98" class="s" style="font-size: 10.5px">5초마다 Lease와 Ready 조건 확인</text>
+  <path d="M330,112 C330,140 190,130 190,152" fill="none" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <path d="M430,112 C430,140 570,130 570,152" fill="none" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <rect x="20" y="156" width="340" height="60" rx="10" fill="#fdf3d7" stroke="#d4a845" stroke-width="1.5"/>
+  <g transform="translate(34,172)"><rect x="1" y="1" width="26" height="12" rx="3" fill="#cbd5e1" class="o"/><rect x="1" y="15" width="26" height="12" rx="3" fill="#cbd5e1" class="o"/><circle cx="6" cy="7" r="2" fill="#22c55e"/><circle cx="6" cy="21" r="2" fill="#22c55e"/><path d="M12,7 h11 M12,21 h11" stroke="#64748b" stroke-width="1.5" stroke-linecap="round"/></g>
+  <text x="72" y="182" class="t2" style="font-size: 12.5px">kubelet이 Ready=False를 보고</text>
+  <text x="72" y="200" class="s" style="font-size: 10.5px">노드는 살아 있고 kubelet이 문제를 알림</text>
+  <line x1="190" y1="218" x2="190" y2="238" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <rect x="20" y="242" width="340" height="44" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <text x="190" y="269" class="t2" text-anchor="middle" style="font-size: 12.5px">Ready = False</text>
+  <line x1="190" y1="288" x2="190" y2="308" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <rect x="20" y="312" width="340" height="44" rx="10" fill="#fbebdd" stroke="#d99a6c" stroke-width="1.5"/>
+  <text x="190" y="339" class="t2" text-anchor="middle" style="font-size: 12px"><tspan class="m">node.kubernetes.io/not-ready:NoExecute</tspan></text>
+  <rect x="400" y="156" width="340" height="60" rx="10" fill="#fdf3d7" stroke="#d4a845" stroke-width="1.5"/>
+  <g transform="translate(414,172)"><rect x="1" y="1" width="26" height="12" rx="3" fill="#e5e7eb" class="o"/><rect x="1" y="15" width="26" height="12" rx="3" fill="#e5e7eb" class="o"/><circle cx="6" cy="7" r="2" fill="#ef4444"/><circle cx="6" cy="21" r="2" fill="#ef4444"/><path d="M12,7 h11 M12,21 h11" stroke="#9ca3af" stroke-width="1.5" stroke-linecap="round"/></g>
+  <text x="452" y="182" class="t2" style="font-size: 12.5px">보고 없음 — Lease 갱신이 끊김</text>
+  <text x="452" y="200" class="s" style="font-size: 10.5px">유예 40초(1.32부터 50초)가 지남 · 노드 2의 경우</text>
+  <line x1="570" y1="218" x2="570" y2="238" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <rect x="400" y="242" width="340" height="44" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <text x="570" y="269" class="t2" text-anchor="middle" style="font-size: 12.5px">Ready = Unknown → NotReady로 보임</text>
+  <line x1="570" y1="288" x2="570" y2="308" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <rect x="400" y="312" width="340" height="44" rx="10" fill="#fde8e8" stroke="#e08a8a" stroke-width="1.5"/>
+  <text x="570" y="339" class="badt" text-anchor="middle" style="font-size: 12px"><tspan class="m">node.kubernetes.io/unreachable:NoExecute</tspan></text>
+  <rect x="20" y="376" width="720" height="50" rx="10" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.5"/>
+  <text x="380" y="397" class="lbl" text-anchor="middle" style="font-size: 11.5px">두 taint 모두 견디지 못하는 파드는 노드에서 쫓겨나고, 새 파드도 이 노드에 배치되지 않습니다.</text>
+  <text x="380" y="415" class="gs" text-anchor="middle" style="font-size: 11px">파드에는 두 taint에 대한 toleration이 <tspan class="m">tolerationSeconds: 300</tspan>으로 들어가 있어 5분을 버팁니다.</text>
+</svg>

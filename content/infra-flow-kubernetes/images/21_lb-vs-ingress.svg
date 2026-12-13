@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 398" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>Service마다 LoadBalancer를 만들면 외부 IP와 인증서가 서비스 수만큼 늘어나고, Ingress를 두면 로드밸런서 하나 뒤의 Ingress 컨트롤러가 호스트·경로 규칙과 TLS 종료를 맡아 Service web과 Service api로 나눠 보내는 비교</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14px; font-weight: 700; fill: #1f2937; }
+    .hn { font-size: 13px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .hs { font-size: 10.5px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .ml { font-size: 12px; fill: #1f2937; paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; }
+    .al { font-size: 12px; fill: #1f2937; }
+    .tm { font-family: Menlo, Consolas, monospace; font-size: 10.5px; fill: #6b7280; }
+    .lbl { font-size: 12px; fill: #4b5563; }
+    .lg { font-size: 11.5px; fill: #4b5563; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 11px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 13px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .spine { stroke: #1f2937; stroke-width: 1.5; fill: none; }
+    .life { stroke: #cbd5e1; stroke-width: 1.5; stroke-dasharray: 4 4; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="apu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </defs>
+  <rect width="760" height="398" fill="#ffffff"/>
+  <text x="24" y="32" class="h">Service마다 LoadBalancer를 둘 때와 Ingress 하나로 받을 때</text>
+  <rect x="16" y="50" width="356" height="330" rx="12" fill="#fafafa" stroke="#e5e7eb"/>
+  <rect x="388" y="50" width="356" height="330" rx="12" fill="#fafafa" stroke="#e5e7eb"/>
+  <text x="194" y="78" class="h" text-anchor="middle">Service마다 LoadBalancer</text>
+  <text x="566" y="78" class="h" text-anchor="middle">Ingress 진입점 하나</text>
+  <rect x="32" y="98" width="150" height="52" rx="10" fill="#fbebdd" stroke="#d99a6c" stroke-width="1.5"/>
+  <g transform="translate(44,109)"><rect x="1" y="7" width="12" height="16" rx="3" fill="#fdba74" class="o"/><path d="M13,15 L25,5 M13,15 H25 M13,15 L25,25" class="o" fill="none"/><circle cx="26" cy="5" r="3" fill="#fed7aa" class="o"/><circle cx="26" cy="15" r="3" fill="#fed7aa" class="o"/><circle cx="26" cy="25" r="3" fill="#fed7aa" class="o"/></g>
+  <text x="84" y="121" class="t">LB 1</text>
+  <text x="84" y="138" class="s">외부 IP 1</text>
+  <line x1="184" y1="124" x2="206" y2="124" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <rect x="210" y="98" width="148" height="52" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+  <g transform="translate(222,109)"><circle cx="7" cy="15" r="5.5" fill="#f9a8d4" class="o"/><path d="M12,15 L22,5 M12,15 H22 M12,15 L22,25" class="o" fill="none"/><circle cx="24" cy="5" r="3.5" fill="#5eead4" class="o"/><circle cx="24" cy="15" r="3.5" fill="#5eead4" class="o"/><circle cx="24" cy="25" r="3.5" fill="#5eead4" class="o"/></g>
+  <text x="262" y="121" class="t">Service 1</text>
+  <text x="262" y="138" class="s">인증서 따로</text>
+  <rect x="32" y="180" width="150" height="52" rx="10" fill="#fbebdd" stroke="#d99a6c" stroke-width="1.5"/>
+  <g transform="translate(44,191)"><rect x="1" y="7" width="12" height="16" rx="3" fill="#fdba74" class="o"/><path d="M13,15 L25,5 M13,15 H25 M13,15 L25,25" class="o" fill="none"/><circle cx="26" cy="5" r="3" fill="#fed7aa" class="o"/><circle cx="26" cy="15" r="3" fill="#fed7aa" class="o"/><circle cx="26" cy="25" r="3" fill="#fed7aa" class="o"/></g>
+  <text x="84" y="203" class="t">LB 2</text>
+  <text x="84" y="220" class="s">외부 IP 2</text>
+  <line x1="184" y1="206" x2="206" y2="206" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <rect x="210" y="180" width="148" height="52" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+  <g transform="translate(222,191)"><circle cx="7" cy="15" r="5.5" fill="#f9a8d4" class="o"/><path d="M12,15 L22,5 M12,15 H22 M12,15 L22,25" class="o" fill="none"/><circle cx="24" cy="5" r="3.5" fill="#5eead4" class="o"/><circle cx="24" cy="15" r="3.5" fill="#5eead4" class="o"/><circle cx="24" cy="25" r="3.5" fill="#5eead4" class="o"/></g>
+  <text x="262" y="203" class="t">Service 2</text>
+  <text x="262" y="220" class="s">인증서 따로</text>
+  <rect x="32" y="262" width="150" height="52" rx="10" fill="#fbebdd" stroke="#d99a6c" stroke-width="1.5"/>
+  <g transform="translate(44,273)"><rect x="1" y="7" width="12" height="16" rx="3" fill="#fdba74" class="o"/><path d="M13,15 L25,5 M13,15 H25 M13,15 L25,25" class="o" fill="none"/><circle cx="26" cy="5" r="3" fill="#fed7aa" class="o"/><circle cx="26" cy="15" r="3" fill="#fed7aa" class="o"/><circle cx="26" cy="25" r="3" fill="#fed7aa" class="o"/></g>
+  <text x="84" y="285" class="t">LB 3</text>
+  <text x="84" y="302" class="s">외부 IP 3</text>
+  <line x1="184" y1="288" x2="206" y2="288" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <rect x="210" y="262" width="148" height="52" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+  <g transform="translate(222,273)"><circle cx="7" cy="15" r="5.5" fill="#f9a8d4" class="o"/><path d="M12,15 L22,5 M12,15 H22 M12,15 L22,25" class="o" fill="none"/><circle cx="24" cy="5" r="3.5" fill="#5eead4" class="o"/><circle cx="24" cy="15" r="3.5" fill="#5eead4" class="o"/><circle cx="24" cy="25" r="3.5" fill="#5eead4" class="o"/></g>
+  <text x="262" y="285" class="t">Service 3</text>
+  <text x="262" y="302" class="s">인증서 따로</text>
+  <text x="32" y="360" class="bads">외부 IP와 비용이 서비스 수만큼 늘어납니다.</text>
+  <rect x="404" y="98" width="324" height="52" rx="10" fill="#fbebdd" stroke="#d99a6c" stroke-width="1.5"/>
+  <g transform="translate(416,109)"><rect x="1" y="7" width="12" height="16" rx="3" fill="#fdba74" class="o"/><path d="M13,15 L25,5 M13,15 H25 M13,15 L25,25" class="o" fill="none"/><circle cx="26" cy="5" r="3" fill="#fed7aa" class="o"/><circle cx="26" cy="15" r="3" fill="#fed7aa" class="o"/><circle cx="26" cy="25" r="3" fill="#fed7aa" class="o"/></g>
+  <text x="456" y="121" class="t">로드밸런서 하나</text>
+  <text x="456" y="138" class="s">L4 · <tspan font-family="Menlo, Consolas, monospace" font-size="11">:443</tspan></text>
+  <line x1="566" y1="152" x2="566" y2="176" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <rect x="404" y="180" width="324" height="60" rx="10" fill="#ece8fb" stroke="#9b88d6" stroke-width="1.5"/>
+  <g transform="translate(416,195)"><path d="M3,29 V12 a12,10 0 0 1 24,0 V29 H20 V16 a5,4 0 0 0 -10,0 V29 Z" fill="#4ade80" class="o"/></g>
+  <text x="456" y="207" class="t">Ingress 컨트롤러</text>
+  <text x="456" y="224" class="s">호스트·경로 규칙 · TLS 종료</text>
+  <line x1="500" y1="242" x2="480" y2="272" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <line x1="632" y1="242" x2="652" y2="272" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <rect x="404" y="276" width="156" height="52" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+  <g transform="translate(416,287)"><circle cx="7" cy="15" r="5.5" fill="#f9a8d4" class="o"/><path d="M12,15 L22,5 M12,15 H22 M12,15 L22,25" class="o" fill="none"/><circle cx="24" cy="5" r="3.5" fill="#5eead4" class="o"/><circle cx="24" cy="15" r="3.5" fill="#5eead4" class="o"/><circle cx="24" cy="25" r="3.5" fill="#5eead4" class="o"/></g>
+  <text x="456" y="299" class="t">Service web</text>
+  <text x="456" y="316" class="s"><tspan font-family="Menlo, Consolas, monospace" font-size="11">/</tspan></text>
+  <rect x="572" y="276" width="156" height="52" rx="10" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1.5"/>
+  <g transform="translate(584,287)"><circle cx="7" cy="15" r="5.5" fill="#f9a8d4" class="o"/><path d="M12,15 L22,5 M12,15 H22 M12,15 L22,25" class="o" fill="none"/><circle cx="24" cy="5" r="3.5" fill="#5eead4" class="o"/><circle cx="24" cy="15" r="3.5" fill="#5eead4" class="o"/><circle cx="24" cy="25" r="3.5" fill="#5eead4" class="o"/></g>
+  <text x="624" y="299" class="t">Service api</text>
+  <text x="624" y="316" class="s"><tspan font-family="Menlo, Consolas, monospace" font-size="11">/api</tspan></text>
+  <text x="404" y="360" class="oks">진입점 하나로 여러 Service를 나눠 받습니다.</text>
+</svg>

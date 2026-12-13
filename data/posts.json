@@ -1566,5 +1566,47 @@
     "series": "결제 시스템 챌린지",
     "seriesOrder": 12,
     "date": "2026-11-23"
+  },
+  {
+    "slug": "infra-flow-docker",
+    "category": "infra",
+    "series": "인프라 흐름 공부",
+    "seriesOrder": 1,
+    "date": "2026-12-13"
+  },
+  {
+    "slug": "infra-flow-kafka",
+    "category": "infra",
+    "series": "인프라 흐름 공부",
+    "seriesOrder": 2,
+    "date": "2026-12-13"
+  },
+  {
+    "slug": "infra-flow-kubernetes",
+    "category": "infra",
+    "series": "인프라 흐름 공부",
+    "seriesOrder": 3,
+    "date": "2026-12-13"
+  },
+  {
+    "slug": "infra-flow-nginx",
+    "category": "infra",
+    "series": "인프라 흐름 공부",
+    "seriesOrder": 4,
+    "date": "2026-12-13"
+  },
+  {
+    "slug": "infra-flow-cicd",
+    "category": "infra",
+    "series": "인프라 흐름 공부",
+    "seriesOrder": 5,
+    "date": "2026-12-13"
+  },
+  {
+    "slug": "infra-flow-end-to-end",
+    "category": "infra",
+    "series": "인프라 흐름 공부",
+    "seriesOrder": 6,
+    "date": "2026-12-13"
   }
 ]

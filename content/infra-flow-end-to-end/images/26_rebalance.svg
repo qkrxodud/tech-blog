@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 405" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>30초 HPA가 Deployment notify의 replicas를 3으로 바꾸고, 35초 ReplicaSet이 notify-3을 만들어 worker-2에 배치한다. 40초 notify-3이 그룹 코디네이터에 JoinGroup을 보내면, 코디네이터가 notify-1에게 P1을 내려놓게 하고 notify-1은 P1의 오프셋을 커밋하고 놓는다. 41초 P1이 notify-3에 배정되고 notify-3이 P1의 마지막 커밋 오프셋부터 읽기 시작한다.</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14px; font-weight: 700; fill: #1f2937; }
+    .t2 { font-size: 12.5px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 11px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .lbl { font-size: 11.5px; fill: #374151; }
+    .halo { paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; }
+    .tm { font-size: 11px; fill: #6b7280; font-family: Menlo, Consolas, monospace; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 11px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 12.5px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 12.5px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .gt { font-size: 12.5px; font-weight: 700; fill: #6b7280; }
+    .gs { font-size: 11.5px; fill: #6b7280; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .life { stroke: #9ca3af; stroke-width: 1.2; stroke-dasharray: 4 4; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <marker id="agy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker>
+    <marker id="abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="apu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="pkt2">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#fdba74" stroke="#c2410c" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#c2410c" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="gmark"><circle r="9" fill="#9ca3af"/><path d="M-4,0 L4,0" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+  </defs>
+  <rect width="760" height="405" fill="#ffffff"/>
+  <text x="24" y="28" class="h">컨슈머를 늘리면 — 협력적 리밸런스로 P1만 옮긴다</text>
+  <line x1="138" y1="112" x2="138" y2="373" class="life"/>
+  <line x1="273" y1="112" x2="273" y2="373" class="life"/>
+  <line x1="409" y1="112" x2="409" y2="373" class="life"/>
+  <line x1="545" y1="112" x2="545" y2="373" class="life"/>
+  <line x1="680" y1="112" x2="680" y2="373" class="life"/>
+  <rect x="75.2" y="44" width="125.6" height="68" rx="10" fill="#fdf3d7" stroke="#d4a845" stroke-width="1.5"/>
+  <g transform="translate(124,50)"><rect x="1" y="2" width="26" height="24" rx="5" fill="#fde68a" class="o"/><path d="M9,20 V8 l-4,4 M9,8 l4,4 M19,8 V20 l-4,-4 M19,20 l4,-4" fill="none" class="o"/></g>
+  <text x="138" y="93" class="t2" text-anchor="middle">HPA</text>
+  <text x="138" y="106" class="s" text-anchor="middle" style="font-size: 10.5px">외부 메트릭</text>
+  <rect x="210.2" y="44" width="125.6" height="68" rx="10" fill="#ede9fe" stroke="#9b88d6" stroke-width="1.5"/>
+  <rect x="210.2" y="44" width="125.6" height="68" rx="10" fill="none" stroke="#7c3aed" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.0994;0.1074;0.1574;0.1654;1"/></rect>
+  <g transform="translate(259,50)"><rect x="7" y="1" width="20" height="16" rx="3" fill="#dbeafe" class="o"/><rect x="4" y="5" width="20" height="16" rx="3" fill="#bfdbfe" class="o"/><rect x="1" y="9" width="20" height="16" rx="3" fill="#93c5fd" class="o"/></g>
+  <text x="273" y="93" class="t2" text-anchor="middle">Deployment</text>
+  <text x="273" y="106" class="s" text-anchor="middle" style="font-size: 10.5px">notify</text>
+  <rect x="346.2" y="44" width="125.6" height="68" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <rect x="346.2" y="44" width="125.6" height="68" rx="10" fill="none" stroke="#2563eb" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.6525;0.6605;0.7105;0.7185;1"/></rect>
+  <g transform="translate(395,50)"><rect x="1" y="1" width="26" height="12" rx="3" fill="#cbd5e1" class="o"/><rect x="1" y="15" width="26" height="12" rx="3" fill="#cbd5e1" class="o"/><circle cx="6" cy="7" r="2" fill="#22c55e"/><circle cx="6" cy="21" r="2" fill="#22c55e"/><path d="M12,7 h11 M12,21 h11" stroke="#64748b" stroke-width="1.5" stroke-linecap="round"/></g>
+  <text x="409" y="93" class="t2" text-anchor="middle">notify-1</text>
+  <text x="409" y="106" class="s" text-anchor="middle" style="font-size: 10.5px">P0 · P1</text>
+  <rect x="482.2" y="44" width="125.6" height="68" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <rect x="482.2" y="44" width="125.6" height="68" rx="10" fill="none" stroke="#16a34a" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;0.3003;0.3083;0.3583;0.3663;0.7399;0.7479;0.7979;0.8059;1"/></rect>
+  <g transform="translate(531,50)"><path d="M14,2 L26,8 L26,21 L14,27 L2,21 L2,8 Z" fill="#86efac" class="o"/><path d="M2,8 L14,14 L26,8 M14,14 V27" fill="none" class="o"/></g>
+  <text x="545" y="93" class="t2" text-anchor="middle">notify-3</text>
+  <text x="545" y="106" class="s" text-anchor="middle" style="font-size: 10.5px">새 파드</text>
+  <rect x="617.2" y="44" width="125.6" height="68" rx="10" fill="#fbebdd" stroke="#d99a6c" stroke-width="1.5"/>
+  <rect x="617.2" y="44" width="125.6" height="68" rx="10" fill="none" stroke="#ea580c" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;0.4123;0.4203;0.5103;0.5183;0.8520;0.8600;0.9500;0.9580;1"/></rect>
+  <g transform="translate(666,50)"><rect x="1" y="3" width="26" height="6" rx="2" fill="#fdba74" class="o"/><rect x="1" y="11" width="26" height="6" rx="2" fill="#fdba74" class="o"/><rect x="1" y="19" width="26" height="6" rx="2" fill="#fed7aa" class="o"/></g>
+  <text x="680" y="93" class="t2" text-anchor="middle">카프카 브로커</text>
+  <text x="680" y="106" class="s" text-anchor="middle" style="font-size: 10.5px">그룹 코디네이터</text>
+  <text x="12" y="146" class="tm">30s</text>
+  <line x1="148" y1="142" x2="270" y2="142" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#apu)"/>
+  <circle cx="138" cy="142" r="9" fill="#111827"/><text x="138" y="146" class="num" text-anchor="middle">1</text>
+  <text x="206" y="135" class="lbl halo" text-anchor="middle" style="fill: #6d28d9">replicas 2→3</text>
+  <text x="12" y="184" class="tm">35s</text>
+  <line x1="283" y1="180" x2="542" y2="180" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#apu)"/>
+  <circle cx="273" cy="180" r="9" fill="#111827"/><text x="273" y="184" class="num" text-anchor="middle">2</text>
+  <text x="409" y="173" class="lbl halo" text-anchor="middle" style="fill: #6d28d9">notify-3 생성 · worker-2</text>
+  <text x="12" y="222" class="tm">40s</text>
+  <line x1="555" y1="218" x2="677" y2="218" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <circle cx="545" cy="218" r="9" fill="#111827"/><text x="545" y="222" class="num" text-anchor="middle">3</text>
+  <text x="613" y="211" class="lbl halo" text-anchor="middle" style="fill: #374151">JoinGroup</text>
+  <text x="12" y="260" class="tm">40s</text>
+  <line x1="670" y1="256" x2="412" y2="256" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#apu)"/>
+  <circle cx="680" cy="256" r="9" fill="#111827"/><text x="680" y="260" class="num" text-anchor="middle">4</text>
+  <text x="545" y="249" class="lbl halo" text-anchor="middle" style="fill: #6d28d9">revoke P1</text>
+  <text x="545" y="271" class="gs halo" text-anchor="middle" style="font-size: 10.5px">P1 오프셋 커밋 후 놓음 · P0은 계속</text>
+  <text x="12" y="310" class="tm">41s</text>
+  <line x1="670" y1="306" x2="548" y2="306" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#agr)"/>
+  <circle cx="680" cy="306" r="9" fill="#111827"/><text x="680" y="310" class="num" text-anchor="middle">5</text>
+  <text x="613" y="299" class="lbl halo" text-anchor="middle" style="fill: #15803d">assign P1</text>
+  <text x="12" y="348" class="tm">41s</text>
+  <line x1="555" y1="344" x2="677" y2="344" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <circle cx="545" cy="344" r="9" fill="#111827"/><text x="545" y="348" class="num" text-anchor="middle">6</text>
+  <text x="635" y="337" class="lbl halo" text-anchor="middle" style="fill: #374151">Fetch P1 — 마지막 커밋부터</text>
+  <text x="16" y="393" class="gs">앞 주인이 커밋하지 못한 레코드는 다시 처리될 수 있습니다.</text>
+  <g class="anim" opacity="0">
+    <use href="#pkt"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" path="M138,142 H273 V180 H545 V218 H680 V256 H409 M680,306 H545 V344 H680" keyPoints="0.0000;0.0000;0.1093;0.3603;0.5004;0.5004;0.7506;0.8599;1.0000;1.0000;1.0000" keyTimes="0.0000;0.0200;0.1074;0.3083;0.4203;0.4603;0.6605;0.7479;0.8600;0.9000;1.0000"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.0150;0.0200;0.9000;0.9100;1"/>
+  </g>
+  
+</svg>

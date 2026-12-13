@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>billing 그룹의 orders-0은 CURRENT-OFFSET 36000, LOG-END-OFFSET 60000이라 랙이 24000이다. c1 혼자일 때 파티션마다 랙이 30초에 12,000, 60초에 24,000으로 늘고, c2·c3가 붙은 뒤 초당 800건씩 줄어 약 30초 뒤 0이 된다. c4를 더해도 변화가 없다</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14px; font-weight: 700; fill: #1f2937; }
+    .pn { font-size: 13px; font-weight: 700; fill: #1f2937; }
+    .ps { font-size: 11px; fill: #4b5563; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .s2 { font-size: 11.5px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .lbl { font-size: 12px; fill: #1f2937; }
+    .tm { font-family: Menlo, Consolas, monospace; font-size: 10.5px; fill: #9ca3af; }
+    .dv { font-size: 12px; font-weight: 700; fill: #5b7194; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 11px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 13px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .gs { font-size: 11.5px; fill: #6b7280; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .life { stroke: #9ca3af; stroke-width: 1.2; stroke-dasharray: 4 4; }
+    .hl { paint-order: stroke; stroke: #ffffff; stroke-width: 3.5px; stroke-linejoin: round; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <marker id="abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="apu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <marker id="agy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9ca3af"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="xs"><circle r="7" fill="#ef4444"/><path d="M-3,-3 L3,3 M3,-3 L-3,3" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></g>
+    <g id="vs"><circle r="7" fill="#22c55e"/><path d="M-3.5,0 L-1,2.8 L3.5,-2.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="is"><circle r="7" fill="#6b7280"/><text x="0" y="3.5" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">i</text></g>
+    <g id="i-app"><rect x="0" y="0" width="30" height="30" rx="5" fill="#93c5fd" class="o"/><path d="M0,9 h30" class="o" fill="none"/><circle cx="5" cy="4.5" r="1.4" fill="#1f2937"/><circle cx="10" cy="4.5" r="1.4" fill="#1f2937"/><path d="M7,16 h16 M7,22 h11" stroke="#1e3a8a" stroke-width="1.6" stroke-linecap="round"/></g>
+    <g id="i-appg"><rect x="0" y="0" width="30" height="30" rx="5" fill="#86efac" class="o"/><path d="M0,9 h30" class="o" fill="none"/><circle cx="5" cy="4.5" r="1.4" fill="#1f2937"/><circle cx="10" cy="4.5" r="1.4" fill="#1f2937"/><path d="M7,16 h16 M7,22 h11" stroke="#14532d" stroke-width="1.6" stroke-linecap="round"/></g>
+    <g id="i-db"><path d="M1,5 v20 a13,5 0 0 0 26,0 v-20 a13,5 0 0 1 -26,0 z" fill="#60a5fa" class="o"/><path d="M1,15 a13,5 0 0 0 26,0" fill="none" class="o"/><ellipse cx="14" cy="5" rx="13" ry="5" fill="#bfdbfe" class="o"/></g>
+    <g id="i-server"><rect x="0" y="0" width="32" height="13" rx="3" fill="#cbd5e1" class="o"/><rect x="0" y="16" width="32" height="13" rx="3" fill="#cbd5e1" class="o"/><circle cx="7" cy="6.5" r="2.2" fill="#22c55e"/><circle cx="7" cy="22.5" r="2.2" fill="#22c55e"/><path d="M13,6.5 h14 M13,22.5 h14" stroke="#64748b" stroke-width="1.5" stroke-linecap="round"/></g>
+    <g id="i-kafka"><rect x="0" y="2" width="30" height="8" rx="2" fill="#fde68a" class="o"/><rect x="0" y="12" width="30" height="8" rx="2" fill="#fdba74" class="o"/><rect x="0" y="22" width="30" height="8" rx="2" fill="#fde68a" class="o"/><path d="M8,2 v8 M16,2 v8 M8,12 v8 M16,12 v8 M22,12 v8 M8,22 v8" stroke="#1f2937" stroke-width="1"/></g>
+    <g id="i-log"><rect x="0" y="9" width="30" height="13" rx="2" fill="#fde68a" class="o"/><path d="M7.5,9 v13 M15,9 v13 M22.5,9 v13" stroke="#1f2937" stroke-width="1"/><path d="M24,4 l6,0 M27,1 l3,3 l-3,3" fill="none" stroke="#b45309" stroke-width="1.6" stroke-linecap="round"/></g>
+    <g id="i-table"><rect x="0" y="2" width="30" height="26" rx="3" fill="#ffffff" class="o"/><rect x="0" y="2" width="30" height="7" rx="3" fill="#60a5fa" class="o"/><path d="M0,15.5 h30 M0,22 h30 M11,9 v19" stroke="#1f2937" stroke-width="1.2"/></g>
+    <g id="i-chips"><rect x="0" y="8" width="13" height="14" rx="4" fill="#e5e7eb" class="o"/><rect x="17" y="8" width="13" height="14" rx="4" fill="#c4b5fd" class="o"/><circle cx="15" cy="3" r="3" fill="#7c3aed"/><path d="M15,6 v3" class="o"/></g>
+    <g id="i-bolt"><path d="M15,1 L3,17 H12 L9,29 L23,11 H14 Z" fill="#c4b5fd" class="o"/></g>
+    <g id="i-search"><circle cx="11" cy="11" r="9" fill="#bae6fd" class="o"/><path d="M18,18 L27,27" stroke="#1f2937" stroke-width="3" stroke-linecap="round"/></g>
+    <g id="i-box"><path d="M2,9 L15,3 L28,9 V23 L15,29 L2,23 Z" fill="#fcd34d" class="o"/><path d="M2,9 L15,15 L28,9 M15,15 V29" fill="none" class="o"/></g>
+    <g id="i-plane"><path d="M1,13 L31,1 L23,29 L15,19 Z" fill="#fdba74" class="o"/><path d="M15,19 L31,1 L11,16 Z" fill="#fb923c" class="o"/></g>
+    <g id="i-doc"><path d="M2,0 h18 l8,8 v22 h-26 z" fill="#ffffff" class="o"/><path d="M20,0 v8 h8" fill="#e5e7eb" class="o"/><path d="M7,12 h12 M7,18 h14 M7,24 h9" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"/></g>
+    <g id="i-clock"><circle cx="15" cy="15" r="13" fill="#fde68a" class="o"/><path d="M15,8 V15 L21,19" fill="none" stroke="#1f2937" stroke-width="2" stroke-linecap="round"/></g>
+  </defs>
+  <rect width="760" height="520" fill="#ffffff"/>
+  <text x="20" y="28" class="h">컨슈머 랙 — 로그 끝과 커밋 오프셋의 차이, 그리고 그 추세</text>
+  <rect x="12" y="44" width="736" height="128" rx="12" fill="#fafafa" stroke="#e5e7eb" stroke-width="1.5"/>
+  <rect x="28" y="56" width="236" height="24" rx="6" fill="#5b7194"/><text x="146" y="73" class="tab" text-anchor="middle">랙 = LEO − 커밋 오프셋</text>
+  <text x="28" y="122" class="pn m">orders-0</text>
+  <rect x="120" y="100" width="336" height="32" fill="#e3f3e6" stroke="#6aab78"/><text x="288" y="121" class="oks" text-anchor="middle">처리하고 커밋함</text>
+  <rect x="456" y="100" width="224" height="32" fill="#fde8e8" stroke="#e08a8a"/><text x="568" y="121" class="badt" text-anchor="middle">LAG 24000</text>
+  <text x="456" y="150" class="ps m" text-anchor="middle">CURRENT-OFFSET 36000</text>
+  <text x="680" y="150" class="ps m" text-anchor="end">LOG-END-OFFSET 60000</text>
+  <text x="120" y="150" class="ps m">0</text>
+  <rect x="12" y="184" width="736" height="272" rx="12" fill="#fafafa" stroke="#e5e7eb" stroke-width="1.5"/>
+  <rect x="28" y="196" width="220" height="24" rx="6" fill="#5b7194"/><text x="138" y="213" class="tab" text-anchor="middle">파티션 하나의 랙 추세</text>
+  <line x1="100" y1="420" x2="710" y2="420" stroke="#9ca3af" stroke-width="1.6"/>
+  <line x1="100" y1="420" x2="100" y2="240" stroke="#9ca3af" stroke-width="1.6"/>
+  <text x="92" y="424" class="ps m" text-anchor="end">0</text><line x1="100" y1="420" x2="700" y2="420" stroke="#eef0f3"/>
+  <text x="92" y="339" class="ps m" text-anchor="end">12,000</text><line x1="100" y1="335" x2="700" y2="335" stroke="#eef0f3"/>
+  <text x="92" y="254" class="ps m" text-anchor="end">24,000</text><line x1="100" y1="250" x2="700" y2="250" stroke="#eef0f3"/>
+  <text x="100" y="438" class="ps m" text-anchor="middle">0s</text>
+  <text x="238.46153846153848" y="438" class="ps m" text-anchor="middle">30s</text>
+  <text x="376.92307692307696" y="438" class="ps m" text-anchor="middle">60s</text>
+  <text x="524.6153846153846" y="438" class="ps m" text-anchor="middle">92s</text>
+  <text x="663.0769230769231" y="438" class="ps m" text-anchor="middle">122s</text>
+  <polyline points="100,420 238.46153846153848,335 376.92307692307696,250" fill="none" stroke="#dc2626" stroke-width="2.5"/>
+  <polyline points="376.92307692307696,250 386.1538461538462,250 524.6153846153846,420 700,420" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+  <circle cx="238.46153846153848" cy="335" r="4" fill="#dc2626"/>
+  <circle cx="376.92307692307696" cy="250" r="4" fill="#dc2626"/>
+  <text x="252.3076923076923" y="384.5833333333333" class="bads">c1 혼자</text>
+  <text x="252.3076923076923" y="400.5833333333333" class="bads">파티션마다 초당 400건씩 쌓임</text>
+  <text x="469.2307692307692" y="299.5833333333333" class="oks">c1·c2·c3 — 초당 800건씩 줄어</text>
+  <text x="469.2307692307692" y="315.5833333333333" class="oks">약 30초 뒤 0</text>
+  <line x1="663.0769230769231" y1="420" x2="663.0769230769231" y2="356.25" stroke="#9ca3af" stroke-dasharray="4 3"/><text x="659.0769230769231" y="350.25" class="gs" text-anchor="end">c4 추가 — 변화 없음</text>
+  <text x="381.53846153846155" y="240" class="ps">리밸런싱 동안 잠시 멈춤</text>
+  <line x1="14" y1="466" x2="746" y2="466" stroke="#d1d5db" stroke-width="1"/>
+  <use href="#is" x="26" y="484"/><text x="42" y="488" class="gs">프로듀서는 파티션마다 초당 1,000건, 컨슈머 한 대는 초당 1,800건 — 랙은 그룹마다, 파티션마다 따로 잼</text>
+  <use href="#xs" x="26" y="506"/><text x="42" y="510" class="bads">랙의 절댓값보다 추세 — 계속 늘어나면 소비 속도가 부족하다는 뜻</text>
+</svg>

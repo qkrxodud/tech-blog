@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>컨테이너 프로세스만 죽으면 kubelet이 같은 파드 안에서 재시작해 이름이 그대로이고, 파드 자체가 삭제·축출·노드 장애로 사라지면 ReplicaSet 컨트롤러가 차이를 보고 새 이름과 새 IP의 파드를 만드는 비교</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14px; font-weight: 700; fill: #1f2937; }
+    .hn { font-size: 13px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .hs { font-size: 10.5px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .ml { font-size: 12px; fill: #1f2937; paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; }
+    .al { font-size: 12px; fill: #1f2937; }
+    .tm { font-family: Menlo, Consolas, monospace; font-size: 10.5px; fill: #6b7280; }
+    .lbl { font-size: 12px; fill: #4b5563; }
+    .lg { font-size: 11.5px; fill: #4b5563; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 11px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 13px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .spine { stroke: #1f2937; stroke-width: 1.5; fill: none; }
+    .life { stroke: #cbd5e1; stroke-width: 1.5; stroke-dasharray: 4 4; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="apu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </defs>
+  <rect width="760" height="400" fill="#ffffff"/>
+  <text x="24" y="32" class="h">누가 다시 띄우나 — kubelet과 ReplicaSet의 몫</text>
+  <rect x="16" y="52" width="356" height="330" rx="12" fill="#fafafa" stroke="#e5e7eb"/>
+  <rect x="388" y="52" width="356" height="330" rx="12" fill="#fafafa" stroke="#e5e7eb"/>
+  <text x="194" y="80" class="h" text-anchor="middle">컨테이너 프로세스만 죽으면</text>
+  <text x="566" y="80" class="h" text-anchor="middle">파드 자체가 사라지면</text>
+  <rect x="40" y="100" width="308" height="52" rx="10" fill="#fde8e8" stroke="#e08a8a" stroke-width="1.5"/>
+  <g transform="translate(52,111)"><rect x="1" y="6" width="28" height="20" rx="2" fill="#fdba74" class="o"/><path d="M8,9 v14 M15,9 v14 M22,9 v14" stroke="#9a3412" stroke-width="1.5" stroke-linecap="round"/></g>
+  <text x="92" y="123" class="t">컨테이너 종료</text>
+  <text x="92" y="140" class="s">파드 오브젝트는 그대로</text>
+  <line x1="194" y1="154" x2="194" y2="178" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <rect x="40" y="182" width="308" height="52" rx="10" fill="#ece8fb" stroke="#9b88d6" stroke-width="1.5"/>
+  <g transform="translate(52,193)"><rect x="3" y="6" width="24" height="20" rx="5" fill="#86efac" class="o"/><circle cx="11" cy="15" r="2.6" fill="#1f2937"/><circle cx="19" cy="15" r="2.6" fill="#1f2937"/><path d="M11,21 h8" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/><path d="M15,6 v-4" class="o"/><circle cx="15" cy="2" r="2" fill="#f87171" class="o" stroke-width="1"/></g>
+  <text x="92" y="205" class="t">kubelet</text>
+  <text x="92" y="222" class="s">같은 파드 안에서 재시작</text>
+  <line x1="194" y1="236" x2="194" y2="260" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <rect x="40" y="264" width="308" height="46" rx="8" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.2"/>
+  <use href="#vmark" x="57" y="287"/>
+  <text x="74" y="284" class="okt">같은 파드 · 같은 이름</text>
+  <text x="74" y="300" class="oks">ReplicaSet은 움직이지 않음</text>
+  <rect x="412" y="100" width="308" height="52" rx="10" fill="#fde8e8" stroke="#e08a8a" stroke-width="1.5"/>
+  <g transform="translate(424,111)"><polygon points="15,1 28,8 28,22 15,29 2,22 2,8" fill="#fca5a5" class="o"/><rect x="10" y="10" width="10" height="10" rx="1.5" fill="#ffffff" class="o"/></g>
+  <text x="464" y="123" class="t">파드 삭제</text>
+  <text x="464" y="140" class="s">노드 장애 · 축출 · 실수</text>
+  <line x1="566" y1="154" x2="566" y2="178" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <rect x="412" y="182" width="308" height="52" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <g transform="translate(424,193)"><circle cx="15" cy="15" r="13" fill="#c4b5fd" class="o"/><circle cx="15" cy="15" r="6" fill="#ffffff" class="o"/><path d="M15,2 l6,-1 l-3,5 z" fill="#7c3aed" class="o" stroke-width="1"/><path d="M15,28 l-6,1 l3,-5 z" fill="#7c3aed" class="o" stroke-width="1"/></g>
+  <text x="464" y="205" class="t">ReplicaSet 컨트롤러</text>
+  <text x="464" y="222" class="s">원하는 3 ≠ 실제 2</text>
+  <line x1="566" y1="236" x2="566" y2="260" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <rect x="412" y="264" width="308" height="46" rx="8" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.2"/>
+  <use href="#vmark" x="429" y="287"/>
+  <text x="446" y="284" class="okt">새 파드 web-r8t2w</text>
+  <text x="446" y="300" class="oks">이름도 IP도 새로 받음</text>
+  <text x="40" y="344" class="s">재시작 횟수가 늘 뿐 파드는 남습니다.</text>
+  <text x="412" y="344" class="s">왜 사라졌는지는 따지지 않습니다.</text>
+</svg>

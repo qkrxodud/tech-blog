@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 444" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>git revert는 c10이 9f8e7d6을 가리키고 c9도 이력에 남으며 Argo CD가 Sync해 Git과 클러스터가 같아진다. Argo CD UI 롤백은 예전 Sync 리비전을 다시 적용하지만 자동 동기화가 켜져 있으면 거부되어 먼저 꺼야 하고, 뒤에도 Git HEAD a1b2c3d와 달라 OutOfSync로 남는다. kubectl rollout undo는 클러스터의 Deployment만 이전 리비전으로 바꿔 Git은 a1b2c3d로 남는 드리프트가 생기고 selfHeal이 켜져 있으면 문제 버전으로 곧바로 되돌린다.</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14px; font-weight: 700; fill: #1f2937; }
+    .t2 { font-size: 12.5px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 11px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .lbl { font-size: 11.5px; fill: #374151; }
+    .halo { paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; }
+    .tm { font-size: 11px; fill: #6b7280; font-family: Menlo, Consolas, monospace; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 11px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 12.5px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 12.5px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .gt { font-size: 12.5px; font-weight: 700; fill: #6b7280; }
+    .gs { font-size: 11.5px; fill: #6b7280; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .life { stroke: #9ca3af; stroke-width: 1.2; stroke-dasharray: 4 4; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <marker id="agy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker>
+    <marker id="abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="apu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="pkt2">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#fdba74" stroke="#c2410c" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#c2410c" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="gmark"><circle r="9" fill="#9ca3af"/><path d="M-4,0 L4,0" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+  </defs>
+  <rect width="760" height="444" fill="#ffffff"/>
+  <text x="24" y="28" class="h">세 가지 롤백 방법 — Git과 클러스터가 같은 곳을 보는가</text>
+  <text x="305" y="70" class="gt" text-anchor="middle">Git</text>
+  <text x="479" y="70" class="gt" text-anchor="middle">클러스터</text>
+  <text x="653" y="70" class="gt" text-anchor="middle">결과</text>
+  <rect x="16" y="86" width="728" height="96" rx="12" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <g transform="translate(30,106)"><circle cx="7" cy="5" r="4" fill="#f9a8d4" class="o"/><circle cx="7" cy="23" r="4" fill="#f9a8d4" class="o"/><circle cx="21" cy="12" r="4" fill="#f472b6" class="o"/><path d="M7,9 V19 M7,16 C7,12 17,14 18,13" fill="none" class="o"/></g>
+  <text x="66" y="122" class="t2" style="font-size: 12px"><tspan class="m">git revert</tspan></text>
+  <text x="66" y="140" class="s" style="font-size: 10.5px">이미지 태그 커밋을 되돌림</text>
+  <rect x="222" y="98" width="166" height="72" rx="8" fill="#ffffff" stroke="#d1d5db"/>
+  <text x="234" y="120" class="t2" style="font-size: 12px">c10 · <tspan class="m">9f8e7d6</tspan></text>
+  <text x="234" y="138" class="s" style="font-size: 10.5px">c9도 이력에 남음</text>
+  <text x="234" y="156" class="s" style="font-size: 10.5px">기록이 남음</text>
+  <rect x="396" y="98" width="166" height="72" rx="8" fill="#ffffff" stroke="#d1d5db"/>
+  <text x="408" y="120" class="t2" style="font-size: 12px"><tspan class="m">9f8e7d6</tspan></text>
+  <text x="408" y="138" class="s" style="font-size: 10.5px">Argo CD가 Sync</text>
+  <text x="408" y="156" class="s" style="font-size: 10.5px">v1 ReplicaSet 재사용</text>
+  <rect x="570" y="98" width="166" height="72" rx="8" fill="#ffffff" stroke="#d1d5db"/>
+  <text x="582" y="120" class="t2" style="font-size: 12px">Synced · Healthy</text>
+  <text x="582" y="138" class="s" style="font-size: 10.5px">Git과 클러스터가 같음</text>
+  <text x="582" y="156" class="s" style="font-size: 10.5px">배포와 같은 길</text>
+  <use href="#vmark" x="22" y="96"/>
+  <rect x="16" y="196" width="728" height="96" rx="12" fill="#fdf3d7" stroke="#d4a845" stroke-width="1.5"/>
+  <g transform="translate(30,216)"><circle cx="14" cy="14" r="12" fill="#fdba74" class="o"/><path d="M8,12 a6.5,6.5 0 0 1 11.5,-2.5 M20,16 a6.5,6.5 0 0 1 -11.5,2.5" fill="none" class="o" stroke-width="1.8"/><path d="M20,5.5 v4.5 h-4.5 M8,22.5 v-4.5 h4.5" fill="none" class="o" stroke-width="1.8"/></g>
+  <text x="66" y="232" class="t2" style="font-size: 12px">Argo CD UI 롤백</text>
+  <text x="66" y="250" class="s" style="font-size: 10.5px"><tspan class="m">argocd app rollback</tspan></text>
+  <rect x="222" y="208" width="166" height="72" rx="8" fill="#ffffff" stroke="#d1d5db"/>
+  <text x="234" y="230" class="t2" style="font-size: 12px">HEAD는 <tspan class="m">a1b2c3d</tspan></text>
+  <text x="234" y="248" class="s" style="font-size: 10.5px">그대로</text>
+  <text x="234" y="266" class="s" style="font-size: 10.5px"></text>
+  <rect x="396" y="208" width="166" height="72" rx="8" fill="#ffffff" stroke="#d1d5db"/>
+  <text x="408" y="230" class="t2" style="font-size: 12px">예전 Sync 리비전</text>
+  <text x="408" y="248" class="s" style="font-size: 10.5px">다시 적용</text>
+  <text x="408" y="266" class="s" style="font-size: 10.5px"></text>
+  <rect x="570" y="208" width="166" height="72" rx="8" fill="#ffffff" stroke="#d1d5db"/>
+  <text x="582" y="230" class="t2" style="font-size: 12px">자동 동기화가 켜져 있으면</text>
+  <text x="582" y="248" class="s" style="font-size: 10.5px">거부 — 먼저 꺼야 함</text>
+  <text x="582" y="266" class="s" style="font-size: 10.5px">뒤에도 OutOfSync로 남음</text>
+  <use href="#gmark" x="22" y="206"/>
+  <rect x="16" y="306" width="728" height="96" rx="12" fill="#fde8e8" stroke="#e08a8a" stroke-width="1.5"/>
+  <g transform="translate(30,326)"><circle cx="14" cy="14" r="12" fill="#93c5fd" class="o"/><circle cx="14" cy="14" r="4" fill="#ffffff" class="o"/><path d="M14,2 V10 M14,18 V26 M2,14 H10 M18,14 H26 M5.5,5.5 L11,11 M17,17 L22.5,22.5 M22.5,5.5 L17,11 M11,17 L5.5,22.5" class="o" stroke-width="1.2"/></g>
+  <text x="66" y="342" class="t2" style="font-size: 12px"><tspan class="m">kubectl rollout undo</tspan></text>
+  <text x="66" y="360" class="s" style="font-size: 10.5px">Deployment만 이전 리비전으로</text>
+  <rect x="222" y="318" width="166" height="72" rx="8" fill="#ffffff" stroke="#d1d5db"/>
+  <text x="234" y="340" class="t2" style="font-size: 12px">여전히 <tspan class="m">a1b2c3d</tspan></text>
+  <text x="234" y="358" class="s" style="font-size: 10.5px">드리프트가 생김</text>
+  <text x="234" y="376" class="s" style="font-size: 10.5px"></text>
+  <rect x="396" y="318" width="166" height="72" rx="8" fill="#ffffff" stroke="#d1d5db"/>
+  <text x="408" y="340" class="t2" style="font-size: 12px">이전 리비전</text>
+  <text x="408" y="358" class="s" style="font-size: 10.5px">클러스터만 바뀜</text>
+  <text x="408" y="376" class="s" style="font-size: 10.5px"></text>
+  <rect x="570" y="318" width="166" height="72" rx="8" fill="#ffffff" stroke="#d1d5db"/>
+  <text x="582" y="340" class="t2" style="font-size: 12px">selfHeal이 켜져 있으면</text>
+  <text x="582" y="358" class="s" style="font-size: 10.5px">Git 상태, 즉 문제 버전으로</text>
+  <text x="582" y="376" class="s" style="font-size: 10.5px">곧바로 되돌림</text>
+  <use href="#xmark" x="22" y="316"/>
+  <text x="24" y="428" class="gs" style="font-size: 11px">둘 다 급할 때 쓸 수는 있지만 결국 Git을 고쳐야 끝납니다. GitOps에서 롤백의 정석은 git revert입니다.</text>
+</svg>

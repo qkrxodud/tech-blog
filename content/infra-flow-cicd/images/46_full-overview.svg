@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>개발자의 push로 앱 저장소에 커밋 a1b2c3d가 생기면 웹훅으로 CI 파이프라인이 테스트와 빌드를 하고 Nexus에 web:a1b2c3d를 올린 뒤 매니페스트 저장소에 태그 커밋을 한다. Argo CD가 그 커밋을 받아 Deployment를 Sync하고, 새 파드가 Nexus에서 이미지를 받아 롤링 업데이트한다. CI의 권한은 매니페스트 저장소 쓰기에서 끝난다</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 13.5px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 11.5px; fill: #4b5563; }
+    .tm { font-size: 11.5px; fill: #6b7280; }
+    .lbl { font-size: 12.5px; font-weight: 600; fill: #1f2937; }
+    .nt { font-size: 11px; fill: #6b7280; }
+    .num { font-size: 11.5px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 12.5px; font-weight: 700; fill: #b91c1c; }
+    .okt { font-size: 12.5px; font-weight: 700; fill: #15803d; }
+    .wrt { font-size: 12.5px; font-weight: 700; fill: #92400e; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .life { stroke: #c4c8ce; stroke-width: 1.2; stroke-dasharray: 4 4; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4b5563"/></marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="8" fill="#ef4444"/><path d="M-3.5,-3.5 L3.5,3.5 M3.5,-3.5 L-3.5,3.5" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="8" fill="#22c55e"/><path d="M-4,0 L-1.3,3 L4,-3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </defs>
+  <rect width="760" height="520" fill="#ffffff"/>
+  <text x="24" y="30" class="h" text-anchor="start">전체 파이프라인 — 커밋 SHA 하나가 코드부터 배포까지 잇는다</text>
+  <rect x="176" y="62" width="342" height="330" rx="16" fill="#f3f6fb" stroke="#9fb3d1" stroke-width="1.5"/>
+  <rect x="190" y="49" width="90.25" height="26" rx="6" fill="#5b7194"/>
+  <text x="235.125" y="66.5" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">클러스터 밖</text>
+  <rect x="548" y="210" width="200" height="290" rx="16" fill="#f3f6fb" stroke="#9fb3d1" stroke-width="1.5"/>
+  <rect x="562" y="197" width="140.25" height="26" rx="6" fill="#5b7194"/>
+  <text x="632.125" y="214.5" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">쿠버네티스 클러스터</text>
+  <rect x="20" y="80" width="140" height="80" rx="10" fill="#f9fafb" stroke="#374151" stroke-width="1.5"/>
+  <g transform="translate(90,99)"><circle cx="0" cy="-6" r="6" fill="#fcd34d" class="o"/><path d="M-11,12 a11,10 0 0 1 22,0 z" fill="#60a5fa" class="o"/></g>
+  <text x="90" y="132" class="t" text-anchor="middle">개발자</text>
+  <rect x="196" y="80" width="140" height="80" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <g transform="translate(266,99)"><circle cx="-7" cy="-9" r="4" fill="#86efac" class="o"/><circle cx="-7" cy="10" r="4" fill="#86efac" class="o"/><circle cx="8" cy="-2" r="4" fill="#fbbf24" class="o"/><path d="M-7,-5 V6 M-7,2 C-7,-2 8,0 8,2" fill="none" class="o"/></g>
+  <text x="266" y="132" class="t" text-anchor="middle">앱 저장소</text>
+  <text x="266" y="150" class="s" text-anchor="middle">커밋 a1b2c3d</text>
+  <rect x="360" y="80" width="140" height="80" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <g transform="translate(430,99)"><path d="M-6,0 h3 M6,0 h-3" class="o" fill="none"/><rect x="-14" y="-5" width="9" height="10" rx="2" fill="#93c5fd" class="o"/><rect x="-4.5" y="-5" width="9" height="10" rx="2" fill="#60a5fa" class="o"/><rect x="5" y="-5" width="9" height="10" rx="2" fill="#86efac" class="o"/><path d="M-12,-11 h22 l-3,-3 M10,-11 l-3,3" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M-12,11 h24" stroke="#9ca3af" stroke-width="1.2" stroke-dasharray="2 2"/></g>
+  <text x="430" y="132" class="t" text-anchor="middle">CI 파이프라인</text>
+  <text x="430" y="150" class="s" text-anchor="middle">test · build</text>
+  <rect x="568" y="80" width="170" height="80" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <g transform="translate(653,99)"><path d="M-12,-6 L0,-12 L12,-6 V8 L0,14 L-12,8 Z" fill="#86efac" class="o"/><path d="M-12,-6 L0,0 L12,-6 M0,0 V14" fill="none" class="o"/></g>
+  <text x="653" y="132" class="t" text-anchor="middle">Nexus</text>
+  <text x="653" y="150" class="s" text-anchor="middle"><tspan font-family="Menlo, Consolas, monospace">web:a1b2c3d</tspan></text>
+  <rect x="360" y="290" width="140" height="80" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <g transform="translate(430,309)"><circle cx="-7" cy="-9" r="4" fill="#86efac" class="o"/><circle cx="-7" cy="10" r="4" fill="#86efac" class="o"/><circle cx="8" cy="-2" r="4" fill="#fbbf24" class="o"/><path d="M-7,-5 V6 M-7,2 C-7,-2 8,0 8,2" fill="none" class="o"/></g>
+  <text x="430" y="342" class="t" text-anchor="middle">매니페스트 저장소</text>
+  <text x="430" y="360" class="s" text-anchor="middle">태그 a1b2c3d</text>
+  <rect x="568" y="232" width="170" height="80" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <g transform="translate(653,251)"><path d="M-9,-3 a10,10 0 0 1 18,-3" fill="none" class="o" stroke-width="2.5" stroke="#2563eb"/><path d="M9,3 a10,10 0 0 1 -18,3" fill="none" class="o" stroke-width="2.5" stroke="#2563eb"/><path d="M11,-12 L10,-5 L4,-7 Z" fill="#2563eb"/><path d="M-11,12 L-10,5 L-4,7 Z" fill="#2563eb"/><circle cx="0" cy="0" r="4" fill="#93c5fd" class="o"/></g>
+  <text x="653" y="284" class="t" text-anchor="middle">Argo CD</text>
+  <text x="653" y="302" class="s" text-anchor="middle">Sync 이력</text>
+  <rect x="568" y="400" width="170" height="80" rx="10" fill="#ece8fb" stroke="#9b88d6" stroke-width="1.5"/>
+  <g transform="translate(653,419)"><rect x="-6" y="-12" width="17" height="13" rx="2" fill="#ddd6fe" class="o"/><rect x="-9" y="-7" width="17" height="13" rx="2" fill="#c4b5fd" class="o"/><rect x="-12" y="-2" width="17" height="13" rx="2" fill="#a78bfa" class="o"/></g>
+  <text x="653" y="452" class="t" text-anchor="middle">Deployment · 파드</text>
+  <text x="653" y="470" class="s" text-anchor="middle">롤링 업데이트</text>
+  <line x1="160" y1="120" x2="192" y2="120" stroke="#1f2937" stroke-width="1.8" marker-end="url(#ak)"/>
+  <line x1="336" y1="120" x2="356" y2="120" stroke="#4b5563" stroke-width="1.8" marker-end="url(#ag)"/>
+  <line x1="500" y1="112" x2="564" y2="112" stroke="#2563eb" stroke-width="1.8" marker-end="url(#ab)"/>
+  <rect x="513.5" y="91" width="37" height="17" rx="3" fill="#f3f6fb" fill-opacity="0.95"/>
+  <text x="532" y="104" class="lbl" text-anchor="middle">push</text>
+  <line x1="430" y1="160" x2="430" y2="286" stroke="#1f2937" stroke-width="1.8" marker-end="url(#ak)"/>
+  <rect x="437.125" y="213" width="61.75" height="17" rx="3" fill="#f3f6fb" fill-opacity="0.95"/>
+  <text x="468" y="226" class="lbl" text-anchor="middle">태그 커밋</text>
+  <line x1="500" y1="316" x2="564" y2="280" stroke="#4b5563" stroke-width="1.8" marker-end="url(#ag)"/>
+  <rect x="502.625" y="291" width="58.74999999999999" height="17" rx="3" fill="#ffffff" fill-opacity="0.95"/>
+  <text x="532" y="304" class="lbl" text-anchor="middle">webhook</text>
+  <line x1="653" y1="312" x2="653" y2="396" stroke="#1f2937" stroke-width="1.8" marker-end="url(#ak)"/>
+  <rect x="673.875" y="345" width="44.24999999999999" height="17" rx="3" fill="#f3f6fb" fill-opacity="0.95"/>
+  <text x="696" y="358" class="lbl" text-anchor="middle">apply</text>
+  <path d="M738,428 H746 V136 H742" fill="none" stroke="#c2410c" stroke-width="1.6" class="run" marker-end="url(#aor)"/>
+  <rect x="678" y="168" width="62" height="17" rx="3" fill="#ffffff"/>
+  <text x="736" y="180" class="s" text-anchor="end" style="font-size: 11px">image pull</text>
+  <line x1="533" y1="196" x2="533" y2="500" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="196" y="418" class="badt" text-anchor="start">CI의 권한은 매니페스트 저장소 쓰기까지</text>
+  <text x="196" y="438" class="bads" text-anchor="start" style="font-size: 11.5px; fill: #b91c1c">클러스터 자격 증명은 CI에 없다</text>
+  <text x="24" y="488" class="s" text-anchor="start" style="font-size: 11.5px">되돌릴 때는 태그 커밋을 revert한다. 이미지는 Nexus에 남아 있어 다시 빌드하지 않는다.</text>
+  <rect x="20" y="80" width="140" height="80" rx="10" fill="none" stroke="#2563eb" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.018;0.03;0.1;0.11;1"/></rect>
+  <rect x="196" y="80" width="140" height="80" rx="10" fill="none" stroke="#16a34a" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1056;0.1176;0.1876;0.1976;1"/></rect>
+  <rect x="360" y="80" width="140" height="80" rx="10" fill="none" stroke="#2563eb" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1872;0.1992;0.2692;0.2792;1"/></rect>
+  <rect x="360" y="290" width="140" height="80" rx="10" fill="none" stroke="#16a34a" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.4467;0.4587;0.5287;0.5387;1"/></rect>
+  <rect x="568" y="232" width="170" height="80" rx="10" fill="none" stroke="#2563eb" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.5629;0.5749;0.6449;0.6549;1"/></rect>
+  <rect x="568" y="400" width="170" height="80" rx="10" fill="none" stroke="#7c3aed" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.6465;0.6585;0.7285;0.7385;1"/></rect>
+  <rect x="568" y="80" width="170" height="80" rx="10" fill="none" stroke="#16a34a" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;0.3021;0.3141;0.4341;0.4441;0.848;0.86;0.95;0.96;1"/></rect>
+  <circle cx="20" cy="80" r="11" fill="#111827"/><text x="20" y="84" class="num" text-anchor="middle">1</text>
+  <circle cx="196" cy="80" r="11" fill="#111827"/><text x="196" y="84" class="num" text-anchor="middle">2</text>
+  <circle cx="360" cy="80" r="11" fill="#111827"/><text x="360" y="84" class="num" text-anchor="middle">3</text>
+  <circle cx="568" cy="80" r="11" fill="#111827"/><text x="568" y="84" class="num" text-anchor="middle">4</text>
+  <circle cx="360" cy="290" r="11" fill="#111827"/><text x="360" y="294" class="num" text-anchor="middle">5</text>
+  <circle cx="568" cy="232" r="11" fill="#111827"/><text x="568" y="236" class="num" text-anchor="middle">6</text>
+  <circle cx="568" cy="400" r="11" fill="#111827"/><text x="568" y="404" class="num" text-anchor="middle">7</text>
+  <g class="anim" opacity="0">
+    <use href="#pkt"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear"
+      path="M90,120 H266 H430 V112 H653 M430,160 V330 H500 L653,272 V440 H746 V136 H738"
+      keyPoints="0;0;0.1137;0.2197;0.369;0.369;0.4788;0.6298;0.7383;1;1;1;1" keyTimes="0;0.03;0.1176;0.1992;0.3141;0.3741;0.4587;0.5749;0.6585;0.86;0.9;0.9;1"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.025;0.03;0.9;0.91;1"/>
+  </g>
+</svg>

@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>호스트 B의 데몬이 태그 1.0의 매니페스트를 요청해 레이어 다이제스트 3개를 받고, 이미 있는 alpine 베이스는 받지 않고 1.80초에 node 런타임과 앱 코드 레이어 2개만 내려받아 1.85초에 Downloaded newer image를 출력한다</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14.5px; font-weight: 700; fill: #1f2937; }
+    .t2 { font-size: 13px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .lbl { font-size: 12px; fill: #4b5563; }
+    .lblb { font-size: 12px; font-weight: 700; fill: #1f2937; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 13px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .vt { font-size: 12px; font-weight: 700; fill: #6d28d9; }
+    .ot { font-size: 12px; font-weight: 700; fill: #c2410c; }
+    .gt { font-size: 12px; fill: #9ca3af; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <marker id="abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="agy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9ca3af"/></marker>
+    <marker id="avi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <g id="pkt"><rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/><path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/></g>
+    <g id="pkt2"><rect x="-11" y="-8" width="22" height="16" rx="3" fill="#fdba74" stroke="#c2410c" stroke-width="1.5"/><path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#c2410c" stroke-width="1.5"/></g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </defs>
+  <rect width="760" height="470" fill="#ffffff"/>
+  <text x="24" y="32" class="h">pull — 매니페스트를 먼저 받고 없는 레이어만</text>
+  <rect x="50" y="50" width="140" height="48" rx="10" fill="#f9fafb" stroke="#374151" stroke-width="1.5"/>
+  <rect x="50" y="50" width="140" height="48" rx="10" fill="none" stroke="#111827" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.89;0.9;0.95;0.96;1"/></rect>
+  <g transform="translate(63,59)"><rect x="0" y="3" width="30" height="24" rx="4" fill="#374151" class="o"/><path d="M6,11 l5,4 l-5,4" stroke="#5eead4" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M14,20 h9" stroke="#5eead4" stroke-width="2" stroke-linecap="round"/></g>
+  <text x="103" y="79" class="t2">CLI</text>
+  <rect x="250" y="50" width="160" height="48" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <rect x="250" y="50" width="160" height="48" rx="10" fill="none" stroke="#2563eb" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;0.1474;0.1574;0.2074;0.2174;0.5005;0.5105;0.5605;0.5705;1"/></rect>
+  <g transform="translate(263,59)"><polygon points="15,1 27,8 27,22 15,29 3,22 3,8" fill="#60a5fa" class="o"/><circle cx="15" cy="15" r="5.5" fill="#dbeafe" class="o"/></g>
+  <text x="303" y="71" class="t">호스트 B</text>
+  <text x="303" y="88" class="s">데몬 · app 없음</text>
+  <rect x="510" y="50" width="180" height="48" rx="10" fill="#fbebdd" stroke="#d99a6c" stroke-width="1.5"/>
+  <rect x="510" y="50" width="180" height="48" rx="10" fill="none" stroke="#ea580c" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.3239;0.3339;0.3839;0.3939;1"/></rect>
+  <g transform="translate(523,59)"><rect x="1" y="2" width="28" height="12" rx="3" fill="#fdba74" class="o"/><rect x="1" y="16" width="28" height="12" rx="3" fill="#fdba74" class="o"/><circle cx="7" cy="8" r="2" fill="#16a34a"/><circle cx="7" cy="22" r="2" fill="#16a34a"/><path d="M13,8 h11 M13,22 h11" stroke="#7c2d12" stroke-width="1.5"/></g>
+  <text x="563" y="71" class="t">레지스트리</text>
+  <text x="563" y="88" class="s" style="font-size: 10.5px">registry.example.com</text>
+  <path d="M120,98 V350" stroke="#c4c8ce" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <path d="M330,98 V350" stroke="#c4c8ce" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <path d="M600,98 V350" stroke="#c4c8ce" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <path d="M120,134 L328,134" fill="none" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+  <text x="24" y="138" class="lbl m" style="font-size: 11px">0.00s</text>
+  <text x="225" y="127" class="lbl" text-anchor="middle">pull</text>
+  <path d="M330,176 L598,176" fill="none" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+  <text x="24" y="180" class="lbl m" style="font-size: 11px">0.05s</text>
+  <text x="465" y="169" class="lbl" text-anchor="middle"><tspan class="m">GET manifest</tspan> — 태그 1.0</text>
+  <path d="M600,216 L332,216" fill="none" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#agr)"/>
+  <text x="24" y="220" class="lbl m" style="font-size: 11px">0.10s</text>
+  <text x="465" y="209" class="oks" text-anchor="middle">레이어 다이제스트 3개</text>
+  <path d="M600,296 L332,296" fill="none" stroke="#c2410c" stroke-width="1.5" marker-end="url(#aor)"/>
+  <text x="24" y="300" class="lbl m" style="font-size: 11px">1.80s</text>
+  <text x="465" y="289" class="lbl" text-anchor="middle">node 런타임 · 앱 코드 레이어 2개</text>
+  <path d="M330,336 L122,336" fill="none" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#agr)"/>
+  <text x="24" y="340" class="lbl m" style="font-size: 11px">1.85s</text>
+  <text x="225" y="329" class="oks" text-anchor="middle" style="font-size: 11px">Downloaded newer image</text>
+  <text x="24" y="260" class="lbl m" style="font-size: 11px">0.11s</text>
+  <rect x="344" y="238" width="230" height="34" rx="10" fill="#ffffff" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <rect x="344" y="238" width="230" height="34" rx="10" fill="none" stroke="#4b5563" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.5261;0.5361;0.6361;0.6461;1"/></rect>
+  <text x="459" y="260" class="t2" text-anchor="middle">alpine 베이스 — Already exists</text>
+  <rect x="250" y="384" width="490" height="76" rx="16" fill="#f3f6fb" stroke="#9fb3d1" stroke-width="1.5"/>
+  <rect x="266" y="372" width="140" height="26" rx="6" fill="#5b7194"/>
+  <text x="336" y="390" class="tab" text-anchor="middle">호스트 B의 레이어</text>
+  <rect x="270" y="408" width="140" height="36" rx="10" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.5"/>
+  <rect x="270" y="408" width="140" height="36" rx="10" fill="none" stroke="#4b5563" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.5261;0.5361;0.6361;0.6461;1"/></rect>
+  <text x="340" y="431" class="t2" text-anchor="middle">alpine 베이스</text>
+  <rect x="425" y="408" width="140" height="36" rx="10" fill="#ece8fb" stroke="#9b88d6" stroke-width="1.5"/>
+  <rect x="425" y="408" width="140" height="36" rx="10" fill="none" stroke="#7c3aed" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.7526;0.7626;0.8126;0.8226;1"/></rect>
+  <text x="495" y="431" class="t2" text-anchor="middle">node 런타임</text>
+  <rect x="580" y="408" width="140" height="36" rx="10" fill="#ece8fb" stroke="#9b88d6" stroke-width="1.5"/>
+  <rect x="580" y="408" width="140" height="36" rx="10" fill="none" stroke="#7c3aed" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.7526;0.7626;0.8126;0.8226;1"/></rect>
+  <text x="650" y="431" class="t2" text-anchor="middle">앱 코드</text>
+  <text x="24" y="414" class="gt">이미 있던 것</text>
+  <text x="24" y="432" class="gt">+ 새로 받은 것</text>
+  <g class="anim" opacity="0">
+    <use href="#pkt"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" path="M120,134 H330 M330,176 H600 M600,216 H330 V255 M600,296 H330 M330,336 H120" keyPoints="0;0;0.1655;0.3783;0.591;0.6217;0.6217;0.8345;1;1;1" keyTimes="0;0.02;0.1574;0.3339;0.5105;0.5361;0.5861;0.7626;0.9;0.9;1"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.015;0.02;0.9;0.91;1"/>
+  </g>
+</svg>

@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 372" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>nginx가 스트림 1의 요청을 복호화해 GET /을 꺼내고 X-Forwarded-Proto: https를 붙여 평문 HTTP/1.1로 app에 보낸 뒤, 앱의 평문 200 응답을 암호화해 HTTP/2 스트림 1로 브라우저에 보낸다</title>
+
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14.5px; font-weight: 700; fill: #1f2937; }
+    .t2 { font-size: 13px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .s2 { font-size: 11px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .lbl { font-size: 12px; fill: #1f2937; paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; }
+    .sub { font-size: 11px; fill: #6b7280; paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; }
+    .tm { font-family: Menlo, Consolas, monospace; font-size: 10.5px; fill: #6b7280; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 11px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 13px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .gt { font-size: 13px; font-weight: 700; fill: #6b7280; }
+    .gs { font-size: 11.5px; fill: #6b7280; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .spine { stroke: #1f2937; stroke-width: 1.5; fill: none; }
+    .life { stroke: #9ca3af; stroke-width: 1.2; stroke-dasharray: 4 4; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <marker id="abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="apu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <marker id="agy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </defs>
+  <rect width="760" height="372" fill="#ffffff"/>
+  <text x="24" y="30" class="h">TLS 종료 — nginx에서 풀고 앱에는 평문으로</text>
+  <rect x="140" y="114" width="260" height="200" fill="#ecfdf5" stroke="#86efac" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="150" y="308" class="oks" style="font-size: 11px">암호화 — TLS · HTTP/2</text>
+  <rect x="400" y="114" width="250" height="200" fill="#f9fafb" stroke="#d1d5db" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="640" y="308" class="gs" text-anchor="end" style="font-size: 11px">평문 — 내부 네트워크 HTTP/1.1</text>
+  <line x1="140" y1="98" x2="140" y2="304" class="life"/>
+  <line x1="400" y1="98" x2="400" y2="304" class="life"/>
+  <line x1="650" y1="98" x2="650" y2="304" class="life"/>
+  <rect x="65" y="46" width="150" height="52" rx="10" fill="#f9fafb" stroke="#374151" stroke-width="1.5"/>
+  <rect x="65" y="46" width="150" height="52" rx="10" fill="none" stroke="#16a34a" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.89;0.9;0.94;0.95;1"/></rect>
+  <g transform="translate(73,57)"><rect x="0" y="2" width="32" height="26" rx="4" fill="#e0f2fe" class="o"/><path d="M0,9 h32" class="o"/><circle cx="5" cy="5.5" r="1.4" fill="#ef4444"/><circle cx="10" cy="5.5" r="1.4" fill="#f59e0b"/><circle cx="15" cy="5.5" r="1.4" fill="#22c55e"/><rect x="5" y="13" width="14" height="4" rx="1" fill="#38bdf8"/><rect x="5" y="20" width="22" height="3" rx="1" fill="#94a3b8"/></g>
+  <text x="111" y="77" class="t2">브라우저</text>
+  <rect x="325" y="46" width="150" height="52" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <rect x="325" y="46" width="150" height="52" rx="10" fill="none" stroke="#2563eb" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;0.0337;0.0437;0.1057;0.1157;0.6082;0.6182;0.6582;0.6682;1"/></rect>
+  <g transform="translate(333,57)"><rect x="1" y="1" width="30" height="28" rx="6" fill="#93c5fd" class="o"/><path d="M7,10 h14 l-4,-4 M25,20 h-14 l4,4" fill="none" stroke="#1e3a8a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="371" y="69" class="t2">nginx</text>
+  <text x="371" y="86" class="s2" style="font-size: 10.5px"><tspan class="m">:443</tspan></text>
+  <rect x="575" y="46" width="150" height="52" rx="10" fill="#fbebdd" stroke="#d99a6c" stroke-width="1.5"/>
+  <rect x="575" y="46" width="150" height="52" rx="10" fill="none" stroke="#ea580c" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.3227;0.3327;0.3727;0.3827;1"/></rect>
+  <g transform="translate(583,57)"><rect x="0" y="0" width="34" height="13" rx="3" fill="#fdba74" class="o"/><rect x="0" y="16" width="34" height="13" rx="3" fill="#fdba74" class="o"/><circle cx="7" cy="6.5" r="2.2" fill="#22c55e"/><circle cx="7" cy="22.5" r="2.2" fill="#22c55e"/><path d="M14,6.5 h15 M14,22.5 h15" stroke="#7c2d12" stroke-width="1.5" stroke-linecap="round"/></g>
+  <text x="621" y="69" class="t2">app</text>
+  <text x="621" y="86" class="s2" style="font-size: 10.5px"><tspan class="m">http :8080</tspan></text>
+  <text x="10" y="142" class="tm">50ms</text>
+  <rect x="343.12" y="118" width="113.75999999999999" height="40" rx="8" fill="#fdf3d7" stroke="#d4a845" stroke-width="1.4"/>
+  <rect x="343.12" y="118" width="113.75999999999999" height="40" rx="8" fill="none" stroke="#d97706" stroke-width="3" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.02;0.03;0.1257;0.1357;1"/></rect>
+  <circle cx="343.12" cy="118" r="9" fill="#111827"/><text x="343.12" y="122" class="num" text-anchor="middle">1</text>
+  <text x="355.12" y="135" class="t2" style="font-size: 12.5px; fill: #1f2937">복호화</text>
+  <text x="355.12" y="150" class="sub" style="fill: #4b5563">스트림 1 → <tspan class="m">GET /</tspan></text>
+  <text x="10" y="186" class="tm">51ms</text>
+  <line x1="410" y1="182" x2="648" y2="182" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <line x1="410" y1="182" x2="642" y2="182" stroke="#2563eb" stroke-width="5" stroke-linecap="round" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;0.35;0.35;0;0" keyTimes="0;0.0927;0.0947;0.3827;0.3927;1"/></line>
+  <circle cx="400" cy="182" r="9" fill="#111827"/><text x="400" y="186" class="num" text-anchor="middle">2</text>
+  <text x="525" y="175" class="lbl" text-anchor="middle" style="fill: #1f2937; font-weight: 700"><tspan class="m">GET /</tspan> (평문)</text>
+  <text x="525" y="198" class="sub" text-anchor="middle"><tspan class="m">X-Forwarded-Proto: https</tspan></text>
+  <text x="10" y="236" class="tm">90ms</text>
+  <line x1="640" y1="232" x2="402" y2="232" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#agr)"/>
+  <line x1="640" y1="232" x2="408" y2="232" stroke="#16a34a" stroke-width="5" stroke-linecap="round" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;0.35;0.35;0;0" keyTimes="0;0.3783;0.3803;0.6682;0.6782;1"/></line>
+  <circle cx="650" cy="232" r="9" fill="#111827"/><text x="650" y="236" class="num" text-anchor="middle">3</text>
+  <text x="525" y="225" class="lbl" text-anchor="middle" style="fill: #15803d; font-weight: 700">200 (평문)</text>
+  <text x="10" y="272" class="tm">91ms</text>
+  <line x1="390" y1="268" x2="142" y2="268" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#agr)"/>
+  <line x1="390" y1="268" x2="148" y2="268" stroke="#16a34a" stroke-width="5" stroke-linecap="round" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;0.35;0.35;0;0" keyTimes="0;0.6505;0.6525;0.95;0.96;1"/></line>
+  <circle cx="400" cy="268" r="9" fill="#111827"/><text x="400" y="272" class="num" text-anchor="middle">4</text>
+  <text x="270" y="261" class="lbl" text-anchor="middle" style="fill: #15803d; font-weight: 700">200 (암호화)</text>
+  <text x="270" y="284" class="sub" text-anchor="middle">HTTP/2 스트림 1</text>
+  <line x1="12" y1="318" x2="748" y2="318" stroke="#e5e7eb" stroke-width="1"/>
+  <text x="24" y="338" class="gs">앱은 TLS를 몰라도 된다 — 리다이렉트 URL이나 쿠키 Secure 속성은 X-Forwarded-Proto로 원래 스킴을 보고 정한다</text>
+  <text x="24" y="357" class="gs">nginx와 앱 사이가 신뢰할 수 없는 네트워크라면 <tspan class="m">proxy_pass https://</tspan>로 다시 암호화한다</text>
+  <g class="anim" opacity="0">
+    <use href="#pkt"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" path="M400,114 V162 V182 H650 V232 H400 V268 H140" keyPoints="0;0;1;1" keyTimes="0;0.03;0.9;1"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.025;0.03;0.9;0.91;1"/>
+  </g>
+</svg>

@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 419" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>운영자가 API 서버에 replicas 6을 적으면 컨트롤러가 watch로 보고 파드 6개를 만들고, 스케줄러가 Binding으로 노드를 정하고, 각 노드의 kubelet이 파드를 받아 실행하는 흐름</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14px; font-weight: 700; fill: #1f2937; }
+    .hn { font-size: 13px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .hs { font-size: 10.5px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .ml { font-size: 12px; fill: #1f2937; paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; }
+    .al { font-size: 12px; fill: #1f2937; }
+    .tm { font-family: Menlo, Consolas, monospace; font-size: 10.5px; fill: #6b7280; }
+    .lbl { font-size: 12px; fill: #4b5563; }
+    .lg { font-size: 11.5px; fill: #4b5563; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 11px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 13px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .spine { stroke: #1f2937; stroke-width: 1.5; fill: none; }
+    .life { stroke: #cbd5e1; stroke-width: 1.5; stroke-dasharray: 4 4; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="apu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </defs>
+  <rect width="760" height="419" fill="#ffffff"/>
+  <text x="24" y="32" class="h">원하는 상태를 선언하면 — replicas: 6이 파드 6개가 된다</text>
+  <rect x="215.40000000000003" y="66" width="397.2000000000001" height="294" rx="16" fill="#f3f6fb" stroke="#9fb3d1" stroke-width="1.5"/>
+  <rect x="229.40000000000003" y="54" width="102.75" height="24" rx="6" fill="#5b7194"/>
+  <text x="280.77500000000003" y="70.5" class="tab" text-anchor="middle">컨트롤 플레인</text>
+  <line x1="145.2" y1="150" x2="145.2" y2="352" class="life"/>
+  <line x1="279.6" y1="150" x2="279.6" y2="352" class="life"/>
+  <line x1="414" y1="150" x2="414" y2="352" class="life"/>
+  <line x1="548.4000000000001" y1="150" x2="548.4000000000001" y2="352" class="life"/>
+  <line x1="682.8000000000001" y1="150" x2="682.8000000000001" y2="352" class="life"/>
+  <rect x="82" y="78" width="126.4" height="72" rx="10" fill="#f9fafb" stroke="#374151" stroke-width="1.5"/>
+  <g transform="translate(130.2,84)"><circle cx="15" cy="8" r="6.5" fill="#fcd34d" class="o"/><path d="M3,29 v-5 a12,9 0 0 1 24,0 v5 z" fill="#60a5fa" class="o"/></g>
+  <text x="145.2" y="130" class="hn" text-anchor="middle">운영자</text>
+  <text x="145.2" y="144" class="hs" text-anchor="middle">ssh · kubectl</text>
+  <rect x="216.4" y="78" width="126.4" height="72" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <g transform="translate(264.6,84)"><rect x="1" y="1" width="28" height="12" rx="3" fill="#93c5fd" class="o"/><rect x="1" y="16" width="28" height="12" rx="3" fill="#93c5fd" class="o"/><circle cx="7" cy="7" r="2" fill="#22c55e"/><circle cx="7" cy="22" r="2" fill="#22c55e"/><path d="M13,7 h11 M13,22 h11" stroke="#1e3a8a" stroke-width="1.5" stroke-linecap="round"/></g>
+  <text x="279.6" y="130" class="hn" text-anchor="middle">API 서버</text>
+  <text x="279.6" y="144" class="hs" text-anchor="middle">kube-apiserver</text>
+  <rect x="350.8" y="78" width="126.4" height="72" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <g transform="translate(399,84)"><circle cx="15" cy="15" r="13" fill="#c4b5fd" class="o"/><circle cx="15" cy="15" r="6" fill="#ffffff" class="o"/><path d="M15,2 l6,-1 l-3,5 z" fill="#7c3aed" class="o" stroke-width="1"/><path d="M15,28 l-6,1 l3,-5 z" fill="#7c3aed" class="o" stroke-width="1"/></g>
+  <text x="414" y="130" class="hn" text-anchor="middle">컨트롤러</text>
+  <text x="414" y="144" class="hs" text-anchor="middle">조정 루프</text>
+  <rect x="485.2" y="78" width="126.4" height="72" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <g transform="translate(533.4000000000001,84)"><rect x="1" y="4" width="28" height="24" rx="4" fill="#fde68a" class="o"/><rect x="1" y="4" width="28" height="7" rx="3" fill="#f59e0b" class="o"/><circle cx="8" cy="17" r="2" fill="#92400e"/><circle cx="15" cy="17" r="2" fill="#92400e"/><circle cx="22" cy="17" r="2.6" fill="#dc2626"/><circle cx="8" cy="23" r="2" fill="#92400e"/><circle cx="15" cy="23" r="2" fill="#92400e"/></g>
+  <text x="548.4000000000001" y="130" class="hn" text-anchor="middle">스케줄러</text>
+  <text x="548.4000000000001" y="144" class="hs" text-anchor="middle">kube-scheduler</text>
+  <rect x="619.6" y="78" width="126.4" height="72" rx="10" fill="#ece8fb" stroke="#9b88d6" stroke-width="1.5"/>
+  <g transform="translate(667.8000000000001,84)"><rect x="5" y="1" width="20" height="28" rx="3" fill="#cbd5e1" class="o"/><path d="M9,7 h12 M9,12 h12" stroke="#475569" stroke-width="1.5" stroke-linecap="round"/><circle cx="15" cy="22" r="2.6" fill="#22c55e"/></g>
+  <text x="682.8000000000001" y="130" class="hn" text-anchor="middle">노드 1~3</text>
+  <text x="682.8000000000001" y="144" class="hs" text-anchor="middle">kubelet</text>
+  <text x="10" y="186" class="tm">0s</text>
+  <circle cx="62" cy="182" r="10" fill="#111827"/><text x="62" y="186" class="num" text-anchor="middle">1</text>
+  <line x1="149.2" y1="182" x2="273.6" y2="182" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <text x="212.4" y="175" class="ml" text-anchor="middle"><tspan font-family="Menlo, Consolas, monospace">replicas: 6</tspan></text>
+  <text x="10" y="224" class="tm">0.05s</text>
+  <circle cx="62" cy="220" r="10" fill="#111827"/><text x="62" y="224" class="num" text-anchor="middle">2</text>
+  <line x1="283.6" y1="220" x2="408" y2="220" stroke="#2563eb" stroke-width="1.6" marker-end="url(#abl)"/>
+  <text x="346.8" y="213" class="ml" text-anchor="middle">watch — 원하는 상태</text>
+  <text x="10" y="262" class="tm">0.1s</text>
+  <circle cx="62" cy="258" r="10" fill="#111827"/><text x="62" y="262" class="num" text-anchor="middle">3</text>
+  <line x1="418" y1="258" x2="542.4" y2="258" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#apu)"/>
+  <text x="481.2" y="251" class="ml" text-anchor="middle">노드 미정 파드 ×6</text>
+  <text x="10" y="300" class="tm">0.15s</text>
+  <circle cx="62" cy="296" r="10" fill="#111827"/><text x="62" y="300" class="num" text-anchor="middle">4</text>
+  <line x1="544.4" y1="296" x2="285.6" y2="296" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <text x="414" y="289" class="ml" text-anchor="middle"><tspan font-family="Menlo, Consolas, monospace">Binding</tspan> ×6</text>
+  <text x="10" y="338" class="tm">3s</text>
+  <circle cx="62" cy="334" r="10" fill="#111827"/><text x="62" y="338" class="num" text-anchor="middle">5</text>
+  <line x1="283.6" y1="334" x2="676.8" y2="334" stroke="#2563eb" stroke-width="1.6" marker-end="url(#abl)"/>
+  <text x="481.2" y="327" class="ml" text-anchor="middle">파드 배치 → kubelet 실행</text>
+  <text x="24" y="378" class="lg">화살표:</text>
+  <line x1="74" y1="374" x2="100" y2="374" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <text x="106" y="378" class="lg">요청</text>
+  <line x1="147" y1="374" x2="173" y2="374" stroke="#2563eb" stroke-width="1.6" marker-end="url(#abl)"/>
+  <text x="179" y="378" class="lg">watch로 받음</text>
+  <line x1="266.575" y1="374" x2="292.575" y2="374" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#apu)"/>
+  <text x="298.575" y="378" class="lg">컨트롤러가 바꿈</text>
+  <text x="24" y="400" class="s">운영자는 서버에 들어가지 않고 API 서버에 원하는 상태만 적습니다.</text>
+  <rect x="137.2" y="158" width="150.4" height="34" rx="8" fill="none" stroke="#2563eb" stroke-width="2.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.0349;0.0429;0.1889;0.1989;1"/></rect>
+  <rect x="271.6" y="196" width="150.4" height="34" rx="8" fill="none" stroke="#2563eb" stroke-width="2.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1581;0.1661;0.3122;0.3222;1"/></rect>
+  <rect x="406" y="234" width="150.4" height="34" rx="8" fill="none" stroke="#7c3aed" stroke-width="2.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.2813;0.2893;0.4354;0.4454;1"/></rect>
+  <rect x="271.6" y="272" width="284.8" height="34" rx="8" fill="none" stroke="#2563eb" stroke-width="2.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.4045;0.4125;0.6547;0.6647;1"/></rect>
+  <rect x="271.6" y="310" width="419.2" height="34" rx="8" fill="none" stroke="#2563eb" stroke-width="2.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.6238;0.6318;0.97;0.98;1"/></rect>
+  <g class="anim" opacity="0">
+    <use href="#pkt"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear"
+      path="M145.2,150 L145.2,182 L279.6,182 L279.6,220 L414,220 L414,258 L548.4,258 L548.4,296 L279.6,296 L279.6,334 L682.8,334"
+      keyPoints="0;0;0.0254;0.1321;0.1623;0.2691;0.2992;0.406;0.4361;0.6496;0.6798;1;1;1" keyTimes="0;0.02;0.0429;0.1389;0.1661;0.2622;0.2893;0.3854;0.4125;0.6047;0.6318;0.92;0.92;1"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.015;0.02;0.92;0.93;1"/>
+  </g>
+</svg>

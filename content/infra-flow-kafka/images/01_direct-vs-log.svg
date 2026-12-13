@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>직접 호출이면 보내는 쪽 2개와 받는 쪽 3개 사이에 연결 6개가 생기고 검색 색인 장애가 주문 서비스까지 묶는다. 가운데에 카프카 로그를 두면 연결이 2+3=5개로 줄고 보내는 쪽은 로그에 쓰기만 하므로 검색 색인이 멈춰도 쓰기가 성공한다</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14px; font-weight: 700; fill: #1f2937; }
+    .pn { font-size: 13px; font-weight: 700; fill: #1f2937; }
+    .ps { font-size: 11px; fill: #4b5563; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .s2 { font-size: 11.5px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .lbl { font-size: 12px; fill: #1f2937; }
+    .tm { font-family: Menlo, Consolas, monospace; font-size: 10.5px; fill: #9ca3af; }
+    .dv { font-size: 12px; font-weight: 700; fill: #5b7194; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 11px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 13px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .gs { font-size: 11.5px; fill: #6b7280; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .life { stroke: #9ca3af; stroke-width: 1.2; stroke-dasharray: 4 4; }
+    .hl { paint-order: stroke; stroke: #ffffff; stroke-width: 3.5px; stroke-linejoin: round; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <marker id="abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="apu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <marker id="agy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9ca3af"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="xs"><circle r="7" fill="#ef4444"/><path d="M-3,-3 L3,3 M3,-3 L-3,3" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></g>
+    <g id="vs"><circle r="7" fill="#22c55e"/><path d="M-3.5,0 L-1,2.8 L3.5,-2.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="is"><circle r="7" fill="#6b7280"/><text x="0" y="3.5" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">i</text></g>
+    <g id="i-app"><rect x="0" y="0" width="30" height="30" rx="5" fill="#93c5fd" class="o"/><path d="M0,9 h30" class="o" fill="none"/><circle cx="5" cy="4.5" r="1.4" fill="#1f2937"/><circle cx="10" cy="4.5" r="1.4" fill="#1f2937"/><path d="M7,16 h16 M7,22 h11" stroke="#1e3a8a" stroke-width="1.6" stroke-linecap="round"/></g>
+    <g id="i-appg"><rect x="0" y="0" width="30" height="30" rx="5" fill="#86efac" class="o"/><path d="M0,9 h30" class="o" fill="none"/><circle cx="5" cy="4.5" r="1.4" fill="#1f2937"/><circle cx="10" cy="4.5" r="1.4" fill="#1f2937"/><path d="M7,16 h16 M7,22 h11" stroke="#14532d" stroke-width="1.6" stroke-linecap="round"/></g>
+    <g id="i-db"><path d="M1,5 v20 a13,5 0 0 0 26,0 v-20 a13,5 0 0 1 -26,0 z" fill="#60a5fa" class="o"/><path d="M1,15 a13,5 0 0 0 26,0" fill="none" class="o"/><ellipse cx="14" cy="5" rx="13" ry="5" fill="#bfdbfe" class="o"/></g>
+    <g id="i-server"><rect x="0" y="0" width="32" height="13" rx="3" fill="#cbd5e1" class="o"/><rect x="0" y="16" width="32" height="13" rx="3" fill="#cbd5e1" class="o"/><circle cx="7" cy="6.5" r="2.2" fill="#22c55e"/><circle cx="7" cy="22.5" r="2.2" fill="#22c55e"/><path d="M13,6.5 h14 M13,22.5 h14" stroke="#64748b" stroke-width="1.5" stroke-linecap="round"/></g>
+    <g id="i-kafka"><rect x="0" y="2" width="30" height="8" rx="2" fill="#fde68a" class="o"/><rect x="0" y="12" width="30" height="8" rx="2" fill="#fdba74" class="o"/><rect x="0" y="22" width="30" height="8" rx="2" fill="#fde68a" class="o"/><path d="M8,2 v8 M16,2 v8 M8,12 v8 M16,12 v8 M22,12 v8 M8,22 v8" stroke="#1f2937" stroke-width="1"/></g>
+    <g id="i-log"><rect x="0" y="9" width="30" height="13" rx="2" fill="#fde68a" class="o"/><path d="M7.5,9 v13 M15,9 v13 M22.5,9 v13" stroke="#1f2937" stroke-width="1"/><path d="M24,4 l6,0 M27,1 l3,3 l-3,3" fill="none" stroke="#b45309" stroke-width="1.6" stroke-linecap="round"/></g>
+    <g id="i-table"><rect x="0" y="2" width="30" height="26" rx="3" fill="#ffffff" class="o"/><rect x="0" y="2" width="30" height="7" rx="3" fill="#60a5fa" class="o"/><path d="M0,15.5 h30 M0,22 h30 M11,9 v19" stroke="#1f2937" stroke-width="1.2"/></g>
+    <g id="i-chips"><rect x="0" y="8" width="13" height="14" rx="4" fill="#e5e7eb" class="o"/><rect x="17" y="8" width="13" height="14" rx="4" fill="#c4b5fd" class="o"/><circle cx="15" cy="3" r="3" fill="#7c3aed"/><path d="M15,6 v3" class="o"/></g>
+    <g id="i-bolt"><path d="M15,1 L3,17 H12 L9,29 L23,11 H14 Z" fill="#c4b5fd" class="o"/></g>
+    <g id="i-search"><circle cx="11" cy="11" r="9" fill="#bae6fd" class="o"/><path d="M18,18 L27,27" stroke="#1f2937" stroke-width="3" stroke-linecap="round"/></g>
+    <g id="i-box"><path d="M2,9 L15,3 L28,9 V23 L15,29 L2,23 Z" fill="#fcd34d" class="o"/><path d="M2,9 L15,15 L28,9 M15,15 V29" fill="none" class="o"/></g>
+    <g id="i-plane"><path d="M1,13 L31,1 L23,29 L15,19 Z" fill="#fdba74" class="o"/><path d="M15,19 L31,1 L11,16 Z" fill="#fb923c" class="o"/></g>
+    <g id="i-doc"><path d="M2,0 h18 l8,8 v22 h-26 z" fill="#ffffff" class="o"/><path d="M20,0 v8 h8" fill="#e5e7eb" class="o"/><path d="M7,12 h12 M7,18 h14 M7,24 h9" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"/></g>
+    <g id="i-clock"><circle cx="15" cy="15" r="13" fill="#fde68a" class="o"/><path d="M15,8 V15 L21,19" fill="none" stroke="#1f2937" stroke-width="2" stroke-linecap="round"/></g>
+  </defs>
+  <rect width="760" height="400" fill="#ffffff"/>
+  <text x="20" y="28" class="h">직접 호출과 가운데 로그 — 연결 수와 장애가 번지는 길</text>
+  <rect x="12" y="44" width="362" height="286" rx="12" fill="#fafafa" stroke="#e5e7eb" stroke-width="1.5"/>
+  <rect x="386" y="44" width="362" height="286" rx="12" fill="#fafafa" stroke="#e5e7eb" stroke-width="1.5"/>
+  <rect x="28" y="56" width="100" height="24" rx="6" fill="#5b7194"/><text x="78" y="73" class="tab" text-anchor="middle">직접 호출</text>
+  <rect x="402" y="56" width="120" height="24" rx="6" fill="#5b7194"/><text x="462" y="73" class="tab" text-anchor="middle">가운데에 로그</text>
+  <line x1="146" y1="150" x2="226" y2="120" stroke="#dc2626" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="146" y1="150" x2="226" y2="200" stroke="#dc2626" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="146" y1="150" x2="226" y2="280" stroke="#dc2626" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="146" y1="250" x2="226" y2="120" stroke="#dc2626" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="146" y1="250" x2="226" y2="200" stroke="#dc2626" stroke-width="1.6" marker-end="url(#arr)"/>
+  <line x1="146" y1="250" x2="226" y2="280" stroke="#dc2626" stroke-width="1.6" marker-end="url(#arr)"/>
+  <rect x="28" y="130" width="118" height="40" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/><use href="#i-app" x="36" y="135" transform="scale(1)"/><text x="74" y="155" class="pn">주문 서비스</text>
+  <rect x="28" y="230" width="118" height="40" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/><use href="#i-app" x="36" y="235" transform="scale(1)"/><text x="74" y="255" class="pn">결제 서비스</text>
+  <rect x="230" y="100" width="128" height="40" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/><use href="#i-appg" x="238" y="105" transform="scale(1)"/><text x="276" y="125" class="pn">정산</text>
+  <rect x="230" y="180" width="128" height="40" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/><use href="#i-appg" x="238" y="185" transform="scale(1)"/><text x="276" y="205" class="pn">분석</text>
+  <rect x="230" y="260" width="128" height="40" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/><use href="#i-appg" x="238" y="265" transform="scale(1)"/><text x="276" y="285" class="pn">검색 색인</text>
+  <use href="#xmark" x="350" y="264"/>
+  <rect x="540" y="110" width="70" height="170" rx="10" fill="#fdf3d7" stroke="#d4a845" stroke-width="1.5"/><use href="#i-kafka" x="560" y="128"/><text x="575" y="186" class="pn" text-anchor="middle">카프카</text><text x="575" y="204" class="ps" text-anchor="middle">로그</text>
+  <rect x="552" y="222" width="46" height="9" rx="2" fill="#fde68a" stroke="#b45309" stroke-width="0.8"/>
+  <rect x="552" y="234" width="46" height="9" rx="2" fill="#fde68a" stroke="#b45309" stroke-width="0.8"/>
+  <rect x="552" y="246" width="46" height="9" rx="2" fill="#fde68a" stroke="#b45309" stroke-width="0.8"/>
+  <rect x="552" y="258" width="46" height="9" rx="2" fill="#fde68a" stroke="#b45309" stroke-width="0.8"/>
+  <line x1="520" y1="150" x2="536" y2="160" stroke="#2563eb" stroke-width="1.6" marker-end="url(#abl)"/>
+  <line x1="520" y1="250" x2="536" y2="230" stroke="#2563eb" stroke-width="1.6" marker-end="url(#abl)"/>
+  <line x1="610" y1="140" x2="626" y2="120" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#agr)"/>
+  <line x1="610" y1="195" x2="626" y2="200" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#agr)"/>
+  <line x1="610" y1="250" x2="626" y2="280" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#agr)"/>
+  <rect x="402" y="130" width="118" height="40" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/><use href="#i-app" x="410" y="135" transform="scale(1)"/><text x="448" y="155" class="pn">주문 서비스</text>
+  <rect x="402" y="230" width="118" height="40" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/><use href="#i-app" x="410" y="235" transform="scale(1)"/><text x="448" y="255" class="pn">결제 서비스</text>
+  <rect x="630" y="100" width="108" height="40" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/><use href="#i-appg" x="638" y="105" transform="scale(1)"/><text x="676" y="125" class="pn">정산</text>
+  <rect x="630" y="180" width="108" height="40" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/><use href="#i-appg" x="638" y="185" transform="scale(1)"/><text x="676" y="205" class="pn">분석</text>
+  <rect x="630" y="260" width="108" height="40" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/><use href="#i-appg" x="638" y="265" transform="scale(1)"/><text x="676" y="285" class="pn">검색 색인</text>
+  <use href="#xmark" x="730" y="264"/>
+  <rect x="12" y="340" width="362" height="50" rx="10" fill="#fde8e8" stroke="#e08a8a" stroke-width="1.5"/><use href="#xmark" x="34" y="365"/><text x="52" y="360" class="badt">연결 2×3=6 — 서비스가 늘면 곱으로</text><text x="52" y="380" class="bads">검색 색인이 멈추면 주문 서비스도 묶임</text>
+  <rect x="386" y="340" width="362" height="50" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/><use href="#vmark" x="408" y="365"/><text x="426" y="360" class="okt">연결 2+3=5 — 발행과 소비가 분리</text><text x="426" y="380" class="oks">검색 색인이 멈춰도 쓰기는 성공, 나중에 이어 읽음</text>
+</svg>

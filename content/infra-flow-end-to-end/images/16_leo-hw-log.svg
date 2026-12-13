@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 404" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>6ms 리더가 오프셋 1041과 1042를 쓴 직후 LEO는 1043이지만 HW는 아직 1041 앞이라 응답을 보내지 않고 컨슈머도 그 앞까지만 읽는다. 9ms ISR이 모두 1042까지 받으면 HW가 1043이 되어 acks=all 성공 응답이 가고 컨슈머도 1042까지 읽을 수 있다.</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14px; font-weight: 700; fill: #1f2937; }
+    .t2 { font-size: 12.5px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 11px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .lbl { font-size: 11.5px; fill: #374151; }
+    .halo { paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; }
+    .tm { font-size: 11px; fill: #6b7280; font-family: Menlo, Consolas, monospace; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 11px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 12.5px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 12.5px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .gt { font-size: 12.5px; font-weight: 700; fill: #6b7280; }
+    .gs { font-size: 11.5px; fill: #6b7280; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .life { stroke: #9ca3af; stroke-width: 1.2; stroke-dasharray: 4 4; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <marker id="agy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker>
+    <marker id="abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="apu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="pkt2">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#fdba74" stroke="#c2410c" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#c2410c" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="gmark"><circle r="9" fill="#9ca3af"/><path d="M-4,0 L4,0" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+  </defs>
+  <rect width="760" height="404" fill="#ffffff"/>
+  <text x="24" y="28" class="h">로그 끝(LEO)과 하이 워터마크(HW)</text>
+  <rect x="16" y="60" width="728" height="150" rx="16" fill="#f3f6fb" stroke="#9fb3d1" stroke-width="1.5"/><rect x="32" y="48" width="166.4" height="24" rx="6" fill="#5b7194"/><text x="46" y="65" class="tab">6ms — 리더가 쓴 직후</text>
+  <g transform="translate(34,106)"><rect x="1" y="3" width="26" height="6" rx="2" fill="#fdba74" class="o"/><rect x="1" y="11" width="26" height="6" rx="2" fill="#fdba74" class="o"/><rect x="1" y="19" width="26" height="6" rx="2" fill="#fed7aa" class="o"/></g>
+  <text x="70" y="118" class="t2">리더 로그</text>
+  <text x="70" y="134" class="s m">orders-0</text>
+  <rect x="150" y="100" width="64" height="40" rx="6" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.5"/>
+  <text x="182" y="117" class="t2 m" text-anchor="middle" style="font-size: 12px">1039</text>
+  <text x="182" y="132" class="s" text-anchor="middle" style="font-size: 10px">복제됨</text>
+  <rect x="222" y="100" width="64" height="40" rx="6" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.5"/>
+  <text x="254" y="117" class="t2 m" text-anchor="middle" style="font-size: 12px">1040</text>
+  <text x="254" y="132" class="s" text-anchor="middle" style="font-size: 10px">복제됨</text>
+  <rect x="294" y="100" width="64" height="40" rx="6" fill="#fbebdd" stroke="#d99a6c" stroke-width="1.5"/>
+  <text x="326" y="117" class="t2 m" text-anchor="middle" style="font-size: 12px">1041</text>
+  <text x="326" y="132" class="s" text-anchor="middle" style="font-size: 10px">리더만</text>
+  <rect x="366" y="100" width="64" height="40" rx="6" fill="#fbebdd" stroke="#d99a6c" stroke-width="1.5"/>
+  <text x="398" y="117" class="t2 m" text-anchor="middle" style="font-size: 12px">1042</text>
+  <text x="398" y="132" class="s" text-anchor="middle" style="font-size: 10px">리더만</text>
+  <rect x="438" y="100" width="64" height="40" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <text x="470" y="124" class="gs m" text-anchor="middle" style="font-size: 12px">1043</text>
+  <line x1="434" y1="90" x2="434" y2="150" stroke="#c2410c" stroke-width="2"/>
+  <text x="434" y="164" class="badt m" text-anchor="middle" style="fill: #c2410c; font-size: 11.5px">LEO 1043</text>
+  <line x1="290" y1="90" x2="290" y2="150" stroke="#16a34a" stroke-width="2.5" stroke-dasharray="4 3"/>
+  <text x="290" y="164" class="okt" text-anchor="middle" style="font-size: 11.5px">HW — 아직 <tspan class="m">1041</tspan> 앞</text>
+  <path d="M150,88 v-6 H288 v6" fill="none" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="220" y="78" class="lbl" text-anchor="middle" style="fill: #1d4ed8; font-size: 11px">컨슈머가 읽는 범위</text>
+  <text x="530" y="118" class="t2" style="font-size: 12px">응답은 아직 보내지 않음</text>
+  <text x="530" y="138" class="s" style="font-size: 11px">팔로워가 받기 전이라</text>
+  <text x="530" y="156" class="s" style="font-size: 11px">리더가 죽으면 사라질 수 있음</text>
+  <use href="#gmark" x="514" y="114"/>
+  <rect x="16" y="236" width="728" height="150" rx="16" fill="#f3f6fb" stroke="#9fb3d1" stroke-width="1.5"/><rect x="32" y="224" width="214.3" height="24" rx="6" fill="#5b7194"/><text x="46" y="241" class="tab">9ms — ISR이 모두 1042까지</text>
+  <g transform="translate(34,282)"><rect x="1" y="3" width="26" height="6" rx="2" fill="#fdba74" class="o"/><rect x="1" y="11" width="26" height="6" rx="2" fill="#fdba74" class="o"/><rect x="1" y="19" width="26" height="6" rx="2" fill="#fed7aa" class="o"/></g>
+  <text x="70" y="294" class="t2">리더 로그</text>
+  <text x="70" y="310" class="s m">orders-0</text>
+  <rect x="150" y="276" width="64" height="40" rx="6" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.5"/>
+  <text x="182" y="293" class="t2 m" text-anchor="middle" style="font-size: 12px">1039</text>
+  <text x="182" y="308" class="s" text-anchor="middle" style="font-size: 10px">복제됨</text>
+  <rect x="222" y="276" width="64" height="40" rx="6" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.5"/>
+  <text x="254" y="293" class="t2 m" text-anchor="middle" style="font-size: 12px">1040</text>
+  <text x="254" y="308" class="s" text-anchor="middle" style="font-size: 10px">복제됨</text>
+  <rect x="294" y="276" width="64" height="40" rx="6" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <text x="326" y="293" class="t2 m" text-anchor="middle" style="font-size: 12px">1041</text>
+  <text x="326" y="308" class="s" text-anchor="middle" style="font-size: 10px">ISR 모두</text>
+  <rect x="366" y="276" width="64" height="40" rx="6" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <text x="398" y="293" class="t2 m" text-anchor="middle" style="font-size: 12px">1042</text>
+  <text x="398" y="308" class="s" text-anchor="middle" style="font-size: 10px">ISR 모두</text>
+  <rect x="438" y="276" width="64" height="40" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <text x="470" y="300" class="gs m" text-anchor="middle" style="font-size: 12px">1043</text>
+  <line x1="434" y1="266" x2="434" y2="326" stroke="#c2410c" stroke-width="2"/>
+  <text x="434" y="340" class="badt m" text-anchor="middle" style="fill: #c2410c; font-size: 11.5px">LEO 1043</text>
+  <line x1="434" y1="266" x2="434" y2="326" stroke="#16a34a" stroke-width="2.5" stroke-dasharray=""/>
+  <text x="434" y="358" class="okt" text-anchor="middle" style="font-size: 11.5px">HW <tspan class="m">1043</tspan></text>
+  <path d="M150,264 v-6 H432 v6" fill="none" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="292" y="254" class="lbl" text-anchor="middle" style="fill: #1d4ed8; font-size: 11px">컨슈머가 읽는 범위</text>
+  <text x="530" y="294" class="okt" style="font-size: 12px"><tspan class="m">acks=all</tspan> 성공 응답</text>
+  <text x="530" y="314" class="s" style="font-size: 11px">컨슈머도 1042까지 읽을 수 있음</text>
+  <text x="530" y="332" class="s" style="font-size: 11px">브로커 하나가 죽어도 남음</text>
+  <use href="#vmark" x="514" y="290"/>
+</svg>

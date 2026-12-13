@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>docker compose down은 컨테이너 3개와 shop_default 네트워크를 지우고 shop_dbdata 볼륨은 남기며, docker compose down -v는 볼륨까지 지운다</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14.5px; font-weight: 700; fill: #1f2937; }
+    .t2 { font-size: 13px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .lbl { font-size: 12px; fill: #4b5563; }
+    .lblb { font-size: 12px; font-weight: 700; fill: #1f2937; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 13px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .vt { font-size: 12px; font-weight: 700; fill: #6d28d9; }
+    .ot { font-size: 12px; font-weight: 700; fill: #c2410c; }
+    .gt { font-size: 12px; fill: #9ca3af; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <marker id="abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="agy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9ca3af"/></marker>
+    <marker id="avi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <g id="pkt"><rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/><path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/></g>
+    <g id="pkt2"><rect x="-11" y="-8" width="22" height="16" rx="3" fill="#fdba74" stroke="#c2410c" stroke-width="1.5"/><path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#c2410c" stroke-width="1.5"/></g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </defs>
+  <rect width="760" height="280" fill="#ffffff"/>
+  <text x="24" y="32" class="h">docker compose down과 down -v가 지우는 범위</text>
+  <rect x="216" y="56" width="166" height="48" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  
+  <g transform="translate(229,65)"><path d="M3,9 L15,3 L27,9 L27,22 L15,28 L3,22 Z" fill="#4ade80" class="o"/><path d="M3,9 L15,15 L27,9 L15,3 Z" fill="#bbf7d0" class="o"/><path d="M15,15 V28" fill="none" class="o"/></g>
+  <text x="269" y="85" class="t2">컨테이너 3개</text>
+  <rect x="394" y="56" width="166" height="48" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  
+  <g transform="translate(407,65)"><path d="M15,7 L6,22 M15,7 L24,22 M6,22 H24" class="o" fill="none"/><circle cx="15" cy="7" r="5" fill="#38bdf8" class="o"/><circle cx="6" cy="22" r="5" fill="#38bdf8" class="o"/><circle cx="24" cy="22" r="5" fill="#38bdf8" class="o"/></g>
+  <text x="447" y="85" class="t2">shop_default</text>
+  <rect x="572" y="56" width="166" height="48" rx="10" fill="#fdf3d7" stroke="#d4a845" stroke-width="1.5"/>
+  
+  <g transform="translate(585,65)"><path d="M2,6 v18 a13,5 0 0 0 26,0 v-18" fill="#fbbf24" class="o"/><path d="M2,15 a13,5 0 0 0 26,0" fill="none" class="o"/><ellipse cx="15" cy="6" rx="13" ry="5" fill="#fde68a" class="o"/></g>
+  <text x="625" y="85" class="t2">shop_dbdata</text>
+  <rect x="20" y="124" width="182" height="50" rx="10" fill="#f9fafb" stroke="#374151" stroke-width="1.5"/>
+  
+  <text x="34" y="154" class="t2"><tspan class="m" style="font-size: 11.5px; font-weight: 400">docker compose down</tspan></text>
+  <rect x="216" y="124" width="166" height="50" rx="10" fill="#fde8e8" stroke="#e08a8a" stroke-width="1.5"/>
+  
+  <use href="#xmark" x="236" y="149"/>
+  <text x="254" y="154" class="badt">지움</text>
+  <rect x="394" y="124" width="166" height="50" rx="10" fill="#fde8e8" stroke="#e08a8a" stroke-width="1.5"/>
+  
+  <use href="#xmark" x="414" y="149"/>
+  <text x="432" y="154" class="badt">지움</text>
+  <rect x="572" y="124" width="166" height="50" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  
+  <use href="#vmark" x="592" y="149"/>
+  <text x="610" y="154" class="okt">남김</text>
+  <rect x="20" y="188" width="182" height="50" rx="10" fill="#f9fafb" stroke="#374151" stroke-width="1.5"/>
+  
+  <text x="34" y="218" class="t2"><tspan class="m" style="font-size: 11.5px; font-weight: 400">docker compose down -v</tspan></text>
+  <rect x="216" y="188" width="166" height="50" rx="10" fill="#fde8e8" stroke="#e08a8a" stroke-width="1.5"/>
+  
+  <use href="#xmark" x="236" y="213"/>
+  <text x="254" y="218" class="badt">지움</text>
+  <rect x="394" y="188" width="166" height="50" rx="10" fill="#fde8e8" stroke="#e08a8a" stroke-width="1.5"/>
+  
+  <use href="#xmark" x="414" y="213"/>
+  <text x="432" y="218" class="badt">지움</text>
+  <rect x="572" y="188" width="166" height="50" rx="10" fill="#fde8e8" stroke="#e08a8a" stroke-width="1.5"/>
+  
+  <use href="#xmark" x="592" y="213"/>
+  <text x="610" y="218" class="badt">지움</text>
+  <text x="24" y="262" class="lbl">DB 데이터가 든 볼륨까지 지우려면 -v를 붙인다</text>
+  
+</svg>

@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 429" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>HPA 컨트롤러가 새 HPA web을 감지해 scale 서브리소스로 현재 레플리카 2를 읽고, 트래픽이 늘어 CPU 사용률이 90%가 되자 metrics-server가 kubelet의 /metrics/resource에서 파드별 CPU 180m을 가져오는 흐름</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14px; font-weight: 700; fill: #1f2937; }
+    .hn { font-size: 13px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .hs { font-size: 10.5px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .ml { font-size: 12px; fill: #1f2937; paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; }
+    .al { font-size: 12px; fill: #1f2937; }
+    .tm { font-family: Menlo, Consolas, monospace; font-size: 10.5px; fill: #6b7280; }
+    .lbl { font-size: 12px; fill: #4b5563; }
+    .lg { font-size: 11.5px; fill: #4b5563; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 11px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 13px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .spine { stroke: #1f2937; stroke-width: 1.5; fill: none; }
+    .life { stroke: #cbd5e1; stroke-width: 1.5; stroke-dasharray: 4 4; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="apu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </defs>
+  <rect width="760" height="429" fill="#ffffff"/>
+  <text x="24" y="32" class="h">HPA가 현재 레플리카를 읽고, metrics-server가 사용량을 모은다</text>
+  <line x1="162" y1="122" x2="162" y2="362" class="life"/>
+  <line x1="330" y1="122" x2="330" y2="362" class="life"/>
+  <line x1="498" y1="122" x2="498" y2="362" class="life"/>
+  <line x1="666" y1="122" x2="666" y2="362" class="life"/>
+  <rect x="94" y="50" width="136" height="72" rx="10" fill="#ece8fb" stroke="#9b88d6" stroke-width="1.5"/>
+  <g transform="translate(147,56)"><rect x="5" y="1" width="20" height="28" rx="3" fill="#cbd5e1" class="o"/><path d="M9,7 h12 M9,12 h12" stroke="#475569" stroke-width="1.5" stroke-linecap="round"/><circle cx="15" cy="22" r="2.6" fill="#22c55e"/></g>
+  <text x="162" y="102" class="hn" text-anchor="middle">워커 노드</text>
+  <text x="162" y="116" class="hs" text-anchor="middle">kubelet · cAdvisor</text>
+  <rect x="262" y="50" width="136" height="72" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <g transform="translate(315,56)"><rect x="1" y="1" width="28" height="28" rx="4" fill="#f1f5f9" class="o"/><rect x="6" y="16" width="4.5" height="9" fill="#60a5fa" class="o" stroke-width="1"/><rect x="12.8" y="10" width="4.5" height="15" fill="#f59e0b" class="o" stroke-width="1"/><rect x="19.6" y="5" width="4.5" height="20" fill="#ef4444" class="o" stroke-width="1"/></g>
+  <text x="330" y="102" class="hn" text-anchor="middle">metrics-server</text>
+  <text x="330" y="116" class="hs" text-anchor="middle">Metrics API</text>
+  <rect x="430" y="50" width="136" height="72" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <g transform="translate(483,56)"><rect x="1" y="1" width="28" height="12" rx="3" fill="#93c5fd" class="o"/><rect x="1" y="16" width="28" height="12" rx="3" fill="#93c5fd" class="o"/><circle cx="7" cy="7" r="2" fill="#22c55e"/><circle cx="7" cy="22" r="2" fill="#22c55e"/><path d="M13,7 h11 M13,22 h11" stroke="#1e3a8a" stroke-width="1.5" stroke-linecap="round"/></g>
+  <text x="498" y="102" class="hn" text-anchor="middle">API 서버</text>
+  <text x="498" y="116" class="hs" text-anchor="middle">kube-apiserver</text>
+  <rect x="598" y="50" width="136" height="72" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <g transform="translate(651,56)"><rect x="2" y="2" width="26" height="26" rx="5" fill="#a7f3d0" class="o"/><path d="M10,22 V8 M6,12 L10,7 L14,12" fill="none" stroke="#065f46" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M20,8 V22 M16,18 L20,23 L24,18" fill="none" stroke="#065f46" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="666" y="102" class="hn" text-anchor="middle">HPA 컨트롤러</text>
+  <text x="666" y="116" class="hs" text-anchor="middle">controller-manager</text>
+  <text x="10" y="158" class="tm">0s</text>
+  <circle cx="62" cy="154" r="10" fill="#111827"/><text x="62" y="158" class="num" text-anchor="middle">1</text>
+  <line x1="502" y1="154" x2="660" y2="154" stroke="#2563eb" stroke-width="1.6" marker-end="url(#abl)"/>
+  <text x="582" y="147" class="ml" text-anchor="middle">HPA web 감지</text>
+  <text x="10" y="196" class="tm">T+0.1s</text>
+  <circle cx="62" cy="192" r="10" fill="#111827"/><text x="62" y="196" class="num" text-anchor="middle">2</text>
+  <line x1="662" y1="192" x2="504" y2="192" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <text x="582" y="185" class="ml" text-anchor="middle"><tspan font-family="Menlo, Consolas, monospace">GET scale</tspan></text>
+  <text x="10" y="234" class="tm">T+0.1s</text>
+  <circle cx="62" cy="230" r="10" fill="#111827"/><text x="62" y="234" class="num" text-anchor="middle">3</text>
+  <line x1="502" y1="230" x2="660" y2="230" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#agr)"/>
+  <text x="582" y="223" class="ml" text-anchor="middle"><tspan font-family="Menlo, Consolas, monospace">replicas 2</tspan></text>
+  <text x="10" y="272" class="tm">T+60s</text>
+  <circle cx="62" cy="268" r="10" fill="#111827"/><text x="62" y="272" class="num" text-anchor="middle">4</text>
+  <rect x="100.72" y="255" width="122.56" height="26" rx="7" fill="#fde8e8" stroke="#e08a8a" stroke-width="1.3"/>
+  <text x="162" y="272.5" class="al" text-anchor="middle" fill="#b91c1c" style="fill:#b91c1c; font-weight:700">트래픽 증가 — 90%</text>
+  <text x="10" y="310" class="tm">T+62s</text>
+  <circle cx="62" cy="306" r="10" fill="#111827"/><text x="62" y="310" class="num" text-anchor="middle">5</text>
+  <line x1="326" y1="306" x2="168" y2="306" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <text x="246" y="299" class="ml" text-anchor="middle"><tspan font-family="Menlo, Consolas, monospace">/metrics/resource</tspan></text>
+  <text x="10" y="348" class="tm">T+62s</text>
+  <circle cx="62" cy="344" r="10" fill="#111827"/><text x="62" y="348" class="num" text-anchor="middle">6</text>
+  <line x1="166" y1="344" x2="324" y2="344" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#agr)"/>
+  <text x="246" y="337" class="ml" text-anchor="middle">CPU <tspan font-family="Menlo, Consolas, monospace">180m</tspan> ×2</text>
+  <text x="24" y="388" class="lg">화살표:</text>
+  <line x1="74" y1="384" x2="100" y2="384" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <text x="106" y="388" class="lg">요청</text>
+  <line x1="147" y1="384" x2="173" y2="384" stroke="#2563eb" stroke-width="1.6" marker-end="url(#abl)"/>
+  <text x="179" y="388" class="lg">watch로 받음</text>
+  <line x1="266.575" y1="384" x2="292.575" y2="384" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#agr)"/>
+  <text x="298.575" y="388" class="lg">응답</text>
+  <rect x="339.575" y="376" width="22" height="16" rx="4" fill="#e6edfa" stroke="#7b93c9"/><text x="367.575" y="388" class="lg">안에서 처리</text>
+  <text x="24" y="410" class="s">web 파드의 CPU requests가 200m이라 180m은 90%입니다. metrics-server는 기본 15초마다 가져옵니다.</text>
+  <rect x="490" y="130" width="184" height="34" rx="8" fill="none" stroke="#2563eb" stroke-width="2.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.0289;0.0369;0.1755;0.1855;1"/></rect>
+  <rect x="490" y="168" width="184" height="34" rx="8" fill="none" stroke="#2563eb" stroke-width="2.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1376;0.1456;0.2843;0.2943;1"/></rect>
+  <rect x="490" y="206" width="184" height="34" rx="8" fill="none" stroke="#16a34a" stroke-width="2.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.2463;0.2543;0.393;0.403;1"/></rect>
+  <rect x="97.72" y="252" width="128.56" height="32" rx="8" fill="none" stroke="#dc2626" stroke-width="2.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.6017;0.6097;0.6817;0.6917;1"/></rect>
+  <rect x="154" y="282" width="184" height="34" rx="8" fill="none" stroke="#2563eb" stroke-width="2.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.7146;0.7226;0.8613;0.8713;1"/></rect>
+  <rect x="154" y="320" width="184" height="34" rx="8" fill="none" stroke="#16a34a" stroke-width="2.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.8233;0.8313;0.97;0.98;1"/></rect>
+  <g class="anim" opacity="0">
+    <use href="#pkt"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear"
+      path="M498,122 L498,154 L666,154 L666,192 L498,192 L498,230 L666,230 L162,268 L330,306 L162,306 L162,344 L330,344"
+      keyPoints="0;0;0.0192;0.1202;0.1431;0.244;0.2669;0.3679;0.6717;0.6717;0.7752;0.8762;0.899;1;1;1" keyTimes="0;0.02;0.0369;0.1255;0.1456;0.2343;0.2543;0.343;0.6097;0.6317;0.7226;0.8113;0.8313;0.92;0.92;1"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.015;0.02;0.92;0.93;1"/>
+  </g>
+</svg>

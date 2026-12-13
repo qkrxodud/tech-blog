@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 506" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>라운드 로빈은 요청 4개를 app1, app2, app3 순서로 보내고 네 번째에서 다시 app1로 돌아가며, weight 3:1:1은 요청 5개를 app1, app2, app1, app3, app1 순서로 섞어 다섯 개 중 세 개를 app1에 보낸다</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14.5px; font-weight: 700; fill: #1f2937; }
+    .t2 { font-size: 13px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .s2 { font-size: 11px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .lbl { font-size: 12px; fill: #1f2937; paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; }
+    .sub { font-size: 11px; fill: #6b7280; paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; }
+    .tm { font-family: Menlo, Consolas, monospace; font-size: 10.5px; fill: #6b7280; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 11px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 13px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .gt { font-size: 13px; font-weight: 700; fill: #6b7280; }
+    .gs { font-size: 11.5px; fill: #6b7280; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .spine { stroke: #1f2937; stroke-width: 1.5; fill: none; }
+    .life { stroke: #9ca3af; stroke-width: 1.2; stroke-dasharray: 4 4; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <marker id="abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="apu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <marker id="agy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </defs>
+  <rect width="760" height="506" fill="#ffffff"/>
+  <text x="24" y="30" class="h">라운드 로빈과 weight — 요청이 어느 서버로 가는지</text>
+  <rect x="12" y="64" width="736" height="194" rx="14" fill="#f3f6fb" stroke="#9fb3d1" stroke-width="1.5"/>
+  <rect x="28" y="52" width="170" height="24" rx="6" fill="#5b7194"/>
+  <text x="113" y="69" class="tab" text-anchor="middle">라운드 로빈 — 기본값</text>
+  <text x="210" y="94" class="tm" text-anchor="middle">T+1ms</text>
+  <text x="300" y="94" class="tm" text-anchor="middle">T+2ms</text>
+  <text x="390" y="94" class="tm" text-anchor="middle">T+3ms</text>
+  <text x="480" y="94" class="tm" text-anchor="middle">T+4ms</text>
+  <rect x="28" y="108" width="120" height="32" rx="8" fill="#fbebdd" stroke="#d99a6c" stroke-width="1.3"/>
+  <g transform="translate(36,114) scale(0.62)"><rect x="0" y="0" width="34" height="13" rx="3" fill="#fdba74" class="o"/><rect x="0" y="16" width="34" height="13" rx="3" fill="#fdba74" class="o"/><circle cx="7" cy="6.5" r="2.2" fill="#22c55e"/><circle cx="7" cy="22.5" r="2.2" fill="#22c55e"/><path d="M14,6.5 h15 M14,22.5 h15" stroke="#7c2d12" stroke-width="1.5" stroke-linecap="round"/></g>
+  <text x="68" y="129" class="t2">app1</text>
+  <line x1="152" y1="124" x2="520" y2="124" stroke="#d1d5db" stroke-width="1" stroke-dasharray="3 4"/>
+  <text x="690" y="130" class="t" text-anchor="middle" style="fill: #1f2937">2</text>
+  <rect x="28" y="148" width="120" height="32" rx="8" fill="#fbebdd" stroke="#d99a6c" stroke-width="1.3"/>
+  <g transform="translate(36,154) scale(0.62)"><rect x="0" y="0" width="34" height="13" rx="3" fill="#fdba74" class="o"/><rect x="0" y="16" width="34" height="13" rx="3" fill="#fdba74" class="o"/><circle cx="7" cy="6.5" r="2.2" fill="#22c55e"/><circle cx="7" cy="22.5" r="2.2" fill="#22c55e"/><path d="M14,6.5 h15 M14,22.5 h15" stroke="#7c2d12" stroke-width="1.5" stroke-linecap="round"/></g>
+  <text x="68" y="169" class="t2">app2</text>
+  <line x1="152" y1="164" x2="520" y2="164" stroke="#d1d5db" stroke-width="1" stroke-dasharray="3 4"/>
+  <text x="690" y="170" class="t" text-anchor="middle" style="fill: #1f2937">1</text>
+  <rect x="28" y="188" width="120" height="32" rx="8" fill="#fbebdd" stroke="#d99a6c" stroke-width="1.3"/>
+  <g transform="translate(36,194) scale(0.62)"><rect x="0" y="0" width="34" height="13" rx="3" fill="#fdba74" class="o"/><rect x="0" y="16" width="34" height="13" rx="3" fill="#fdba74" class="o"/><circle cx="7" cy="6.5" r="2.2" fill="#22c55e"/><circle cx="7" cy="22.5" r="2.2" fill="#22c55e"/><path d="M14,6.5 h15 M14,22.5 h15" stroke="#7c2d12" stroke-width="1.5" stroke-linecap="round"/></g>
+  <text x="68" y="209" class="t2">app3</text>
+  <line x1="152" y1="204" x2="520" y2="204" stroke="#d1d5db" stroke-width="1" stroke-dasharray="3 4"/>
+  <text x="690" y="210" class="t" text-anchor="middle" style="fill: #1f2937">1</text>
+  <text x="690" y="94" class="s2" text-anchor="middle">받은 수</text>
+  <rect x="178" y="111" width="64" height="26" rx="13" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.3"/>
+  <text x="210" y="129" class="t2" text-anchor="middle" style="font-size: 12px; fill: #134e4a">req 1</text>
+  <rect x="268" y="151" width="64" height="26" rx="13" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.3"/>
+  <text x="300" y="169" class="t2" text-anchor="middle" style="font-size: 12px; fill: #134e4a">req 2</text>
+  <rect x="358" y="191" width="64" height="26" rx="13" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.3"/>
+  <text x="390" y="209" class="t2" text-anchor="middle" style="font-size: 12px; fill: #134e4a">req 3</text>
+  <rect x="448" y="111" width="64" height="26" rx="13" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.3"/>
+  <text x="480" y="129" class="t2" text-anchor="middle" style="font-size: 12px; fill: #134e4a">req 4</text>
+  <text x="28" y="246" class="gs">요청이 올 때마다 다음 서버로 · 목록 끝에 닿으면 다시 app1부터</text>
+  <rect x="12" y="290" width="736" height="194" rx="14" fill="#f3f6fb" stroke="#9fb3d1" stroke-width="1.5"/>
+  <rect x="28" y="278" width="150" height="24" rx="6" fill="#5b7194"/>
+  <text x="103" y="295" class="tab" text-anchor="middle"><tspan class="m">weight=3</tspan> · 1 · 1</text>
+  <text x="210" y="320" class="tm" text-anchor="middle">T+1ms</text>
+  <text x="300" y="320" class="tm" text-anchor="middle">T+2ms</text>
+  <text x="390" y="320" class="tm" text-anchor="middle">T+3ms</text>
+  <text x="480" y="320" class="tm" text-anchor="middle">T+4ms</text>
+  <text x="570" y="320" class="tm" text-anchor="middle">T+5ms</text>
+  <rect x="28" y="334" width="120" height="32" rx="8" fill="#fbebdd" stroke="#d99a6c" stroke-width="1.3"/>
+  <g transform="translate(36,340) scale(0.62)"><rect x="0" y="0" width="34" height="13" rx="3" fill="#fdba74" class="o"/><rect x="0" y="16" width="34" height="13" rx="3" fill="#fdba74" class="o"/><circle cx="7" cy="6.5" r="2.2" fill="#22c55e"/><circle cx="7" cy="22.5" r="2.2" fill="#22c55e"/><path d="M14,6.5 h15 M14,22.5 h15" stroke="#7c2d12" stroke-width="1.5" stroke-linecap="round"/></g>
+  <text x="68" y="355" class="t2">app1</text>
+  <line x1="152" y1="350" x2="610" y2="350" stroke="#d1d5db" stroke-width="1" stroke-dasharray="3 4"/>
+  <text x="690" y="356" class="t" text-anchor="middle" style="fill: #15803d">3</text>
+  <rect x="28" y="374" width="120" height="32" rx="8" fill="#fbebdd" stroke="#d99a6c" stroke-width="1.3"/>
+  <g transform="translate(36,380) scale(0.62)"><rect x="0" y="0" width="34" height="13" rx="3" fill="#fdba74" class="o"/><rect x="0" y="16" width="34" height="13" rx="3" fill="#fdba74" class="o"/><circle cx="7" cy="6.5" r="2.2" fill="#22c55e"/><circle cx="7" cy="22.5" r="2.2" fill="#22c55e"/><path d="M14,6.5 h15 M14,22.5 h15" stroke="#7c2d12" stroke-width="1.5" stroke-linecap="round"/></g>
+  <text x="68" y="395" class="t2">app2</text>
+  <line x1="152" y1="390" x2="610" y2="390" stroke="#d1d5db" stroke-width="1" stroke-dasharray="3 4"/>
+  <text x="690" y="396" class="t" text-anchor="middle" style="fill: #1f2937">1</text>
+  <rect x="28" y="414" width="120" height="32" rx="8" fill="#fbebdd" stroke="#d99a6c" stroke-width="1.3"/>
+  <g transform="translate(36,420) scale(0.62)"><rect x="0" y="0" width="34" height="13" rx="3" fill="#fdba74" class="o"/><rect x="0" y="16" width="34" height="13" rx="3" fill="#fdba74" class="o"/><circle cx="7" cy="6.5" r="2.2" fill="#22c55e"/><circle cx="7" cy="22.5" r="2.2" fill="#22c55e"/><path d="M14,6.5 h15 M14,22.5 h15" stroke="#7c2d12" stroke-width="1.5" stroke-linecap="round"/></g>
+  <text x="68" y="435" class="t2">app3</text>
+  <line x1="152" y1="430" x2="610" y2="430" stroke="#d1d5db" stroke-width="1" stroke-dasharray="3 4"/>
+  <text x="690" y="436" class="t" text-anchor="middle" style="fill: #1f2937">1</text>
+  <text x="690" y="320" class="s2" text-anchor="middle">받은 수</text>
+  <rect x="178" y="337" width="64" height="26" rx="13" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.3"/>
+  <text x="210" y="355" class="t2" text-anchor="middle" style="font-size: 12px; fill: #134e4a">req 1</text>
+  <rect x="268" y="377" width="64" height="26" rx="13" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.3"/>
+  <text x="300" y="395" class="t2" text-anchor="middle" style="font-size: 12px; fill: #134e4a">req 2</text>
+  <rect x="358" y="337" width="64" height="26" rx="13" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.3"/>
+  <text x="390" y="355" class="t2" text-anchor="middle" style="font-size: 12px; fill: #134e4a">req 3</text>
+  <rect x="448" y="417" width="64" height="26" rx="13" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.3"/>
+  <text x="480" y="435" class="t2" text-anchor="middle" style="font-size: 12px; fill: #134e4a">req 4</text>
+  <rect x="538" y="337" width="64" height="26" rx="13" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.3"/>
+  <text x="570" y="355" class="t2" text-anchor="middle" style="font-size: 12px; fill: #134e4a">req 5</text>
+  <text x="28" y="472" class="gs">weight 기본값은 1 · 다섯 개 중 세 개가 app1 — 한 서버에 몰지 않고 사이사이 섞어 보낸다</text>
+</svg>

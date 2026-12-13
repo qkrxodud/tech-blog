@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 406" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>10초에 ConfigMap 값을 info에서 debug로 바꾸면 볼륨 파일은 55초 주기 동기화 때 debug로 바뀌지만 기존 컨테이너의 환경 변수는 info 그대로이고, 60초 rollout restart로 62초에 시작한 새 파드만 debug를 환경 변수로 받는 타임라인</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14px; font-weight: 700; fill: #1f2937; }
+    .hn { font-size: 13px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .hs { font-size: 10.5px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .ml { font-size: 12px; fill: #1f2937; paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; }
+    .al { font-size: 12px; fill: #1f2937; }
+    .tm { font-family: Menlo, Consolas, monospace; font-size: 10.5px; fill: #6b7280; }
+    .lbl { font-size: 12px; fill: #4b5563; }
+    .lg { font-size: 11.5px; fill: #4b5563; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 11px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 13px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .spine { stroke: #1f2937; stroke-width: 1.5; fill: none; }
+    .life { stroke: #cbd5e1; stroke-width: 1.5; stroke-dasharray: 4 4; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="apu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </defs>
+  <rect width="760" height="406" fill="#ffffff"/>
+  <text x="24" y="32" class="h">ConfigMap을 고치면 — 파일은 바뀌고 env는 그대로</text>
+  <rect x="16" y="50" width="728" height="290" rx="12" fill="#fafafa" stroke="#e5e7eb"/>
+  <line x1="190" y1="300" x2="684" y2="300" stroke="#9ca3af" stroke-width="1.5"/>
+  <line x1="190" y1="90" x2="190" y2="304" stroke="#cbd5e1" stroke-dasharray="3 3"/>
+  <text x="190" y="320" class="tm" text-anchor="middle"><tspan font-family="Menlo, Consolas, monospace" font-size="11">0s</tspan></text>
+  <line x1="266" y1="90" x2="266" y2="304" stroke="#cbd5e1" stroke-dasharray="3 3"/>
+  <text x="266" y="320" class="tm" text-anchor="middle"><tspan font-family="Menlo, Consolas, monospace" font-size="11">10s</tspan></text>
+  <line x1="608" y1="90" x2="608" y2="304" stroke="#cbd5e1" stroke-dasharray="3 3"/>
+  <text x="608" y="320" class="tm" text-anchor="middle"><tspan font-family="Menlo, Consolas, monospace" font-size="11">55s</tspan></text>
+  <line x1="646" y1="90" x2="646" y2="304" stroke="#cbd5e1" stroke-dasharray="3 3"/>
+  <text x="646" y="320" class="tm" text-anchor="middle"><tspan font-family="Menlo, Consolas, monospace" font-size="11">60s</tspan></text>
+  <text x="270" y="82" class="lbl">ConfigMap 수정</text>
+  <text x="604" y="82" class="lbl" text-anchor="end">주기 동기화</text>
+  <text x="650" y="82" class="lbl">rollout restart</text>
+  <text x="32" y="112" class="hn">ConfigMap 값</text>
+  <text x="32" y="128" class="hs">etcd</text>
+  <text x="32" y="162" class="hn">볼륨 파일</text>
+  <text x="32" y="178" class="hs"><tspan font-family="Menlo, Consolas, monospace" font-size="11">/etc/config</tspan></text>
+  <text x="32" y="212" class="hn">env — 기존 컨테이너</text>
+  <text x="32" y="228" class="hs">시작 때 복사</text>
+  <text x="32" y="262" class="hn">env — 새 파드</text>
+  <text x="32" y="278" class="hs">62s에 시작</text>
+  <rect x="190" y="100" width="76" height="26" rx="6" fill="#bfdbfe" stroke="#1f2937" stroke-width="1"/>
+  <text x="228" y="117.5" class="al" text-anchor="middle"><tspan font-family="Menlo, Consolas, monospace">info</tspan></text>
+  <rect x="266" y="100" width="418" height="26" rx="6" fill="#fdba74" stroke="#1f2937" stroke-width="1"/>
+  <text x="475" y="117.5" class="al" text-anchor="middle"><tspan font-family="Menlo, Consolas, monospace">debug</tspan></text>
+  <rect x="190" y="150" width="418.76" height="26" rx="6" fill="#bfdbfe" stroke="#1f2937" stroke-width="1"/>
+  <text x="399.38" y="167.5" class="al" text-anchor="middle"><tspan font-family="Menlo, Consolas, monospace">info</tspan></text>
+  <rect x="608.76" y="150" width="75.24000000000001" height="26" rx="6" fill="#fdba74" stroke="#1f2937" stroke-width="1"/>
+  <text x="646.38" y="167.5" class="al" text-anchor="middle"><tspan font-family="Menlo, Consolas, monospace">debug</tspan></text>
+  <rect x="190" y="200" width="463.5999999999999" height="26" rx="6" fill="#bfdbfe" stroke="#1f2937" stroke-width="1"/>
+  <text x="421.79999999999995" y="217.5" class="al" text-anchor="middle"><tspan font-family="Menlo, Consolas, monospace">info</tspan></text>
+  <use href="#xmark" x="667.5999999999999" y="213"/>
+  <text x="681.5999999999999" y="217" class="bads">교체</text>
+  <rect x="661.2" y="250" width="22.799999999999955" height="26" rx="6" fill="#fdba74" stroke="#1f2937" stroke-width="1"/>
+  <text x="655.2" y="268" class="al" text-anchor="end"><tspan font-family="Menlo, Consolas, monospace" font-size="11">debug</tspan></text>
+  <text x="16" y="366" class="s">볼륨 파일은 kubelet 동기화(보통 1분 안팎)로 바뀌지만, env는 컨테이너를 새로 시작해야 바뀝니다.</text>
+  <text x="16" y="388" class="s">subPath로 마운트한 파일은 ConfigMap을 고쳐도 갱신되지 않습니다. 앱도 파일을 다시 읽어야 새 값을 씁니다.</text>
+</svg>

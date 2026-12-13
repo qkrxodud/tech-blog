@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 398" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>빌드에서는 base와 deps 레이어를 캐시로 다시 쓰고 app 레이어만 새로 빌드한다. push에서는 HEAD blob으로 base와 deps가 이미 있음을 확인해 건너뛰고 app 레이어와 매니페스트만 올린다. 노드 2의 pull에서는 노드에 이미 있는 base와 deps는 두고 없던 app 레이어만 받는다.</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14px; font-weight: 700; fill: #1f2937; }
+    .t2 { font-size: 12.5px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 11px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .lbl { font-size: 11.5px; fill: #374151; }
+    .halo { paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; }
+    .tm { font-size: 11px; fill: #6b7280; font-family: Menlo, Consolas, monospace; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 11px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 12.5px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 12.5px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .gt { font-size: 12.5px; font-weight: 700; fill: #6b7280; }
+    .gs { font-size: 11.5px; fill: #6b7280; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .life { stroke: #9ca3af; stroke-width: 1.2; stroke-dasharray: 4 4; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <marker id="agy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker>
+    <marker id="abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="apu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="pkt2">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#fdba74" stroke="#c2410c" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#c2410c" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="gmark"><circle r="9" fill="#9ca3af"/><path d="M-4,0 L4,0" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+  </defs>
+  <rect width="760" height="398" fill="#ffffff"/>
+  <text x="24" y="28" class="h">바뀐 레이어만 움직인다 — 빌드, push, pull</text>
+  <rect x="16" y="60" width="232" height="300" rx="16" fill="#f3f6fb" stroke="#9fb3d1" stroke-width="1.5"/><rect x="32" y="48" width="57.5" height="24" rx="6" fill="#5b7194"/><text x="46" y="65" class="tab">빌드</text>
+  <g transform="translate(34,84)"><path d="M12,1 h4 l1,4 l3,1.5 l3.5,-2 l3,3 l-2,3.5 l1.5,3 l4,1 v4 l-4,1 l-1.5,3 l2,3.5 l-3,3 l-3.5,-2 l-3,1.5 l-1,4 h-4 l-1,-4 l-3,-1.5 l-3.5,2 l-3,-3 l2,-3.5 l-1.5,-3 l-4,-1 v-4 l4,-1 l1.5,-3 l-2,-3.5 l3,-3 l3.5,2 l3,-1.5 z" transform="translate(14,14) scale(0.82) translate(-14,-14)" fill="#a5b4fc" class="o"/><circle cx="14" cy="14" r="4.5" fill="#eef2ff" class="o"/></g>
+  <text x="72" y="103" class="s" style="font-size: 11px">CI 러너 · docker build</text>
+  <rect x="32" y="128" width="200" height="54" rx="8" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <text x="46" y="150" class="t2 m" style="fill: #15803d">app</text>
+  <text x="46" y="169" class="oks" style="font-size: 11px">새로 빌드</text>
+  <use href="#vmark" x="212" y="155"/>
+  <rect x="32" y="194" width="200" height="54" rx="8" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.5"/>
+  <text x="46" y="216" class="t2 m" style="fill: #6b7280">deps</text>
+  <text x="46" y="235" class="gs" style="font-size: 11px">캐시 사용</text>
+  <use href="#gmark" x="212" y="221"/>
+  <rect x="32" y="260" width="200" height="54" rx="8" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.5"/>
+  <text x="46" y="282" class="t2 m" style="fill: #6b7280">base</text>
+  <text x="46" y="301" class="gs" style="font-size: 11px">캐시 사용</text>
+  <use href="#gmark" x="212" y="287"/>
+  <text x="132" y="344" class="gs" text-anchor="middle" style="font-size: 10.5px">의존성 레이어를 소스보다 먼저 둔 덕분</text>
+  <rect x="264" y="60" width="232" height="300" rx="16" fill="#f3f6fb" stroke="#9fb3d1" stroke-width="1.5"/><rect x="280" y="48" width="59.7" height="24" rx="6" fill="#5b7194"/><text x="294" y="65" class="tab">push</text>
+  <g transform="translate(282,84)"><path d="M14,2 L26,7 V21 L14,26 L2,21 V7 Z" fill="#fcd34d" class="o"/><path d="M2,7 L14,12 L26,7 M14,12 V26 M8,4.5 L20,9.5" fill="none" class="o"/></g>
+  <text x="320" y="103" class="s" style="font-size: 11px">CI 러너 → Nexus</text>
+  <rect x="280" y="128" width="200" height="54" rx="8" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <text x="294" y="150" class="t2 m" style="fill: #15803d">app</text>
+  <text x="294" y="169" class="oks" style="font-size: 11px">올림 + 매니페스트</text>
+  <use href="#vmark" x="460" y="155"/>
+  <rect x="280" y="194" width="200" height="54" rx="8" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.5"/>
+  <text x="294" y="216" class="t2 m" style="fill: #6b7280">deps</text>
+  <text x="294" y="235" class="gs" style="font-size: 11px">HEAD: 이미 있음 · 건너뜀</text>
+  <use href="#gmark" x="460" y="221"/>
+  <rect x="280" y="260" width="200" height="54" rx="8" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.5"/>
+  <text x="294" y="282" class="t2 m" style="fill: #6b7280">base</text>
+  <text x="294" y="301" class="gs" style="font-size: 11px">HEAD: 이미 있음 · 건너뜀</text>
+  <use href="#gmark" x="460" y="287"/>
+  <text x="380" y="344" class="gs" text-anchor="middle" style="font-size: 10.5px">Nexus가 sha256 다이제스트를 돌려줌</text>
+  <line x1="250" y1="210" x2="262" y2="210" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <rect x="512" y="60" width="232" height="300" rx="16" fill="#f3f6fb" stroke="#9fb3d1" stroke-width="1.5"/><rect x="528" y="48" width="59.7" height="24" rx="6" fill="#5b7194"/><text x="542" y="65" class="tab">pull</text>
+  <g transform="translate(530,84)"><rect x="1" y="1" width="26" height="12" rx="3" fill="#cbd5e1" class="o"/><rect x="1" y="15" width="26" height="12" rx="3" fill="#cbd5e1" class="o"/><circle cx="6" cy="7" r="2" fill="#22c55e"/><circle cx="6" cy="21" r="2" fill="#22c55e"/><path d="M12,7 h11 M12,21 h11" stroke="#64748b" stroke-width="1.5" stroke-linecap="round"/></g>
+  <text x="568" y="103" class="s" style="font-size: 11px">노드 2 · containerd ← Nexus</text>
+  <rect x="528" y="128" width="200" height="54" rx="8" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <text x="542" y="150" class="t2 m" style="fill: #15803d">app</text>
+  <text x="542" y="169" class="oks" style="font-size: 11px">없던 레이어만 받음</text>
+  <use href="#vmark" x="708" y="155"/>
+  <rect x="528" y="194" width="200" height="54" rx="8" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.5"/>
+  <text x="542" y="216" class="t2 m" style="fill: #6b7280">deps</text>
+  <text x="542" y="235" class="gs" style="font-size: 11px">노드에 이미 있음</text>
+  <use href="#gmark" x="708" y="221"/>
+  <rect x="528" y="260" width="200" height="54" rx="8" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.5"/>
+  <text x="542" y="282" class="t2 m" style="fill: #6b7280">base</text>
+  <text x="542" y="301" class="gs" style="font-size: 11px">노드에 이미 있음</text>
+  <use href="#gmark" x="708" y="287"/>
+  <text x="628" y="344" class="gs" text-anchor="middle" style="font-size: 10.5px">바뀐 레이어만 내려받음</text>
+  <line x1="498" y1="210" x2="510" y2="210" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <text x="24" y="384" class="gs" style="font-size: 11px">초록은 이번에 새로 만들거나 옮긴 레이어, 회색은 이미 있어 다시 쓰는 레이어입니다.</text>
+</svg>

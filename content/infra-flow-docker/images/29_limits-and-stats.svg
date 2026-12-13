@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>run api로 데몬이 api의 cgroup에 memory.max 256M을 쓰고 api를 시작하고, run worker로 cpu.max 150000 100000을 쓰고 worker를 시작한 뒤, stats 요청에 데몬이 cgroup의 memory.current와 cpu.stat을 읽어 api 120MiB / 256MiB, worker CPU 20%를 돌려준다</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14.5px; font-weight: 700; fill: #1f2937; }
+    .t2 { font-size: 13px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .lbl { font-size: 12px; fill: #4b5563; }
+    .lblb { font-size: 12px; font-weight: 700; fill: #1f2937; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 13px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .vt { font-size: 12px; font-weight: 700; fill: #6d28d9; }
+    .ot { font-size: 12px; font-weight: 700; fill: #c2410c; }
+    .gt { font-size: 12px; fill: #9ca3af; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <marker id="abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="agy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9ca3af"/></marker>
+    <marker id="avi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <g id="pkt"><rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/><path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/></g>
+    <g id="pkt2"><rect x="-11" y="-8" width="22" height="16" rx="3" fill="#fdba74" stroke="#c2410c" stroke-width="1.5"/><path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#c2410c" stroke-width="1.5"/></g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </defs>
+  <rect width="760" height="440" fill="#ffffff"/>
+  <text x="24" y="32" class="h">한도를 cgroup에 쓰고, stats는 cgroup에서 읽는다</text>
+  <rect x="20" y="56" width="130" height="124" rx="10" fill="#f9fafb" stroke="#374151" stroke-width="1.5"/>
+  <rect x="20" y="56" width="130" height="124" rx="10" fill="none" stroke="#111827" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.91;0.92;0.97;0.98;1"/></rect>
+  <g transform="translate(33,103)"><rect x="0" y="3" width="30" height="24" rx="4" fill="#374151" class="o"/><path d="M6,11 l5,4 l-5,4" stroke="#5eead4" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M14,20 h9" stroke="#5eead4" stroke-width="2" stroke-linecap="round"/></g>
+  <text x="73" y="123" class="t">CLI</text>
+  <rect x="300" y="56" width="180" height="124" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <rect x="300" y="56" width="180" height="124" rx="10" fill="none" stroke="#2563eb" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0;1;1;0;0;1;1;0;0;1;1;0;0" keyTimes="0;0.0797;0.0897;0.1397;0.1497;0.3668;0.3768;0.4268;0.4368;0.6817;0.6917;0.7417;0.7517;0.8557;0.8657;0.9157;0.9257;1"/></rect>
+  <g transform="translate(313,103)"><polygon points="15,1 27,8 27,22 15,29 3,22 3,8" fill="#60a5fa" class="o"/><circle cx="15" cy="15" r="5.5" fill="#dbeafe" class="o"/></g>
+  <text x="353" y="115" class="t">Docker 데몬</text>
+  <text x="353" y="132" class="s m">dockerd</text>
+  <path d="M150,76 L298,76" fill="none" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+  <text x="156" y="70" class="lbl" style="font-size: 11px">① run api</text>
+  <path d="M150,104 L298,104" fill="none" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+  <text x="156" y="98" class="lbl" style="font-size: 11px">② run worker</text>
+  <path d="M150,132 L298,132" fill="none" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+  <text x="156" y="126" class="lbl" style="font-size: 11px">③ stats</text>
+  <path d="M300,160 L152,160" fill="none" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#agr)"/>
+  <text x="156" y="154" class="oks" style="font-size: 11px">120MiB / 256MiB</text>
+  <rect x="560" y="56" width="180" height="56" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <rect x="560" y="56" width="180" height="56" rx="10" fill="none" stroke="#16a34a" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.2823;0.2923;0.3423;0.3523;1"/></rect>
+  <g transform="translate(573,69)"><path d="M3,9 L15,3 L27,9 L27,22 L15,28 L3,22 Z" fill="#4ade80" class="o"/><path d="M3,9 L15,15 L27,9 L15,3 Z" fill="#bbf7d0" class="o"/><path d="M15,15 V28" fill="none" class="o"/></g>
+  <text x="613" y="81" class="t">api</text>
+  <text x="613" y="98" class="s m">--memory 256m</text>
+  <rect x="560" y="132" width="180" height="56" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <rect x="560" y="132" width="180" height="56" rx="10" fill="none" stroke="#16a34a" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.5936;0.6036;0.6536;0.6636;1"/></rect>
+  <g transform="translate(573,145)"><path d="M3,9 L15,3 L27,9 L27,22 L15,28 L3,22 Z" fill="#4ade80" class="o"/><path d="M3,9 L15,15 L27,9 L15,3 Z" fill="#bbf7d0" class="o"/><path d="M15,15 V28" fill="none" class="o"/></g>
+  <text x="613" y="157" class="t">worker</text>
+  <text x="613" y="174" class="s m">--cpus 1.5</text>
+  <path d="M480,84 L558,84" fill="none" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+  <text x="519" y="76" class="lbl m" text-anchor="middle" style="font-size: 11px">start</text>
+  <path d="M480,160 L558,160" fill="none" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+  <text x="519" y="152" class="lbl m" text-anchor="middle" style="font-size: 11px">start</text>
+  <rect x="20" y="236" width="290" height="190" rx="16" fill="#f3f6fb" stroke="#9fb3d1" stroke-width="1.5"/>
+  <rect x="36" y="224" width="80" height="26" rx="6" fill="#5b7194"/>
+  <text x="76" y="242" class="tab" text-anchor="middle">cgroup</text>
+  <rect x="36" y="260" width="258" height="46" rx="10" fill="#fdf3d7" stroke="#d4a845" stroke-width="1.5"/>
+  <rect x="36" y="260" width="258" height="46" rx="10" fill="none" stroke="#d97706" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.22;0.23;0.28;0.29;1"/></rect>
+  <g transform="translate(49,268)"><path d="M5,1 h14 l7,7 v21 h-21 z" fill="#fde68a" class="o"/><path d="M19,1 v7 h7" fill="none" class="o"/><path d="M9,15 h12 M9,20 h12 M9,25 h8" stroke="#92400e" stroke-width="1.3"/></g>
+  <text x="89" y="280" class="t2">api <tspan class="m">memory.max</tspan></text>
+  <text x="89" y="297" class="s">256M</text>
+  <rect x="36" y="314" width="258" height="46" rx="10" fill="#fdf3d7" stroke="#d4a845" stroke-width="1.5"/>
+  <rect x="36" y="314" width="258" height="46" rx="10" fill="none" stroke="#d97706" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.5312;0.5412;0.5912;0.6012;1"/></rect>
+  <g transform="translate(49,322)"><path d="M5,1 h14 l7,7 v21 h-21 z" fill="#fde68a" class="o"/><path d="M19,1 v7 h7" fill="none" class="o"/><path d="M9,15 h12 M9,20 h12 M9,25 h8" stroke="#92400e" stroke-width="1.3"/></g>
+  <text x="89" y="334" class="t2">worker <tspan class="m">cpu.max</tspan></text>
+  <text x="89" y="351" class="s"><tspan class="m">150000 100000</tspan></text>
+  <rect x="36" y="368" width="258" height="46" rx="10" fill="#fdf3d7" stroke="#d4a845" stroke-width="1.5"/>
+  <rect x="36" y="368" width="258" height="46" rx="10" fill="none" stroke="#d97706" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.6817;0.6917;0.7417;0.7517;1"/></rect>
+  <g transform="translate(49,376)"><path d="M2,22 a13,13 0 0 1 26,0 z" fill="#fde68a"/><path d="M2,22 a13,13 0 0 1 6,-11 L15,22 z" fill="#86efac"/><path d="M2,22 a13,13 0 0 1 26,0 z" fill="none" class="o"/><path d="M15,22 L22,12" stroke="#b91c1c" stroke-width="2.2" stroke-linecap="round"/><circle cx="15" cy="22" r="2.5" fill="#1f2937"/></g>
+  <text x="89" y="388" class="t2"><tspan class="m">memory.current</tspan> · <tspan class="m">cpu.stat</tspan></text>
+  <text x="89" y="405" class="s">사용량 통계</text>
+  <path d="M340,180 L340,283 L296,283" fill="none" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+  <path d="M380,180 L380,337 L296,337" fill="none" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+  <path d="M296,391 L430,391 L430,182" fill="none" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#agr)"/>
+  <text x="440" y="300" class="oks">③ 데몬이</text>
+  <text x="440" y="316" class="oks">통계 파일을 읽음</text>
+  <text x="560" y="230" class="lblb">③ 결과</text>
+  <text x="560" y="252" class="lbl">api: 120MiB / 256MiB</text>
+  <text x="560" y="272" class="lbl">worker: CPU 20%</text>
+  <text x="560" y="300" class="gt">한도를 안 건 컨테이너는</text>
+  <text x="560" y="318" class="gt">LIMIT에 호스트 전체 메모리</text>
+  <g class="anim" opacity="0">
+    <use href="#pkt"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" path="M150,76 H340 V283 H165 M480,84 H650 M150,104 H380 V337 H165 M480,160 H650 M150,132 H390 M165,391 H430 V182 M300,160 H152" keyPoints="0;0;0.0775;0.2333;0.3026;0.3964;0.5791;0.6485;0.7463;0.7463;0.9396;1;1;1" keyTimes="0;0.02;0.0897;0.23;0.2923;0.3768;0.5412;0.6036;0.6917;0.6917;0.8657;0.92;0.92;1"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.015;0.02;0.92;0.93;1"/>
+  </g>
+</svg>

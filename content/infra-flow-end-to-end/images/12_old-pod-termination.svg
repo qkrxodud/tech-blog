@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 411" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>72.2초 Deployment 컨트롤러가 v1을 하나 줄여 web-v1-a를 Terminating으로 만들고, 72.3초 Terminating 파드가 EndpointSlice에서 빠져 새 요청을 받지 않는다. 72.4초 preStop 훅이 5초 기다리는 동안 엔드포인트 제거가 퍼지고, 77.4초 SIGTERM을 받은 앱이 진행 중인 요청을 마치고 종료한다. 2분에 같은 교체를 반복해 v2가 3개, v1이 0개가 되고 Argo CD가 Healthy가 된다.</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14px; font-weight: 700; fill: #1f2937; }
+    .t2 { font-size: 12.5px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 11px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .lbl { font-size: 11.5px; fill: #374151; }
+    .halo { paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; }
+    .tm { font-size: 11px; fill: #6b7280; font-family: Menlo, Consolas, monospace; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 11px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 12.5px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 12.5px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .gt { font-size: 12.5px; font-weight: 700; fill: #6b7280; }
+    .gs { font-size: 11.5px; fill: #6b7280; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .life { stroke: #9ca3af; stroke-width: 1.2; stroke-dasharray: 4 4; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <marker id="agy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker>
+    <marker id="abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="apu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="pkt2">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#fdba74" stroke="#c2410c" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#c2410c" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="gmark"><circle r="9" fill="#9ca3af"/><path d="M-4,0 L4,0" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+  </defs>
+  <rect width="760" height="411" fill="#ffffff"/>
+  <text x="24" y="28" class="h">옛 파드가 끝나는 순서 — 엔드포인트, preStop, SIGTERM</text>
+  <line x1="155" y1="112" x2="155" y2="379" class="life"/>
+  <line x1="324" y1="112" x2="324" y2="379" class="life"/>
+  <line x1="494" y1="112" x2="494" y2="379" class="life"/>
+  <line x1="663" y1="112" x2="663" y2="379" class="life"/>
+  <rect x="80.0" y="44" width="150.0" height="68" rx="10" fill="#ede9fe" stroke="#9b88d6" stroke-width="1.5"/>
+  <g transform="translate(141,50)"><path d="M12,1 h4 l1,4 l3,1.5 l3.5,-2 l3,3 l-2,3.5 l1.5,3 l4,1 v4 l-4,1 l-1.5,3 l2,3.5 l-3,3 l-3.5,-2 l-3,1.5 l-1,4 h-4 l-1,-4 l-3,-1.5 l-3.5,2 l-3,-3 l2,-3.5 l-1.5,-3 l-4,-1 v-4 l4,-1 l1.5,-3 l-2,-3.5 l3,-3 l3.5,2 l3,-1.5 z" transform="translate(14,14) scale(0.82) translate(-14,-14)" fill="#c4b5fd" class="o"/><circle cx="14" cy="14" r="4.5" fill="#f5f3ff" class="o"/></g>
+  <text x="155" y="93" class="t2" text-anchor="middle">컨트롤러 매니저</text>
+  <text x="155" y="106" class="s" text-anchor="middle" style="font-size: 10.5px">Deployment · RS</text>
+  <rect x="249.0" y="44" width="150.0" height="68" rx="10" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.5"/>
+  <rect x="249.0" y="44" width="150.0" height="68" rx="10" fill="none" stroke="#6b7280" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1605;0.1685;0.2185;0.2265;1"/></rect>
+  <g transform="translate(310,50)"><path d="M14,2 L26,8 L26,21 L14,27 L2,21 L2,8 Z" fill="#e5e7eb" class="o"/><path d="M2,8 L14,14 L26,8 M14,14 V27" fill="none" class="o"/></g>
+  <text x="324" y="93" class="t2" text-anchor="middle">web-v1-a</text>
+  <text x="324" y="106" class="s" text-anchor="middle" style="font-size: 10.5px">ReplicaSet v1</text>
+  <rect x="419.0" y="44" width="150.0" height="68" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <rect x="419.0" y="44" width="150.0" height="68" rx="10" fill="none" stroke="#2563eb" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.3433;0.3513;0.4013;0.4093;1"/></rect>
+  <g transform="translate(480,50)"><circle cx="14" cy="6" r="4.5" fill="#fde68a" class="o"/><circle cx="5" cy="22" r="4.5" fill="#fde68a" class="o"/><circle cx="23" cy="22" r="4.5" fill="#fde68a" class="o"/><path d="M12,10 L7,18 M16,10 L21,18 M9.5,22 h9" fill="none" class="o"/></g>
+  <text x="494" y="93" class="t2" text-anchor="middle">Service</text>
+  <text x="494" y="106" class="s" text-anchor="middle" style="font-size: 10.5px">EndpointSlice</text>
+  <rect x="588.0" y="44" width="150.0" height="68" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <rect x="588.0" y="44" width="150.0" height="68" rx="10" fill="none" stroke="#16a34a" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.8920;0.9000;0.9500;0.9580;1"/></rect>
+  <g transform="translate(649,50)"><rect x="7" y="1" width="20" height="16" rx="3" fill="#dcfce7" class="o"/><rect x="4" y="5" width="20" height="16" rx="3" fill="#bbf7d0" class="o"/><rect x="1" y="9" width="20" height="16" rx="3" fill="#86efac" class="o"/></g>
+  <text x="663" y="93" class="t2" text-anchor="middle">ReplicaSet v2</text>
+  <text x="663" y="106" class="s" text-anchor="middle" style="font-size: 10.5px"><tspan class="m">a1b2c3d</tspan></text>
+  <text x="12" y="146" class="tm">72.2s</text>
+  <line x1="165" y1="142" x2="321" y2="142" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#apu)"/>
+  <circle cx="155" cy="142" r="9" fill="#111827"/><text x="155" y="146" class="num" text-anchor="middle">1</text>
+  <text x="252" y="135" class="lbl halo" text-anchor="middle" style="fill: #6d28d9">v1 replicas 2 → Terminating</text>
+  <text x="12" y="184" class="tm">72.3s</text>
+  <line x1="334" y1="180" x2="491" y2="180" stroke="#9ca3af" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#agy)"/>
+  <circle cx="324" cy="180" r="9" fill="#111827"/><text x="324" y="184" class="num" text-anchor="middle">2</text>
+  <text x="409" y="173" class="lbl halo" text-anchor="middle" style="fill: #6b7280">엔드포인트 −1</text>
+  <text x="12" y="222" class="tm">72.4s</text>
+  <rect x="234.0" y="205" width="180.0" height="36" rx="7" fill="#fdf3d7" stroke="#d4a845" stroke-width="1.3"/>
+  <rect x="234.0" y="205" width="180.0" height="36" rx="7" fill="none" stroke="#d97706" stroke-width="3" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.3433;0.3513;0.4313;0.4393;1"/></rect>
+  <circle cx="234.0" cy="207" r="9" fill="#111827"/><text x="234.0" y="211" class="num" text-anchor="middle">3</text>
+  <text x="324.0" y="222" class="t2" text-anchor="middle" style="fill: #1f2937; font-size: 12px">preStop: <tspan class="m">sleep 5</tspan></text>
+  <text x="324.0" y="236" class="s" text-anchor="middle" style="font-size: 10.5px">그동안 엔드포인트 제거가 퍼짐</text>
+  <text x="12" y="270" class="tm">77.4s</text>
+  <rect x="211.1" y="253" width="225.8" height="36" rx="7" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.3"/>
+  <rect x="211.1" y="253" width="225.8" height="36" rx="7" fill="none" stroke="#2563eb" stroke-width="3" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.4155;0.4235;0.5035;0.5115;1"/></rect>
+  <circle cx="211.1" cy="255" r="9" fill="#111827"/><text x="211.1" y="259" class="num" text-anchor="middle">4</text>
+  <text x="324.0" y="270" class="t2" text-anchor="middle" style="fill: #1f2937; font-size: 12px">SIGTERM → 받던 요청 마치고 종료</text>
+  <text x="324.0" y="284" class="s" text-anchor="middle" style="font-size: 10.5px">30초 안에 안 끝나면 SIGKILL</text>
+  <rect x="12" y="303" width="736" height="24" rx="6" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.1"/>
+  <text x="24" y="319" class="t2" style="fill: #4b5563; font-size: 12px">하나 늘리고, Ready 확인하고, 하나 줄이기를 반복</text>
+  <text x="12" y="354" class="tm">2m</text>
+  <line x1="165" y1="350" x2="660" y2="350" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#agr)"/>
+  <circle cx="155" cy="350" r="9" fill="#111827"/><text x="155" y="354" class="num" text-anchor="middle">5</text>
+  <text x="420" y="343" class="lbl halo" text-anchor="middle" style="fill: #15803d">반복 완료 — v2 3개 · v1 0개</text>
+  <text x="16" y="399" class="gs">모든 교체가 끝나면 Argo CD가 Healthy로 바뀝니다.</text>
+  <g class="anim" opacity="0">
+    <use href="#pkt"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" path="M155,142 H324 V180 H494 M324,218 V266 M155,350 H663" keyPoints="0.0000;0.0000;0.1811;0.4041;0.4041;0.4555;0.4555;1.0000;1.0000" keyTimes="0.0000;0.0200;0.1685;0.3513;0.3813;0.4235;0.4535;0.9000;1.0000"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.0150;0.0200;0.9000;0.9100;1"/>
+  </g>
+  
+</svg>
