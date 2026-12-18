@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>일지는 과정을 덧붙이기만 하고, spec·domain·ADR·plan은 결론을 승인을 거쳐 고치며, 메모리는 작업 지식을 틀리면 고치고 필요 없으면 지운다. 일지의 검증된 관찰은 메모로 옮기고, 굳어진 메모는 규칙이면 docs/conventions나 CLAUDE.md로, 다시 써야 하는 결정이면 ADR로 올린 뒤 메모를 지운다</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14.5px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .lbl { font-size: 12px; fill: #4b5563; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 13px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .gt { font-size: 13px; font-weight: 700; fill: #6b7280; }
+    .gs { font-size: 11.5px; fill: #6b7280; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .spine { stroke: #1f2937; stroke-width: 1.5; fill: none; }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="agy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9ca3af"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </defs>
+  <rect width="760" height="400" fill="#ffffff"/>
+  <text x="24" y="34" class="h">문서 경계와 올려 보내기 — 같은 내용을 두 곳에 두지 않는다</text>
+  <rect x="16" y="54" width="232" height="128" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <g transform="translate(32,66)"><path d="M2,4 h11 a3,3 0 0 1 3,3 v22 a3,3 0 0 0 -3,-3 h-11 z" fill="#c4b5fd" class="o"/><path d="M30,4 h-11 a3,3 0 0 0 -3,3 v22 a3,3 0 0 1 3,-3 h11 z" fill="#ddd6fe" class="o"/></g>
+  <text x="74" y="78" class="t">일지</text>
+  <text x="74" y="96" class="s m" style="font-size: 10.5px">docs/journal/</text>
+  <text x="32" y="132" class="s">무슨 일이 있었나 (과정)</text>
+  <text x="32" y="156" class="s" style="font-size: 11.5px">덧붙이기만 한다</text>
+  <rect x="260" y="54" width="232" height="128" rx="10" fill="#fdf3d7" stroke="#d4a845" stroke-width="1.5"/>
+  <g transform="translate(276,66)"><path d="M4,1 h15 l8,8 v20 a2,2 0 0 1 -2,2 h-21 a2,2 0 0 1 -2,-2 v-26 a2,2 0 0 1 2,-2 z" fill="#fde68a" class="o"/><path d="M19,1 v8 h8" fill="#ffffff" class="o"/><path d="M7,15 h14 M7,20 h14 M7,25 h9" class="o" stroke-width="1.2" fill="none"/></g>
+  <text x="318" y="78" class="t">결론 문서</text>
+  <text x="318" y="96" class="s m" style="font-size: 10.5px">spec · domain · ADR · plan</text>
+  <text x="276" y="132" class="s">무엇을, 어떻게, 왜 (결론)</text>
+  <text x="276" y="156" class="s" style="font-size: 11.5px">승인을 거쳐 고친다</text>
+  <rect x="504" y="54" width="232" height="128" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <g transform="translate(520,68)"><path d="M1,6 a2,2 0 0 1 2,-2 h9 l3,4 h14 a2,2 0 0 1 2,2 v16 a2,2 0 0 1 -2,2 h-26 a2,2 0 0 1 -2,-2 z" fill="#86efac" class="o"/><path d="M1,12 h30" class="o" fill="none"/></g>
+  <text x="562" y="78" class="t">메모리</text>
+  <text x="562" y="96" class="s m" style="font-size: 10.5px">memory/</text>
+  <text x="520" y="132" class="s">무엇을 알고 있어야 하나</text>
+  <text x="520" y="156" class="s" style="font-size: 11.5px">틀리면 고치고, 필요 없으면 지운다</text>
+  <rect x="12" y="222" width="736" height="162" rx="16" fill="#f3f6fb" stroke="#9fb3d1" stroke-width="1.5"/>
+  <rect x="28" y="210" width="110" height="26" rx="6" fill="#5b7194"/>
+  <text x="83" y="228" class="tab" text-anchor="middle">올려 보내기</text>
+  <!-- 일지 관찰 -->
+  <rect x="26" y="270" width="136" height="60" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <text x="94" y="295" class="t" text-anchor="middle">일지의 관찰</text>
+  <text x="94" y="315" class="s" text-anchor="middle" style="font-size: 11.5px">검증됨, 다음에도 쓸모</text>
+  <line x1="162" y1="300" x2="194" y2="300" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+  <!-- 메모 -->
+  <rect x="196" y="270" width="136" height="60" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <text x="264" y="295" class="t" text-anchor="middle">메모</text>
+  <text x="264" y="315" class="s m" text-anchor="middle" style="font-size: 10.5px">memory/&lt;slug&gt;.md</text>
+  <path d="M332,300 H352 V264 H372" class="spine" marker-end="url(#ak)"/>
+  <path d="M352,300 V336 H372" class="spine" marker-end="url(#ak)"/>
+  <text x="264" y="352" class="lbl" text-anchor="middle">굳어지면 올려 보냄</text>
+  <!-- 규칙 -->
+  <rect x="374" y="240" width="222" height="48" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <text x="388" y="260" class="t" style="font-size: 13.5px">모두가 따라야 할 규칙</text>
+  <text x="388" y="278" class="s m" style="font-size: 10.5px">docs/conventions/ · CLAUDE.md</text>
+  <!-- 결정 -->
+  <rect x="374" y="312" width="222" height="48" rx="10" fill="#fdf3d7" stroke="#d4a845" stroke-width="1.5"/>
+  <text x="388" y="332" class="t" style="font-size: 13.5px">다시 써야 하는 결정</text>
+  <text x="388" y="350" class="s m" style="font-size: 10.5px">docs/adr/</text>
+  <path d="M596,264 H616 V300 H632" class="spine" marker-end="url(#ak)"/>
+  <path d="M596,336 H616 V300" class="spine"/>
+  <!-- 메모 지움 -->
+  <rect x="634" y="270" width="104" height="60" rx="10" fill="#f9fafb" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="686" y="295" class="gt" text-anchor="middle">메모 지움</text>
+  <text x="686" y="315" class="gs" text-anchor="middle">두 곳에 두지 않음</text>
+</svg>

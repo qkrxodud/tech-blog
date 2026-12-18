@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>Unhobbling agent harnesses 실험에서 모든 도구 호출을 리뷰어가 검사하면 89%, 사실 확인을 전담 에이전트에 강제 위임하면 55%, 환불·에스컬레이션 뒤 주문 재조회를 지시하면 23%, 모든 티켓에 각별히 주의하라고 강조하면 11% 티켓당 비용이 올랐고, 정확도는 어느 경우에도 오르지 않은 그림</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14.5px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .lbl { font-size: 12px; fill: #4b5563; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 13px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .gt { font-size: 13px; font-weight: 700; fill: #6b7280; }
+    .gs { font-size: 11.5px; fill: #6b7280; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .spine { stroke: #1f2937; stroke-width: 1.5; fill: none; }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="agy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9ca3af"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </defs>
+  <rect width="760" height="340" fill="#ffffff"/>
+  <text x="24" y="34" class="h">지시 하나가 올린 티켓당 비용 — 정확도 향상은 없었다</text>
+  <text x="24" y="56" class="s">기준 하네스 대비 티켓당 비용 증가율(%) · 출처: 「Unhobbling agent harnesses」(Lance Martin, 2026-12-08)</text>
+  <line x1="316" y1="74" x2="316" y2="282" stroke="#9ca3af" stroke-width="1.2"/>
+  <text x="304" y="108" class="s" text-anchor="end" style="font-size: 13px; fill: #1f2937">모든 도구 호출을 리뷰어가 검사</text>
+  <rect x="316" y="86" width="360" height="34" rx="4" fill="#fdba74" stroke="#c2410c" stroke-width="1.2"/>
+  <text x="686" y="108" class="t" style="fill: #c2410c">+89%</text>
+  <text x="304" y="158" class="s" text-anchor="end" style="font-size: 13px; fill: #1f2937">사실 확인을 전담 에이전트에 강제 위임</text>
+  <rect x="316" y="136" width="222" height="34" rx="4" fill="#fdba74" stroke="#c2410c" stroke-width="1.2"/>
+  <text x="548" y="158" class="t" style="fill: #c2410c">+55%</text>
+  <text x="304" y="208" class="s" text-anchor="end" style="font-size: 13px; fill: #1f2937">환불·에스컬레이션 뒤 주문 재조회 지시</text>
+  <rect x="316" y="186" width="93" height="34" rx="4" fill="#fdba74" stroke="#c2410c" stroke-width="1.2"/>
+  <text x="419" y="208" class="t" style="fill: #c2410c">+23%</text>
+  <text x="304" y="258" class="s" text-anchor="end" style="font-size: 13px; fill: #1f2937">「모든 티켓에 각별히 주의」 강조</text>
+  <rect x="316" y="236" width="44" height="34" rx="4" fill="#fdba74" stroke="#c2410c" stroke-width="1.2"/>
+  <text x="370" y="258" class="t" style="fill: #c2410c">+11%</text>
+  <rect x="24" y="294" width="712" height="32" rx="8" fill="#f9fafb" stroke="#d1d5db" stroke-width="1.2"/>
+  <g transform="translate(36,295) scale(0.95)"><rect x="1" y="1" width="30" height="28" rx="3" fill="#ffffff" class="o"/><rect x="6" y="15" width="5" height="10" fill="#fdba74" class="o" stroke-width="1"/><rect x="13" y="9" width="5" height="16" fill="#fdba74" class="o" stroke-width="1"/><rect x="20" y="5" width="5" height="20" fill="#fdba74" class="o" stroke-width="1"/></g>
+  <text x="76" y="315" class="s" style="font-size: 12.5px; fill: #1f2937">네 경우 모두 정확도는 오르지 않았습니다 — 비용만 오른 지시</text>
+</svg>

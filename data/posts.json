@@ -1608,5 +1608,26 @@
     "series": "인프라 흐름 공부",
     "seriesOrder": 6,
     "date": "2026-12-13"
+  },
+  {
+    "slug": "ai-dev-setup-tools",
+    "category": "ai-dev",
+    "series": "AI로 개발하는 방식",
+    "seriesOrder": 1,
+    "date": "2026-12-18"
+  },
+  {
+    "slug": "ai-dev-setup-template",
+    "category": "ai-dev",
+    "series": "AI로 개발하는 방식",
+    "seriesOrder": 2,
+    "date": "2026-12-18"
+  },
+  {
+    "slug": "ai-dev-setup-repo",
+    "category": "ai-dev",
+    "series": "AI로 개발하는 방식",
+    "seriesOrder": 3,
+    "date": "2026-12-18"
   }
 ]

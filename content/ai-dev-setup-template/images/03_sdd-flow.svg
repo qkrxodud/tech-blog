@@ -1,0 +1,213 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 521" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>SDD 흐름: 입력 자료에서 킥오프, spec, domain, ADR, plan을 거쳐 구현과 대조까지 차례로 지나가고, spec의 수용 기준 ID AC-1.2가 plan의 검증할 내용을 거쳐 테스트 이름 ac1_2_같은_쿠폰을_두_번_받지_못한다까지 이어지는 그림</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14.5px; font-weight: 700; fill: #1f2937; }
+    .ct { font-size: 13px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .lbl { font-size: 12px; font-weight: 700; fill: #5b7194; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .chip { font-size: 12px; font-weight: 700; fill: #9a3412; }
+    .ck { font-size: 11px; font-weight: 700; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .spine { stroke: #1f2937; stroke-width: 1.5; fill: none; }
+    .link { stroke: #9ca3af; stroke-width: 1.3; stroke-dasharray: 3 3; fill: none; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="pkt2">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#fdba74" stroke="#c2410c" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#c2410c" stroke-width="1.5"/>
+    </g>
+  </defs>
+  <rect width="760" height="521" fill="#ffffff"/>
+  <text x="24" y="32" class="h">SDD 흐름 — 문서가 먼저, 같은 ID가 테스트 이름까지</text>
+
+  <!-- 시작: 입력 자료 -->
+  <rect x="40" y="46" width="260" height="38" rx="10" fill="#f9fafb" stroke="#374151" stroke-width="1.5"/>
+  <g transform="translate(56,52)"><!-- 아이콘: 겹친 종이 -->
+    <rect x="5" y="0" width="18" height="22" rx="2" fill="#e5e7eb" class="o"/>
+    <rect x="0" y="4" width="18" height="22" rx="2" fill="#ffffff" class="o"/>
+    <path d="M4,11 h10 M4,16 h8" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+  <text x="94" y="70" class="t">입력 자료</text>
+  <text x="316" y="70" class="s">지금 단계는 <tspan class="m">docs/</tspan>에 있는 문서로 판단 — 문서가 없으면 킥오프부터</text>
+  <line x1="170" y1="84" x2="170" y2="118" class="spine" marker-end="url(#ak)"/>
+
+  <!-- 영역: docs/ 문서 -->
+  <rect x="20" y="100" width="296" height="268" rx="16" fill="#f3f6fb" stroke="#9fb3d1" stroke-width="1.5"/>
+  <rect x="34" y="88" width="118" height="26" rx="6" fill="#5b7194"/>
+  <text x="93" y="106" class="tab" text-anchor="middle">docs/ 문서</text>
+
+  <!-- 1 킥오프 -->
+  <rect x="40" y="120" width="260" height="34" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <rect x="40" y="120" width="260" height="34" rx="10" fill="none" stroke="#2563eb" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.0836;0.0936;0.1436;0.1536;1"/></rect>
+  <circle cx="40" cy="120" r="12" fill="#111827"/><text x="40" y="124" class="num" text-anchor="middle">1</text>
+  <g transform="translate(60,123)"><!-- 아이콘: 전구 -->
+    <path d="M10,0 a10,10 0 0 1 6,18 v4 h-12 v-4 a10,10 0 0 1 6,-18 z" fill="#fde047" class="o"/>
+    <rect x="5" y="23" width="10" height="5" rx="1.5" fill="#94a3b8" class="o"/>
+  </g>
+  <text x="94" y="135" class="t">킥오프</text>
+  <text x="94" y="149" class="s">모르는 것이 무엇인가</text>
+  <line x1="170" y1="154" x2="170" y2="168" class="spine" marker-end="url(#ak)"/>
+
+  <!-- 2 spec -->
+  <rect x="40" y="170" width="260" height="34" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <rect x="40" y="170" width="260" height="34" rx="10" fill="none" stroke="#2563eb" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1571;0.1671;0.2171;0.2271;1"/></rect>
+  <circle cx="40" cy="170" r="12" fill="#111827"/><text x="40" y="174" class="num" text-anchor="middle">2</text>
+  <g transform="translate(60,172)"><!-- 아이콘: 체크 문서 -->
+    <path d="M0,0 h15 l7,7 v23 h-22 z" fill="#ffffff" class="o"/>
+    <path d="M15,0 v7 h7" fill="#e5e7eb" class="o"/>
+    <circle cx="17" cy="23" r="7" fill="#22c55e" class="o"/>
+    <path d="M14,23 l2,2 l4,-4.5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M4,9 h8 M4,14 h6" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"/>
+  </g>
+  <text x="94" y="185" class="t">spec</text>
+  <text x="94" y="199" class="s">무엇을 만드는가</text>
+  <line x1="170" y1="204" x2="170" y2="218" class="spine" marker-end="url(#ak)"/>
+
+  <!-- 3 domain -->
+  <rect x="40" y="220" width="260" height="34" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <rect x="40" y="220" width="260" height="34" rx="10" fill="none" stroke="#2563eb" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.2307;0.2407;0.2907;0.3007;1"/></rect>
+  <circle cx="40" cy="220" r="12" fill="#111827"/><text x="40" y="224" class="num" text-anchor="middle">3</text>
+  <g transform="translate(58,225)"><!-- 아이콘: 이름표(용어) -->
+    <path d="M0,4 a4,4 0 0 1 4,-4 h12 l10,12 l-10,12 h-12 a4,4 0 0 1 -4,-4 z" fill="#c4b5fd" class="o"/>
+    <circle cx="16" cy="12" r="2.5" fill="#ffffff" class="o" stroke-width="1"/>
+  </g>
+  <text x="94" y="235" class="t">domain</text>
+  <text x="94" y="249" class="s">용어와 도메인 규칙</text>
+  <line x1="170" y1="254" x2="170" y2="268" class="spine" marker-end="url(#ak)"/>
+
+  <!-- 4 ADR -->
+  <rect x="40" y="270" width="260" height="34" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <rect x="40" y="270" width="260" height="34" rx="10" fill="none" stroke="#2563eb" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.3042;0.3142;0.3642;0.3742;1"/></rect>
+  <circle cx="40" cy="270" r="12" fill="#111827"/><text x="40" y="274" class="num" text-anchor="middle">4</text>
+  <g transform="translate(60,272)"><!-- 아이콘: 갈림 표지판(결정) -->
+    <rect x="9" y="2" width="4" height="28" rx="1" fill="#94a3b8" class="o"/>
+    <path d="M2,3 h16 l5,5 l-5,5 h-16 z" fill="#fdba74" class="o"/>
+    <path d="M20,15 h-16 l-5,5 l5,5 h16 z" fill="#93c5fd" class="o"/>
+  </g>
+  <text x="94" y="285" class="t">ADR</text>
+  <text x="94" y="299" class="s">어떻게, 왜</text>
+  <line x1="170" y1="304" x2="170" y2="318" class="spine" marker-end="url(#ak)"/>
+
+  <!-- 5 plan -->
+  <rect x="40" y="320" width="260" height="34" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <rect x="40" y="320" width="260" height="34" rx="10" fill="none" stroke="#2563eb" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.3778;0.3878;0.4378;0.4478;1"/></rect>
+  <circle cx="40" cy="320" r="12" fill="#111827"/><text x="40" y="324" class="num" text-anchor="middle">5</text>
+  <g transform="translate(61,321)"><!-- 아이콘: 체크리스트 -->
+    <rect x="0" y="2" width="22" height="28" rx="3" fill="#93c5fd" class="o"/>
+    <rect x="6" y="0" width="10" height="5" rx="1.5" fill="#e5e7eb" class="o"/>
+    <path d="M4,12 l2,2 l3,-3 M4,21 l2,2 l3,-3" fill="none" stroke="#1f2937" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M12,13 h6 M12,22 h6" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+  </g>
+  <text x="94" y="335" class="t">plan</text>
+  <text x="94" y="349" class="s">작업 순서와 검증할 내용</text>
+  <line x1="170" y1="354" x2="170" y2="400" class="spine" marker-end="url(#ak)"/>
+
+  <!-- 영역: 코드·테스트 -->
+  <rect x="20" y="380" width="296" height="122" rx="16" fill="#f3f6fb" stroke="#9fb3d1" stroke-width="1.5"/>
+  <rect x="34" y="368" width="118" height="26" rx="6" fill="#5b7194"/>
+  <text x="93" y="386" class="tab" text-anchor="middle">코드·테스트</text>
+
+  <!-- 6 구현 -->
+  <rect x="40" y="402" width="260" height="34" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <rect x="40" y="402" width="260" height="34" rx="10" fill="none" stroke="#2563eb" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.4964;0.5064;0.5564;0.5664;1"/></rect>
+  <circle cx="40" cy="402" r="12" fill="#111827"/><text x="40" y="406" class="num" text-anchor="middle">6</text>
+  <g transform="translate(58,405)"><!-- 아이콘: 코드 -->
+    <rect x="0" y="0" width="28" height="28" rx="5" fill="#5eead4" class="o"/>
+    <path d="M10,9 l-5,5 l5,5 M18,9 l5,5 l-5,5" fill="none" stroke="#1f2937" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="94" y="417" class="t">구현</text>
+  <text x="94" y="431" class="s">plan의 작업 하나씩, 테스트 먼저</text>
+  <line x1="170" y1="436" x2="170" y2="450" class="spine" marker-end="url(#ak)"/>
+
+  <!-- 7 대조 -->
+  <rect x="40" y="452" width="260" height="34" rx="10" fill="#fdf3d7" stroke="#d4a845" stroke-width="1.5"/>
+  <rect x="40" y="452" width="260" height="34" rx="10" fill="none" stroke="#d97706" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.57;0.58;0.63;0.64;1"/></rect>
+  <circle cx="40" cy="452" r="12" fill="#111827"/><text x="40" y="456" class="num" text-anchor="middle">7</text>
+  <g transform="translate(58,455)"><!-- 아이콘: 돋보기 -->
+    <circle cx="11" cy="11" r="9" fill="#fcd34d" class="o"/>
+    <circle cx="11" cy="11" r="5" fill="#fef9c3" stroke="#b45309" stroke-width="1"/>
+    <path d="M18,18 l8,8" stroke="#1f2937" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+  <text x="94" y="467" class="t">대조</text>
+  <text x="94" y="481" class="s">슬라이스 끝, 요청할 때</text>
+
+  <!-- 오른쪽: ID가 이어지는 길 -->
+  <text x="360" y="146" class="lbl">같은 ID가 문서에서 테스트 이름까지 이어진다</text>
+  <line x1="300" y1="187" x2="358" y2="187" class="link"/>
+  <line x1="300" y1="337" x2="358" y2="337" class="link"/>
+  <line x1="300" y1="419" x2="358" y2="419" class="link"/>
+  <line x1="300" y1="469" x2="358" y2="469" class="link"/>
+  <!-- ID 줄: spec 칩 → plan 칩 → 테스트 칩 -->
+  <line x1="689" y1="203" x2="689" y2="319" stroke="#c2410c" stroke-width="1.5" class="run" marker-end="url(#aor)"/>
+  <line x1="689" y1="353" x2="689" y2="401" stroke="#c2410c" stroke-width="1.5" class="run" marker-end="url(#aor)"/>
+
+  <!-- spec 카드 -->
+  <rect x="360" y="157" width="384" height="60" rx="10" fill="#ffffff" stroke="#9fb3d1" stroke-width="1.5"/>
+  <text x="376" y="179" class="ct">spec 수용 기준 표 <tspan class="s" font-weight="400">— 수준 <tspan class="m">MUST NOT</tspan></tspan></text>
+  <text x="376" y="202" class="s">같은 쿠폰을 절대 두 번 받아서는 안 된다</text>
+  <rect x="646" y="171" width="86" height="32" rx="8" fill="#fff1e6" stroke="#d99a6c" stroke-width="1.5"/>
+  <rect x="646" y="171" width="86" height="32" rx="8" fill="none" stroke="#ea580c" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.63;0.64;0.69;0.7;1"/></rect>
+  <text x="689" y="192" class="chip m" text-anchor="middle">AC-1.2</text>
+
+  <!-- 칩 사이 설명 -->
+  <text x="376" y="252" class="s">spec과 domain(규칙 ID <tspan class="m">R1</tspan>…)의</text>
+  <text x="376" y="270" class="s">모든 ID가 plan의 어느 작업에 들어간다</text>
+
+  <!-- plan 카드 -->
+  <rect x="360" y="312" width="384" height="50" rx="10" fill="#ffffff" stroke="#9fb3d1" stroke-width="1.5"/>
+  <text x="376" y="332" class="ct">plan 표의 "검증할 내용" 열</text>
+  <text x="376" y="352" class="s">그 작업의 끝 조건이 된다</text>
+  <rect x="646" y="321" width="86" height="32" rx="8" fill="#fff1e6" stroke="#d99a6c" stroke-width="1.5"/>
+  <rect x="646" y="321" width="86" height="32" rx="8" fill="none" stroke="#ea580c" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.8178;0.8278;0.8778;0.8878;1"/></rect>
+  <text x="689" y="342" class="chip m" text-anchor="middle">AC-1.2</text>
+
+  <!-- 테스트 카드 -->
+  <rect x="360" y="397" width="384" height="44" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <text x="376" y="414" class="ct">테스트 이름에 ID</text>
+  <text x="376" y="433" class="s" font-weight="700" fill="#15803d">ac1_2_같은_쿠폰을_두_번_받지_못한다</text>
+  <rect x="646" y="403" width="86" height="32" rx="8" fill="#fff1e6" stroke="#d99a6c" stroke-width="1.5"/>
+  <rect x="646" y="403" width="86" height="32" rx="8" fill="none" stroke="#ea580c" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.92;0.93;0.98;0.99;1"/></rect>
+  <text x="689" y="424" class="chip m" text-anchor="middle">ac1_2</text>
+
+  <!-- 대조 카드 -->
+  <rect x="360" y="449" width="384" height="60" rx="10" fill="#ffffff" stroke="#d4a845" stroke-width="1.5"/>
+  <text x="376" y="468" class="ct">문서의 <tspan class="m">MUST</tspan>·<tspan class="m">MUST NOT</tspan>을 하나씩 넷으로</text>
+  <rect x="376" y="477" width="84" height="22" rx="6" fill="#e3f3e6" stroke="#6aab78"/>
+  <text x="418" y="492" class="ck" fill="#15803d" text-anchor="middle">테스트가 강제</text>
+  <rect x="468" y="477" width="84" height="22" rx="6" fill="#fdf3d7" stroke="#d4a845"/>
+  <text x="510" y="492" class="ck" fill="#92400e" text-anchor="middle">테스트 없음</text>
+  <rect x="560" y="477" width="84" height="22" rx="6" fill="#fde8e8" stroke="#e08a8a"/>
+  <text x="602" y="492" class="ck" fill="#b91c1c" text-anchor="middle">어긋남</text>
+  <rect x="652" y="477" width="84" height="22" rx="6" fill="#f3f4f6" stroke="#9ca3af"/>
+  <text x="694" y="492" class="ck" fill="#4b5563" text-anchor="middle">아직 없음</text>
+
+  <!-- 봉투 1: 흐름 단계 -->
+  <g class="anim" opacity="0">
+    <use href="#pkt"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear"
+      path="M170,84 V469"
+      keyPoints="0;0;0.1377;0.2675;0.3974;0.5273;0.6571;0.8701;1;1" keyTimes="0;0.02;0.0936;0.1671;0.2407;0.3142;0.3878;0.5064;0.58;1"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.015;0.02;0.58;0.59;1"/>
+  </g>
+  <!-- 봉투 2: 같은 ID가 이어지는 길 -->
+  <g class="anim" opacity="0">
+    <use href="#pkt2"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear"
+      path="M689,187 V419"
+      keyPoints="0;0;0.6466;1;1" keyTimes="0;0.64;0.8278;0.93;1"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.635;0.64;0.93;0.94;1"/>
+  </g>
+</svg>

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>CLAUDE.md, docs의 작업 규칙과 템플릿, .claude/settings.json 권한, 하네스 점검 스킬, memory 목차와 템플릿은 GitHub 저장소에 커밋되고, .claude/settings.local.json의 개인 권한과 Claude Code 자동 메모리는 내 컴퓨터에만 남는 그림</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14.5px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .lbl { font-size: 12px; fill: #4b5563; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 13px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .gt { font-size: 13px; font-weight: 700; fill: #6b7280; }
+    .gs { font-size: 11.5px; fill: #6b7280; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .spine { stroke: #1f2937; stroke-width: 1.5; fill: none; }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="agy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9ca3af"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </defs>
+  <rect width="760" height="440" fill="#ffffff"/>
+  <text x="24" y="34" class="h">저장소에 커밋되는 것과 내 컴퓨터에만 남는 것</text>
+  <rect x="16" y="68" width="478" height="356" rx="16" fill="#f3f6fb" stroke="#9fb3d1" stroke-width="1.5"/>
+  <rect x="32" y="56" width="190" height="26" rx="6" fill="#5b7194"/>
+  <text x="127" y="74" class="tab" text-anchor="middle">GitHub 저장소 — 커밋됨</text>
+  <rect x="34" y="92" width="442" height="54" rx="10" fill="#f9fafb" stroke="#374151" stroke-width="1.5"/>
+  <g transform="translate(50,102)"><path d="M4,1 h15 l8,8 v20 a2,2 0 0 1 -2,2 h-21 a2,2 0 0 1 -2,-2 v-26 a2,2 0 0 1 2,-2 z" fill="#fde68a" class="o"/><path d="M19,1 v8 h8" fill="#ffffff" class="o"/><path d="M7,15 h14 M7,20 h14 M7,25 h9" class="o" stroke-width="1.2" fill="none"/></g>
+  <text x="96" y="114" class="t">진입점</text>
+  <text x="96" y="133" class="s"><tspan class="m" style="font-size: 11px">CLAUDE.md</tspan> — 세션마다 읽힘, 포인터만</text>
+  <rect x="34" y="158" width="442" height="54" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <g transform="translate(50,168)"><path d="M2,4 h11 a3,3 0 0 1 3,3 v22 a3,3 0 0 0 -3,-3 h-11 z" fill="#c4b5fd" class="o"/><path d="M30,4 h-11 a3,3 0 0 0 -3,3 v22 a3,3 0 0 1 3,-3 h11 z" fill="#ddd6fe" class="o"/></g>
+  <text x="96" y="180" class="t">작업 규칙과 템플릿</text>
+  <text x="96" y="199" class="s"><tspan class="m" style="font-size: 11px">docs/SDD-PROMPT.md · docs/templates/ · docs/conventions/</tspan></text>
+  <rect x="34" y="224" width="442" height="54" rx="10" fill="#fdf3d7" stroke="#d4a845" stroke-width="1.5"/>
+  <g transform="translate(50,234)"><path d="M8,13 v-5 a7,7 0 0 1 14,0 v5" fill="none" class="o" stroke-width="2.5"/><rect x="3" y="13" width="24" height="17" rx="3" fill="#fbbf24" class="o"/><circle cx="15" cy="20.5" r="2.4" fill="#1f2937"/><path d="M15,22 v4" stroke="#1f2937" stroke-width="2"/></g>
+  <text x="96" y="246" class="t">권한</text>
+  <text x="96" y="265" class="s"><tspan class="m" style="font-size: 11px">.claude/settings.json</tspan> — 커밋·push·rm은 묻는다</text>
+  <rect x="34" y="290" width="442" height="54" rx="10" fill="#ece8fb" stroke="#9b88d6" stroke-width="1.5"/>
+  <g transform="translate(52,300)"><circle cx="12" cy="12" r="10" fill="#c4b5fd" class="o"/><circle cx="12" cy="12" r="5.5" fill="#ede9fe" class="o"/><path d="M19.5,19.5 L29,29" class="o" stroke-width="4" fill="none"/></g>
+  <text x="96" y="312" class="t">하네스 점검</text>
+  <text x="96" y="331" class="s"><tspan class="m" style="font-size: 11px">.claude/skills/harness-review/ · docs/harness/</tspan></text>
+  <rect x="34" y="356" width="442" height="54" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <g transform="translate(50,364)"><rect x="1" y="1" width="28" height="30" rx="3" fill="#bbf7d0" class="o"/><circle cx="7" cy="9" r="2" fill="#16a34a"/><circle cx="7" cy="16" r="2" fill="#16a34a"/><circle cx="7" cy="23" r="2" fill="#16a34a"/><path d="M12,9 h12 M12,16 h12 M12,23 h9" class="o" stroke-width="1.3" fill="none"/></g>
+  <text x="96" y="378" class="t">메모리</text>
+  <text x="96" y="397" class="s"><tspan class="m" style="font-size: 11px">memory/MEMORY.md · memory/_templates/</tspan> — 목차와 템플릿</text>
+  <rect x="512" y="68" width="232" height="356" rx="16" fill="#fff7ed" stroke="#d99a6c" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <rect x="528" y="56" width="120" height="26" rx="6" fill="#c2410c"/>
+  <text x="588" y="74" class="tab" text-anchor="middle">내 컴퓨터에만</text>
+  <rect x="528" y="92" width="200" height="112" rx="10" fill="#fbebdd" stroke="#d99a6c" stroke-width="1.5"/>
+  <g transform="translate(542,104)"><path d="M8,13 v-5 a7,7 0 0 1 14,0 v5" fill="none" class="o" stroke-width="2.5"/><rect x="3" y="13" width="24" height="17" rx="3" fill="#fbbf24" class="o"/><circle cx="15" cy="20.5" r="2.4" fill="#1f2937"/><path d="M15,22 v4" stroke="#1f2937" stroke-width="2"/></g>
+  <text x="584" y="124" class="t">개인 권한</text>
+  <text x="544" y="152" class="s m" style="font-size: 11px">settings.local.json</text>
+  <text x="544" y="170" class="s">예: <tspan class="m" style="font-size: 11px">Bash(git add *)</tspan></text>
+  <text x="544" y="190" class="s"><tspan class="m" style="font-size: 11px">.gitignore</tspan>로 커밋에서 뺌</text>
+  <rect x="528" y="220" width="200" height="112" rx="10" fill="#fbebdd" stroke="#d99a6c" stroke-width="1.5"/>
+  <g transform="translate(542,232)"><rect x="4" y="3" width="24" height="17" rx="2" fill="#a5b4fc" class="o"/><path d="M0,24 h32 l-3,4 h-26 z" fill="#e5e7eb" class="o"/></g>
+  <text x="584" y="252" class="t">자동 메모리</text>
+  <text x="544" y="280" class="s">Claude Code가 관리</text>
+  <text x="544" y="298" class="s">특정 사람에 대한 것</text>
+  <text x="544" y="316" class="s">(역할, 개인 선호)</text>
+  <text x="628" y="370" class="gs" text-anchor="middle">클론하거나 템플릿으로</text>
+  <text x="628" y="388" class="gs" text-anchor="middle">복사해도 따라오지 않는다</text>
+</svg>

@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>예전에는 domain-developer, application-developer, adapter-developer, test-engineer, build-architect 다섯 전문 에이전트를 나누고 MEMORY 폴더와 PROGRESS.md로 맥락을 이었고, 지금 init-project는 서브에이전트 없이 하네스 점검 스킬 하나, 포인터만 둔 CLAUDE.md, docs, memory 목차로 시작해 필요가 확인될 때만 하나씩 더하는 비교</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14.5px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .lbl { font-size: 12px; fill: #4b5563; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 13px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .gt { font-size: 13px; font-weight: 700; fill: #6b7280; }
+    .gs { font-size: 11.5px; fill: #6b7280; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .spine { stroke: #1f2937; stroke-width: 1.5; fill: none; }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="agy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9ca3af"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+  </defs>
+  <rect width="760" height="440" fill="#ffffff"/>
+  <text x="24" y="34" class="h">예전과 지금 — 역할을 미리 나누던 방식과 비워 두고 시작하는 방식</text>
+  <rect x="16" y="68" width="356" height="356" rx="16" fill="#f9fafb" stroke="#d1d5db" stroke-width="1.5"/>
+  <rect x="32" y="56" width="196" height="26" rx="6" fill="#6b7280"/>
+  <text x="130" y="74" class="tab" text-anchor="middle">예전 — 전문 에이전트 분리</text>
+  <rect x="388" y="68" width="356" height="356" rx="16" fill="#f3f6fb" stroke="#9fb3d1" stroke-width="1.5"/>
+  <rect x="404" y="56" width="160" height="26" rx="6" fill="#5b7194"/>
+  <text x="484" y="74" class="tab" text-anchor="middle">지금 — init-project</text>
+  <text x="34" y="104" class="t">작업 종류별 전문 에이전트 5</text>
+  <rect x="34" y="116" width="320" height="28" rx="6" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <text x="46" y="134" class="s"><tspan class="m" style="font-size: 11px; fill: #1f2937">domain-developer</tspan></text>
+  <text x="342" y="134" class="s" text-anchor="end">도메인 모델</text>
+  <rect x="34" y="150" width="320" height="28" rx="6" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <text x="46" y="168" class="s"><tspan class="m" style="font-size: 11px; fill: #1f2937">application-developer</tspan></text>
+  <text x="342" y="168" class="s" text-anchor="end">유스케이스</text>
+  <rect x="34" y="184" width="320" height="28" rx="6" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <text x="46" y="202" class="s"><tspan class="m" style="font-size: 11px; fill: #1f2937">adapter-developer</tspan></text>
+  <text x="342" y="202" class="s" text-anchor="end">컨트롤러·API</text>
+  <rect x="34" y="218" width="320" height="28" rx="6" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <text x="46" y="236" class="s"><tspan class="m" style="font-size: 11px; fill: #1f2937">test-engineer</tspan></text>
+  <text x="342" y="236" class="s" text-anchor="end">통합 테스트</text>
+  <rect x="34" y="252" width="320" height="28" rx="6" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <text x="46" y="270" class="s"><tspan class="m" style="font-size: 11px; fill: #1f2937">build-architect</tspan></text>
+  <text x="342" y="270" class="s" text-anchor="end">Gradle·CI/CD</text>
+  <text x="34" y="306" class="t">세션 사이 맥락 잇기</text>
+  <rect x="34" y="318" width="154" height="88" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <g transform="translate(46,328)"><path d="M1,6 a2,2 0 0 1 2,-2 h9 l3,4 h14 a2,2 0 0 1 2,2 v16 a2,2 0 0 1 -2,2 h-26 a2,2 0 0 1 -2,-2 z" fill="#86efac" class="o"/><path d="M1,12 h30" class="o" fill="none"/></g>
+  <text x="86" y="348" class="t m" style="font-size: 13px">MEMORY/</text>
+  <text x="46" y="378" class="s">결정 사항을</text>
+  <text x="46" y="395" class="s">파일로 저장</text>
+  <rect x="200" y="318" width="154" height="88" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <g transform="translate(212,328)"><path d="M4,1 h15 l8,8 v20 a2,2 0 0 1 -2,2 h-21 a2,2 0 0 1 -2,-2 v-26 a2,2 0 0 1 2,-2 z" fill="#bbf7d0" class="o"/><path d="M19,1 v8 h8" fill="#ffffff" class="o"/><path d="M7,15 h14 M7,20 h14 M7,25 h9" class="o" stroke-width="1.2" fill="none"/></g>
+  <text x="252" y="348" class="t m" style="font-size: 12px">PROGRESS.md</text>
+  <text x="212" y="378" class="s">완료한 루프를</text>
+  <text x="212" y="395" class="s">매번 기록</text>
+  <!-- 지금 -->
+  <text x="406" y="104" class="t">서브에이전트 0 · 스킬 1</text>
+  <rect x="406" y="116" width="320" height="28" rx="6" fill="#ece8fb" stroke="#9b88d6" stroke-width="1.5"/>
+  <text x="418" y="134" class="s"><tspan class="m" style="font-size: 11px; fill: #1f2937">harness-review</tspan></text>
+  <text x="714" y="134" class="s" text-anchor="end">하네스 점검</text>
+  <rect x="406" y="150" width="320" height="130" rx="8" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <text x="566" y="206" class="gt" text-anchor="middle">비어 있음</text>
+  <text x="566" y="228" class="gs" text-anchor="middle">필요가 확인되면 하나씩 더하고 전후를 비교한다</text>
+  <text x="406" y="306" class="t">규칙과 메모리는 파일로</text>
+  <rect x="406" y="318" width="154" height="88" rx="10" fill="#f9fafb" stroke="#374151" stroke-width="1.5"/>
+  <g transform="translate(418,328)"><path d="M4,1 h15 l8,8 v20 a2,2 0 0 1 -2,2 h-21 a2,2 0 0 1 -2,-2 v-26 a2,2 0 0 1 2,-2 z" fill="#fde68a" class="o"/><path d="M19,1 v8 h8" fill="#ffffff" class="o"/><path d="M7,15 h14 M7,20 h14 M7,25 h9" class="o" stroke-width="1.2" fill="none"/></g>
+  <text x="458" y="348" class="t m" style="font-size: 12px">CLAUDE.md</text>
+  <text x="418" y="378" class="s">포인터만 두고</text>
+  <text x="418" y="395" class="s">내용은 <tspan class="m" style="font-size: 11px">docs/</tspan>에</text>
+  <rect x="572" y="318" width="154" height="88" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <g transform="translate(584,328)"><rect x="1" y="1" width="28" height="30" rx="3" fill="#bbf7d0" class="o"/><circle cx="7" cy="9" r="2" fill="#16a34a"/><circle cx="7" cy="16" r="2" fill="#16a34a"/><circle cx="7" cy="23" r="2" fill="#16a34a"/><path d="M12,9 h12 M12,16 h12 M12,23 h9" class="o" stroke-width="1.3" fill="none"/></g>
+  <text x="624" y="348" class="t m" style="font-size: 12px">memory/</text>
+  <text x="584" y="378" class="s"><tspan class="m" style="font-size: 11px">MEMORY.md</tspan> 목차만</text>
+  <text x="584" y="395" class="s">세션 시작 때 읽힘</text>
+</svg>

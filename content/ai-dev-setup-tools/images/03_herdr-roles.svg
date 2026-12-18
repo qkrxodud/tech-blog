@@ -1,0 +1,166 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 530" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>herdr 워크스페이스에 오케스트레이터 세션 하나와 개발자 세션 셋(기술 정확성, 글쓰기·구성, 렌더링·그림·검사 스크립트)을 띄우고, 오케스트레이터가 할 일을 보내면 개발자들이 파일을 고치지 않고 메시지로 리뷰를 보고하며, 수정 때는 파일 하나에 편집자 하나, 최종 빌드는 한 세션만 하는 그림</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14.5px; font-weight: 700; fill: #1f2937; }
+    .ct { font-size: 13px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .xs { font-size: 11px; fill: #6b7280; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .role { font-size: 13px; font-weight: 700; fill: #1d4ed8; }
+    .bar { font-size: 12.5px; font-weight: 700; fill: #ffffff; }
+    .num { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .chip { font-size: 11px; font-weight: 700; fill: #4b5563; }
+    .fch { font-size: 11.5px; font-weight: 700; fill: #1e3a8a; }
+    .okt { font-size: 14px; font-weight: 700; fill: #15803d; }
+    .badt { font-size: 12px; fill: #b91c1c; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="atl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#0f766e"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="pkt2">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#fdba74" stroke="#c2410c" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#c2410c" stroke-width="1.5"/>
+    </g>
+    <g id="term"><!-- 아이콘: 터미널 -->
+      <rect x="0" y="0" width="28" height="24" rx="4" fill="#334155" class="o"/>
+      <path d="M6,8 l5,4 l-5,4" fill="none" stroke="#5eead4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M14,17 h7" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <rect width="760" height="530" fill="#ffffff"/>
+  <text x="24" y="32" class="h">herdr 워크스페이스 — 오케스트레이터 세션과 개발자 세션 셋</text>
+
+  <!-- herdr 창 -->
+  <rect x="16" y="46" width="728" height="314" rx="12" fill="#f3f6fb" stroke="#9fb3d1" stroke-width="1.5"/>
+  <path d="M16,58 a12,12 0 0 1 12,-12 h704 a12,12 0 0 1 12,12 v16 h-728 z" fill="#1f2937"/>
+  <circle cx="34" cy="60" r="5" fill="#f87171"/><circle cx="50" cy="60" r="5" fill="#fbbf24"/><circle cx="66" cy="60" r="5" fill="#4ade80"/>
+  <text x="84" y="65" class="bar"><tspan class="m">herdr</tspan> — 워크스페이스 <tspan class="m">blog</tspan></text>
+  <text x="728" y="65" class="bar" text-anchor="end" style="font-weight: 400; font-size: 11.5px; fill: #cbd5e1">pane마다 세션 하나, 컨텍스트도 따로</text>
+
+  <!-- 오케스트레이터 pane -->
+  <rect x="30" y="86" width="270" height="260" rx="10" fill="#ffffff" stroke="#374151" stroke-width="1.5"/>
+  <use href="#term" x="46" y="100"/>
+  <text x="86" y="113" class="t">오케스트레이터</text>
+  <text x="86" y="129" class="xs">할 일을 나누고 보고를 모으는 세션</text>
+
+  <rect x="46" y="146" width="238" height="48" rx="8" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <rect x="46" y="146" width="238" height="48" rx="8" fill="none" stroke="#2563eb" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.002;0.005;0.05;0.06;1"/></rect>
+  <circle cx="46" cy="146" r="11" fill="#111827"/><text x="46" y="150" class="num" text-anchor="middle">1</text>
+  <text x="62" y="167" class="ct">할 일과 역할을 보낸다</text>
+  <text x="62" y="185" class="s">역할은 작업마다 사람이 정함</text>
+
+  <rect x="46" y="210" width="238" height="48" rx="8" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <rect x="46" y="210" width="238" height="48" rx="8" fill="none" stroke="#2563eb" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.63;0.64;0.74;0.75;1"/></rect>
+  <circle cx="46" cy="210" r="11" fill="#111827"/><text x="46" y="214" class="num" text-anchor="middle">3</text>
+  <text x="62" y="231" class="ct">리뷰 보고를 모은다</text>
+  <text x="62" y="249" class="s">세 세션이 메시지로 보낸다</text>
+
+  <rect x="46" y="274" width="238" height="56" rx="8" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <rect x="46" y="274" width="238" height="56" rx="8" fill="none" stroke="#16a34a" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.77;0.78;0.94;0.95;1"/></rect>
+  <circle cx="46" cy="274" r="11" fill="#111827"/><text x="46" y="278" class="num" text-anchor="middle">4</text>
+  <g transform="translate(60,286)"><!-- 아이콘: 톱니(빌드) -->
+    <path d="M13,1 l3,0 l1,4 l3,1.5 l3.5,-2 l2,2 l-2,3.5 l1.5,3 l4,1 l0,3 l-4,1 l-1.5,3 l2,3.5 l-2,2 l-3.5,-2 l-3,1.5 l-1,4 l-3,0 l-1,-4 l-3,-1.5 l-3.5,2 l-2,-2 l2,-3.5 l-1.5,-3 l-4,-1 l0,-3 l4,-1 l1.5,-3 l-2,-3.5 l2,-2 l3.5,2 l3,-1.5 z" fill="#86efac" class="o" stroke-width="1.2"/>
+    <circle cx="14.5" cy="14.5" r="4.5" fill="#ffffff" class="o" stroke-width="1.2"/>
+  </g>
+  <text x="100" y="298" class="okt">최종 빌드</text>
+  <text x="100" y="317" class="s" fill="#15803d">한 세션에서만 돌린다</text>
+
+  <!-- 보내는 선(청록 실선)과 보고 선(주황 점선) -->
+  <line x1="300" y1="118" x2="418" y2="118" stroke="#0f766e" stroke-width="1.6" marker-end="url(#atl)"/>
+  <line x1="420" y1="136" x2="302" y2="136" stroke="#c2410c" stroke-width="1.5" class="run" marker-end="url(#aor)"/>
+  <line x1="300" y1="208" x2="418" y2="208" stroke="#0f766e" stroke-width="1.6" marker-end="url(#atl)"/>
+  <line x1="420" y1="226" x2="302" y2="226" stroke="#c2410c" stroke-width="1.5" class="run" marker-end="url(#aor)"/>
+  <line x1="300" y1="298" x2="418" y2="298" stroke="#0f766e" stroke-width="1.6" marker-end="url(#atl)"/>
+  <line x1="420" y1="316" x2="302" y2="316" stroke="#c2410c" stroke-width="1.5" class="run" marker-end="url(#aor)"/>
+
+  <!-- 개발자 pane 셋 -->
+  <rect x="420" y="86" width="310" height="80" rx="10" fill="#ffffff" stroke="#7b93c9" stroke-width="1.5"/>
+  <rect x="420" y="86" width="310" height="80" rx="10" fill="none" stroke="#2563eb" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.19;0.2;0.46;0.47;1"/></rect>
+  <circle cx="420" cy="86" r="11" fill="#111827"/><text x="420" y="90" class="num" text-anchor="middle">2</text>
+  <use href="#term" x="436" y="102"/>
+  <text x="476" y="115" class="t">개발자 1</text>
+  <rect x="646" y="98" width="72" height="20" rx="10" fill="#f3f4f6" stroke="#d1d5db"/><text x="682" y="112" class="chip" text-anchor="middle">Claude</text>
+  <text x="476" y="138" class="role">기술 정확성</text>
+  <text x="476" y="156" class="s">예제 저장소 코드·실행 결과와 대조</text>
+
+  <rect x="420" y="176" width="310" height="80" rx="10" fill="#ffffff" stroke="#7b93c9" stroke-width="1.5"/>
+  <rect x="420" y="176" width="310" height="80" rx="10" fill="none" stroke="#2563eb" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.19;0.2;0.46;0.47;1"/></rect>
+  <circle cx="420" cy="176" r="11" fill="#111827"/><text x="420" y="180" class="num" text-anchor="middle">2</text>
+  <use href="#term" x="436" y="192"/>
+  <text x="476" y="205" class="t">개발자 2</text>
+  <rect x="646" y="188" width="72" height="20" rx="10" fill="#f3f4f6" stroke="#d1d5db"/><text x="682" y="202" class="chip" text-anchor="middle">Claude</text>
+  <text x="476" y="228" class="role">글쓰기·구성</text>
+
+  <rect x="420" y="266" width="310" height="80" rx="10" fill="#ffffff" stroke="#7b93c9" stroke-width="1.5"/>
+  <rect x="420" y="266" width="310" height="80" rx="10" fill="none" stroke="#2563eb" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.19;0.2;0.46;0.47;1"/></rect>
+  <circle cx="420" cy="266" r="11" fill="#111827"/><text x="420" y="270" class="num" text-anchor="middle">2</text>
+  <use href="#term" x="436" y="282"/>
+  <text x="476" y="295" class="t">개발자 3</text>
+  <rect x="646" y="278" width="72" height="20" rx="10" fill="#f3f4f6" stroke="#d1d5db"/><text x="682" y="292" class="chip" text-anchor="middle">Claude</text>
+  <text x="476" y="318" class="role">렌더링·그림·검사 스크립트</text>
+
+  <!-- 범례 -->
+  <line x1="24" y1="382" x2="58" y2="382" stroke="#0f766e" stroke-width="1.6" marker-end="url(#atl)"/>
+  <text x="66" y="386" class="s">할 일·역할</text>
+  <line x1="150" y1="382" x2="184" y2="382" stroke="#c2410c" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#aor)"/>
+  <text x="192" y="386" class="s">리뷰 보고(메시지) — 리뷰 때는 파일을 고치지 않는다</text>
+
+  <!-- 규칙 카드 둘 -->
+  <rect x="16" y="398" width="360" height="122" rx="12" fill="#fafafa" stroke="#e5e7eb"/>
+  <text x="32" y="421" class="ct">수정 때 — 파일 하나에 편집자 하나</text>
+  <rect x="32" y="432" width="98" height="24" rx="6" fill="#e6edfa" stroke="#7b93c9"/><text x="81" y="448" class="fch m" text-anchor="middle">index.md</text>
+  <rect x="138" y="432" width="98" height="24" rx="6" fill="#e6edfa" stroke="#7b93c9"/><text x="187" y="448" class="fch" text-anchor="middle">SVG·data</text>
+  <rect x="244" y="432" width="116" height="24" rx="6" fill="#e6edfa" stroke="#7b93c9"/><text x="302" y="448" class="fch" text-anchor="middle">코드 저장소</text>
+  <text x="32" y="474" class="s">각각 한 명씩 — 여럿이 고치면 덮어쓴다</text>
+  <text x="32" y="494" class="xs">init-project의 메모리 규칙도 같은 생각이다:</text>
+  <text x="32" y="511" class="xs">각 세션은 자기 메모 파일만 쓰고, <tspan class="m">MEMORY.md</tspan>에는 줄을 더하기만</text>
+
+  <rect x="392" y="398" width="352" height="122" rx="12" fill="#fafafa" stroke="#e5e7eb"/>
+  <text x="408" y="421" class="ct">최종 빌드는 한 세션만</text>
+  <rect x="408" y="432" width="320" height="34" rx="8" fill="#fde8e8" stroke="#e08a8a" stroke-width="1.2"/>
+  <g transform="translate(426,449)"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+  <text x="444" y="454" class="badt">두 세션이 빌드를 동시에 돌려 세 번 실패</text>
+  <text x="408" y="488" class="s">그 뒤로 최종 빌드는 한 곳에서만 돌린다</text>
+
+  <!-- 봉투: 할 일 보냄(셋 동시) -->
+  <g class="anim" opacity="0">
+    <use href="#pkt"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" path="M300,118 H420" keyPoints="0;0;1;1" keyTimes="0;0.04;0.2;1"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.035;0.04;0.2;0.21;1"/>
+  </g>
+  <g class="anim" opacity="0">
+    <use href="#pkt"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" path="M300,208 H420" keyPoints="0;0;1;1" keyTimes="0;0.04;0.2;1"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.035;0.04;0.2;0.21;1"/>
+  </g>
+  <g class="anim" opacity="0">
+    <use href="#pkt"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" path="M300,298 H420" keyPoints="0;0;1;1" keyTimes="0;0.04;0.2;1"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.035;0.04;0.2;0.21;1"/>
+  </g>
+  <!-- 봉투: 리뷰 보고(셋 동시) -->
+  <g class="anim" opacity="0">
+    <use href="#pkt2"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" path="M420,136 H300" keyPoints="0;0;1;1" keyTimes="0;0.48;0.64;1"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.475;0.48;0.64;0.65;1"/>
+  </g>
+  <g class="anim" opacity="0">
+    <use href="#pkt2"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" path="M420,226 H300" keyPoints="0;0;1;1" keyTimes="0;0.48;0.64;1"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.475;0.48;0.64;0.65;1"/>
+  </g>
+  <g class="anim" opacity="0">
+    <use href="#pkt2"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" path="M420,316 H300" keyPoints="0;0;1;1" keyTimes="0;0.48;0.64;1"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.475;0.48;0.64;0.65;1"/>
+  </g>
+</svg>

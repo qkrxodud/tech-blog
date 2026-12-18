@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 388" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>리뷰 방식 비교: 위는 만든 쪽과 같은 모델이 스스로 평가하는 경우, 아래는 Claude Code가 개발하고 만든 모델과 독립적인 모델인 GPT를 Codex CLI로 herdr pane에 띄워 같은 저장소를 리뷰하는 경우</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .ph { font-size: 15px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14.5px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .warn { font-size: 12.5px; fill: #92400e; }
+    .ok { font-size: 12.5px; fill: #15803d; }
+    .gpt { font-size: 12px; font-weight: 700; fill: #6d28d9; }
+    .note { font-size: 12px; font-weight: 700; fill: #374151; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <g id="code"><!-- 아이콘: 코드 -->
+      <rect x="0" y="0" width="28" height="28" rx="5" fill="#5eead4" class="o"/>
+      <path d="M10,9 l-5,5 l5,5 M18,9 l5,5 l-5,5" fill="none" stroke="#1f2937" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="lens"><!-- 아이콘: 돋보기 -->
+      <circle cx="11" cy="11" r="9" fill="#fcd34d" class="o"/>
+      <circle cx="11" cy="11" r="5" fill="#fef9c3" stroke="#b45309" stroke-width="1"/>
+      <path d="M18,18 l8,8" stroke="#1f2937" stroke-width="3.5" stroke-linecap="round"/>
+    </g>
+    <g id="doc"><!-- 아이콘: 변경 문서 -->
+      <path d="M0,0 h16 l7,7 v23 h-23 z" fill="#ffffff" class="o"/>
+      <path d="M16,0 v7 h7" fill="#e5e7eb" class="o"/>
+      <path d="M4,12 h4 M6,10 v4" stroke="#16a34a" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M4,21 h4" stroke="#dc2626" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M11,12 h7 M11,21 h6" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="bang"><circle r="9" fill="#f59e0b"/><path d="M0,-4.5 v5" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cy="4.5" r="1.3" fill="#fff"/></g>
+  </defs>
+  <rect width="760" height="388" fill="#ffffff"/>
+  <text x="24" y="32" class="h">리뷰를 누가 하나 — 같은 모델 vs 독립적인 모델</text>
+
+  <!-- A: 같은 모델 -->
+  <rect x="10" y="46" width="740" height="150" rx="12" fill="#fafafa" stroke="#e5e7eb"/>
+  <text x="30" y="72" class="ph">같은 모델이 만들고 리뷰</text>
+
+  <rect x="30" y="88" width="220" height="56" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <use href="#code" x="46" y="102"/>
+  <text x="88" y="111" class="t">Claude</text>
+  <text x="88" y="130" class="s">만든다</text>
+  <line x1="250" y1="116" x2="296" y2="116" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+
+  <rect x="300" y="88" width="160" height="56" rx="10" fill="#ffffff" stroke="#9ca3af" stroke-width="1.5"/>
+  <use href="#doc" x="318" y="101"/>
+  <text x="354" y="121" class="t">변경</text>
+  <line x1="460" y1="116" x2="506" y2="116" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+
+  <rect x="510" y="88" width="220" height="56" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <use href="#lens" x="526" y="102"/>
+  <text x="568" y="111" class="t">Claude</text>
+  <text x="568" y="130" class="s">리뷰한다 — 만든 쪽과 같은 모델</text>
+
+  <rect x="30" y="156" width="700" height="28" rx="8" fill="#fdf3d7" stroke="#d4a845"/>
+  <use href="#bang" x="48" y="170"/>
+  <text x="66" y="175" class="warn">만든 쪽과 같은 모델이 스스로 평가한다</text>
+
+  <!-- B: 독립적인 모델 -->
+  <rect x="10" y="212" width="740" height="164" rx="12" fill="#f3f9f4" stroke="#9fd0a9"/>
+  <use href="#vmark" x="40" y="233"/>
+  <text x="58" y="238" class="ph">Claude가 만들고 GPT가 리뷰 — 지금 쓰는 방식</text>
+
+  <rect x="30" y="254" width="220" height="56" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <use href="#code" x="46" y="268"/>
+  <text x="88" y="277" class="t">Claude Code</text>
+  <text x="88" y="296" class="s">개발한다</text>
+  <line x1="250" y1="282" x2="296" y2="282" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+
+  <rect x="300" y="254" width="160" height="56" rx="10" fill="#ffffff" stroke="#9ca3af" stroke-width="1.5"/>
+  <use href="#doc" x="318" y="267"/>
+  <text x="354" y="287" class="t">변경</text>
+  <line x1="460" y1="282" x2="506" y2="282" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+
+  <rect x="510" y="254" width="220" height="56" rx="10" fill="#ece8fb" stroke="#9b88d6" stroke-width="1.5"/>
+  <use href="#lens" x="526" y="268"/>
+  <text x="568" y="277" class="t">Codex CLI</text>
+  <text x="568" y="296" class="gpt">만든 모델과 독립적인 모델</text>
+
+  <rect x="30" y="322" width="700" height="44" rx="8" fill="#ffffff" stroke="#9fd0a9"/>
+  <text x="46" y="340" class="note">Codex CLI를 herdr pane에 띄워 같은 저장소를 리뷰</text>
+  <text x="46" y="357" class="s">Codex에 herdr 연동 훅(<tspan class="m">SessionStart</tspan>) 설치</text>
+</svg>

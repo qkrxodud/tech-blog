@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 472" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>스텝 안에서 묻는 것과 묻지 않는 것: 요청 하나가 스텝 하나이고 끝나면 다음 후보를 한 줄로 말하고 멈춘다. 파일 읽기, 테스트·빌드 실행, 임시 결함 넣고 되돌리기는 묻지 않고, 커밋, push, 승인된 문서의 뜻을 바꾸는 일, 내가 만들지 않은 파일의 삭제는 항상 먼저 묻는다. 그중 settings.json의 ask 권한이 강제하는 것은 git commit, git push, rm 세 가지다</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .ph { font-size: 15px; font-weight: 700; }
+    .t { font-size: 14px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .xs { font-size: 11px; fill: #6b7280; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .pill { font-size: 13px; font-weight: 700; fill: #1f2937; }
+    .tagp { font-size: 11px; font-weight: 700; fill: #5b21b6; }
+    .tagg { font-size: 11px; font-weight: 700; fill: #4b5563; }
+    .code { font-size: 12px; fill: #1f2937; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="qmark"><circle r="9" fill="#f59e0b"/><text y="4.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">?</text></g>
+  </defs>
+  <rect width="760" height="472" fill="#ffffff"/>
+  <text x="24" y="32" class="h">스텝 안에서 묻는 것과 묻지 않는 것</text>
+
+  <!-- 스텝 단위 -->
+  <rect x="24" y="50" width="130" height="36" rx="18" fill="#f9fafb" stroke="#374151" stroke-width="1.5"/>
+  <text x="89" y="73" class="pill" text-anchor="middle">요청 하나</text>
+  <line x1="154" y1="68" x2="186" y2="68" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+  <rect x="190" y="50" width="130" height="36" rx="18" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <text x="255" y="73" class="pill" text-anchor="middle">스텝 하나</text>
+  <line x1="320" y1="68" x2="352" y2="68" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+  <rect x="356" y="50" width="220" height="36" rx="18" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <text x="466" y="73" class="pill" text-anchor="middle">다음 후보를 한 줄로 말한다</text>
+  <line x1="576" y1="68" x2="608" y2="68" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+  <rect x="612" y="50" width="124" height="36" rx="18" fill="#fde8e8" stroke="#e08a8a" stroke-width="1.5"/>
+  <text x="674" y="73" class="pill" text-anchor="middle" fill="#b91c1c">멈춘다</text>
+  <text x="24" y="106" class="xs">다음 스텝을 스스로 시작하지 않는다</text>
+
+  <!-- 왼쪽: 묻지 않는다 -->
+  <rect x="10" y="118" width="296" height="262" rx="12" fill="#f3f9f4" stroke="#9fd0a9"/>
+  <use href="#vmark" x="34" y="142"/>
+  <text x="52" y="147" class="ph" fill="#15803d">스텝 안에서는 묻지 않는다</text>
+
+  <rect x="26" y="164" width="264" height="48" rx="10" fill="#ffffff" stroke="#6aab78" stroke-width="1.5"/>
+  <g transform="translate(40,173)"><!-- 아이콘: 문서 -->
+    <path d="M0,0 h15 l7,7 v23 h-22 z" fill="#ffffff" class="o"/>
+    <path d="M15,0 v7 h7" fill="#e5e7eb" class="o"/>
+    <path d="M4,12 h12 M4,18 h10 M4,24 h8" stroke="#60a5fa" stroke-width="1.6" stroke-linecap="round"/>
+  </g>
+  <text x="76" y="193" class="t">파일 읽기</text>
+
+  <rect x="26" y="224" width="264" height="48" rx="10" fill="#ffffff" stroke="#6aab78" stroke-width="1.5"/>
+  <g transform="translate(38,233)"><!-- 아이콘: 실행 -->
+    <rect x="0" y="0" width="28" height="28" rx="6" fill="#86efac" class="o"/>
+    <path d="M10,8 l10,6 l-10,6 z" fill="#15803d"/>
+  </g>
+  <text x="76" y="253" class="t">테스트·빌드 실행</text>
+
+  <rect x="26" y="284" width="264" height="48" rx="10" fill="#ffffff" stroke="#6aab78" stroke-width="1.5"/>
+  <g transform="translate(38,293)"><!-- 아이콘: 되돌리기 -->
+    <circle cx="14" cy="14" r="13" fill="#fde68a" class="o"/>
+    <path d="M8,10 a7,7 0 1 1 -1,8" fill="none" stroke="#1f2937" stroke-width="1.8" stroke-linecap="round"/>
+    <path d="M5,6 v5 h5" fill="none" stroke="#1f2937" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="76" y="305" class="t">임시로 결함을 넣었다</text>
+  <text x="76" y="323" class="t">되돌리기</text>
+
+  <!-- 오른쪽: 항상 먼저 묻는다 -->
+  <rect x="322" y="118" width="428" height="262" rx="12" fill="#fffbeb" stroke="#e5c56b"/>
+  <use href="#qmark" x="346" y="142"/>
+  <text x="364" y="147" class="ph" fill="#92400e">항상 먼저 묻는다</text>
+  <rect x="496" y="134" width="12" height="12" rx="3" fill="#ddd6fe" stroke="#7c3aed"/>
+  <text x="513" y="144" class="xs">settings.json ask가 강제</text>
+  <rect x="668" y="134" width="12" height="12" rx="3" fill="#f3f4f6" stroke="#9ca3af"/>
+  <text x="685" y="144" class="xs">진행 규칙</text>
+
+  <rect x="338" y="164" width="396" height="48" rx="10" fill="#ffffff" stroke="#d4a845" stroke-width="1.5"/>
+  <text x="354" y="193" class="t">커밋</text>
+  <rect x="610" y="176" width="110" height="24" rx="12" fill="#ddd6fe" stroke="#7c3aed"/>
+  <text x="665" y="192" class="tagp m" text-anchor="middle">git commit</text>
+
+  <rect x="338" y="216" width="396" height="48" rx="10" fill="#ffffff" stroke="#d4a845" stroke-width="1.5"/>
+  <text x="354" y="245" class="t">push</text>
+  <rect x="610" y="228" width="110" height="24" rx="12" fill="#ddd6fe" stroke="#7c3aed"/>
+  <text x="665" y="244" class="tagp m" text-anchor="middle">git push</text>
+
+  <rect x="338" y="268" width="396" height="48" rx="10" fill="#ffffff" stroke="#d4a845" stroke-width="1.5"/>
+  <text x="354" y="297" class="t">승인된 문서의 뜻을 바꾸는 일</text>
+  <rect x="610" y="280" width="110" height="24" rx="12" fill="#f3f4f6" stroke="#9ca3af"/>
+  <text x="665" y="296" class="tagg" text-anchor="middle">진행 규칙</text>
+
+  <rect x="338" y="320" width="396" height="48" rx="10" fill="#ffffff" stroke="#d4a845" stroke-width="1.5"/>
+  <text x="354" y="349" class="t">내가 만들지 않은 파일의 삭제</text>
+  <rect x="560" y="332" width="76" height="24" rx="12" fill="#f3f4f6" stroke="#9ca3af"/>
+  <text x="598" y="348" class="tagg" text-anchor="middle">진행 규칙</text>
+  <rect x="642" y="332" width="78" height="24" rx="12" fill="#ddd6fe" stroke="#7c3aed"/>
+  <text x="681" y="348" class="tagp m" text-anchor="middle">rm</text>
+
+  <!-- settings.json -->
+  <rect x="10" y="396" width="740" height="64" rx="10" fill="#f9fafb" stroke="#374151" stroke-width="1.2"/>
+  <text x="26" y="418" class="t"><tspan class="m" style="font-size: 13px">.claude/settings.json</tspan> — 커밋되는 묻는 권한</text>
+  <text x="26" y="444" class="code m">"ask": ["Bash(git commit:*)", "Bash(git push:*)", "Bash(rm:*)"]</text>
+  <text x="734" y="444" class="xs" text-anchor="end">rm은 누가 만든 파일이든 묻는다</text>
+</svg>

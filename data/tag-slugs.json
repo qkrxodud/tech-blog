@@ -110,5 +110,7 @@
   "부분 취소": "partial-cancel",
   "웹훅": "webhook",
   "컨테이너": "container",
-  "캐시": "cache"
+  "캐시": "cache",
+  "에이전트 메모리": "agent-memory",
+  "하네스": "harness"
 }

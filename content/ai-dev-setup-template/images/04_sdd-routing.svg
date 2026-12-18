@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>SDD 적용 기준: 작업의 크기가 아니라 동작과 결정이 바뀌는지로 가른다. 새 기능이나 새 설계 결정은 흐름 전체를 따르고, 기존 AC나 R을 지키지 못하는 버그는 새 문서 없이 구현 절차 1~8과 ID를 넣은 회귀 테스트로, 기존 AC나 R을 바꾸거나 더하는 변경은 spec·domain을 고치고 plan에 작업을 더하며, 동작이 바뀌지 않는 수정과 단순 질문에는 적용하지 않는다. 애매하면 spec부터 쓸지 바로 고칠지 한 줄로 묻는다</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .xs { font-size: 11.5px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .num { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .q { font-size: 13px; font-weight: 700; fill: #92400e; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <g id="qmark"><circle r="9" fill="#f59e0b"/><text y="4.5" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">?</text></g>
+  </defs>
+  <rect width="760" height="520" fill="#ffffff"/>
+  <text x="24" y="32" class="h">SDD를 어디까지 적용하나 — 크기가 아니라 동작·결정이 바뀌는지</text>
+
+  <!-- 시작 -->
+  <rect x="24" y="48" width="200" height="40" rx="10" fill="#f9fafb" stroke="#374151" stroke-width="1.5"/>
+  <text x="124" y="73" class="t" text-anchor="middle">들어온 작업</text>
+  <text x="240" y="73" class="s">동작이나 결정이 바뀌는가?</text>
+  <path d="M40,88 V436" fill="none" stroke="#1f2937" stroke-width="1.5"/>
+
+  <!-- 1 새 기능 -->
+  <line x1="40" y1="138" x2="58" y2="138" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+  <rect x="60" y="108" width="270" height="60" rx="10" fill="#fdf3d7" stroke="#d4a845" stroke-width="1.5"/>
+  <circle cx="60" cy="108" r="11" fill="#111827"/><text x="60" y="112" class="num" text-anchor="middle">1</text>
+  <text x="78" y="143" class="t">새 기능, 새 설계 결정</text>
+  <line x1="330" y1="138" x2="376" y2="138" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+  <rect x="380" y="108" width="356" height="60" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <text x="396" y="134" class="t">흐름 전체를 따른다</text>
+  <text x="396" y="154" class="xs">킥오프 → spec → domain → ADR → plan → 구현 → 대조</text>
+
+  <!-- 2 버그 -->
+  <line x1="40" y1="218" x2="58" y2="218" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+  <rect x="60" y="188" width="270" height="60" rx="10" fill="#fdf3d7" stroke="#d4a845" stroke-width="1.5"/>
+  <circle cx="60" cy="188" r="11" fill="#111827"/><text x="60" y="192" class="num" text-anchor="middle">2</text>
+  <text x="78" y="214" class="t">기존 AC나 R을 지키지 못하는</text>
+  <text x="78" y="234" class="t">버그 수정</text>
+  <line x1="330" y1="218" x2="376" y2="218" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+  <rect x="380" y="188" width="356" height="60" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <text x="396" y="214" class="t">새 문서 없이 구현 절차 1~8</text>
+  <text x="396" y="234" class="xs">테스트는 그 ID를 이름에 넣은 회귀 테스트</text>
+
+  <!-- 3 AC·R 변경 -->
+  <line x1="40" y1="306" x2="58" y2="306" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+  <rect x="60" y="268" width="270" height="76" rx="10" fill="#fdf3d7" stroke="#d4a845" stroke-width="1.5"/>
+  <circle cx="60" cy="268" r="11" fill="#111827"/><text x="60" y="272" class="num" text-anchor="middle">3</text>
+  <text x="78" y="300" class="t">기존 AC나 R을 바꾸거나</text>
+  <text x="78" y="320" class="t">더하는 변경</text>
+  <line x1="330" y1="306" x2="376" y2="306" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+  <rect x="380" y="268" width="356" height="76" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <text x="396" y="292" class="t">spec이나 domain을 고치고 plan에 작업 추가</text>
+  <text x="396" y="313" class="xs">승인된 문서면 고치기 전에 먼저 묻는다</text>
+  <text x="396" y="332" class="xs">ADR은 새 설계 결정이 생길 때만 쓴다</text>
+
+  <!-- 4 동작 안 바뀜 -->
+  <line x1="40" y1="394" x2="58" y2="394" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+  <rect x="60" y="364" width="270" height="60" rx="10" fill="#fdf3d7" stroke="#d4a845" stroke-width="1.5"/>
+  <circle cx="60" cy="364" r="11" fill="#111827"/><text x="60" y="368" class="num" text-anchor="middle">4</text>
+  <text x="78" y="390" class="t">동작이 바뀌지 않는 수정, 단순 질문</text>
+  <text x="78" y="410" class="s">오타, 포맷, 이름 변경</text>
+  <line x1="330" y1="394" x2="376" y2="394" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+  <rect x="380" y="364" width="356" height="60" rx="10" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.5"/>
+  <text x="396" y="390" class="t" fill="#374151">적용하지 않는다</text>
+  <text x="396" y="410" class="xs">바로 처리한다</text>
+
+  <!-- 애매할 때 -->
+  <line x1="40" y1="436" x2="40" y2="456" stroke="#1f2937" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ak)"/>
+  <rect x="24" y="458" width="712" height="46" rx="10" fill="#fffbeb" stroke="#e5c56b" stroke-width="1.5"/>
+  <use href="#qmark" x="46" y="481"/>
+  <text x="64" y="486" class="q">어느 쪽인지 애매하면 한 줄로 묻는다 — "spec부터 쓸까요, 바로 고칠까요?"</text>
+</svg>
