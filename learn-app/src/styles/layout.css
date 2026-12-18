@@ -1,0 +1,319 @@
+/* 데스크톱: 목차 | 다이어그램 | STEP DETAILS, 다이어그램 아래 이벤트 흐름 */
+.app {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr) minmax(300px, 360px);
+  grid-template-rows: auto auto 1fr;
+  grid-template-areas:
+    'side head details'
+    'side main details'
+    'side events details';
+  min-height: 100dvh;
+  column-gap: 20px;
+  padding-right: 20px;
+}
+
+.sidebar {
+  grid-area: side;
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  overflow-y: auto;
+  background: var(--panel);
+  border-right: 1px solid var(--line);
+}
+
+.lesson-head {
+  grid-area: head;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 24px 0 16px;
+}
+
+.main {
+  grid-area: main;
+}
+
+.details {
+  grid-area: details;
+  align-self: start;
+  position: sticky;
+  top: 20px;
+  margin-top: 24px;
+  max-height: calc(100dvh - 40px);
+  overflow-y: auto;
+}
+
+.events {
+  grid-area: events;
+  margin: 16px 0 24px;
+}
+
+/* Player는 칸을 직접 채우도록 상자를 만들지 않는다 */
+.player {
+  display: contents;
+}
+
+.player > * {
+  transition: opacity 200ms var(--ease-out);
+}
+
+/* 다음 레슨을 받는 동안: 이전 화면을 그대로 두고 흐리게 */
+.player.is-loading > :not(.lesson-head) {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.scrim,
+.btn.toc-toggle,
+.btn.toc-close {
+  display: none;
+}
+
+/* 브랜드와 목차 */
+.brand {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  column-gap: 8px;
+  padding: 20px 20px 16px;
+}
+
+.brand-mark {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: var(--accent);
+}
+
+.brand-name {
+  font-size: var(--fs-md);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.brand-desc {
+  grid-column: 2 / 3;
+  font-size: var(--fs-xs);
+  color: var(--dim);
+}
+
+.toc {
+  padding: 4px 12px 24px;
+}
+
+.toc-group + .toc-group {
+  margin-top: 8px;
+}
+
+/* 카테고리 머리: 눌러서 접고 편다 */
+.toc-group h2 {
+  font: inherit;
+}
+
+.toc-cat .eyebrow {
+  color: var(--muted);
+  text-transform: none;
+}
+
+.toc-cat {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 8px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 150ms var(--ease-out), transform 150ms var(--ease-out);
+}
+
+.toc-cat:hover {
+  background: var(--raised);
+}
+
+.toc-cat:active {
+  transform: scale(0.97);
+}
+
+.toc-cat:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.toc-chevron {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  color: var(--dim);
+  transition: transform 200ms var(--ease-out);
+}
+
+.toc-cat[aria-expanded='true'] .toc-chevron {
+  transform: rotate(90deg);
+}
+
+.toc-count {
+  margin-left: auto;
+  font-size: var(--fs-xs);
+  color: var(--dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.toc-group > div:not([hidden]) {
+  padding-bottom: 8px;
+  animation: fade-in 200ms var(--ease-out);
+}
+
+.toc a {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 7px 8px;
+  border-radius: 6px;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+  transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out);
+}
+
+.toc a:hover {
+  background: var(--raised);
+  color: var(--text);
+}
+
+.toc a[aria-current='page'] {
+  background: var(--raised-2);
+  color: var(--text);
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+
+.toc-title {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.toc-num {
+  font-size: var(--fs-xs);
+  color: var(--dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.toc a[aria-current='page'] .toc-num {
+  color: var(--accent);
+}
+
+/* 카테고리 안 섹션 소제목 (실습 Part1, Part2 …). 긴 목록에서 눈에 띄도록 선과 색을 준다. */
+.toc-section + .toc-section {
+  margin-top: 10px;
+}
+
+.toc-section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 8px 4px;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.toc-section-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.toc-empty {
+  padding: 4px 8px;
+  font-size: var(--fs-sm);
+  color: var(--dim);
+}
+
+/* 태블릿: 목차는 드로어로 */
+@media (max-width: 1100px) {
+  .app {
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 340px);
+    grid-template-areas:
+      'head head'
+      'main details'
+      'events details';
+    padding: 0 20px;
+  }
+
+  .sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 30;
+    width: min(300px, 84vw);
+    transform: translateX(-100%);
+    transition: transform 220ms var(--ease-out);
+    visibility: hidden;
+  }
+
+  .toc-open .sidebar {
+    transform: none;
+    visibility: visible;
+  }
+
+  .scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    background: rgb(0 0 0 / 0.5);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 200ms var(--ease-out);
+  }
+
+  .toc-open .scrim {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .btn.toc-toggle,
+  .btn.toc-close {
+    display: inline-flex;
+  }
+
+  .toc-close {
+    grid-row: 1 / 3;
+    grid-column: 3;
+  }
+
+  .details {
+    margin-top: 0;
+  }
+}
+
+/* 모바일: 세로로 쌓는다 */
+@media (max-width: 760px) {
+  .app {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      'head'
+      'main'
+      'details'
+      'events';
+    padding: 0 16px;
+  }
+
+  .lesson-head {
+    padding: 16px 0 12px;
+  }
+
+  .details {
+    position: static;
+    max-height: none;
+    margin-top: 16px;
+  }
+
+  .events {
+    margin-top: 16px;
+  }
+}

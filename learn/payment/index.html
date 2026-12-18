@@ -7,7 +7,7 @@
 <meta name="description" content="결제 시스템 챌린지 연재 12장을 단계별 움직이는 흐름도로 따라가며 익히는 학습 페이지입니다.">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../../assets/fonts.css">
-<link rel="stylesheet" href="learn.css">
+<link rel="stylesheet" href="../engine/learn.css">
 <script src="../../assets/theme.js"></script>
 </head>
 <body>
@@ -44,7 +44,7 @@
           <button class="btn primary" id="play" type="button">▶ 자동 재생</button>
         </div>
       </div>
-      <p class="hint"><span class="wide">→ 키나 <b>다음</b>으로</span><span class="narrow">흐름도 아래 <b>다음 →</b>으로</span> 한 단계씩 넘기고, <b>▶ 자동 재생</b>은 끝까지 넘겨 보여 줍니다. 아래 <b>▶ 듣기</b>는 대화를 읽으며 단계를 넘깁니다.</p>
+      <p class="hint"><span class="wide">→ 키나 <b>다음</b>으로</span><span class="narrow">흐름도 아래 <b>다음 →</b>으로</span> 한 단계씩 넘기고, <b>▶ 자동 재생</b>은 끝까지 넘겨 보여 줍니다.</p>
       <div class="stage-scroll"><svg id="stage" viewBox="0 0 1000 560" role="img" aria-label="단계 흐름도" aria-describedby="flowlog"></svg></div>
       <div class="stage-nav">
         <button class="btn" id="m-prev" type="button" aria-label="이전 단계">←</button>
@@ -58,16 +58,6 @@
     <section class="steps-card">
       <div class="steps-head"><span>이 장의 단계</span><span class="muted" id="steps-pos"></span></div>
       <div class="stepbar-wrap"><ol class="stepbar" id="stepbar" aria-label="이 장의 단계"></ol></div>
-    </section>
-    <section class="talk-card" id="talk" hidden>
-      <div class="talk-bar">
-        <span class="talk-title">이야기로 듣기</span>
-        <button class="btn primary" id="talk-play" type="button" aria-pressed="false">▶ 듣기</button>
-        <button class="btn" id="talk-speed" type="button" aria-label="읽는 빠르기">1.0x</button>
-        <label class="talk-sub"><input type="checkbox" id="talk-sub" checked> 자막</label>
-        <span class="talk-note" id="talk-note"></span>
-      </div>
-      <ol class="talk-lines" id="talk-lines"></ol>
     </section>
 
   </main>
@@ -100,6 +90,7 @@
   </aside>
 </div>
 
+<script src="course.js"></script>
 <script src="lessons/ch01.js"></script>
 <script src="lessons/ch02.js"></script>
 <script src="lessons/ch03.js"></script>
@@ -112,18 +103,6 @@
 <script src="lessons/ch10.js"></script>
 <script src="lessons/ch11.js"></script>
 <script src="lessons/ch12.js"></script>
-<script src="talks/talk01.js"></script>
-<script src="talks/talk02.js"></script>
-<script src="talks/talk03.js"></script>
-<script src="talks/talk04.js"></script>
-<script src="talks/talk05.js"></script>
-<script src="talks/talk06.js"></script>
-<script src="talks/talk07.js"></script>
-<script src="talks/talk08.js"></script>
-<script src="talks/talk09.js"></script>
-<script src="talks/talk10.js"></script>
-<script src="talks/talk11.js"></script>
-<script src="talks/talk12.js"></script>
-<script src="learn.js"></script>
+<script src="../engine/learn.js"></script>
 </body>
 </html>

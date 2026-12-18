@@ -1,0 +1,497 @@
+/* 전체 지도 (#/overview). 레슨 다이어그램과 같은 다크 테마, 영역은 옅은 점선으로만 나눈다. */
+
+/* 레슨 헤더의 "전체 지도에서 보기" */
+.ov-link {
+  flex: none;
+  margin-left: auto;
+  align-self: center;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: var(--fs-sm);
+  color: var(--accent);
+  text-decoration: none;
+  transition: background-color 150ms var(--ease-out);
+}
+
+.ov-link:hover {
+  background: var(--raised);
+}
+
+.ov-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 0;
+}
+
+/* 목차 맨 위 항목 */
+.toc a.toc-overview {
+  align-items: center;
+  margin-bottom: 8px;
+  color: var(--text);
+}
+
+.toc-overview-icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  color: var(--accent);
+}
+
+/* 도구 막대: 흐름 고르기 + 확대/맞추기 */
+.ov-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px 0;
+}
+
+.segmented {
+  display: flex;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 2px;
+  border: 1px solid var(--line-strong);
+  border-radius: 7px;
+  background: #101318;
+}
+
+.seg {
+  flex: none;
+  height: 30px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out), transform 150ms var(--ease-out);
+}
+
+.seg:hover {
+  color: var(--text);
+}
+
+.seg:active {
+  transform: scale(0.97);
+}
+
+.seg:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.seg[aria-pressed='true'] {
+  background: var(--raised-2);
+  color: var(--text);
+}
+
+.ov-zoom {
+  font-size: var(--fs-sm);
+}
+
+/* 지도 프레임. 확대 상태에서는 프레임 안에서만 가로·세로로 민다. */
+.ov-frame {
+  position: relative;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  max-height: calc(100dvh - 300px);
+  min-height: 320px;
+  border-radius: 6px;
+  background: #0f1216;
+}
+
+.ov-frame.is-fit {
+  overflow: hidden;
+  max-height: none;
+  min-height: 0;
+}
+
+.ov-sizer {
+  position: relative;
+  width: max(100%, 1100px);
+}
+
+.is-fit .ov-sizer {
+  width: min(100%, max(560px, calc((100dvh - 320px) * var(--ov-ratio, 1.6))));
+  margin: 0 auto;
+}
+
+.ov-stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  background-color: #0f1216;
+  background-image: radial-gradient(circle, #1d222a 1.6px, transparent 1.6px);
+  background-size: 32px 32px;
+}
+
+/* 지도는 크게 줄여 보므로 레슨보다 글자를 키운다 (캔버스 단위) */
+.ov-stage .node-label {
+  font-size: 20px;
+}
+
+.ov-stage .node-sub {
+  font-size: 15px;
+}
+
+.ov-stage.is-small .node-meta {
+  display: none;
+}
+
+/* 많이 줄였을 때는 보조 라벨을 숨긴 대신 이름을 더 키운다 */
+.ov-stage.is-small .node-label {
+  font-size: 23px;
+}
+
+.ov-stage .edge-label {
+  font-size: 15px;
+  transition: opacity 200ms var(--ease-out);
+}
+
+.ov-zone {
+  position: absolute;
+  border: 1.5px dashed #2c323c;
+  border-radius: 16px;
+}
+
+.ov-zone-label {
+  position: absolute;
+  top: 10px;
+  left: 16px;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--dim);
+}
+
+/* 노드 고르기 */
+.node.selectable {
+  cursor: pointer;
+  transition:
+    opacity 200ms var(--ease-out),
+    border-color 150ms var(--ease-out),
+    background-color 200ms var(--ease-out),
+    transform 150ms var(--ease-out);
+}
+
+.node.selectable:hover {
+  border-color: #4a5260;
+}
+
+.node.selectable:active {
+  transform: translate(-50%, -50%) scale(0.97);
+}
+
+.node.selectable:focus {
+  outline: none;
+}
+
+.node.selectable:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+
+.node.is-selected {
+  border-color: var(--accent);
+  box-shadow:
+    inset 2px 0 0 var(--accent-kind),
+    0 0 0 4px rgb(122 167 255 / 0.22);
+}
+
+.node.is-dimmed {
+  opacity: 0.28;
+}
+
+/* 고른 노드는 흐름 밖이어도 알아볼 수 있게 덜 흐리게 */
+.node.is-dimmed.is-selected {
+  opacity: 0.7;
+}
+
+/* 흐름을 골랐을 때 선 */
+.ov-stage .edge {
+  transition: opacity 200ms var(--ease-out);
+}
+
+.edge-dim {
+  opacity: 0.16;
+}
+
+.edge-on {
+  stroke: #4b5a78;
+}
+
+.edge-current {
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+
+.edge-label.is-dimmed {
+  opacity: 0.25;
+}
+
+/* 흐름을 고르면 보이는 "이 흐름 자세히 보기" */
+.ov-deep {
+  flex: none;
+  font-size: var(--fs-sm);
+  text-decoration: none;
+}
+
+.ov-deep svg {
+  width: 14px;
+  height: 14px;
+}
+
+/* 요약 화면의 "더 깊이 보기" */
+.related {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 6px;
+  list-style: none;
+}
+
+.related a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'cat icon'
+    'title icon';
+  align-items: center;
+  column-gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--raised);
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color 150ms var(--ease-out), transform 150ms var(--ease-out);
+}
+
+.related a:hover {
+  border-color: var(--line-strong);
+}
+
+.related a:active {
+  transform: scale(0.97);
+}
+
+.related a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.related-cat {
+  grid-area: cat;
+  font-size: var(--fs-xs);
+  color: var(--dim);
+}
+
+.related-title {
+  grid-area: title;
+  font-size: var(--fs-sm);
+}
+
+.related svg {
+  grid-area: icon;
+  width: 14px;
+  height: 14px;
+  color: var(--dim);
+}
+
+/* 재생 조작과 지금 hop 설명 */
+.ov-controls {
+  align-items: flex-start;
+}
+
+.ov-caption {
+  flex: 1;
+  min-width: 0;
+  max-width: 75ch;
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.ov-caption-step {
+  display: block;
+  font-size: var(--fs-xs);
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.ov-hint {
+  padding: 12px 14px;
+  font-size: var(--fs-sm);
+  color: var(--dim);
+}
+
+/* 노드 상세 */
+.ov-kind {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fs-xs);
+  color: var(--muted);
+}
+
+.ov-kind .kind-icon {
+  width: 14px;
+  height: 14px;
+}
+
+.ov-lessons-title {
+  margin-top: 4px;
+}
+
+.ov-lessons {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: -4px -8px 0;
+  list-style: none;
+}
+
+.ov-lessons a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 8px;
+  border-radius: 6px;
+  font-size: var(--fs-sm);
+  color: var(--text);
+  text-decoration: none;
+  transition: background-color 150ms var(--ease-out);
+}
+
+.ov-lessons a:hover {
+  background: var(--raised);
+}
+
+.ov-lessons a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.ov-lessons svg {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  color: var(--dim);
+}
+
+.ov-empty {
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+
+/* 흐름 단계 목록 / 흐름 고르기 목록 */
+.ov-hops,
+.ov-flows {
+  list-style: none;
+  padding: 0 8px 10px;
+}
+
+.ov-hop,
+.ov-flow {
+  display: grid;
+  width: 100%;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  color: var(--muted);
+  cursor: pointer;
+  transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out);
+}
+
+.ov-hop {
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 10px;
+  padding: 8px 10px;
+  font-size: var(--fs-sm);
+}
+
+.ov-hop:hover,
+.ov-flow:hover {
+  background: var(--raised);
+}
+
+.ov-hop:focus-visible,
+.ov-flow:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.ov-hop.is-past {
+  color: var(--dim);
+}
+
+.ov-hop.is-current {
+  background: #18213a;
+  color: var(--text);
+  box-shadow: inset 2px 0 0 var(--accent);
+}
+
+.ov-hop-num {
+  font-size: var(--fs-xs);
+  color: var(--dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.ov-hop-label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--dim);
+}
+
+.ov-flow {
+  gap: 2px;
+  padding: 10px;
+}
+
+.ov-flow-title {
+  font-size: var(--fs-md);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.ov-flow-desc {
+  font-size: var(--fs-sm);
+}
+
+@media (max-width: 760px) {
+  .ov-frame {
+    max-height: 62dvh;
+  }
+
+  .ov-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ov-hop {
+    grid-template-columns: 24px minmax(0, 1fr);
+  }
+
+  .ov-hop-label {
+    display: none;
+  }
+
+  .lesson-head {
+    flex-wrap: wrap;
+  }
+
+  .lesson-head .ov-link {
+    margin-left: 44px;
+    padding: 4px 0;
+  }
+}

@@ -1,0 +1,564 @@
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  min-width: 0;
+}
+
+.panel-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px 10px;
+}
+
+/* 레슨 머리 */
+.lesson-head-text {
+  min-width: 0;
+}
+
+.lesson-title {
+  margin-top: 4px;
+  font-size: var(--fs-xl);
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+
+.lesson-sub {
+  margin-top: 4px;
+  font-size: var(--fs-md);
+  color: var(--muted);
+  max-width: 70ch;
+}
+
+/* 재생 조작 */
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 14px;
+}
+
+.transport {
+  display: flex;
+  gap: 6px;
+  flex: none;
+}
+
+.transport .btn-primary {
+  min-width: 104px;
+}
+
+.progress-wrap {
+  flex: 1;
+  min-width: 0;
+}
+
+.progress {
+  display: flex;
+  gap: 3px;
+  padding: 8px 0;
+  border-radius: 6px;
+  cursor: pointer;
+  touch-action: none;
+}
+
+.progress:focus {
+  outline: none;
+}
+
+/* 테두리는 막대만 감싼다. 아래 단계·이벤트 글자를 덮지 않게 안쪽으로 당긴다. */
+.progress:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -3px;
+}
+
+.progress-seg {
+  position: relative;
+  flex-basis: 0;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--raised-2);
+  overflow: hidden;
+}
+
+.progress-seg.is-current {
+  background: #2c3340;
+}
+
+.progress-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform-origin: left center;
+  transition: transform 220ms var(--ease-out);
+}
+
+.progress-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: var(--fs-xs);
+  color: var(--dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.speed {
+  display: flex;
+  flex: none;
+  padding: 2px;
+  border: 1px solid var(--line-strong);
+  border-radius: 7px;
+  background: #101318;
+}
+
+.speed-btn {
+  height: 28px;
+  min-width: 40px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color 150ms var(--ease-out), color 150ms var(--ease-out), transform 150ms var(--ease-out);
+}
+
+.speed-btn:active {
+  transform: scale(0.97);
+}
+
+.speed-btn[aria-pressed='true'] {
+  background: var(--raised-2);
+  color: var(--text);
+}
+
+@media (max-width: 760px) {
+  .controls {
+    flex-wrap: wrap;
+    gap: 10px 12px;
+    padding: 10px 12px;
+  }
+
+  .transport {
+    flex: 1;
+  }
+
+  .progress-wrap {
+    order: 3;
+    flex-basis: 100%;
+  }
+
+  .speed-btn {
+    min-width: 0;
+    padding: 0 7px;
+  }
+}
+
+/* STEP DETAILS */
+.details-count {
+  font-size: var(--fs-xs);
+  color: var(--dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.details-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 4px 18px 20px;
+  animation: fade-in 200ms var(--ease-out);
+}
+
+.details-step {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.details-title {
+  margin-top: -6px;
+  font-size: var(--fs-lg);
+  font-weight: 650;
+  line-height: 1.35;
+}
+
+.note {
+  padding: 10px 12px;
+  border-left: 2px solid var(--amber);
+  background: #1b1a14;
+  border-radius: 0 6px 6px 0;
+}
+
+.note-label {
+  display: block;
+  margin-bottom: 2px;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--amber);
+}
+
+.note p {
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* 이벤트 흐름 표 */
+.events-step {
+  font-size: var(--fs-xs);
+  color: var(--dim);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.events-scroll {
+  max-height: 260px;
+  overflow-y: auto;
+  border-top: 1px solid var(--line);
+}
+
+.event-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: var(--fs-sm);
+}
+
+.event-table th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 8px 12px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--dim);
+}
+
+.event-table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid #1c2027;
+  vertical-align: top;
+  transition: opacity 200ms var(--ease-out), background-color 150ms var(--ease-out);
+}
+
+.event-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.c-time {
+  width: 84px;
+}
+
+.c-from,
+.c-to {
+  width: 17%;
+}
+
+.c-kind {
+  width: 84px;
+}
+
+td.c-time,
+td.c-from,
+td.c-to,
+td.c-kind {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  line-height: 1.8;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+td.c-time {
+  color: var(--muted);
+}
+
+td.c-desc {
+  line-height: 1.55;
+}
+
+.kind-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text);
+}
+
+.kind-tag::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ev);
+}
+
+.event-table tr.is-active td {
+  background: #172036;
+}
+
+.event-table tr.is-active td:first-child {
+  box-shadow: inset 2px 0 0 var(--accent);
+  color: var(--text);
+}
+
+.event-table tr.is-past td {
+  opacity: 0.45;
+}
+
+/* 모바일: 표 행을 두 줄 카드로 */
+@media (max-width: 600px) {
+  .event-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .event-table,
+  .event-table tbody {
+    display: block;
+  }
+
+  .event-table tr {
+    display: grid;
+    grid-template-columns: auto auto 1fr auto;
+    grid-template-areas:
+      'time from to kind'
+      'desc desc desc desc';
+    column-gap: 8px;
+    padding: 10px 14px;
+    border-bottom: 1px solid #1c2027;
+    transition: opacity 200ms var(--ease-out), background-color 150ms var(--ease-out);
+  }
+
+  .event-table td {
+    padding: 0;
+    border: 0;
+    width: auto;
+  }
+
+  .event-table td.c-time { grid-area: time; }
+  .event-table td.c-from { grid-area: from; }
+  .event-table td.c-to { grid-area: to; }
+  .event-table td.c-kind { grid-area: kind; }
+  .event-table td.c-desc { grid-area: desc; margin-top: 2px; }
+
+  .event-table td.c-from::after {
+    content: ' →';
+    color: var(--dim);
+  }
+
+  .event-table tr.is-active {
+    background: #172036;
+    box-shadow: inset 2px 0 0 var(--accent);
+  }
+
+  .event-table tr.is-active td,
+  .event-table tr.is-active td:first-child {
+    background: none;
+    box-shadow: none;
+  }
+
+  .event-table tr.is-past {
+    opacity: 0.45;
+  }
+
+  .event-table tr.is-past td {
+    opacity: 1;
+  }
+}
+
+/* LESSON SUMMARY */
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 24px clamp(4px, 3vw, 28px) 20px;
+  animation: fade-in 220ms var(--ease-out);
+}
+
+.summary-title {
+  font-size: var(--fs-xl);
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+}
+
+.summary-points {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  counter-reset: pt;
+}
+
+.summary-points li {
+  position: relative;
+  padding-left: 28px;
+  counter-increment: pt;
+}
+
+.summary-points li::before {
+  content: counter(pt);
+  position: absolute;
+  left: 0;
+  top: 0.25em;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  background: var(--raised-2);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  line-height: 18px;
+  text-align: center;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.summary-sub {
+  margin-top: 6px;
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.summary-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.summary-actions .btn {
+  height: auto;
+  min-height: 34px;
+  white-space: normal;
+  text-align: left;
+}
+
+/* LESSON INTRO: 요약과 같은 틀을 쓴다 */
+.intro-block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.intro-problem {
+  max-width: 65ch;
+  padding: 12px 14px;
+  border-left: 2px solid var(--red);
+  background: #1d1517;
+  border-radius: 0 6px 6px 0;
+  font-size: var(--fs-md);
+  line-height: 1.7;
+}
+
+/* 소개 화면의 단계 목차 */
+.details-title-first {
+  margin-top: 0;
+}
+
+.outline {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+
+.outline li {
+  display: flex;
+  gap: 10px;
+}
+
+.outline-num {
+  flex: none;
+  width: 18px;
+  color: var(--dim);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 소개가 길어도(실습 레슨의 준비물 등) 시작 버튼이 늘 보이도록 화면 아래에 붙인다.
+   내용이 짧으면 원래 자리에 그대로 있다 */
+.intro .summary-actions {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  margin: 6px calc(-1 * clamp(4px, 3vw, 28px)) -20px;
+  padding: 14px clamp(4px, 3vw, 28px) 20px;
+  background: linear-gradient(to bottom, rgb(19 22 27 / 0), var(--panel) 28%);
+}
+
+/* 모바일: 버튼을 가로로 꽉 채운다 */
+@media (max-width: 760px) {
+  .intro .summary-actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    margin: 6px -12px -20px;
+    padding: 12px;
+    background: linear-gradient(to bottom, rgb(19 22 27 / 0), var(--panel) 30%);
+  }
+
+  .intro .summary-actions .btn {
+    flex: 1;
+  }
+}
+
+/* 불러오는 중 자리 표시 */
+.skel {
+  background: var(--raised);
+  border-radius: 6px;
+  animation: skel-pulse 1.4s ease-in-out infinite alternate;
+}
+
+.skel-text {
+  height: 1em;
+  max-width: 100%;
+}
+
+.lesson-title.skel-text {
+  height: 30px;
+}
+
+.skel-controls {
+  min-height: 61px;
+}
+
+@keyframes skel-pulse {
+  from { opacity: 0.55; }
+  to { opacity: 1; }
+}
+
+.load-error {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  padding: 24px;
+  color: var(--muted);
+}
+
+/* 블로그 연재 레슨의 설명 속 `코드` */
+.inline-code {
+  font-family: var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 0.92em;
+  padding: 0 0.3em;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.07);
+}

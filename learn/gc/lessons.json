@@ -1,0 +1,92 @@
+[
+ {
+  "id": "gc-os-basics",
+  "category": "gc",
+  "order": 1,
+  "title": "GC를 이해하기 위한 OS 기초: 프로세스와 스레드"
+ },
+ {
+  "id": "jvm-execution-classloading",
+  "category": "gc",
+  "order": 2,
+  "title": "JVM은 어떻게 실행되고 클래스를 로딩하는가"
+ },
+ {
+  "id": "gc-tuning-criteria",
+  "category": "gc",
+  "order": 3,
+  "title": "GC의 역할과 튜닝 기준: Ergonomics와 JVM 기본 설정"
+ },
+ {
+  "id": "jvm-tlab",
+  "category": "gc",
+  "order": 4,
+  "title": "JVM TLAB (Thread Local Allocation Buffer)"
+ },
+ {
+  "id": "gc-generational-collection",
+  "category": "gc",
+  "order": 5,
+  "title": "Generational GC 핵심 원리: GC root, remembered set, minor GC와 major GC"
+ },
+ {
+  "id": "gc-heap-generation-sizing",
+  "category": "gc",
+  "order": 6,
+  "title": "TLAB과 Generation 크기 조정: Serial GC의 힙 크기 옵션"
+ },
+ {
+  "id": "gc-collector-types",
+  "category": "gc",
+  "order": 7,
+  "title": "GC 종류: Serial, Parallel, G1, ZGC와 CMS, Shenandoah"
+ },
+ {
+  "id": "gc-parallel-collector",
+  "category": "gc",
+  "order": 8,
+  "title": "Parallel GC: GC 스레드, PLAB와 Ergonomics"
+ },
+ {
+  "id": "gc-g1-core",
+  "category": "gc",
+  "order": 9,
+  "title": "G1 GC 핵심 원리: region, mixed collection과 concurrent marking"
+ },
+ {
+  "id": "gc-g1-concurrent-marking",
+  "category": "gc",
+  "order": 10,
+  "title": "G1 GC concurrent marking: SATB, pre-write barrier와 TAMS"
+ },
+ {
+  "id": "gc-g1-remembered-set",
+  "category": "gc",
+  "order": 11,
+  "title": "G1 GC의 remembered set과 collection set"
+ },
+ {
+  "id": "gc-g1-humongous-evacuation",
+  "category": "gc",
+  "order": 12,
+  "title": "G1 GC: humongous object, evacuation failure와 full GC"
+ },
+ {
+  "id": "gc-g1-tuning",
+  "category": "gc",
+  "order": 13,
+  "title": "G1 GC 튜닝: young generation 크기, mixed GC, IHOP"
+ },
+ {
+  "id": "gc-zgc-summary",
+  "category": "gc",
+  "order": 14,
+  "title": "ZGC 핵심 요약과 튜닝 옵션"
+ },
+ {
+  "id": "gc-metaspace",
+  "category": "gc",
+  "order": 15,
+  "title": "Metaspace: class metadata와 High-Water Mark, 압축 클래스 포인터"
+ }
+]
