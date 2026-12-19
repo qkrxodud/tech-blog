@@ -1,0 +1,74 @@
+[
+ {
+  "id": "payment-state-machine",
+  "category": "payment",
+  "order": 1,
+  "title": "결제 기초: 인증, 승인, 매입, 취소와 상태 머신"
+ },
+ {
+  "id": "payment-transaction-boundary",
+  "category": "payment",
+  "order": 2,
+  "title": "가장 단순한 결제 구현과 트랜잭션 경계"
+ },
+ {
+  "id": "payment-amount-idempotency",
+  "category": "payment",
+  "order": 3,
+  "title": "결제 금액 검증과 멱등성"
+ },
+ {
+  "id": "payment-approval-unknown",
+  "category": "payment",
+  "order": 4,
+  "title": "PG 응답을 받지 못한 결제와 보정"
+ },
+ {
+  "id": "payment-partial-cancel",
+  "category": "payment",
+  "order": 5,
+  "title": "결제 취소와 부분 취소"
+ },
+ {
+  "id": "payment-webhook",
+  "category": "payment",
+  "order": 6,
+  "title": "PG 웹훅 처리"
+ },
+ {
+  "id": "payment-concurrency",
+  "category": "payment",
+  "order": 7,
+  "title": "결제 동시성 제어"
+ },
+ {
+  "id": "payment-stock-point-coupon",
+  "category": "payment",
+  "order": 8,
+  "title": "결제와 재고·포인트·쿠폰"
+ },
+ {
+  "id": "payment-outbox-kafka",
+  "category": "payment",
+  "order": 9,
+  "title": "Transactional Outbox와 Kafka"
+ },
+ {
+  "id": "payment-saga-inventory",
+  "category": "payment",
+  "order": 10,
+  "title": "Saga와 보상 트랜잭션"
+ },
+ {
+  "id": "payment-consumer-idempotency",
+  "category": "payment",
+  "order": 11,
+  "title": "컨슈머 멱등성·재시도·DLQ"
+ },
+ {
+  "id": "payment-reconciliation-resilience",
+  "category": "payment",
+  "order": 12,
+  "title": "대사와 장애 대응"
+ }
+]

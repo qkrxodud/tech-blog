@@ -1,0 +1,50 @@
+[
+ {
+  "id": "ddd-aggregate",
+  "category": "ddd-start",
+  "order": 3,
+  "title": "[도메인 주도 개발 시작하기] 애그리거트"
+ },
+ {
+  "id": "ddd-repository-model",
+  "category": "ddd-start",
+  "order": 4,
+  "title": "[도메인 주도 개발 시작하기] 리포지터리와 모델 구현"
+ },
+ {
+  "id": "ddd-spring-data-jpa-query",
+  "category": "ddd-start",
+  "order": 5,
+  "title": "[도메인 주도 개발 시작하기] 스프링 데이터 JPA를 이용한 조회 기능"
+ },
+ {
+  "id": "ddd-presentation-application",
+  "category": "ddd-start",
+  "order": 6,
+  "title": "[도메인 주도 개발 시작하기] 표현 영역과 응용 영역"
+ },
+ {
+  "id": "ddd-domain-service",
+  "category": "ddd-start",
+  "order": 7,
+  "title": "[도메인 주도 개발 시작하기] 도메인 서비스"
+ },
+ {
+  "id": "ddd-aggregate-transaction",
+  "category": "ddd-start",
+  "order": 8,
+  "title": "[도메인 주도 개발 시작하기] 애그리거트 트랜잭션 관리"
+ },
+ {
+  "id": "ddd-event",
+  "category": "ddd-start",
+  "order": 9,
+  "title": "[도메인 주도 개발 시작하기] 이벤트"
+ },
+ {
+  "id": "ddd-cqrs",
+  "category": "ddd-start",
+  "order": 10,
+  "title": "[도메인 주도 개발 시작하기] CQRS"
+ }
+]

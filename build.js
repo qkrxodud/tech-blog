@@ -843,7 +843,7 @@ ${sections.join('\n')}`;
 // course가 있는 연재는 공통 엔진(learn/engine/)을 쓰고 장 데이터가 learn/<course>/lessons/chNN.js에 있다.
 // 장 데이터가 있는 글에만 "이 장 따라가기" 링크를 단다(연재의 일부 장만 학습 페이지를 두는 연재도 있다).
 const LEARN_PAGES = {
-  '결제 시스템 챌린지': { href: 'learn/payment/', course: 'payment', desc: n => `${n}장을 단계마다 요청·응답이 움직이는 흐름도로 보여 줍니다. 다음을 누를 때마다 설명과 지나간 흐름이 함께 바뀝니다.` },
+  '결제 시스템 챌린지': { href: 'learn/payment/', desc: n => `${n}장을 클라이언트·결제 서버·PG·DB 사이로 요청과 응답이 움직이는 흐름도로 봅니다. 단계를 넘길 때마다 설명과 이벤트 표가 함께 바뀝니다.` },
   'GC 챌린지': { href: 'learn/gc/', desc: n => `${n}편을 스레드와 메모리 영역 사이로 할당·이동·마킹이 움직이는 흐름도로 봅니다. 단계를 넘길 때마다 설명과 이벤트 표가 함께 바뀝니다.` },
   '인프라 흐름 공부': { href: 'learn/infra/', desc: () => '같은 내용을 노드 사이로 요청과 메시지가 움직이는 흐름도로 봅니다. 단계를 넘길 때마다 설명과 이벤트 표가 함께 바뀝니다.' },
 };
@@ -878,7 +878,7 @@ const flowLessons = (() => {
 const flowMap = {};
 // 글 한 편이 레슨 하나인 연재 흐름 앱(learn-app/로 빌드, learn/<key>/app/). 레슨 id가 글 slug와 같다.
 const SERIES_APPS = {
-  'GC 챌린지': 'gc', 'ElasticSearch 적용기': 'elasticsearch', '도메인 주도 개발 시작하기': 'ddd-start',
+  'GC 챌린지': 'gc', '결제 시스템 챌린지': 'payment', 'ElasticSearch 적용기': 'elasticsearch', '도메인 주도 개발 시작하기': 'ddd-start',
   '만들면서 배우는 클린 아키텍처': 'clean-architecture',
 };
 // 앱을 빌드한 연재(learn/<key>/lessons.json이 있는 연재)만 카테고리·연재 페이지에 학습 페이지 입구를 단다.

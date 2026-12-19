@@ -3,106 +3,80 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>결제 시스템 챌린지 학습</title>
-<meta name="description" content="결제 시스템 챌린지 연재 12장을 단계별 움직이는 흐름도로 따라가며 익히는 학습 페이지입니다.">
-<link rel="icon" href="data:,">
-<link rel="stylesheet" href="../../assets/fonts.css">
-<link rel="stylesheet" href="../engine/learn.css">
-<script src="../../assets/theme.js"></script>
+<title>결제 시스템 챌린지 — 흐름도로 보기 | 코징의 개발탐방</title>
+<meta name="description" content="결제 시스템 챌린지 연재를 요청과 데이터가 움직이는 흐름도로 따라가는 학습 페이지">
+<link rel="icon" href="app/favicon.svg">
+<style>
+  /* 앱(learn/payment/app/)이 어두운 화면 하나뿐이라 위 막대도 같은 색으로 맞춘다. */
+  :root { --bg: #0d0f13; --panel: #13161b; --line: #262b34; --text: #e5e7eb; --muted: #9aa1ad; --accent: #7aa7ff; --accent-ink: #0b1020; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
+    font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif; }
+  body { display: flex; flex-direction: column; }
+  .bar { flex: none; display: flex; align-items: center; gap: 14px; height: 48px; padding: 0 16px;
+    background: var(--panel); border-bottom: 1px solid var(--line); }
+  .home { color: var(--muted); text-decoration: none; font-size: 13px; white-space: nowrap; }
+  .home:hover { color: var(--text); }
+  .title { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .title .sub { color: var(--muted); font-weight: 500; margin-left: 6px; }
+  .views { margin-left: auto; flex: none; display: flex; border: 1px solid var(--line); border-radius: 8px; padding: 2px; }
+  .views a, .views span { padding: 5px 12px; border-radius: 6px; font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+  .views a { color: var(--muted); }
+  .views a:hover { color: var(--text); }
+  .views span { background: var(--accent); color: var(--accent-ink); }
+  .views a:focus-visible, .home:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  iframe { flex: 1; width: 100%; border: 0; display: block; }
+  @media (max-width: 560px) {
+    .bar { gap: 10px; padding: 0 12px; }
+    .home .long, .title .sub { display: none; }
+  }
+</style>
 </head>
 <body>
-<div class="app">
-  <header class="topbar">
-    <a class="brand" href="../../">~/tech-blog</a>
-    <span class="crumb-sep">/</span>
-    <span class="brand-sub">결제 시스템 챌린지 학습</span>
-    <a class="top-link" href="../../series/payment-challenge/">결제 연재 글</a>
-    <button id="theme-toggle" class="icon-btn" type="button" aria-label="화면 테마 바꾸기">☀</button>
-  </header>
-
-  <aside class="course" aria-label="장 목록">
-    <button type="button" class="course-head" aria-expanded="false" aria-controls="course-nav"><span>장 목록</span><span class="muted" id="course-count"></span></button>
-    <nav id="course-nav"></nav>
-    <div class="progress"><span>다 본 장</span><span id="progress-count">0 / 12</span></div>
-  </aside>
-
-  <main class="lesson" id="lesson">
-    <div class="lesson-head">
-      <div class="crumbs" id="crumbs"></div>
-      <div class="title-row">
-        <h1 id="lesson-title"></h1>
-        <div class="chips" id="chips"></div>
-      </div>
-      <p class="goal" id="lesson-goal"></p>
-    </div>
-
-    <section class="stage-card">
-      <div class="stage-top">
-        <div class="metrics" id="metrics"></div>
-        <div class="stage-btns">
-          <button class="btn" id="replay" type="button">↻ 다시 보기</button>
-          <button class="btn primary" id="play" type="button">▶ 자동 재생</button>
-        </div>
-      </div>
-      <p class="hint"><span class="wide">→ 키나 <b>다음</b>으로</span><span class="narrow">흐름도 아래 <b>다음 →</b>으로</span> 한 단계씩 넘기고, <b>▶ 자동 재생</b>은 끝까지 넘겨 보여 줍니다.</p>
-      <div class="stage-scroll"><svg id="stage" viewBox="0 0 1000 560" role="img" aria-label="단계 흐름도" aria-describedby="flowlog"></svg></div>
-      <div class="stage-nav">
-        <button class="btn" id="m-prev" type="button" aria-label="이전 단계">←</button>
-        <div class="m-head"><span id="m-pos"></span><b id="m-title"></b></div>
-        <button class="btn primary" id="m-next" type="button">다음 →</button>
-      </div>
-      <div class="legend" id="legend"></div>
-      <ol class="flowlog" id="flowlog" aria-label="이 단계에서 지나간 흐름"></ol>
-    </section>
-
-    <section class="steps-card">
-      <div class="steps-head"><span>이 장의 단계</span><span class="muted" id="steps-pos"></span></div>
-      <div class="stepbar-wrap"><ol class="stepbar" id="stepbar" aria-label="이 장의 단계"></ol></div>
-    </section>
-
-  </main>
-
-  <aside class="explain">
-    <div class="sr-only" id="live" aria-live="polite"></div>
-    <div class="explain-card">
-      <div class="explain-top"><span id="step-pos"></span><span class="tag" id="step-tag"></span><span class="mini-nav"><button class="icon-btn" id="x-prev" type="button" aria-label="이전 단계">←</button><button class="icon-btn" id="x-next" type="button" aria-label="다음 단계">→</button></span></div>
-      <h2 id="step-title"></h2>
-      <div class="step-body" id="step-body"></div>
-      <div class="note" id="step-note" hidden>
-        <div class="note-head">알아 둘 것</div>
-        <div id="step-note-text"></div>
-      </div>
-      <div class="changed" id="step-changed" hidden>
-        <div class="sub-head">바뀐 것</div>
-        <ul id="step-changed-list"></ul>
-      </div>
-      <a class="src-link" id="step-src" target="_self"></a>
-      <div class="nav-btns">
-        <button class="btn" id="prev" type="button">← 이전</button>
-        <button class="btn primary" id="next" type="button">다음 →</button>
-      </div>
-      <div class="kbd-hint"><kbd>←</kbd><kbd>→</kbd> 단계 · <kbd>R</kbd> 다시 보기 · <kbd>Space</kbd> 자동 재생</div>
-    </div>
-    <div class="learn-card">
-      <div class="sub-head">이 장에서 익히는 것</div>
-      <ul id="learn-list"></ul>
-    </div>
-  </aside>
-</div>
-
-<script src="course.js"></script>
-<script src="lessons/ch01.js"></script>
-<script src="lessons/ch02.js"></script>
-<script src="lessons/ch03.js"></script>
-<script src="lessons/ch04.js"></script>
-<script src="lessons/ch05.js"></script>
-<script src="lessons/ch06.js"></script>
-<script src="lessons/ch07.js"></script>
-<script src="lessons/ch08.js"></script>
-<script src="lessons/ch09.js"></script>
-<script src="lessons/ch10.js"></script>
-<script src="lessons/ch11.js"></script>
-<script src="lessons/ch12.js"></script>
-<script src="../engine/learn.js"></script>
+<header class="bar">
+  <a class="home" href="../../">← <span class="long">코징의 개발탐방</span></a>
+  <div class="title">결제 시스템 챌린지<span class="sub" id="lesson-title"></span></div>
+  <nav class="views" aria-label="보기 전환">
+    <a id="to-post" href="../../series/payment-challenge/">글로 보기</a>
+    <span aria-current="page">흐름도로 보기</span>
+  </nav>
+</header>
+<iframe id="app" title="결제 시스템 챌린지 흐름 학습 앱"></iframe>
+<script>
+  // 주소의 해시(#/kafka-acks)를 안쪽 앱에 그대로 넘기고, 앱에서 레슨을 옮기면 바깥 주소도 따라 바꾼다.
+  // 그래야 이 주소를 그대로 공유하거나 새로 고쳐도 같은 레슨이 열린다.
+  // "글로 보기"는 지금 레슨에 해당하는 글의 절로 보낸다(map.json은 블로그 빌드가 만든다).
+  var frame = document.getElementById('app');
+  var toPost = document.getElementById('to-post');
+  var lessonTitle = document.getElementById('lesson-title');
+  var map = {};
+  function current() { return (location.hash.match(/^#\/([\w-]+)/) || [])[1] || ''; }
+  function sync() {
+    var id = current(), hit = map[id];
+    toPost.href = hit ? '../../' + hit.url : '../../series/payment-challenge/';
+    lessonTitle.textContent = hit ? '· ' + hit.title : '';
+    document.title = (hit ? hit.title + ' — ' : '') + '결제 시스템 챌린지 | 코징의 개발탐방';
+  }
+  // 예전 결제 학습 페이지 주소(#ch4, #ch4/3)로 들어오면 그 장의 레슨으로 바꾼다
+  var OLD = {"1": "payment-state-machine", "2": "payment-transaction-boundary", "3": "payment-amount-idempotency", "4": "payment-approval-unknown", "5": "payment-partial-cancel", "6": "payment-webhook", "7": "payment-concurrency", "8": "payment-stock-point-coupon", "9": "payment-outbox-kafka", "10": "payment-saga-inventory", "11": "payment-consumer-idempotency", "12": "payment-reconciliation-resilience"};
+  var old = /^#ch(\d+)/.exec(location.hash);
+  if (old && OLD[old[1]]) history.replaceState(null, '', '#/' + OLD[old[1]]);
+  frame.src = 'app/' + location.hash;
+  frame.addEventListener('load', function () {
+    var w = frame.contentWindow;
+    function follow() {
+      if (w.location.hash !== location.hash) history.replaceState(null, '', w.location.hash || location.pathname);
+      sync();
+    }
+    w.addEventListener('hashchange', follow);
+    follow();
+  });
+  window.addEventListener('hashchange', function () {
+    var w = frame.contentWindow;
+    if (w && w.location.hash !== location.hash) w.location.hash = location.hash;
+    sync();
+  });
+  fetch('map.json').then(function (r) { return r.ok ? r.json() : {}; }).then(function (m) { map = m; sync(); }).catch(function () {});
+</script>
 </body>
 </html>

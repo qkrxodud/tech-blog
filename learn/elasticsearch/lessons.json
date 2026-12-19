@@ -1,0 +1,62 @@
+[
+ {
+  "id": "es-intro",
+  "category": "elasticsearch",
+  "order": 1,
+  "title": "ElasticSearch를 도입하게 된 이유"
+ },
+ {
+  "id": "es-terms-commands",
+  "category": "elasticsearch",
+  "order": 2,
+  "title": "RDBMS와 ElasticSearch 용어 대응시키기"
+ },
+ {
+  "id": "es-inverted-index",
+  "category": "elasticsearch",
+  "order": 3,
+  "title": "단어 검색은 어떻게 동작할까 — 역인덱스"
+ },
+ {
+  "id": "es-limitations",
+  "category": "elasticsearch",
+  "order": 4,
+  "title": "한계점과 개선해야 할 점"
+ },
+ {
+  "id": "es-indexing-structure",
+  "category": "elasticsearch",
+  "order": 5,
+  "title": "색인이 만들어지는 순서와 구조"
+ },
+ {
+  "id": "es-analyzer",
+  "category": "elasticsearch",
+  "order": 6,
+  "title": "애널라이저: 토크나이저와 필터"
+ },
+ {
+  "id": "es-mapping",
+  "category": "elasticsearch",
+  "order": 7,
+  "title": "매핑 설계"
+ },
+ {
+  "id": "es-search",
+  "category": "elasticsearch",
+  "order": 8,
+  "title": "검색 쿼리 기본"
+ },
+ {
+  "id": "es-bool-query",
+  "category": "elasticsearch",
+  "order": 9,
+  "title": "여러 조건을 함께 만족시키기 — bool 쿼리"
+ },
+ {
+  "id": "es-must-not",
+  "category": "elasticsearch",
+  "order": 10,
+  "title": "특정 조건을 제외하고 조회하기 — must_not"
+ }
+]

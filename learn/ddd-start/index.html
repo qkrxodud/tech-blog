@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>도메인 주도 개발 시작하기 — 흐름도로 보기 | 코징의 개발탐방</title>
+<meta name="description" content="도메인 주도 개발 시작하기 연재를 요청과 데이터가 움직이는 흐름도로 따라가는 학습 페이지">
+<link rel="icon" href="app/favicon.svg">
+<style>
+  /* 앱(learn/ddd-start/app/)이 어두운 화면 하나뿐이라 위 막대도 같은 색으로 맞춘다. */
+  :root { --bg: #0d0f13; --panel: #13161b; --line: #262b34; --text: #e5e7eb; --muted: #9aa1ad; --accent: #7aa7ff; --accent-ink: #0b1020; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text);
+    font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", sans-serif; }
+  body { display: flex; flex-direction: column; }
+  .bar { flex: none; display: flex; align-items: center; gap: 14px; height: 48px; padding: 0 16px;
+    background: var(--panel); border-bottom: 1px solid var(--line); }
+  .home { color: var(--muted); text-decoration: none; font-size: 13px; white-space: nowrap; }
+  .home:hover { color: var(--text); }
+  .title { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .title .sub { color: var(--muted); font-weight: 500; margin-left: 6px; }
+  .views { margin-left: auto; flex: none; display: flex; border: 1px solid var(--line); border-radius: 8px; padding: 2px; }
+  .views a, .views span { padding: 5px 12px; border-radius: 6px; font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+  .views a { color: var(--muted); }
+  .views a:hover { color: var(--text); }
+  .views span { background: var(--accent); color: var(--accent-ink); }
+  .views a:focus-visible, .home:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  iframe { flex: 1; width: 100%; border: 0; display: block; }
+  @media (max-width: 560px) {
+    .bar { gap: 10px; padding: 0 12px; }
+    .home .long, .title .sub { display: none; }
+  }
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="home" href="../../">← <span class="long">코징의 개발탐방</span></a>
+  <div class="title">도메인 주도 개발 시작하기<span class="sub" id="lesson-title"></span></div>
+  <nav class="views" aria-label="보기 전환">
+    <a id="to-post" href="../../series/ddd-start/">글로 보기</a>
+    <span aria-current="page">흐름도로 보기</span>
+  </nav>
+</header>
+<iframe id="app" title="도메인 주도 개발 시작하기 흐름 학습 앱"></iframe>
+<script>
+  // 주소의 해시(#/kafka-acks)를 안쪽 앱에 그대로 넘기고, 앱에서 레슨을 옮기면 바깥 주소도 따라 바꾼다.
+  // 그래야 이 주소를 그대로 공유하거나 새로 고쳐도 같은 레슨이 열린다.
+  // "글로 보기"는 지금 레슨에 해당하는 글의 절로 보낸다(map.json은 블로그 빌드가 만든다).
+  var frame = document.getElementById('app');
+  var toPost = document.getElementById('to-post');
+  var lessonTitle = document.getElementById('lesson-title');
+  var map = {};
+  function current() { return (location.hash.match(/^#\/([\w-]+)/) || [])[1] || ''; }
+  function sync() {
+    var id = current(), hit = map[id];
+    toPost.href = hit ? '../../' + hit.url : '../../series/ddd-start/';
+    lessonTitle.textContent = hit ? '· ' + hit.title : '';
+    document.title = (hit ? hit.title + ' — ' : '') + '도메인 주도 개발 시작하기 | 코징의 개발탐방';
+  }
+  frame.src = 'app/' + location.hash;
+  frame.addEventListener('load', function () {
+    var w = frame.contentWindow;
+    function follow() {
+      if (w.location.hash !== location.hash) history.replaceState(null, '', w.location.hash || location.pathname);
+      sync();
+    }
+    w.addEventListener('hashchange', follow);
+    follow();
+  });
+  window.addEventListener('hashchange', function () {
+    var w = frame.contentWindow;
+    if (w && w.location.hash !== location.hash) w.location.hash = location.hash;
+    sync();
+  });
+  fetch('map.json').then(function (r) { return r.ok ? r.json() : {}; }).then(function (m) { map = m; sync(); }).catch(function () {});
+</script>
+</body>
+</html>
