@@ -840,7 +840,7 @@ ${sections.join('\n')}`;
 
 // ---------- 카테고리 ----------
 // 연재를 단계별 흐름도로 따라가는 학습 페이지(learn/). 있는 연재만 카테고리·연재 페이지에 입구를 단다.
-// course가 있는 연재는 공통 엔진(learn/engine/)을 쓰고 장 데이터가 learn/<course>/lessons/chNN.js에 있다.
+// course가 있는 연재는 장 데이터가 learn/<course>/lessons/chNN.js에 있다(옛 공통 엔진 learn/engine/은 삭제됨, 지금은 쓰는 연재 없음).
 // 장 데이터가 있는 글에만 "이 장 따라가기" 링크를 단다(연재의 일부 장만 학습 페이지를 두는 연재도 있다).
 const LEARN_PAGES = {
   '결제 시스템 챌린지': { href: 'learn/payment/', desc: n => `${n}장을 클라이언트·결제 서버·PG·DB 사이로 요청과 응답이 움직이는 흐름도로 봅니다. 단계를 넘길 때마다 설명과 이벤트 표가 함께 바뀝니다.` },

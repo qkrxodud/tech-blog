@@ -225,4 +225,4 @@ C4가 합류하면 Eager 방식이라 소유권을 모두 내려놓기는 하지
 
 다음 글에서는 컨슈머 리밸런싱을 좀 더 깊이 정리하겠습니다.
 
-참고 영상: [컨슈머 리밸런싱](https://youtube.com/live/0_yAh6ee3_M?feature=share)
+참고 영상: [Kafka 8부: Consumer Rebalancing! (feat. static membership, sticky assignor, group.protocol)](https://youtube.com/live/0_yAh6ee3_M?feature=share)

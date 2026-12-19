@@ -234,4 +234,4 @@ public OrderResponse createOrder(CreateOrderRequest req, String key) {
 
 오늘은 중복 컨슘을 완벽히 피할 수 없는 이유와 컨슈머의 멱등성 구현이 필수인 경우와 아닌 경우, 이벤트 ID로 DB·Redis·3rd party API 로직을 멱등하게 만드는 방법, 그리고 쿠폰 발급 컨슈머와 멱등성 기능이 없는 3rd party API 예제에 대해 정리하였습니다. 프로듀서 쪽에서 Idempotent Producer를 쓰더라도 결국 마지막에 중복을 걸러 내는 것은 컨슈머 로직이라, 이벤트 ID를 어디서 만들고 어디에 기록할지를 처음 설계할 때부터 정해 두는 것이 중요할 것 같습니다.
 
-참고 영상: [컨슈머의 멱등성](https://youtube.com/live/RH7ZH7pd43Y?feature=share)
+참고 영상: [Kafka 16부: 컨슈머의 멱등성 (마지막 에피소드)](https://youtube.com/live/RH7ZH7pd43Y?feature=share)

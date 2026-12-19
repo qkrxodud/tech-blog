@@ -150,4 +150,4 @@ key를 사용하는 3번 방법에서는 같은 key의 hashing 값이 항상 같
 
 다음 글에서는 프로듀서 설정에 대해 정리하겠습니다.
 
-참고 영상: [프로듀서와 레코드](https://youtube.com/live/9d9aVj4rix4?feature=share)
+참고 영상: [Kafka 3부: Producer와 Record](https://youtube.com/live/9d9aVj4rix4?feature=share)

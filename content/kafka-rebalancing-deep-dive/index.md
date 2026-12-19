@@ -212,4 +212,4 @@ Eager와 Cooperative에서 revoke되는 파티션을 그림으로 비교한 것�
 
 다음 글에서는 AsyncKafkaConsumer에 대해 정리하겠습니다.
 
-참고 영상: [컨슈머 리밸런싱 심화](https://youtube.com/live/xi96cBaA5gs?feature=share)
+참고 영상: [Kafka 9부: KafkaConsumer 리밸런싱 동작 심화. classic 기준 (feat. JoinGroup/SyncGroup, Eager vs Cooperative)](https://youtube.com/live/xi96cBaA5gs?feature=share)

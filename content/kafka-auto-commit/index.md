@@ -253,4 +253,4 @@ Spring Kafka에서는 `enable.auto.commit=true`일 때 `spring.kafka.listener.im
 
 다음 글에서는 `enable.auto.commit=false`로 두고 `commitSync()`, `commitAsync()`를 직접 호출하는 수동 커밋에 대해 정리하겠습니다.
 
-참고 영상: [카프카 Auto Commit](https://youtube.com/live/KyKjCvlNhdo?feature=share)
+참고 영상: [Kafka 12부: auto commit 동작 방식 (컨슈머는 언제 커밋하는가?)](https://youtube.com/live/KyKjCvlNhdo?feature=share)

@@ -163,4 +163,4 @@ leader가 다운되면 ISR 중에 하나의 replica가 leader가 됩니다. 커�
 
 다음 글에서는 leader epoch에 대해 정리하겠습니다.
 
-참고 영상: [카프카의 commit과 High Watermark](https://youtube.com/live/aBl9YZrwXZ0?feature=share)
+참고 영상: [Kafka 5부: Commit과 High Watermark](https://youtube.com/live/aBl9YZrwXZ0?feature=share)

@@ -193,4 +193,4 @@ AsyncKafkaConsumer에서 새로 쓸 수 있는 컨슈머 설정은 `group.remote
 
 다음 글에서는 카프카의 Offset Commit에 대해 정리하겠습니다.
 
-참고 영상: [AsyncKafkaConsumer](https://youtube.com/live/tX7mKWerkws?feature=share)
+참고 영상: [Kafka 10부: 새로운 AsyncKafkaConsumer!! (v4.0.0 부터 정식 포함) 기존 컨슈머와는 어떤 차이가 있을까요??](https://youtube.com/live/tX7mKWerkws?feature=share)

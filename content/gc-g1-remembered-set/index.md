@@ -90,7 +90,7 @@ collection set 안에서 출발하는 참조는 evacuation하면서 따라가게
 - #1(old): E, H — H는 #0의 B를 참조합니다.
 - #2(survivor): C, L — GC root가 L을 참조합니다.
 - #3(eden): A — GC root가 A를 참조합니다.
-- #7(old): I, J, F
+- #7(old): I, J, F — I는 #0의 D와 #2의 C를, F는 #1의 H를 참조합니다.
 - #8(old): G, K — #7의 F가 G를 참조합니다.
 
 region마다 remembered set을 가지고 있다면 아래와 같습니다.

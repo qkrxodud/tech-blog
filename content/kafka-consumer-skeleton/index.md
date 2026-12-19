@@ -202,4 +202,4 @@ try {
 
 다음 글에서는 컨슈머 리밸런싱에 대해 정리하겠습니다.
 
-참고 영상: [카프카 컨슈머 뼈대 잡기](https://youtube.com/live/Rx7gugcDW3I?feature=share)
+참고 영상: [Kafka 7부: Consumer 기본기. 핵심 뼈대 잡기! (feat. group.id, subscribe(), group.protocol, etc)](https://youtube.com/live/Rx7gugcDW3I?feature=share)

@@ -261,4 +261,4 @@ lag가 계속 증가하는 상황에서는 아래 방법으로 해결합니다.
 
 다음 글에서는 컨슈머가 언제 commit하는지, auto commit에 대해 정리하겠습니다.
 
-참고 영상: [카프카 Offset Commit](https://youtube.com/live/PP25nlx9WrU?feature=share)
+참고 영상: [Kafka 11부: 컨슈머의 offset commit 왜 중요한가? (feat. fetch, offset lag)](https://youtube.com/live/PP25nlx9WrU?feature=share)

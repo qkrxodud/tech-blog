@@ -379,4 +379,4 @@ Spring-kafka에서는 AckMode를 통해 commit timing을 디테일하게 제어�
 
 다음 글에서는 ConsumerRebalanceListener에 대해 정리하겠습니다.
 
-참고 영상: [카프카 Manual Commit](https://youtube.com/live/jZ09HQx6gKU?feature=share)
+참고 영상: [Kafka 13부: manual commit 동작 방식 (enable.auto.commit=false)](https://youtube.com/live/jZ09HQx6gKU?feature=share)

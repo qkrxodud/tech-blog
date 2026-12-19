@@ -172,4 +172,4 @@ Broker1은 리더가 바뀌었으니 `OffsetsForLeaderEpochRequest (leader_epoch
 
 다음 글에서는 카프카 컨슈머의 뼈대를 잡는 내용을 정리하겠습니다.
 
-참고 영상: [leader epoch](https://youtube.com/live/C80kt8CnhhA?feature=share)
+참고 영상: [Kafka 6부: 리더 다운과 리더 에포크(Leader Epoch)](https://youtube.com/live/C80kt8CnhhA?feature=share)

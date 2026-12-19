@@ -299,4 +299,4 @@ Accumulation 단계부터 Send requests 단계까지 걸쳐 있기 때문에 강
 
 다음 글에서는 카프카의 commit과 High Watermark에 대해 정리하겠습니다.
 
-참고 영상: [프로듀서 설정](https://youtube.com/live/-uDZmf4xPA4?feature=share)
+참고 영상: [Kafka 4부: Producer 주요 설정](https://youtube.com/live/-uDZmf4xPA4?feature=share)

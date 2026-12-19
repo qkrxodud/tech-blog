@@ -159,4 +159,4 @@ Idempotent Producer를 쓰더라도 몇몇 코너 케이스에서는 카프카 �
 
 다음 글에서는 컨슈머의 멱등성에 대해 정리하겠습니다.
 
-참고 영상: [Idempotent Producer](https://youtube.com/live/sWW6dwAU9Sw?feature=share)
+참고 영상: [Kafka 15부: 멱등 프로듀서 (Idempotent Producer)](https://youtube.com/live/sWW6dwAU9Sw?feature=share)

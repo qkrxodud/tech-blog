@@ -225,4 +225,4 @@ onPartitionsRevoked는 Eager 리밸런싱에서만 항상 호출되고, Cooperat
 
 다음 글에서는 Idempotent Producer에 대해 정리하겠습니다.
 
-참고 영상: [ConsumerRebalanceListener](https://youtube.com/live/DWuc8humOk8?feature=share)
+참고 영상: [Kafka 14부: ConsumerRebalanceListener](https://youtube.com/live/DWuc8humOk8?feature=share)

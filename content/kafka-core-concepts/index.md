@@ -165,4 +165,4 @@ KRaft는 Zookeeper가 하던 역할을 Kafka cluster 내부의 일부 노드들�
 
 다음 글에서는 프로듀서와 레코드에 대해 정리하겠습니다.
 
-참고 영상: [카프카의 주요 개념들](https://youtube.com/live/VCSjdgV6d2c?feature=share)
+참고 영상: [Kafka 2부: 카프카의 주요 개념들. 큰 그림 잡기](https://youtube.com/live/VCSjdgV6d2c?feature=share)
