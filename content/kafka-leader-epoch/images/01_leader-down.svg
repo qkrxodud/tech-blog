@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 408" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>리더 Broker1이 R을 받아 Broker0에만 복제된 상태에서 다운되고, Broker2는 R을 갖지 못하며 프로듀서는 Exception을 받는다</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14.5px; font-weight: 700; fill: #1f2937; }
+    .t2 { font-size: 13px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .xs { font-size: 11px; fill: #6b7280; }
+    .lg { font-size: 12.5px; fill: #1f2937; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .cell { font-family: Menlo, Consolas, monospace; font-size: 13px; font-weight: 700; fill: #1f2937; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .num2 { font-size: 11px; font-weight: 700; fill: #ffffff; }
+    .hwt { font-size: 8.5px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 13px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .ept { font-size: 10.5px; fill: #4b5563; }
+    .epv { font-family: Menlo, Consolas, monospace; font-size: 11px; font-weight: 700; fill: #1f2937; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="aks" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#7c3aed"/></marker>
+    <marker id="apu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <marker id="api" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#a21caf"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="pkt2">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#fdba74" stroke="#c2410c" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#c2410c" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="srv">
+      <rect x="0" y="0" width="30" height="11" rx="3" fill="#cbd5e1" class="o"/>
+      <rect x="0" y="14" width="30" height="11" rx="3" fill="#cbd5e1" class="o"/>
+      <circle cx="6" cy="5.5" r="2" fill="#22c55e"/><circle cx="6" cy="19.5" r="2" fill="#22c55e"/>
+      <path d="M12,5.5 h13 M12,19.5 h13" stroke="#64748b" stroke-width="1.4" stroke-linecap="round"/>
+    </g>
+    <g id="srvd">
+      <rect x="0" y="0" width="30" height="11" rx="3" fill="#e5e7eb" class="o"/>
+      <rect x="0" y="14" width="30" height="11" rx="3" fill="#e5e7eb" class="o"/>
+      <circle cx="6" cy="5.5" r="2" fill="#ef4444"/><circle cx="6" cy="19.5" r="2" fill="#ef4444"/>
+      <path d="M12,5.5 h13 M12,19.5 h13" stroke="#9ca3af" stroke-width="1.4" stroke-linecap="round"/>
+    </g>
+    <g id="doc">
+      <path d="M0,0 h18 l8,8 v24 h-26 z" fill="#ffffff" class="o"/>
+      <path d="M18,0 v8 h8" fill="#e5e7eb" class="o"/>
+      <path d="M5,13 h14 M5,19 h14 M5,25 h9" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <rect width="760" height="408" fill="#ffffff"/>
+  <text x="24" y="32" class="h">리더 다운 — R이 Broker0에만 복제된 채 리더가 죽는다</text>
+  <text x="24" y="56" class="s m">acks=all · min.insync.replicas=2</text>
+  <circle cx="560" cy="80" r="18" fill="#fdba74" stroke="#c2410c" stroke-width="1.6"/>
+  <text x="560" y="85" class="t" text-anchor="middle">P</text>
+  <rect x="12" y="124" width="736" height="170" rx="16" fill="#f3f6fb" stroke="#9fb3d1" stroke-width="1.5"/>
+  <rect x="604" y="281" width="128" height="26" rx="6" fill="#5b7194"/>
+  <text x="668" y="299" class="tab" text-anchor="middle">Kafka cluster</text>
+  <rect x="24" y="150" width="184" height="122" rx="12" fill="#ece8fb" stroke="#9b88d6" stroke-width="1.6"/>
+  <use href="#srv" x="36" y="162"/>
+  <text x="76" y="177" class="t">Broker0</text>
+  <text x="76" y="194" class="s">logs-0 (F) · Follower</text>
+  <rect x="38" y="220" width="34" height="26" fill="#ffffff" stroke="#d1d5db" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="55.0" y="260" class="xs m" text-anchor="middle">0</text>
+  <rect x="72" y="220" width="34" height="26" fill="#ffffff" stroke="#d1d5db" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="89.0" y="260" class="xs m" text-anchor="middle">1</text>
+  <rect x="106" y="220" width="34" height="26" fill="#ffffff" stroke="#d1d5db" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="123.0" y="260" class="xs m" text-anchor="middle">2</text>
+  <rect x="140" y="220" width="34" height="26" fill="#ffffff" stroke="#d1d5db" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="157.0" y="260" class="xs m" text-anchor="middle">3</text>
+  <rect x="288" y="150" width="184" height="122" rx="12" fill="#e3f3e6" stroke="#16a34a" stroke-width="1.6"/>
+  <use href="#srv" x="300" y="162"/>
+  <text x="340" y="177" class="t">Broker1</text>
+  <text x="340" y="194" class="s">logs-0 (L) · Leader</text>
+  <rect x="302" y="220" width="34" height="26" fill="#ffffff" stroke="#d1d5db" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="319.0" y="260" class="xs m" text-anchor="middle">0</text>
+  <rect x="336" y="220" width="34" height="26" fill="#ffffff" stroke="#d1d5db" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="353.0" y="260" class="xs m" text-anchor="middle">1</text>
+  <rect x="370" y="220" width="34" height="26" fill="#ffffff" stroke="#d1d5db" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="387.0" y="260" class="xs m" text-anchor="middle">2</text>
+  <rect x="404" y="220" width="34" height="26" fill="#ffffff" stroke="#d1d5db" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="421.0" y="260" class="xs m" text-anchor="middle">3</text>
+  <rect x="552" y="150" width="184" height="122" rx="12" fill="#ece8fb" stroke="#9b88d6" stroke-width="1.6"/>
+  <use href="#srv" x="564" y="162"/>
+  <text x="604" y="177" class="t">Broker2</text>
+  <text x="604" y="194" class="s">logs-0 (F) · Follower</text>
+  <rect x="566" y="220" width="34" height="26" fill="#ffffff" stroke="#d1d5db" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="583.0" y="260" class="xs m" text-anchor="middle">0</text>
+  <rect x="600" y="220" width="34" height="26" fill="#ffffff" stroke="#d1d5db" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="617.0" y="260" class="xs m" text-anchor="middle">1</text>
+  <rect x="634" y="220" width="34" height="26" fill="#ffffff" stroke="#d1d5db" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="651.0" y="260" class="xs m" text-anchor="middle">2</text>
+  <rect x="668" y="220" width="34" height="26" fill="#ffffff" stroke="#d1d5db" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="685.0" y="260" class="xs m" text-anchor="middle">3</text>
+  <path d="M542,86 H450 V146" fill="none" stroke="#c2410c" stroke-width="1.6" marker-end="url(#aor)"/>
+  <circle cx="496.0" cy="86" r="10" fill="#111827"/><text x="496.0" y="90" class="num2" text-anchor="middle">1</text>
+  <path d="M212,186 H284" fill="none" stroke="#7c3aed" stroke-width="1.6" marker-start="url(#aks)" marker-end="url(#apu)"/>
+  <circle cx="248.0" cy="170" r="10" fill="#111827"/><text x="248.0" y="174" class="num2" text-anchor="middle">2</text>
+  <g opacity="1"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.158;0.16;1"/>
+  <rect x="302" y="220" width="34" height="26" fill="#fef3c7" stroke="#d4a845" stroke-width="1.4"/>
+  <text x="319.0" y="238" class="cell" text-anchor="middle" style="fill: #1f2937">R</text>
+  </g>
+  <g opacity="1"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.418;0.42;1"/>
+  <rect x="38" y="220" width="34" height="26" fill="#fef3c7" stroke="#d4a845" stroke-width="1.4"/>
+  <text x="55.0" y="238" class="cell" text-anchor="middle" style="fill: #1f2937">R</text>
+  </g>
+  <g opacity="1"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.418;0.42;1"/>
+  <circle cx="208" cy="150" r="10" fill="#111827"/><text x="208" y="154" class="num2" text-anchor="middle">3</text>
+  </g>
+  <g opacity="1"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.618;0.62;1"/>
+  <circle cx="288" cy="150" r="10" fill="#111827"/><text x="288" y="154" class="num2" text-anchor="middle">4</text>
+  </g>
+  <path d="M43.0,202 h24 v10 l-12,6 l-12,-6 z" fill="#22c55e" stroke="#15803d" stroke-width="1"/>
+  <text x="55.0" y="211" class="hwt" text-anchor="middle">HW</text>
+  <path d="M307.0,202 h24 v10 l-12,6 l-12,-6 z" fill="#22c55e" stroke="#15803d" stroke-width="1"/>
+  <text x="319.0" y="211" class="hwt" text-anchor="middle">HW</text>
+  <path d="M571.0,202 h24 v10 l-12,6 l-12,-6 z" fill="#22c55e" stroke="#15803d" stroke-width="1"/>
+  <text x="583.0" y="211" class="hwt" text-anchor="middle">HW</text>
+  <g opacity="1"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.618;0.62;1"/>
+  <rect x="288" y="150" width="184" height="122" rx="12" fill="#f3f4f6" fill-opacity="0.78" stroke="#9ca3af" stroke-width="1.6" stroke-dasharray="6 4"/>
+  <use href="#srvd" x="300" y="162"/>
+  <use href="#xmark" x="446" y="172"/>
+  <text x="380.0" y="212" class="badt" text-anchor="middle">다운</text>
+  </g>
+  <g opacity="1"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.698;0.7;1"/>
+  <text x="612" y="85" class="badt" text-anchor="start">Exception</text>
+  </g>
+  <g opacity="1"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.698;0.7;1"/>
+  <use href="#xmark" x="596" y="80"/>
+  </g>
+  <g opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.158;0.16;0.22;0.222;1"/>
+  <rect x="285" y="147" width="190" height="128" rx="14" fill="none" stroke="#16a34a" stroke-width="3.5"/>
+  </g>
+  <g opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.418;0.42;0.48;0.482;1"/>
+  <rect x="21" y="147" width="190" height="128" rx="14" fill="none" stroke="#7c3aed" stroke-width="3.5"/>
+  </g>
+  <g opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.618;0.62;0.7;0.702;1"/>
+  <rect x="285" y="147" width="190" height="128" rx="14" fill="none" stroke="#dc2626" stroke-width="3.5"/>
+  </g>
+  <circle cx="34" cy="316" r="10" fill="#111827"/><text x="34" y="320" class="num2" text-anchor="middle">1</text>
+  <text x="52" y="320" class="lg">프로듀서가 <tspan font-family="Menlo, Consolas, monospace" font-size="11.5px">produce [R]</tspan> — 리더 Broker1의 offset 0에 R이 쓰인다</text>
+  <circle cx="34" cy="338" r="10" fill="#111827"/><text x="34" y="342" class="num2" text-anchor="middle">2</text>
+  <text x="52" y="342" class="lg">Broker0이 <tspan font-family="Menlo, Consolas, monospace" font-size="11.5px">FetchRequest (offset=0)</tspan>, 리더가 <tspan font-family="Menlo, Consolas, monospace" font-size="11.5px">FetchResponse (hw=0, records=[R])</tspan>로 답한다</text>
+  <circle cx="34" cy="360" r="10" fill="#111827"/><text x="34" y="364" class="num2" text-anchor="middle">3</text>
+  <text x="52" y="364" class="lg">Broker0에 R이 복제되지만 HW는 아직 모두 0이다. Broker2는 아직 가져가지 못했다</text>
+  <circle cx="34" cy="382" r="10" fill="#111827"/><text x="34" y="386" class="num2" text-anchor="middle">4</text>
+  <text x="52" y="386" class="lg">Leader Down! — 리더가 다운되고, 프로듀서는 Exception을 받는다</text>
+  <g class="anim" opacity="0">
+    <use href="#pkt"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" path="M542,86 H450 V160" keyPoints="0;0;1;1" keyTimes="0;0.03;0.16;1"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.024;0.026;0.172;0.174;1"/>
+  </g>
+  <g class="anim" opacity="0">
+    <use href="#pkt"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" path="M208,186 H288 H208" keyPoints="0;0;0.5;0.5;1;1" keyTimes="0;0.22;0.3;0.34;0.42;1"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.214;0.216;0.432;0.434;1"/>
+  </g>
+</svg>

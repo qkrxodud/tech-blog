@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 450" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>dynamic과 static membership — dynamic은 종료할 때 LeaveGroup을 보내 리밸런싱되고 재시작하면 새 member.id를 받아 다른 컨슈머로 인지되어 또 리밸런싱된다. static은 LeaveGroup을 보내지 않고, session.timeout.ms 안에 같은 group.instance.id로 돌아오면 리밸런싱하지 않는다</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14.5px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .lbl { font-size: 12px; fill: #4b5563; }
+    .cell { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1f2937; }
+    .chip { font-family: Menlo, Consolas, monospace; font-size: 12.5px; font-weight: 700; fill: #1f2937; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 13px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .ex { font-size: 11.5px; fill: #9ca3af; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <marker id="abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="apu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="pkt2">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#fdba74" stroke="#c2410c" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#c2410c" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="srv">
+      <rect x="0" y="0" width="34" height="13" rx="3" fill="#cbd5e1" class="o"/>
+      <rect x="0" y="16" width="34" height="13" rx="3" fill="#cbd5e1" class="o"/>
+      <circle cx="7" cy="6.5" r="2.2" fill="#22c55e"/><circle cx="7" cy="22.5" r="2.2" fill="#22c55e"/>
+      <path d="M14,6.5 h14 M14,22.5 h14" stroke="#64748b" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="app">
+      <rect x="0" y="0" width="30" height="26" rx="4" fill="#bfdbfe" class="o"/>
+      <rect x="0" y="0" width="30" height="7" rx="3" fill="#60a5fa" class="o"/>
+      <path d="M6,13 h18 M6,19 h12" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="doc">
+      <path d="M0,0 h18 l8,8 v24 h-26 z" fill="#ffffff" class="o"/>
+      <path d="M18,0 v8 h8" fill="#e5e7eb" class="o"/>
+      <path d="M5,13 h14 M5,19 h14 M5,25 h9" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="heart">
+      <path d="M14,26 C4,18 0,13 0,8 A6.5,6.5 0 0 1 14,5 A6.5,6.5 0 0 1 28,8 C28,13 24,18 14,26 z" fill="#fb7185" class="o"/>
+      <path d="M4,13 h6 l2,-4 l3,8 l2,-4 h7" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="clock">
+      <circle cx="14" cy="14" r="13" fill="#fde68a" class="o"/>
+      <path d="M14,6 V14 L20,18" fill="none" stroke="#1f2937" stroke-width="1.8" stroke-linecap="round"/>
+    </g>
+    <g id="key">
+      <circle cx="8" cy="12" r="7" fill="#fbbf24" class="o"/>
+      <circle cx="8" cy="12" r="2.2" fill="#ffffff" class="o"/>
+      <path d="M15,12 h14 v5 M24,12 v4" fill="none" class="o"/>
+    </g>
+    <g id="gear">
+      <circle cx="14" cy="14" r="9" fill="#a5b4fc" class="o"/>
+      <path d="M14,1 v5 M14,22 v5 M1,14 h5 M22,14 h5 M5,5 l3.5,3.5 M19.5,19.5 l3.5,3.5 M23,5 l-3.5,3.5 M8.5,19.5 l-3.5,3.5" stroke="#1f2937" stroke-width="2.4" stroke-linecap="round"/>
+      <circle cx="14" cy="14" r="3.5" fill="#ffffff" class="o"/>
+    </g>
+  </defs>
+  <rect width="760" height="450" fill="#ffffff"/>
+
+  <text x="24" y="32" class="h">dynamic과 static membership — 재시작한 컨슈머를 알아보는가</text>
+  <rect x="16" y="62" width="728" height="160" rx="12" fill="#fafafa" stroke="#e5e7eb" stroke-width="1.6"/>
+  <text x="34" y="90" class="t">Dynamic membership</text>
+  <text x="213.6" y="90" class="s">group.instance.id 없음 (null)</text>
+  <rect x="34" y="112" width="156" height="84" rx="12" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.6"/>
+  <text x="50" y="147" class="t">종료</text>
+  <text x="50" y="174" class="s">LeaveGroup 전송</text>
+  <circle cx="34" cy="112" r="12" fill="#111827"/><text x="34" y="116" class="num" text-anchor="middle">1</text>
+  <line x1="190" y1="154" x2="210" y2="154" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <rect x="212" y="112" width="156" height="84" rx="12" fill="#fde8e8" stroke="#e08a8a" stroke-width="1.6"/>
+  <use href="#xmark" x="234" y="142"/>
+  <text x="252" y="147" class="badt">리밸런싱</text>
+  <text x="228" y="174" class="bads">즉시 일어남</text>
+  <circle cx="212" cy="112" r="12" fill="#111827"/><text x="212" y="116" class="num" text-anchor="middle">2</text>
+  <line x1="368" y1="154" x2="388" y2="154" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <rect x="390" y="112" width="156" height="84" rx="12" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.6"/>
+  <text x="406" y="147" class="t">재시작</text>
+  <text x="406" y="174" class="s">새 member.id 발급</text>
+  <circle cx="390" cy="112" r="12" fill="#111827"/><text x="390" y="116" class="num" text-anchor="middle">3</text>
+  <line x1="546" y1="154" x2="566" y2="154" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <rect x="568" y="112" width="156" height="84" rx="12" fill="#fde8e8" stroke="#e08a8a" stroke-width="1.6"/>
+  <use href="#xmark" x="590" y="142"/>
+  <text x="608" y="147" class="badt">리밸런싱</text>
+  <text x="584" y="174" class="bads">다른 컨슈머로 인지</text>
+  <circle cx="568" cy="112" r="12" fill="#111827"/><text x="568" y="116" class="num" text-anchor="middle">4</text>
+  <rect x="16" y="236" width="728" height="160" rx="12" fill="#fafafa" stroke="#e5e7eb" stroke-width="1.6"/>
+  <text x="34" y="264" class="t">Static membership</text>
+  <text x="204.39999999999998" y="264" class="s">group.instance.id 지정 (컨슈머마다 유니크)</text>
+  <rect x="34" y="286" width="156" height="84" rx="12" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.6"/>
+  <text x="50" y="321" class="t">종료</text>
+  <text x="50" y="348" class="s">LeaveGroup 안 보냄</text>
+  <circle cx="34" cy="286" r="12" fill="#111827"/><text x="34" y="290" class="num" text-anchor="middle">1</text>
+  <line x1="190" y1="328" x2="210" y2="328" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <rect x="212" y="286" width="156" height="84" rx="12" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.6"/>
+  <text x="228" y="321" class="t">살아 있다고 간주</text>
+  <text x="228" y="348" class="s">coordinator가 기다림</text>
+  <circle cx="212" cy="286" r="12" fill="#111827"/><text x="212" y="290" class="num" text-anchor="middle">2</text>
+  <line x1="368" y1="328" x2="388" y2="328" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <rect x="390" y="286" width="156" height="84" rx="12" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.6"/>
+  <text x="406" y="321" class="t">재시작</text>
+  <text x="406" y="348" class="s">session.timeout.ms 전</text>
+  <circle cx="390" cy="286" r="12" fill="#111827"/><text x="390" y="290" class="num" text-anchor="middle">3</text>
+  <line x1="546" y1="328" x2="566" y2="328" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <rect x="568" y="286" width="156" height="84" rx="12" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.6"/>
+  <use href="#vmark" x="590" y="316"/>
+  <text x="608" y="321" class="okt">리밸런싱 없음</text>
+  <text x="584" y="348" class="oks">같은 group.instance.id</text>
+  <circle cx="568" cy="286" r="12" fill="#111827"/><text x="568" y="290" class="num" text-anchor="middle">4</text>
+  <text x="380" y="420" class="s" text-anchor="middle">static이어도 session.timeout.ms가 만료되기 전에 재시작에 실패하면 리밸런싱이 일어난다</text>
+</svg>

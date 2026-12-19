@@ -1,0 +1,282 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 552" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>새 H가 offset 2에 쓰여 Broker1이 에포크 (2, 2)를 알게 되고, 복구된 Broker2는 epoch-1의 end offset 2를 받아 지울 것 없이 새 H를 받아 세 브로커의 로그와 에포크가 같아진다</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14.5px; font-weight: 700; fill: #1f2937; }
+    .t2 { font-size: 13px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .xs { font-size: 11px; fill: #6b7280; }
+    .lg { font-size: 12.5px; fill: #1f2937; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .cell { font-family: Menlo, Consolas, monospace; font-size: 13px; font-weight: 700; fill: #1f2937; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .num2 { font-size: 11px; font-weight: 700; fill: #ffffff; }
+    .hwt { font-size: 8.5px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 13px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .ept { font-size: 10.5px; fill: #4b5563; }
+    .epv { font-family: Menlo, Consolas, monospace; font-size: 11px; font-weight: 700; fill: #1f2937; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="aks" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#7c3aed"/></marker>
+    <marker id="apu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <marker id="api" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#a21caf"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="pkt2">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#fdba74" stroke="#c2410c" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#c2410c" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="srv">
+      <rect x="0" y="0" width="30" height="11" rx="3" fill="#cbd5e1" class="o"/>
+      <rect x="0" y="14" width="30" height="11" rx="3" fill="#cbd5e1" class="o"/>
+      <circle cx="6" cy="5.5" r="2" fill="#22c55e"/><circle cx="6" cy="19.5" r="2" fill="#22c55e"/>
+      <path d="M12,5.5 h13 M12,19.5 h13" stroke="#64748b" stroke-width="1.4" stroke-linecap="round"/>
+    </g>
+    <g id="srvd">
+      <rect x="0" y="0" width="30" height="11" rx="3" fill="#e5e7eb" class="o"/>
+      <rect x="0" y="14" width="30" height="11" rx="3" fill="#e5e7eb" class="o"/>
+      <circle cx="6" cy="5.5" r="2" fill="#ef4444"/><circle cx="6" cy="19.5" r="2" fill="#ef4444"/>
+      <path d="M12,5.5 h13 M12,19.5 h13" stroke="#9ca3af" stroke-width="1.4" stroke-linecap="round"/>
+    </g>
+    <g id="doc">
+      <path d="M0,0 h18 l8,8 v24 h-26 z" fill="#ffffff" class="o"/>
+      <path d="M18,0 v8 h8" fill="#e5e7eb" class="o"/>
+      <path d="M5,13 h14 M5,19 h14 M5,25 h9" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <rect width="760" height="552" fill="#ffffff"/>
+  <text x="24" y="32" class="h">Leader Epoch ③ — 복구된 Broker2까지 세 브로커의 로그가 같아진다</text>
+  <text x="24" y="56" class="s m">acks=all · min.insync.replicas=2</text>
+  <circle cx="560" cy="80" r="18" fill="#fdba74" stroke="#c2410c" stroke-width="1.6"/>
+  <text x="560" y="85" class="t" text-anchor="middle">P</text>
+  <circle cx="690" cy="80" r="18" fill="#f5d0fe" stroke="#a21caf" stroke-width="1.6"/>
+  <text x="690" y="85" class="t" text-anchor="middle">C</text>
+  <rect x="12" y="124" width="736" height="284" rx="16" fill="#f3f6fb" stroke="#9fb3d1" stroke-width="1.5"/>
+  <rect x="604" y="395" width="128" height="26" rx="6" fill="#5b7194"/>
+  <text x="668" y="413" class="tab" text-anchor="middle">Kafka cluster</text>
+  <rect x="24" y="150" width="184" height="200" rx="12" fill="#e3f3e6" stroke="#16a34a" stroke-width="1.6"/>
+  <use href="#srv" x="36" y="162"/>
+  <text x="76" y="177" class="t">Broker0</text>
+  <text x="76" y="194" class="s">logs-0 (L) · Leader</text>
+  <rect x="38" y="220" width="34" height="26" fill="#ffffff" stroke="#d1d5db" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="55.0" y="260" class="xs m" text-anchor="middle">0</text>
+  <rect x="72" y="220" width="34" height="26" fill="#ffffff" stroke="#d1d5db" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="89.0" y="260" class="xs m" text-anchor="middle">1</text>
+  <rect x="106" y="220" width="34" height="26" fill="#ffffff" stroke="#d1d5db" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="123.0" y="260" class="xs m" text-anchor="middle">2</text>
+  <rect x="140" y="220" width="34" height="26" fill="#ffffff" stroke="#d1d5db" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="157.0" y="260" class="xs m" text-anchor="middle">3</text>
+  <rect x="38" y="272" width="156" height="16" fill="#e5e7eb"/>
+  <text x="64" y="284" class="ept" text-anchor="middle">epoch #</text>
+  <text x="142" y="284" class="ept" text-anchor="middle">startOffset</text>
+  <rect x="38" y="288" width="156" height="18" fill="#ffffff" stroke="#e5e7eb" stroke-width="1"/>
+  <rect x="38" y="306" width="156" height="18" fill="#ffffff" stroke="#e5e7eb" stroke-width="1"/>
+  <rect x="38" y="324" width="156" height="18" fill="#ffffff" stroke="#e5e7eb" stroke-width="1"/>
+  <g opacity="0"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.36;0.362;1"/>
+  <rect x="288" y="150" width="184" height="200" rx="12" fill="#e3f3e6" stroke="#16a34a" stroke-width="1.6"/>
+  <use href="#srv" x="300" y="162"/>
+  <text x="340" y="177" class="t">Broker2</text>
+  <text x="340" y="194" class="s">logs-0 (L) · Leader</text>
+  </g>
+  <g opacity="1"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.358;0.36;1"/>
+  <rect x="288" y="150" width="184" height="200" rx="12" fill="#ece8fb" stroke="#9b88d6" stroke-width="1.6"/>
+  <use href="#srv" x="300" y="162"/>
+  <text x="340" y="177" class="t">Broker2</text>
+  <text x="340" y="194" class="s">logs-0 (F) · Follower</text>
+  </g>
+  <rect x="302" y="220" width="34" height="26" fill="#ffffff" stroke="#d1d5db" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="319.0" y="260" class="xs m" text-anchor="middle">0</text>
+  <rect x="336" y="220" width="34" height="26" fill="#ffffff" stroke="#d1d5db" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="353.0" y="260" class="xs m" text-anchor="middle">1</text>
+  <rect x="370" y="220" width="34" height="26" fill="#ffffff" stroke="#d1d5db" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="387.0" y="260" class="xs m" text-anchor="middle">2</text>
+  <rect x="404" y="220" width="34" height="26" fill="#ffffff" stroke="#d1d5db" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="421.0" y="260" class="xs m" text-anchor="middle">3</text>
+  <rect x="302" y="272" width="156" height="16" fill="#e5e7eb"/>
+  <text x="328" y="284" class="ept" text-anchor="middle">epoch #</text>
+  <text x="406" y="284" class="ept" text-anchor="middle">startOffset</text>
+  <rect x="302" y="288" width="156" height="18" fill="#ffffff" stroke="#e5e7eb" stroke-width="1"/>
+  <rect x="302" y="306" width="156" height="18" fill="#ffffff" stroke="#e5e7eb" stroke-width="1"/>
+  <rect x="302" y="324" width="156" height="18" fill="#ffffff" stroke="#e5e7eb" stroke-width="1"/>
+  <rect x="552" y="150" width="184" height="200" rx="12" fill="#ece8fb" stroke="#9b88d6" stroke-width="1.6"/>
+  <use href="#srv" x="564" y="162"/>
+  <text x="604" y="177" class="t">Broker1</text>
+  <text x="604" y="194" class="s">logs-0 (F) · Follower</text>
+  <rect x="566" y="220" width="34" height="26" fill="#ffffff" stroke="#d1d5db" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="583.0" y="260" class="xs m" text-anchor="middle">0</text>
+  <rect x="600" y="220" width="34" height="26" fill="#ffffff" stroke="#d1d5db" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="617.0" y="260" class="xs m" text-anchor="middle">1</text>
+  <rect x="634" y="220" width="34" height="26" fill="#ffffff" stroke="#d1d5db" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="651.0" y="260" class="xs m" text-anchor="middle">2</text>
+  <rect x="668" y="220" width="34" height="26" fill="#ffffff" stroke="#d1d5db" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="685.0" y="260" class="xs m" text-anchor="middle">3</text>
+  <rect x="566" y="272" width="156" height="16" fill="#e5e7eb"/>
+  <text x="592" y="284" class="ept" text-anchor="middle">epoch #</text>
+  <text x="670" y="284" class="ept" text-anchor="middle">startOffset</text>
+  <rect x="566" y="288" width="156" height="18" fill="#ffffff" stroke="#e5e7eb" stroke-width="1"/>
+  <rect x="566" y="306" width="156" height="18" fill="#ffffff" stroke="#e5e7eb" stroke-width="1"/>
+  <rect x="566" y="324" width="156" height="18" fill="#ffffff" stroke="#e5e7eb" stroke-width="1"/>
+  <path d="M542,86 H186 V146" fill="none" stroke="#c2410c" stroke-width="1.6" marker-end="url(#aor)"/>
+  <circle cx="364.0" cy="86" r="10" fill="#111827"/><text x="364.0" y="90" class="num2" text-anchor="middle">1</text>
+  <path d="M644.0,354 V368 H116.0 V354" fill="none" stroke="#7c3aed" stroke-width="1.6" marker-start="url(#aks)" marker-end="url(#apu)"/>
+  <circle cx="380.0" cy="368" r="10" fill="#111827"/><text x="380.0" y="372" class="num2" text-anchor="middle">2</text>
+  <path d="M284,186 H212" fill="none" stroke="#7c3aed" stroke-width="1.6" marker-start="url(#aks)" marker-end="url(#apu)"/>
+  <circle cx="234.0" cy="170" r="10" fill="#111827"/><text x="234.0" y="174" class="num2" text-anchor="middle">4</text>
+  <circle cx="262.0" cy="170" r="10" fill="#111827"/><text x="262.0" y="174" class="num2" text-anchor="middle">5</text>
+  <rect x="38" y="220" width="34" height="26" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.4"/>
+  <text x="55.0" y="238" class="cell" text-anchor="middle" style="fill: #1f2937">M</text>
+  <rect x="72" y="220" width="34" height="26" fill="#fef3c7" stroke="#d4a845" stroke-width="1.4"/>
+  <text x="89.0" y="238" class="cell" text-anchor="middle" style="fill: #1f2937">H</text>
+  <text x="64" y="301" class="epv" text-anchor="middle">0</text>
+  <text x="142" y="301" class="epv" text-anchor="middle">0</text>
+  <text x="64" y="319" class="epv" text-anchor="middle">1</text>
+  <text x="142" y="319" class="epv" text-anchor="middle">0</text>
+  <rect x="302" y="220" width="34" height="26" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.4"/>
+  <text x="319.0" y="238" class="cell" text-anchor="middle" style="fill: #1f2937">M</text>
+  <rect x="336" y="220" width="34" height="26" fill="#fef3c7" stroke="#d4a845" stroke-width="1.4"/>
+  <text x="353.0" y="238" class="cell" text-anchor="middle" style="fill: #1f2937">H</text>
+  <text x="328" y="301" class="epv" text-anchor="middle">0</text>
+  <text x="406" y="301" class="epv" text-anchor="middle">0</text>
+  <text x="328" y="319" class="epv" text-anchor="middle">1</text>
+  <text x="406" y="319" class="epv" text-anchor="middle">0</text>
+  <rect x="566" y="220" width="34" height="26" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.4"/>
+  <text x="583.0" y="238" class="cell" text-anchor="middle" style="fill: #1f2937">M</text>
+  <rect x="600" y="220" width="34" height="26" fill="#fef3c7" stroke="#d4a845" stroke-width="1.4"/>
+  <text x="617.0" y="238" class="cell" text-anchor="middle" style="fill: #1f2937">H</text>
+  <text x="592" y="301" class="epv" text-anchor="middle">0</text>
+  <text x="670" y="301" class="epv" text-anchor="middle">0</text>
+  <text x="592" y="319" class="epv" text-anchor="middle">1</text>
+  <text x="670" y="319" class="epv" text-anchor="middle">0</text>
+  <text x="64" y="337" class="epv" text-anchor="middle">2</text>
+  <text x="142" y="337" class="epv" text-anchor="middle">2</text>
+  <g opacity="1"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.118;0.12;1"/>
+  <rect x="106" y="220" width="34" height="26" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/>
+  <text x="123.0" y="238" class="cell" text-anchor="middle" style="fill: #15803d">H</text>
+  </g>
+  <g opacity="1"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.318;0.32;1"/>
+  <rect x="634" y="220" width="34" height="26" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/>
+  <text x="651.0" y="238" class="cell" text-anchor="middle" style="fill: #15803d">H</text>
+  </g>
+  <g opacity="1"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.778;0.78;1"/>
+  <rect x="370" y="220" width="34" height="26" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/>
+  <text x="387.0" y="238" class="cell" text-anchor="middle" style="fill: #15803d">H</text>
+  </g>
+  <g opacity="1"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.318;0.32;1"/>
+  <rect x="566" y="324" width="156" height="18" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+  <text x="592" y="337" class="epv" text-anchor="middle">2</text>
+  <text x="670" y="337" class="epv" text-anchor="middle">2</text>
+  </g>
+  <g opacity="1"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.778;0.78;1"/>
+  <rect x="302" y="324" width="156" height="18" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/>
+  <text x="328" y="337" class="epv" text-anchor="middle">2</text>
+  <text x="406" y="337" class="epv" text-anchor="middle">2</text>
+  </g>
+  <g opacity="0"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.32;0.322;1"/>
+  <path d="M111.0,202 h24 v10 l-12,6 l-12,-6 z" fill="#22c55e" stroke="#15803d" stroke-width="1"/>
+  <text x="123.0" y="211" class="hwt" text-anchor="middle">HW</text>
+  </g>
+  <g opacity="1"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.318;0.32;1"/>
+  <path d="M145.0,202 h24 v10 l-12,6 l-12,-6 z" fill="#22c55e" stroke="#15803d" stroke-width="1"/>
+  <text x="157.0" y="211" class="hwt" text-anchor="middle">HW</text>
+  </g>
+  <g opacity="0"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.32;0.322;1"/>
+  <path d="M639.0,202 h24 v10 l-12,6 l-12,-6 z" fill="#22c55e" stroke="#15803d" stroke-width="1"/>
+  <text x="651.0" y="211" class="hwt" text-anchor="middle">HW</text>
+  </g>
+  <g opacity="1"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.318;0.32;1"/>
+  <path d="M673.0,202 h24 v10 l-12,6 l-12,-6 z" fill="#22c55e" stroke="#15803d" stroke-width="1"/>
+  <text x="685.0" y="211" class="hwt" text-anchor="middle">HW</text>
+  </g>
+  <g opacity="0"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.78;0.782;1"/>
+  <path d="M375.0,202 h24 v10 l-12,6 l-12,-6 z" fill="#22c55e" stroke="#15803d" stroke-width="1"/>
+  <text x="387.0" y="211" class="hwt" text-anchor="middle">HW</text>
+  </g>
+  <g opacity="1"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.778;0.78;1"/>
+  <path d="M409.0,202 h24 v10 l-12,6 l-12,-6 z" fill="#22c55e" stroke="#15803d" stroke-width="1"/>
+  <text x="421.0" y="211" class="hwt" text-anchor="middle">HW</text>
+  </g>
+  <g opacity="0"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="1;1;0;0" keyTimes="0;0.36;0.362;1"/>
+  <rect x="288" y="150" width="184" height="200" rx="12" fill="#f3f4f6" fill-opacity="0.78" stroke="#9ca3af" stroke-width="1.6" stroke-dasharray="6 4"/>
+  <use href="#srvd" x="300" y="162"/>
+  <use href="#xmark" x="446" y="172"/>
+  <text x="380.0" y="212" class="badt" text-anchor="middle">다운</text>
+  </g>
+  <g opacity="1"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.358;0.36;1"/>
+  <circle cx="472" cy="150" r="10" fill="#111827"/><text x="472" y="154" class="num2" text-anchor="middle">3</text>
+  </g>
+  <g opacity="1"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.358;0.36;1"/>
+  <text x="380.0" y="140" class="bads" text-anchor="middle">복구 됐으니 HW부터 삭제</text>
+  <line x1="310.0" y1="136" x2="450.0" y2="136" stroke="#b91c1c" stroke-width="1.6"/>
+  </g>
+  <g opacity="1"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.858;0.86;1"/>
+  <rect x="70" y="218" width="38" height="30" rx="4" fill="none" stroke="#16a34a" stroke-width="2.2"/>
+  <rect x="334" y="218" width="38" height="30" rx="4" fill="none" stroke="#16a34a" stroke-width="2.2"/>
+  <rect x="598" y="218" width="38" height="30" rx="4" fill="none" stroke="#16a34a" stroke-width="2.2"/>
+  </g>
+  <g opacity="1"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.858;0.86;1"/>
+  <rect x="104" y="218" width="38" height="30" rx="4" fill="none" stroke="#16a34a" stroke-width="2.2"/>
+  <rect x="368" y="218" width="38" height="30" rx="4" fill="none" stroke="#16a34a" stroke-width="2.2"/>
+  <rect x="632" y="218" width="38" height="30" rx="4" fill="none" stroke="#16a34a" stroke-width="2.2"/>
+  </g>
+  <g opacity="1"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1" keyTimes="0;0.858;0.86;1"/>
+  <text x="380" y="400" class="okt" text-anchor="middle">정합성 유지</text>
+  </g>
+  <g opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.118;0.12;0.18;0.182;1"/>
+  <rect x="21" y="147" width="190" height="206" rx="14" fill="none" stroke="#16a34a" stroke-width="3.5"/>
+  </g>
+  <g opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.318;0.32;0.38;0.382;1"/>
+  <rect x="549" y="147" width="190" height="206" rx="14" fill="none" stroke="#7c3aed" stroke-width="3.5"/>
+  </g>
+  <g opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.358;0.36;0.42;0.422;1"/>
+  <rect x="285" y="147" width="190" height="206" rx="14" fill="none" stroke="#7c3aed" stroke-width="3.5"/>
+  </g>
+  <g opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.778;0.78;0.84;0.842;1"/>
+  <rect x="285" y="147" width="190" height="206" rx="14" fill="none" stroke="#7c3aed" stroke-width="3.5"/>
+  </g>
+  <circle cx="34" cy="438" r="10" fill="#111827"/><text x="34" y="442" class="num2" text-anchor="middle">1</text>
+  <text x="52" y="442" class="lg"><tspan font-family="Menlo, Consolas, monospace" font-size="11.5px">produce [H]</tspan> — 리더 Broker0의 offset 2에 새 H(초록)가 쓰인다</text>
+  <circle cx="34" cy="460" r="10" fill="#111827"/><text x="34" y="464" class="num2" text-anchor="middle">2</text>
+  <text x="52" y="464" class="lg">Broker1이 새 H를 fetch해 오면서 offset 2부터 epoch-2가 시작됨을 알게 된다</text>
+  <circle cx="34" cy="482" r="10" fill="#111827"/><text x="34" y="486" class="num2" text-anchor="middle">3</text>
+  <text x="52" y="486" class="lg">Broker2가 복구되어 팔로워로 복귀 — HW부터 지우지 않는다</text>
+  <circle cx="34" cy="504" r="10" fill="#111827"/><text x="34" y="508" class="num2" text-anchor="middle">4</text>
+  <text x="52" y="508" class="lg"><tspan font-family="Menlo, Consolas, monospace" font-size="11.5px">OffsetsForLeaderEpochRequest (leader_epoch=1)</tspan> → <tspan font-family="Menlo, Consolas, monospace" font-size="11.5px">end_offset=2</tspan>, 지울 레코드가 없다</text>
+  <circle cx="34" cy="526" r="10" fill="#111827"/><text x="34" y="530" class="num2" text-anchor="middle">5</text>
+  <text x="52" y="530" class="lg"><tspan font-family="Menlo, Consolas, monospace" font-size="11.5px">FetchRequest (offset=2)</tspan> → <tspan font-family="Menlo, Consolas, monospace" font-size="11.5px">FetchResponse (hw=3, records=[H])</tspan>, 이어서 ISR 복귀</text>
+  <g class="anim" opacity="0">
+    <use href="#pkt"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" path="M542,86 H186 V160" keyPoints="0;0;1;1" keyTimes="0;0.03;0.12;1"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.024;0.026;0.132;0.134;1"/>
+  </g>
+  <g class="anim" opacity="0">
+    <use href="#pkt"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" path="M644.0,350 V368 H116.0 V350 V368 H644.0 V350" keyPoints="0;0;0.5;0.5;1;1" keyTimes="0;0.14;0.215;0.245;0.32;1"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.134;0.136;0.332;0.334;1"/>
+  </g>
+  <g class="anim" opacity="0">
+    <use href="#pkt"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" path="M288,186 H208 H288" keyPoints="0;0;0.5;0.5;1;1" keyTimes="0;0.42;0.485;0.515;0.58;1"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.414;0.416;0.592;0.594;1"/>
+  </g>
+  <g class="anim" opacity="0">
+    <use href="#pkt"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" path="M288,186 H208 H288" keyPoints="0;0;0.5;0.5;1;1" keyTimes="0;0.62;0.685;0.715;0.78;1"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.614;0.616;0.792;0.794;1"/>
+  </g>
+</svg>

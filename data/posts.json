@@ -1629,5 +1629,117 @@
     "series": "AI로 개발하는 방식",
     "seriesOrder": 3,
     "date": "2026-12-18"
+  },
+  {
+    "slug": "kafka-what-is",
+    "category": "kafka",
+    "series": "Kafka 챌린지",
+    "seriesOrder": 1,
+    "date": "2026-12-19"
+  },
+  {
+    "slug": "kafka-core-concepts",
+    "category": "kafka",
+    "series": "Kafka 챌린지",
+    "seriesOrder": 2,
+    "date": "2026-12-19"
+  },
+  {
+    "slug": "kafka-producer-record",
+    "category": "kafka",
+    "series": "Kafka 챌린지",
+    "seriesOrder": 3,
+    "date": "2026-12-19"
+  },
+  {
+    "slug": "kafka-producer-config",
+    "category": "kafka",
+    "series": "Kafka 챌린지",
+    "seriesOrder": 4,
+    "date": "2026-12-19"
+  },
+  {
+    "slug": "kafka-commit-high-watermark",
+    "category": "kafka",
+    "series": "Kafka 챌린지",
+    "seriesOrder": 5,
+    "date": "2026-12-19"
+  },
+  {
+    "slug": "kafka-leader-epoch",
+    "category": "kafka",
+    "series": "Kafka 챌린지",
+    "seriesOrder": 6,
+    "date": "2026-12-19"
+  },
+  {
+    "slug": "kafka-consumer-skeleton",
+    "category": "kafka",
+    "series": "Kafka 챌린지",
+    "seriesOrder": 7,
+    "date": "2026-12-19"
+  },
+  {
+    "slug": "kafka-consumer-rebalancing",
+    "category": "kafka",
+    "series": "Kafka 챌린지",
+    "seriesOrder": 8,
+    "date": "2026-12-19"
+  },
+  {
+    "slug": "kafka-rebalancing-deep-dive",
+    "category": "kafka",
+    "series": "Kafka 챌린지",
+    "seriesOrder": 9,
+    "date": "2026-12-19"
+  },
+  {
+    "slug": "kafka-async-consumer",
+    "category": "kafka",
+    "series": "Kafka 챌린지",
+    "seriesOrder": 10,
+    "date": "2026-12-19"
+  },
+  {
+    "slug": "kafka-offset-commit",
+    "category": "kafka",
+    "series": "Kafka 챌린지",
+    "seriesOrder": 11,
+    "date": "2026-12-19"
+  },
+  {
+    "slug": "kafka-auto-commit",
+    "category": "kafka",
+    "series": "Kafka 챌린지",
+    "seriesOrder": 12,
+    "date": "2026-12-19"
+  },
+  {
+    "slug": "kafka-manual-commit",
+    "category": "kafka",
+    "series": "Kafka 챌린지",
+    "seriesOrder": 13,
+    "date": "2026-12-19"
+  },
+  {
+    "slug": "kafka-rebalance-listener",
+    "category": "kafka",
+    "series": "Kafka 챌린지",
+    "seriesOrder": 14,
+    "date": "2026-12-19"
+  },
+  {
+    "slug": "kafka-idempotent-producer",
+    "category": "kafka",
+    "series": "Kafka 챌린지",
+    "seriesOrder": 15,
+    "date": "2026-12-19"
+  },
+  {
+    "slug": "kafka-consumer-idempotency",
+    "category": "kafka",
+    "series": "Kafka 챌린지",
+    "seriesOrder": 16,
+    "date": "2026-12-19"
   }
 ]

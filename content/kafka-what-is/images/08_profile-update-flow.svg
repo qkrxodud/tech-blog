@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 462" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>사용자 프로필 수정 이벤트가 카프카를 거쳐 스트림 처리에서 표준화되고, 다시 카프카를 거쳐 검색 인덱스·추천 시스템·Hadoop으로 각각 흘러가는 과정. 카프카를 오가는 경로는 그림 07 구조를 따른 예시</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14.5px; font-weight: 700; fill: #1f2937; }
+    .t2 { font-size: 13px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .xs { font-size: 11.5px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .lbl { font-size: 12px; fill: #4b5563; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 13px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .spine { stroke: #1f2937; stroke-width: 1.5; fill: none; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9ca3af"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="apu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="i-server">
+      <rect x="0" y="0" width="30" height="11" rx="3" fill="#cbd5e1" class="o"/>
+      <rect x="0" y="14" width="30" height="11" rx="3" fill="#cbd5e1" class="o"/>
+      <circle cx="6" cy="5.5" r="2" fill="#22c55e"/><circle cx="6" cy="19.5" r="2" fill="#22c55e"/>
+      <path d="M12,5.5 h13 M12,19.5 h13" stroke="#64748b" stroke-width="1.4" stroke-linecap="round"/>
+    </g>
+    <g id="i-db">
+      <path d="M1,5 v18 a12,5 0 0 0 24,0 v-18 a12,5 0 0 1 -24,0 z" fill="#60a5fa" class="o"/>
+      <path d="M1,14 a12,5 0 0 0 24,0" fill="none" class="o"/>
+      <ellipse cx="13" cy="5" rx="12" ry="5" fill="#bfdbfe" class="o"/>
+    </g>
+    <g id="i-app">
+      <rect x="0" y="0" width="28" height="22" rx="4" fill="#e0f2fe" class="o"/>
+      <rect x="0" y="0" width="28" height="6" rx="3" fill="#38bdf8" class="o"/>
+      <path d="M6,12 h16 M6,17 h10" stroke="#64748b" stroke-width="1.4" stroke-linecap="round"/>
+    </g>
+    <g id="i-kafka">
+      <circle cx="14" cy="14" r="13" fill="#c4b5fd" class="o"/>
+      <circle cx="14" cy="14" r="3.6" fill="#ffffff" class="o" stroke-width="1.2"/>
+      <circle cx="14" cy="5" r="2.6" fill="#ffffff" class="o" stroke-width="1.2"/>
+      <circle cx="14" cy="23" r="2.6" fill="#ffffff" class="o" stroke-width="1.2"/>
+      <circle cx="22" cy="9.5" r="2.6" fill="#ffffff" class="o" stroke-width="1.2"/>
+      <circle cx="22" cy="18.5" r="2.6" fill="#ffffff" class="o" stroke-width="1.2"/>
+      <path d="M14,7.6 V10.4 M14,17.6 V20.4 M17.2,12.3 L19.8,10.8 M17.2,15.7 L19.8,17.2" stroke="#1f2937" stroke-width="1.2"/>
+    </g>
+  </defs>
+  <rect width="760" height="462" fill="#ffffff"/>
+  <text x="24" y="32" class="h">프로필 수정 이벤트가 카프카를 거쳐 흘러가는 길</text>
+  <rect x="40" y="56" width="260" height="48" rx="10" fill="#f9fafb" stroke="#374151" stroke-width="1.5"/>
+  <use href="#i-app" x="56" y="69"/>
+  <text x="98" y="86" class="t">사용자 프로필 수정</text>
+  <line x1="170" y1="104" x2="170" y2="148" class="spine" marker-end="url(#ak)"/>
+  <rect x="40" y="150" width="260" height="60" rx="12" fill="#ece8fb" stroke="#9b88d6" stroke-width="1.8"/>
+  <rect x="40" y="150" width="260" height="60" rx="12" fill="none" stroke="#7c3aed" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;0.0448;0.0548;0.1048;0.1148;0.4824;0.4924;0.5424;0.5524;1"/></rect>
+  <use href="#i-kafka" x="58" y="166"/>
+  <text x="100" y="178" class="t">Kafka</text>
+  <text x="100" y="196" class="s">중앙 데이터 파이프라인</text>
+  <rect x="440" y="150" width="290" height="60" rx="12" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <rect x="440" y="150" width="290" height="60" rx="12" fill="none" stroke="#2563eb" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.2636;0.2736;0.3236;0.3336;1"/></rect>
+  <circle cx="440" cy="150" r="12" fill="#111827"/><text x="440" y="154" class="num" text-anchor="middle">1</text>
+  <use href="#i-server" x="458" y="168"/>
+  <text x="500" y="176" class="t">Stream processing</text>
+  <text x="500" y="196" class="s">회사 정보, 지리 정보 등 표준화</text>
+  <line x1="300" y1="168" x2="438" y2="168" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#apu)"/>
+  <line x1="440" y1="194" x2="302" y2="194" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#apu)"/>
+  <text x="370" y="160" class="xs" text-anchor="middle">원본 이벤트</text>
+  <text x="370" y="212" class="xs" text-anchor="middle">표준화된 이벤트</text>
+  <path d="M170,210 V300 M130,300 H630 M130,300 V338 M380,300 V338 M630,300 V338" fill="none" stroke="#1f2937" stroke-width="1.5"/>
+  <line x1="130" y1="320" x2="130" y2="338" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+  <line x1="380" y1="320" x2="380" y2="338" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+  <line x1="630" y1="320" x2="630" y2="338" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+  <rect x="20" y="340" width="220" height="62" rx="12" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <rect x="20" y="340" width="220" height="62" rx="12" fill="none" stroke="#16a34a" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.598;0.608;0.68;0.69;1"/></rect>
+  <circle cx="20" cy="340" r="12" fill="#111827"/><text x="20" y="344" class="num" text-anchor="middle">2</text>
+  <use href="#i-db" x="38" y="356"/>
+  <text x="78" y="366" class="t2">검색 인덱스</text>
+  <text x="78" y="386" class="s">소셜 그래프</text>
+  <rect x="270" y="340" width="220" height="62" rx="12" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <rect x="270" y="340" width="220" height="62" rx="12" fill="none" stroke="#16a34a" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.7;0.71;0.78;0.79;1"/></rect>
+  <circle cx="270" cy="340" r="12" fill="#111827"/><text x="270" y="344" class="num" text-anchor="middle">3</text>
+  <use href="#i-server" x="286" y="358"/>
+  <text x="328" y="366" class="t2">추천 시스템</text>
+  <text x="328" y="386" class="s">Job matching</text>
+  <rect x="520" y="340" width="220" height="62" rx="12" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <rect x="520" y="340" width="220" height="62" rx="12" fill="none" stroke="#16a34a" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.85;0.86;0.93;0.94;1"/></rect>
+  <circle cx="520" cy="340" r="12" fill="#111827"/><text x="520" y="344" class="num" text-anchor="middle">4</text>
+  <use href="#i-db" x="538" y="356"/>
+  <text x="578" y="366" class="t2">Hadoop</text>
+  <text x="578" y="386" class="s">→ warehouse에 제공</text>
+  <g transform="translate(24,424)">
+    <circle cx="13" cy="13" r="12" fill="#fde68a" class="o"/>
+    <path d="M13,5 V13 L18,16" fill="none" class="o" stroke-width="1.8"/>
+  </g>
+  <text x="58" y="442" class="s">이 과정이 밀리초 단위로 처리됨 · 카프카를 오가는 경로는 그림 07 구조를 따른 예시</text>
+  <g class="anim" opacity="0">
+    <use href="#pkt"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear"
+      path="M170,104 V168 H560 V194 H170 V300"
+      keyPoints="0;0;0.0656;0.4785;0.8914;1;1" keyTimes="0;0.02;0.0548;0.2736;0.4924;0.55;1"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.015;0.02;0.55;0.56;1"/>
+  </g>
+  <g class="anim" opacity="0">
+    <use href="#pkt"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear"
+      path="M170,300 H130 V340"
+      keyPoints="0;0;1;1;1" keyTimes="0;0.56;0.608;0.608;1"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.555;0.56;0.608;0.618;1"/>
+  </g>
+  <g class="anim" opacity="0">
+    <use href="#pkt"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear"
+      path="M170,300 H380 V340"
+      keyPoints="0;0;1;1;1" keyTimes="0;0.56;0.71;0.71;1"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.555;0.56;0.71;0.72;1"/>
+  </g>
+  <g class="anim" opacity="0">
+    <use href="#pkt"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear"
+      path="M170,300 H630 V340"
+      keyPoints="0;0;1;1;1" keyTimes="0;0.56;0.86;0.86;1"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.555;0.56;0.86;0.87;1"/>
+  </g>
+</svg>

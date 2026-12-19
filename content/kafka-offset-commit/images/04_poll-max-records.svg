@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>poll()과 FetchBuffer — 버퍼에 쌓인 레코드 중 max.poll.records만큼만 poll()이 반환해 애플리케이션이 처리하고, 남은 레코드는 다음 poll()에서 반환된다</title>
+    <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14.5px; font-weight: 700; fill: #1f2937; }
+    .t2 { font-size: 13px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .lbl { font-size: 12px; fill: #4b5563; }
+    .cell { font-family: Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 13px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .spine { stroke: #1f2937; stroke-width: 1.5; fill: none; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <marker id="abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="apu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <marker id="agy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9ca3af"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="pkt2">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#fdba74" stroke="#c2410c" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#c2410c" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="srv">
+      <rect x="0" y="0" width="34" height="13" rx="3" fill="#cbd5e1" class="o"/>
+      <rect x="0" y="16" width="34" height="13" rx="3" fill="#cbd5e1" class="o"/>
+      <circle cx="7" cy="6.5" r="2.2" fill="#22c55e"/><circle cx="7" cy="22.5" r="2.2" fill="#22c55e"/>
+      <path d="M14,6.5 h14 M14,22.5 h14" stroke="#64748b" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="app">
+      <rect x="0" y="0" width="30" height="26" rx="4" fill="#bfdbfe" class="o"/>
+      <rect x="0" y="0" width="30" height="7" rx="3" fill="#60a5fa" class="o"/>
+      <path d="M6,13 h18 M6,19 h12" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="doc">
+      <path d="M0,0 h18 l8,8 v24 h-26 z" fill="#ffffff" class="o"/>
+      <path d="M18,0 v8 h8" fill="#e5e7eb" class="o"/>
+      <path d="M5,13 h14 M5,19 h14 M5,25 h9" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="gear">
+      <circle cx="14" cy="14" r="11" fill="#fbbf24" class="o"/>
+      <circle cx="14" cy="14" r="4.5" fill="#ffffff" class="o"/>
+      <path d="M14,0 v5 M14,23 v5 M0,14 h5 M23,14 h5 M4,4 l3.5,3.5 M20.5,20.5 l3.5,3.5 M24,4 l-3.5,3.5 M7.5,20.5 l-3.5,3.5" class="o"/>
+    </g>
+    <g id="key">
+      <circle cx="8" cy="8" r="7" fill="#fbbf24" class="o"/>
+      <circle cx="8" cy="8" r="2.4" fill="#ffffff" class="o"/>
+      <path d="M14,10 l14,0 M24,10 v5 M20,10 v4" class="o" fill="none"/>
+    </g>
+    <g id="bytes">
+      <rect x="0" y="0" width="34" height="24" rx="4" fill="#e5e7eb" class="o"/>
+      <text x="17" y="16" text-anchor="middle" style="font-family: Menlo, Consolas, monospace; font-size: 9px; font-weight: 700; fill: #1f2937">0101</text>
+    </g>
+    <g id="obj">
+      <rect x="0" y="0" width="30" height="26" rx="6" fill="#a7f3d0" class="o"/>
+      <text x="15" y="18" text-anchor="middle" style="font-size: 12px; font-weight: 700; fill: #065f46">{ }</text>
+    </g>
+    <g id="thread">
+      <path d="M2,4 c8,0 8,8 16,8 s8,-8 16,-8" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+      <path d="M2,16 c8,0 8,8 16,8 s8,-8 16,-8" fill="none" stroke="#93c5fd" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g id="clock">
+      <circle cx="13" cy="13" r="12" fill="#fde68a" class="o"/>
+      <path d="M13,6 v7 l5,3" fill="none" class="o"/>
+    </g>
+  </defs>
+
+  <rect width="760" height="380" fill="#ffffff"/>
+  <text x="24" y="32" class="h">poll()과 FetchBuffer — max.poll.records만큼만 반환</text>
+  <rect x="24" y="64" width="390" height="196" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <use href="#doc" x="40" y="78"/>
+  <text x="78" y="94" class="t">FetchBuffer</text>
+  <text x="78" y="112" class="s">버퍼된 레코드 (개수는 예시)</text>
+  <rect x="44" y="164" width="33" height="30" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+  <rect x="79" y="164" width="33" height="30" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+  <rect x="114" y="164" width="33" height="30" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+  <rect x="149" y="164" width="33" height="30" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+  <rect x="184" y="164" width="33" height="30" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+  <rect x="219" y="164" width="33" height="30" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+  <rect x="254" y="164" width="33" height="30" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1.2"/>
+  <rect x="289" y="164" width="33" height="30" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1.2"/>
+  <rect x="324" y="164" width="33" height="30" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1.2"/>
+  <rect x="359" y="164" width="33" height="30" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1.2"/>
+  <path d="M44,158 V152 H252 V158" fill="none" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="148" y="146" class="cell" text-anchor="middle" style="font-size: 11px; fill: #1d4ed8">max.poll.records (500)</text>
+  <text x="328" y="146" class="s" text-anchor="middle" style="fill: #6b7280">남은 레코드</text>
+  <path d="M254,158 V152 H394 V158" fill="none" stroke="#9ca3af" stroke-width="1.6"/>
+  <text x="44" y="244" class="s" style="font-size: 11.5px">한 번에 너무 많이 반환하면 처리가 늦어질 수 있다</text>
+  <rect x="470" y="76" width="270" height="54" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <rect x="470" y="76" width="270" height="54" rx="10" fill="none" stroke="#2563eb" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.4784;0.4884;0.5384;0.5484;1"/></rect>
+  <circle cx="470" cy="76" r="12" fill="#111827"/><text x="470" y="80" class="num" text-anchor="middle">1</text>
+  <text x="490" y="99" class="t">poll() 반환</text>
+  <text x="490" y="118" class="s" style="font-size: 11.5px">최대 max.poll.records개</text>
+  <rect x="470" y="170" width="270" height="54" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <rect x="470" y="170" width="270" height="54" rx="10" fill="none" stroke="#16a34a" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.55;0.56;0.61;0.62;1"/></rect>
+  <circle cx="470" cy="170" r="12" fill="#111827"/><text x="470" y="174" class="num" text-anchor="middle">2</text>
+  <text x="490" y="193" class="t">애플리케이션 처리</text>
+  <text x="490" y="212" class="s" style="font-size: 11.5px">max.poll.interval.ms 안에 끝내야 함</text>
+  <rect x="470" y="264" width="270" height="54" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <rect x="470" y="264" width="270" height="54" rx="10" fill="none" stroke="#2563eb" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.91;0.92;0.97;0.98;1"/></rect>
+  <circle cx="470" cy="264" r="12" fill="#111827"/><text x="470" y="268" class="num" text-anchor="middle">3</text>
+  <text x="490" y="287" class="t">다음 poll()</text>
+  <text x="490" y="306" class="s" style="font-size: 11.5px">남은 레코드를 반환</text>
+  <line x1="605" y1="130" x2="605" y2="168" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <path d="M605,224 V244" fill="none" stroke="#9ca3af" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <g class="anim" opacity="0">
+    <use href="#pkt"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" path="M150,194 V222 H440 V103 H605 V197" keyPoints="0;0;0.8649;1;1;1" keyTimes="0;0.03;0.4884;0.56;0.56;1"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.025;0.03;0.56;0.57;1"/>
+  </g>
+  <g class="anim" opacity="0">
+    <use href="#pkt2"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" path="M330,194 V291 H605" keyPoints="0;0;1;1;1" keyTimes="0;0.62;0.92;0.92;1"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.615;0.62;0.92;0.93;1"/>
+  </g>
+</svg>

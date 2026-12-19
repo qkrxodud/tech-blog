@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>Partition 단위 분산 저장 — user_info_change 토픽의 partition0·1·2가 Broker1·2·3에 하나씩 나뉘어 저장되고, 브로커나 파티션을 더 붙이기 쉽다</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14.5px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .lbl { font-size: 12px; fill: #4b5563; }
+    .cell { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1f2937; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 13px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .spine { stroke: #1f2937; stroke-width: 1.5; fill: none; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <marker id="abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="apu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="srv">
+      <rect x="0" y="0" width="34" height="13" rx="3" fill="#cbd5e1" class="o"/>
+      <rect x="0" y="16" width="34" height="13" rx="3" fill="#cbd5e1" class="o"/>
+      <circle cx="7" cy="6.5" r="2.2" fill="#22c55e"/><circle cx="7" cy="22.5" r="2.2" fill="#22c55e"/>
+      <path d="M14,6.5 h14 M14,22.5 h14" stroke="#64748b" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="app">
+      <rect x="0" y="0" width="30" height="26" rx="4" fill="#bfdbfe" class="o"/>
+      <rect x="0" y="0" width="30" height="7" rx="3" fill="#60a5fa" class="o"/>
+      <path d="M6,13 h18 M6,19 h12" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="doc">
+      <path d="M0,0 h18 l8,8 v24 h-26 z" fill="#ffffff" class="o"/>
+      <path d="M18,0 v8 h8" fill="#e5e7eb" class="o"/>
+      <path d="M5,13 h14 M5,19 h14 M5,25 h9" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="lock">
+      <path d="M4,10 v-4 a6,6 0 0 1 12,0 v4" fill="none" class="o"/>
+      <rect x="0" y="10" width="20" height="14" rx="3" fill="#fbbf24" class="o"/>
+      <circle cx="10" cy="17" r="2" fill="#1f2937"/>
+    </g>
+  </defs>
+  <rect width="760" height="330" fill="#ffffff"/>
+  <text x="24" y="32" class="h">Partition 단위 분산 저장 — 토픽 하나가 여러 브로커에 나뉜다</text>
+  <rect x="16" y="64" width="728" height="222" rx="16" fill="#f3f6fb" stroke="#9fb3d1" stroke-width="1.5"/>
+  <rect x="32" y="52" width="140" height="26" rx="6" fill="#5b7194"/>
+  <text x="102.0" y="70" class="tab" text-anchor="middle">Kafka cluster</text>
+  <rect x="36" y="92" width="160" height="112" rx="12" fill="#ece8fb" stroke="#9b88d6" stroke-width="1.5"/>
+  <use href="#srv" x="50" y="102"/>
+  <text x="94" y="122" class="t">Broker1</text>
+  <rect x="44" y="148" width="16" height="24" fill="#fef3c7" stroke="#d4a845" stroke-width="1"/>
+  <text x="52.0" y="164.5" class="cell" text-anchor="middle">0</text>
+  <rect x="60" y="148" width="16" height="24" fill="#fef3c7" stroke="#d4a845" stroke-width="1"/>
+  <text x="68.0" y="164.5" class="cell" text-anchor="middle">1</text>
+  <rect x="76" y="148" width="16" height="24" fill="#fef3c7" stroke="#d4a845" stroke-width="1"/>
+  <text x="84.0" y="164.5" class="cell" text-anchor="middle">2</text>
+  <rect x="92" y="148" width="16" height="24" fill="#fef3c7" stroke="#d4a845" stroke-width="1"/>
+  <text x="100.0" y="164.5" class="cell" text-anchor="middle">3</text>
+  <rect x="108" y="148" width="16" height="24" fill="#fef3c7" stroke="#d4a845" stroke-width="1"/>
+  <text x="116.0" y="164.5" class="cell" text-anchor="middle">4</text>
+  <rect x="124" y="148" width="16" height="24" fill="#fef3c7" stroke="#d4a845" stroke-width="1"/>
+  <text x="132.0" y="164.5" class="cell" text-anchor="middle">5</text>
+  <rect x="140" y="148" width="16" height="24" fill="#fef3c7" stroke="#d4a845" stroke-width="1"/>
+  <text x="148.0" y="164.5" class="cell" text-anchor="middle">6</text>
+  <rect x="156" y="148" width="16" height="24" fill="#fef3c7" stroke="#d4a845" stroke-width="1"/>
+  <text x="164.0" y="164.5" class="cell" text-anchor="middle">7</text>
+  <rect x="172" y="148" width="16" height="24" fill="#fef3c7" stroke="#d4a845" stroke-width="1"/>
+  <text x="180.0" y="164.5" class="cell" text-anchor="middle">8</text>
+  <text x="44" y="192" class="lbl" fill="#b45309" style="fill: #b45309">partition0</text>
+  <rect x="212" y="92" width="160" height="112" rx="12" fill="#ece8fb" stroke="#9b88d6" stroke-width="1.5"/>
+  <use href="#srv" x="226" y="102"/>
+  <text x="270" y="122" class="t">Broker2</text>
+  <rect x="220" y="148" width="16" height="24" fill="#fef3c7" stroke="#d4a845" stroke-width="1"/>
+  <text x="228.0" y="164.5" class="cell" text-anchor="middle">0</text>
+  <rect x="236" y="148" width="16" height="24" fill="#fef3c7" stroke="#d4a845" stroke-width="1"/>
+  <text x="244.0" y="164.5" class="cell" text-anchor="middle">1</text>
+  <rect x="252" y="148" width="16" height="24" fill="#fef3c7" stroke="#d4a845" stroke-width="1"/>
+  <text x="260.0" y="164.5" class="cell" text-anchor="middle">2</text>
+  <rect x="268" y="148" width="16" height="24" fill="#fef3c7" stroke="#d4a845" stroke-width="1"/>
+  <text x="276.0" y="164.5" class="cell" text-anchor="middle">3</text>
+  <rect x="284" y="148" width="16" height="24" fill="#fef3c7" stroke="#d4a845" stroke-width="1"/>
+  <text x="292.0" y="164.5" class="cell" text-anchor="middle">4</text>
+  <rect x="300" y="148" width="16" height="24" fill="#fef3c7" stroke="#d4a845" stroke-width="1"/>
+  <text x="308.0" y="164.5" class="cell" text-anchor="middle">5</text>
+  <rect x="316" y="148" width="16" height="24" fill="#fef3c7" stroke="#d4a845" stroke-width="1"/>
+  <text x="324.0" y="164.5" class="cell" text-anchor="middle">6</text>
+  <rect x="332" y="148" width="16" height="24" fill="#fef3c7" stroke="#d4a845" stroke-width="1"/>
+  <text x="340.0" y="164.5" class="cell" text-anchor="middle">7</text>
+  <text x="220" y="192" class="lbl" fill="#b45309" style="fill: #b45309">partition1</text>
+  <rect x="388" y="92" width="160" height="112" rx="12" fill="#ece8fb" stroke="#9b88d6" stroke-width="1.5"/>
+  <use href="#srv" x="402" y="102"/>
+  <text x="446" y="122" class="t">Broker3</text>
+  <rect x="396" y="148" width="16" height="24" fill="#fef3c7" stroke="#d4a845" stroke-width="1"/>
+  <text x="404.0" y="164.5" class="cell" text-anchor="middle">0</text>
+  <rect x="412" y="148" width="16" height="24" fill="#fef3c7" stroke="#d4a845" stroke-width="1"/>
+  <text x="420.0" y="164.5" class="cell" text-anchor="middle">1</text>
+  <rect x="428" y="148" width="16" height="24" fill="#fef3c7" stroke="#d4a845" stroke-width="1"/>
+  <text x="436.0" y="164.5" class="cell" text-anchor="middle">2</text>
+  <rect x="444" y="148" width="16" height="24" fill="#fef3c7" stroke="#d4a845" stroke-width="1"/>
+  <text x="452.0" y="164.5" class="cell" text-anchor="middle">3</text>
+  <rect x="460" y="148" width="16" height="24" fill="#fef3c7" stroke="#d4a845" stroke-width="1"/>
+  <text x="468.0" y="164.5" class="cell" text-anchor="middle">4</text>
+  <rect x="476" y="148" width="16" height="24" fill="#fef3c7" stroke="#d4a845" stroke-width="1"/>
+  <text x="484.0" y="164.5" class="cell" text-anchor="middle">5</text>
+  <rect x="492" y="148" width="16" height="24" fill="#fef3c7" stroke="#d4a845" stroke-width="1"/>
+  <text x="500.0" y="164.5" class="cell" text-anchor="middle">6</text>
+  <rect x="508" y="148" width="16" height="24" fill="#fef3c7" stroke="#d4a845" stroke-width="1"/>
+  <text x="516.0" y="164.5" class="cell" text-anchor="middle">7</text>
+  <text x="396" y="192" class="lbl" fill="#b45309" style="fill: #b45309">partition2</text>
+  <rect x="564" y="92" width="160" height="112" rx="12" fill="#ffffff" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <use href="#srv" x="578" y="102" opacity="0.45"/>
+  <text x="622" y="122" class="t" fill="#6b7280" style="fill: #6b7280">Broker4</text>
+  <rect x="572" y="148" width="144" height="24" fill="#f9fafb" stroke="#9ca3af" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="644" y="165" class="lbl" text-anchor="middle">partition 추가</text>
+  <text x="644" y="192" class="lbl" text-anchor="middle">브로커 추가</text>
+  <path d="M36,218 v10 H548 v-10" fill="none" stroke="#5b7194" stroke-width="1.5"/>
+  <text x="292" y="250" class="t" text-anchor="middle" style="font-size: 13.5px">Topic: user_info_change</text>
+  <text x="292" y="270" class="s" text-anchor="middle">파티션 단위로 나뉘어 브로커 셋에 저장 (distributed)</text>
+  <text x="644" y="250" class="t" text-anchor="middle" style="font-size: 13.5px">scalability</text>
+  <text x="644" y="270" class="s" text-anchor="middle">더 붙이기 쉬워진다</text>
+  <text x="380" y="318" class="s" text-anchor="middle">파티션을 어느 브로커에 둘지는 예시 — 핵심은 토픽이 통째로가 아니라 파티션 단위로 흩어진다는 점</text>
+</svg>

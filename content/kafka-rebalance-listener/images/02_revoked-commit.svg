@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>onPartitionsRevoked에서 커밋하기 예시 — position이 logs-0 1402, logs-2 597이고 커밋된 offset이 1000, 0인 C1이 리밸런싱을 맞으면 onPartitionsRevoked 안에서 group coordinator인 Broker1에 1402와 597을 커밋한 뒤 파티션을 내려놓고, 다음 소유자는 1402부터 읽는다. 커밋하지 않으면 logs-0을 1000부터 다시 읽는다</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14.5px; font-weight: 700; fill: #1f2937; }
+    .t2 { font-size: 13px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .xs { font-size: 11px; fill: #6b7280; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 13px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .chip { font-size: 11.5px; font-weight: 700; fill: #1f2937; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .spine { stroke: #1f2937; stroke-width: 1.5; fill: none; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <marker id="agy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9ca3af"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="pkt2">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#fdba74" stroke="#c2410c" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#c2410c" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="srv">
+      <rect x="0" y="0" width="34" height="13" rx="3" fill="#cbd5e1" class="o"/>
+      <rect x="0" y="16" width="34" height="13" rx="3" fill="#cbd5e1" class="o"/>
+      <circle cx="7" cy="6.5" r="2.2" fill="#22c55e"/><circle cx="7" cy="22.5" r="2.2" fill="#22c55e"/>
+      <path d="M14,6.5 h14 M14,22.5 h14" stroke="#64748b" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="app">
+      <rect x="0" y="0" width="30" height="26" rx="4" fill="#bfdbfe" class="o"/>
+      <rect x="0" y="0" width="30" height="7" rx="3" fill="#60a5fa" class="o"/>
+      <path d="M6,13 h18 M6,19 h12" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="gear">
+      <circle cx="13" cy="13" r="11" fill="#fcd34d" class="o"/>
+      <circle cx="13" cy="13" r="4.5" fill="#ffffff" class="o"/>
+    </g>
+    <g id="clock">
+      <circle cx="13" cy="13" r="12" fill="#fde68a" class="o"/>
+      <path d="M13,6 V13 L18,16" fill="none" class="o"/>
+    </g>
+    <g id="cminus">
+      <rect x="0" y="2" width="30" height="22" rx="5" fill="#fca5a5" class="o"/>
+      <path d="M9,13 h12" stroke="#1f2937" stroke-width="2.4" stroke-linecap="round"/>
+    </g>
+    <g id="cplus">
+      <rect x="0" y="2" width="30" height="22" rx="5" fill="#86efac" class="o"/>
+      <path d="M9,13 h12 M15,7 v12" stroke="#1f2937" stroke-width="2.4" stroke-linecap="round"/>
+    </g>
+    <g id="cbang">
+      <rect x="0" y="2" width="30" height="22" rx="5" fill="#c4b5fd" class="o"/>
+      <path d="M15,7 v7" stroke="#1f2937" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="18.5" r="1.6" fill="#1f2937"/>
+    </g>
+    <g id="plane">
+      <path d="M0,12 L28,2 L20,26 L14,16 z" fill="#fdba74" class="o"/>
+      <path d="M14,16 L28,2" fill="none" class="o"/>
+    </g>
+    <g id="db">
+      <path d="M1,5 v18 a13,5 0 0 0 26,0 v-18 a13,5 0 0 1 -26,0 z" fill="#60a5fa" class="o"/>
+      <path d="M1,14 a13,5 0 0 0 26,0" fill="none" class="o"/>
+      <ellipse cx="14" cy="5" rx="13" ry="5" fill="#bfdbfe" class="o"/>
+    </g>
+    <g id="door">
+      <rect x="2" y="0" width="20" height="28" rx="2" fill="#a7f3d0" class="o"/>
+      <path d="M22,14 h8 M26,10 l4,4 l-4,4" fill="none" class="o"/>
+      <circle cx="17" cy="15" r="1.6" fill="#1f2937"/>
+    </g>
+  </defs>
+  <rect width="760" height="500" fill="#ffffff"/>
+  <text x="24" y="32" class="h">onPartitionsRevoked에서 커밋하기 — manual commit인 C1 (예시)</text>
+  <rect x="60" y="46" width="680" height="56" rx="10" fill="#f9fafb" stroke="#374151" stroke-width="1.5"/>
+  <use href="#app" x="78" y="61"/>
+  <text x="122" y="69" class="t2">C1의 position — logs-0: <tspan font-family="Menlo, Consolas, monospace">1402</tspan>, logs-2: <tspan font-family="Menlo, Consolas, monospace">597</tspan></text>
+  <text x="122" y="89" class="s">커밋된 offset — logs-0: <tspan font-family="Menlo, Consolas, monospace">1000</tspan>, logs-2: <tspan font-family="Menlo, Consolas, monospace">0</tspan></text>
+  <line x1="200" y1="102" x2="200" y2="136" class="spine" marker-end="url(#ak)"/>
+  <rect x="16" y="118" width="578" height="296" rx="16" fill="#f3f6fb" stroke="#9fb3d1" stroke-width="1.5"/>
+  <rect x="32" y="106" width="160" height="26" rx="6" fill="#5b7194"/>
+  <text x="112" y="124" class="tab" text-anchor="middle">C1 (manual commit)</text>
+  <rect x="60" y="140" width="280" height="46" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <rect x="60" y="140" width="280" height="46" rx="10" fill="none" stroke="#2563eb" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.0459;0.0559;0.1059;0.1159;1"/></rect>
+  <circle cx="60" cy="140" r="12" fill="#111827"/><text x="60" y="144" class="num" text-anchor="middle">1</text>
+  <use href="#gear" x="80" y="150"/>
+  <text x="122" y="159" class="t">리밸런싱 시작</text>
+  <text x="122" y="176" class="s"><tspan font-family="Menlo, Consolas, monospace">poll()</tspan> 안에서 인지</text>
+  <line x1="200" y1="186" x2="200" y2="206" class="spine" marker-end="url(#ak)"/>
+  <rect x="60" y="208" width="280" height="50" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <rect x="60" y="208" width="280" height="50" rx="10" fill="none" stroke="#2563eb" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.0871;0.0971;0.1471;0.1571;1"/></rect>
+  <circle cx="60" cy="208" r="12" fill="#111827"/><text x="60" y="212" class="num" text-anchor="middle">2</text>
+  <use href="#cminus" x="78" y="220"/>
+  <text x="122" y="229" class="t2 m">onPartitionsRevoked</text>
+  <text x="122" y="247" class="s m" style="font-size: 11px">logs-0, logs-2</text>
+  <line x1="200" y1="258" x2="200" y2="278" class="spine" marker-end="url(#ak)"/>
+  <rect x="60" y="280" width="280" height="50" rx="10" fill="#fbebdd" stroke="#d99a6c" stroke-width="1.5"/>
+  <rect x="60" y="280" width="280" height="50" rx="10" fill="none" stroke="#ea580c" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1241;0.1341;0.1841;0.1941;1"/></rect>
+  <circle cx="60" cy="280" r="12" fill="#111827"/><text x="60" y="284" class="num" text-anchor="middle">3</text>
+  <use href="#plane" x="78" y="291"/>
+  <text x="122" y="301" class="t">offset commit</text>
+  <text x="122" y="319" class="s m" style="font-size: 11px">logs-0: 1402, logs-2: 597</text>
+  <line x1="340" y1="296" x2="614" y2="296" stroke="#c2410c" stroke-width="1.5" class="run" marker-end="url(#aor)"/>
+  <line x1="614" y1="314" x2="342" y2="314" stroke="#c2410c" stroke-width="1.5" class="run" marker-end="url(#aor)"/>
+  <text x="470" y="288" class="s m" text-anchor="middle" style="font-size: 11px">OffsetCommit</text>
+  <rect x="616" y="262" width="128" height="86" rx="10" fill="#f9fafb" stroke="#374151" stroke-width="1.5"/>
+  <rect x="616" y="262" width="128" height="86" rx="10" fill="none" stroke="#ea580c" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.3671;0.3771;0.5071;0.5171;1"/></rect>
+  <use href="#srv" x="663" y="272"/>
+  <text x="680" y="322" class="t" text-anchor="middle">Broker1</text>
+  <text x="680" y="338" class="xs" text-anchor="middle">group coordinator</text>
+  <line x1="200" y1="330" x2="200" y2="350" class="spine" marker-end="url(#ak)"/>
+  <rect x="60" y="352" width="280" height="44" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <rect x="60" y="352" width="280" height="44" rx="10" fill="none" stroke="#16a34a" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.7253;0.7353;0.7853;0.7953;1"/></rect>
+  <circle cx="60" cy="352" r="12" fill="#111827"/><text x="60" y="356" class="num" text-anchor="middle">4</text>
+  <use href="#door" x="80" y="360"/>
+  <text x="122" y="379" class="okt">파티션을 내려놓음</text>
+  <line x1="340" y1="374" x2="384" y2="374" stroke="#16a34a" stroke-width="1.5" marker-end="url(#agr)"/>
+  <rect x="386" y="356" width="196" height="36" rx="8" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.2"/>
+  <rect x="386" y="356" width="196" height="36" rx="8" fill="none" stroke="#16a34a" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.8841;0.8941;0.9441;0.9541;1"/></rect>
+  <use href="#vmark" x="404" y="374"/>
+  <text x="420" y="379" class="okt">다음 소유자는 <tspan font-family="Menlo, Consolas, monospace">1402</tspan>부터</text>
+  <rect x="60" y="430" width="680" height="52" rx="10" fill="#fde8e8" stroke="#e08a8a" stroke-width="1.2"/>
+  <use href="#xmark" x="82" y="456"/>
+  <text x="100" y="452" class="badt">커밋하지 않고 내려놓으면 다음 소유자는 logs-0을 <tspan font-family="Menlo, Consolas, monospace">1000</tspan>부터 다시 읽음</text>
+  <text x="100" y="470" class="bads">새 소유자가 OffsetFetch로 받는 커밋된 offset이 <tspan font-family="Menlo, Consolas, monospace">1000</tspan>이기 때문</text>
+  <g class="anim" opacity="0">
+    <use href="#pkt"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear"
+      path="M200,102 V296 H604 V314 H200 V374 H480"
+      keyPoints="0;0;0.0449;0.0963;0.1426;0.4463;0.4463;0.7941;0.9926;1;1" keyTimes="0;0.02;0.0559;0.0971;0.1341;0.3771;0.4571;0.7353;0.8941;0.9;1"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.015;0.02;0.9;0.91;1"/>
+  </g>
+</svg>

@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 450" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>subscribe()와 assign() — subscribe()는 SubscriptionState를 갱신해 구독할 토픽만 등록하고 파티션 분배는 그룹에 맡긴다. assign()은 foo 토픽의 0번, 1번 파티션처럼 consume할 파티션을 직접 지정한다. 둘은 동시에 사용할 수 없다</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14.5px; font-weight: 700; fill: #1f2937; }
+    .t2 { font-size: 13px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .lbl { font-size: 12px; fill: #4b5563; }
+    .cell { font-family: Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 13px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .spine { stroke: #1f2937; stroke-width: 1.5; fill: none; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <marker id="abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="apu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <marker id="agy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9ca3af"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="pkt2">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#fdba74" stroke="#c2410c" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#c2410c" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="srv">
+      <rect x="0" y="0" width="34" height="13" rx="3" fill="#cbd5e1" class="o"/>
+      <rect x="0" y="16" width="34" height="13" rx="3" fill="#cbd5e1" class="o"/>
+      <circle cx="7" cy="6.5" r="2.2" fill="#22c55e"/><circle cx="7" cy="22.5" r="2.2" fill="#22c55e"/>
+      <path d="M14,6.5 h14 M14,22.5 h14" stroke="#64748b" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="app">
+      <rect x="0" y="0" width="30" height="26" rx="4" fill="#bfdbfe" class="o"/>
+      <rect x="0" y="0" width="30" height="7" rx="3" fill="#60a5fa" class="o"/>
+      <path d="M6,13 h18 M6,19 h12" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="doc">
+      <path d="M0,0 h18 l8,8 v24 h-26 z" fill="#ffffff" class="o"/>
+      <path d="M18,0 v8 h8" fill="#e5e7eb" class="o"/>
+      <path d="M5,13 h14 M5,19 h14 M5,25 h9" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="gear">
+      <circle cx="14" cy="14" r="11" fill="#fbbf24" class="o"/>
+      <circle cx="14" cy="14" r="4.5" fill="#ffffff" class="o"/>
+      <path d="M14,0 v5 M14,23 v5 M0,14 h5 M23,14 h5 M4,4 l3.5,3.5 M20.5,20.5 l3.5,3.5 M24,4 l-3.5,3.5 M7.5,20.5 l-3.5,3.5" class="o"/>
+    </g>
+    <g id="key">
+      <circle cx="8" cy="8" r="7" fill="#fbbf24" class="o"/>
+      <circle cx="8" cy="8" r="2.4" fill="#ffffff" class="o"/>
+      <path d="M14,10 l14,0 M24,10 v5 M20,10 v4" class="o" fill="none"/>
+    </g>
+    <g id="bytes">
+      <rect x="0" y="0" width="34" height="24" rx="4" fill="#e5e7eb" class="o"/>
+      <text x="17" y="16" text-anchor="middle" style="font-family: Menlo, Consolas, monospace; font-size: 9px; font-weight: 700; fill: #1f2937">0101</text>
+    </g>
+    <g id="obj">
+      <rect x="0" y="0" width="30" height="26" rx="6" fill="#a7f3d0" class="o"/>
+      <text x="15" y="18" text-anchor="middle" style="font-size: 12px; font-weight: 700; fill: #065f46">{ }</text>
+    </g>
+    <g id="thread">
+      <path d="M2,4 c8,0 8,8 16,8 s8,-8 16,-8" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+      <path d="M2,16 c8,0 8,8 16,8 s8,-8 16,-8" fill="none" stroke="#93c5fd" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g id="clock">
+      <circle cx="13" cy="13" r="12" fill="#fde68a" class="o"/>
+      <path d="M13,6 v7 l5,3" fill="none" class="o"/>
+    </g>
+  </defs>
+  <rect width="760" height="450" fill="#ffffff"/>
+  <text x="24" y="32" class="h">subscribe()와 assign() — 분배를 맡길지, 직접 지정할지</text>
+  <rect x="16" y="48" width="356" height="334" rx="12" fill="#fafafa" stroke="#e5e7eb"/>
+  <rect x="388" y="48" width="356" height="334" rx="12" fill="#fafafa" stroke="#e5e7eb"/>
+  <text x="32" y="76" class="t">subscribe()</text>
+  <text x="140" y="76" class="oks">파티션 분배를 그룹에 맡긴다</text>
+  <rect x="32" y="90" width="324" height="30" rx="6" fill="#1f2937"/>
+  <text x="44" y="110" class="cell" style="fill: #f9fafb; font-size: 11.5px">consumer.subscribe(List.of("logs"))</text>
+  <path d="M194,120 V140" fill="none" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <rect x="32" y="144" width="324" height="86" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <circle cx="32" cy="144" r="12" fill="#111827"/><text x="32" y="148" class="num" text-anchor="middle">1</text>
+  <use href="#doc" x="48" y="158"/>
+  <text x="88" y="168" class="t2">SubscriptionState 갱신</text>
+  <text x="88" y="190" class="s">구독할 토픽: <tspan class="m">logs</tspan></text>
+  <text x="88" y="210" class="s">파티션 할당 상태 · 파티션별 마지막 포지션</text>
+  <path d="M194,230 V252" fill="none" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <polygon points="194,256 330,282 194,308 58,282" fill="#fdf3d7" stroke="#d4a845" stroke-width="1.5"/>
+  <circle cx="58" cy="282" r="12" fill="#111827"/><text x="58" y="286" class="num" text-anchor="middle">2</text>
+  <text x="194" y="287" class="t2" text-anchor="middle">그룹 안에서 알아서 분배</text>
+  <path d="M150,300 V324" fill="none" stroke="#2563eb" stroke-width="1.6" marker-end="url(#abl)"/>
+  <path d="M238,300 V324" fill="none" stroke="#2563eb" stroke-width="1.6" marker-end="url(#abl)"/>
+  <rect x="52" y="328" width="136" height="38" rx="8" fill="#e6edfa" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="120" y="352" class="t2" text-anchor="middle">C1 — <tspan class="m" style="font-weight: 400">logs-0</tspan></text>
+  <rect x="202" y="328" width="136" height="38" rx="8" fill="#e6edfa" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="270" y="352" class="t2" text-anchor="middle">C2 — <tspan class="m" style="font-weight: 400">logs-1</tspan></text>
+  <text x="194" y="378" class="s" text-anchor="middle" style="fill: #9ca3af; font-size: 10.5px">분배 결과는 예시</text>
+  <text x="194" y="400" class="s" text-anchor="middle">브로커와 통신하지 않는다 · 마지막 호출 기준(누적 아님)</text>
+  <text x="404" y="76" class="t">assign()</text>
+  <text x="480" y="76" class="oks" style="fill: #c2410c">파티션을 직접 지정한다</text>
+  <rect x="404" y="90" width="324" height="66" rx="6" fill="#1f2937"/>
+  <text x="416" y="110" class="cell" style="fill: #f9fafb; font-size: 11.5px">new TopicPartition(topic, 0)</text>
+  <text x="416" y="128" class="cell" style="fill: #f9fafb; font-size: 11.5px">new TopicPartition(topic, 1)</text>
+  <text x="416" y="146" class="cell" style="fill: #f9fafb; font-size: 11.5px">consumer.assign(Arrays.asList(...))</text>
+  <path d="M566,156 V178" fill="none" stroke="#c2410c" stroke-width="1.6" marker-end="url(#aor)"/>
+  <rect x="404" y="182" width="324" height="70" rx="10" fill="#fbebdd" stroke="#d99a6c" stroke-width="1.5"/>
+  <circle cx="404" cy="182" r="12" fill="#111827"/><text x="404" y="186" class="num" text-anchor="middle">1</text>
+  <use href="#app" x="420" y="196"/>
+  <text x="462" y="206" class="t2">Consumer</text>
+  <text x="462" y="228" class="s"><tspan class="m">foo</tspan> 토픽의 0번, 1번 파티션을 직접 맡음</text>
+  <path d="M500,252 V324" fill="none" stroke="#c2410c" stroke-width="1.6" marker-end="url(#aor)"/>
+  <path d="M640,252 V324" fill="none" stroke="#c2410c" stroke-width="1.6" marker-end="url(#aor)"/>
+  <rect x="432" y="328" width="136" height="38" rx="8" fill="#ffffff" stroke="#d99a6c" stroke-width="1.2"/>
+  <text x="500" y="352" class="cell" text-anchor="middle" style="font-size: 12px">partition0</text>
+  <rect x="572" y="328" width="136" height="38" rx="8" fill="#ffffff" stroke="#d99a6c" stroke-width="1.2"/>
+  <text x="640" y="352" class="cell" text-anchor="middle" style="font-size: 12px">partition1</text>
+  <text x="566" y="290" class="s" text-anchor="middle" style="fill: #9a3412">그룹의 분배를 거치지 않음</text>
+  <text x="566" y="400" class="s" text-anchor="middle">어떤 토픽의 몇 번째 파티션을 consume할지 지정</text>
+  <rect x="190" y="414" width="380" height="30" rx="8" fill="#fde8e8" stroke="#e08a8a" stroke-width="1.2"/>
+  <use href="#xmark" x="210" y="429"/>
+  <text x="226" y="434" class="badt">subscribe()와 assign()은 동시에 사용할 수 없다</text>
+</svg>

@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>batch.size의 트레이드오프 — 4KB처럼 작게 잡으면 작은 배치가 여러 개 생겨 throughput이 낮아지고, 64KB처럼 크게 잡으면 덜 찬 배치가 큰 메모리를 잡아 낭비 가능성이 커진다. 0이면 batch 동작을 끈다</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14.5px; font-weight: 700; fill: #1f2937; }
+    .t2 { font-size: 13px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .xs { font-size: 11px; fill: #6b7280; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .code { font-family: Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+    .codeb { font-family: Menlo, Consolas, monospace; font-size: 12.5px; font-weight: 700; fill: #1f2937; }
+    .lbl { font-size: 12px; fill: #4b5563; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 13px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .ort { font-size: 12.5px; font-weight: 700; fill: #c2410c; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .spine { stroke: #1f2937; stroke-width: 1.5; fill: none; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <marker id="agy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9ca3af"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="pkt2">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#fdba74" stroke="#c2410c" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#c2410c" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="srv">
+      <rect x="0" y="0" width="34" height="13" rx="3" fill="#cbd5e1" class="o"/>
+      <rect x="0" y="16" width="34" height="13" rx="3" fill="#cbd5e1" class="o"/>
+      <circle cx="7" cy="6.5" r="2.2" fill="#22c55e"/><circle cx="7" cy="22.5" r="2.2" fill="#22c55e"/>
+      <path d="M14,6.5 h14 M14,22.5 h14" stroke="#64748b" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="srvx">
+      <rect x="0" y="0" width="34" height="13" rx="3" fill="#e5e7eb" class="o"/>
+      <rect x="0" y="16" width="34" height="13" rx="3" fill="#e5e7eb" class="o"/>
+      <circle cx="7" cy="6.5" r="2.2" fill="#ef4444"/><circle cx="7" cy="22.5" r="2.2" fill="#ef4444"/>
+      <path d="M14,6.5 h14 M14,22.5 h14" stroke="#9ca3af" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="app">
+      <rect x="0" y="0" width="30" height="26" rx="4" fill="#bfdbfe" class="o"/>
+      <rect x="0" y="0" width="30" height="7" rx="3" fill="#60a5fa" class="o"/>
+      <path d="M6,13 h18 M6,19 h12" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="doc">
+      <path d="M0,0 h18 l8,8 v24 h-26 z" fill="#ffffff" class="o"/>
+      <path d="M18,0 v8 h8" fill="#e5e7eb" class="o"/>
+      <path d="M5,13 h14 M5,19 h14 M5,25 h9" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="clock">
+      <circle cx="13" cy="13" r="12" fill="#fde68a" class="o"/>
+      <path d="M13,6 V13 L18,16" fill="none" class="o"/>
+    </g>
+    <g id="gear">
+      <path d="M13,1 l3,4 5,-1 1,5 4,3 -3,4 1,5 -5,1 -3,4 -3,-3 -5,1 -1,-5 -4,-3 3,-4 -1,-5 5,-1 z" fill="#a5b4fc" class="o"/>
+      <circle cx="13" cy="13" r="4.5" fill="#ffffff" class="o"/>
+    </g>
+    <g id="box">
+      <path d="M0,8 L14,2 L28,8 L14,14 z" fill="#fcd34d" class="o"/>
+      <path d="M0,8 V22 L14,28 V14 z" fill="#f59e0b" class="o"/>
+      <path d="M28,8 V22 L14,28 V14 z" fill="#fbbf24" class="o"/>
+    </g>
+    <g id="bytes">
+      <rect x="0" y="2" width="30" height="24" rx="4" fill="#ddd6fe" class="o"/>
+      <text x="15" y="18.5" text-anchor="middle" style="font-family: Menlo, Consolas, monospace; font-size: 9.5px; font-weight: 700; fill: #4c1d95">0101</text>
+    </g>
+    <g id="send">
+      <path d="M0,13 L28,2 L20,26 L14,16 z" fill="#fdba74" class="o"/>
+      <path d="M14,16 L28,2" fill="none" class="o"/>
+    </g>
+  </defs>
+  <rect width="760" height="360" fill="#ffffff"/>
+  <text x="24" y="32" class="h">batch.size의 트레이드오프 — 작으면 throughput, 크면 메모리</text>
+  <rect x="10" y="50" width="364" height="230" rx="12" fill="#fafafa" stroke="#e5e7eb"/>
+  <text x="28" y="76" class="t2">작게 — <tspan font-family="Menlo, Consolas, monospace">batch.size = 4KB</tspan></text>
+  <rect x="40" y="100" width="64" height="34" rx="4" fill="#ffffff" stroke="#7b93c9" stroke-width="1.5"/><rect x="43" y="103" width="58" height="28" rx="3" fill="#93c5fd" stroke="#2563eb" stroke-width="1"/><text x="72" y="152" class="code" text-anchor="middle">4KB</text>
+  <rect x="118" y="100" width="64" height="34" rx="4" fill="#ffffff" stroke="#7b93c9" stroke-width="1.5"/><rect x="121" y="103" width="58" height="28" rx="3" fill="#93c5fd" stroke="#2563eb" stroke-width="1"/><text x="150" y="152" class="code" text-anchor="middle">4KB</text>
+  <rect x="196" y="100" width="64" height="34" rx="4" fill="#ffffff" stroke="#7b93c9" stroke-width="1.5"/><rect x="199" y="103" width="58" height="28" rx="3" fill="#93c5fd" stroke="#2563eb" stroke-width="1"/><text x="228" y="152" class="code" text-anchor="middle">4KB</text>
+  <rect x="274" y="100" width="64" height="34" rx="4" fill="#ffffff" stroke="#7b93c9" stroke-width="1.5"/><rect x="277" y="103" width="58" height="28" rx="3" fill="#93c5fd" stroke="#2563eb" stroke-width="1"/><text x="306" y="152" class="code" text-anchor="middle">4KB</text>
+  <text x="40" y="182" class="s">같은 레코드를 작은 배치 여러 개로 나눠 담음</text>
+  <rect x="40" y="206" width="310" height="46" rx="10" fill="#fde8e8" stroke="#e08a8a" stroke-width="1.5"/>
+  <use href="#xmark" x="62" y="229"/>
+  <text x="80" y="234" class="badt">throughput이 낮아짐</text>
+  <rect x="386" y="50" width="364" height="230" rx="12" fill="#fafafa" stroke="#e5e7eb"/>
+  <text x="404" y="76" class="t2">크게 — <tspan font-family="Menlo, Consolas, monospace">batch.size = 64KB</tspan></text>
+  <rect x="416" y="100" width="310" height="34" rx="4" fill="#ffffff" stroke="#7b93c9" stroke-width="1.5"/><rect x="419" y="103" width="70" height="28" rx="3" fill="#93c5fd" stroke="#2563eb" stroke-width="1"/><text x="600" y="122" class="xs" text-anchor="middle">남은 공간 (할당은 이미 됨)</text><text x="571" y="152" class="code" text-anchor="middle">64KB</text>
+  <text x="416" y="182" class="s">덜 찬 배치도 64KB를 통째로 잡음</text>
+  <rect x="416" y="206" width="310" height="46" rx="10" fill="#fde8e8" stroke="#e08a8a" stroke-width="1.5"/>
+  <use href="#xmark" x="438" y="229"/>
+  <text x="456" y="234" class="badt">메모리 낭비 가능성이 커짐</text>
+  <rect x="10" y="296" width="740" height="48" rx="10" fill="#f9fafb" stroke="#e5e7eb"/>
+  <text x="28" y="316" class="s"><tspan font-family="Menlo, Consolas, monospace">batch.size = 0</tspan>이면 batch로 동작하는 것을 비활성화</text>
+  <text x="28" y="334" class="xs">sticky · hashing · custom 등 partitioning 방식과 상관없이 같게 동작 · 기본값은 16KB</text>
+
+</svg>

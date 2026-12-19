@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 452" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>예제 3 — logs-1의 committed offset이 100일 때 C2가 100~150을 처리하고 151을 처리하던 중 장애를 맞는다. 리밸런싱으로 logs-1이 C1에게 할당되면 C1은 committed offset 100부터 다시 컨슘한다</title>
+    <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14.5px; font-weight: 700; fill: #1f2937; }
+    .t2 { font-size: 13px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .lbl { font-size: 12px; fill: #4b5563; }
+    .cell { font-family: Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 13px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .spine { stroke: #1f2937; stroke-width: 1.5; fill: none; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <marker id="abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="apu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <marker id="agy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9ca3af"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="pkt2">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#fdba74" stroke="#c2410c" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#c2410c" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="srv">
+      <rect x="0" y="0" width="34" height="13" rx="3" fill="#cbd5e1" class="o"/>
+      <rect x="0" y="16" width="34" height="13" rx="3" fill="#cbd5e1" class="o"/>
+      <circle cx="7" cy="6.5" r="2.2" fill="#22c55e"/><circle cx="7" cy="22.5" r="2.2" fill="#22c55e"/>
+      <path d="M14,6.5 h14 M14,22.5 h14" stroke="#64748b" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="app">
+      <rect x="0" y="0" width="30" height="26" rx="4" fill="#bfdbfe" class="o"/>
+      <rect x="0" y="0" width="30" height="7" rx="3" fill="#60a5fa" class="o"/>
+      <path d="M6,13 h18 M6,19 h12" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="doc">
+      <path d="M0,0 h18 l8,8 v24 h-26 z" fill="#ffffff" class="o"/>
+      <path d="M18,0 v8 h8" fill="#e5e7eb" class="o"/>
+      <path d="M5,13 h14 M5,19 h14 M5,25 h9" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="gear">
+      <circle cx="14" cy="14" r="11" fill="#fbbf24" class="o"/>
+      <circle cx="14" cy="14" r="4.5" fill="#ffffff" class="o"/>
+      <path d="M14,0 v5 M14,23 v5 M0,14 h5 M23,14 h5 M4,4 l3.5,3.5 M20.5,20.5 l3.5,3.5 M24,4 l-3.5,3.5 M7.5,20.5 l-3.5,3.5" class="o"/>
+    </g>
+    <g id="key">
+      <circle cx="8" cy="8" r="7" fill="#fbbf24" class="o"/>
+      <circle cx="8" cy="8" r="2.4" fill="#ffffff" class="o"/>
+      <path d="M14,10 l14,0 M24,10 v5 M20,10 v4" class="o" fill="none"/>
+    </g>
+    <g id="bytes">
+      <rect x="0" y="0" width="34" height="24" rx="4" fill="#e5e7eb" class="o"/>
+      <text x="17" y="16" text-anchor="middle" style="font-family: Menlo, Consolas, monospace; font-size: 9px; font-weight: 700; fill: #1f2937">0101</text>
+    </g>
+    <g id="obj">
+      <rect x="0" y="0" width="30" height="26" rx="6" fill="#a7f3d0" class="o"/>
+      <text x="15" y="18" text-anchor="middle" style="font-size: 12px; font-weight: 700; fill: #065f46">{ }</text>
+    </g>
+    <g id="thread">
+      <path d="M2,4 c8,0 8,8 16,8 s8,-8 16,-8" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+      <path d="M2,16 c8,0 8,8 16,8 s8,-8 16,-8" fill="none" stroke="#93c5fd" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g id="clock">
+      <circle cx="13" cy="13" r="12" fill="#fde68a" class="o"/>
+      <path d="M13,6 v7 l5,3" fill="none" class="o"/>
+    </g>
+  </defs>
+
+  <rect width="760" height="452" fill="#ffffff"/>
+  <text x="24" y="32" class="h">예제 3 — 리밸런싱 뒤에는 committed offset부터 다시</text>
+  <text x="40" y="122" class="cell" style="font-weight: 700; font-size: 13px">logs-1</text>
+  <rect x="120" y="100" width="260" height="36" rx="0" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.2"/>
+  <text x="250" y="123" class="cell" text-anchor="middle" style="font-size: 12px; fill: #15803d">100 … 150</text>
+  <rect x="380" y="100" width="50" height="36" rx="0" fill="#fee2e2" stroke="#dc2626" stroke-width="1.2"/>
+  <text x="405" y="123" class="cell" text-anchor="middle" style="font-size: 12px; fill: #b91c1c">151</text>
+  <rect x="430" y="100" width="270" height="36" rx="0" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1.2"/>
+  <text x="565" y="123" class="cell" text-anchor="middle" style="font-size: 12px; fill: #6b7280">152 … 200</text>
+  <line x1="120" y1="64" x2="120" y2="96" stroke="#16a34a" stroke-width="1.6" marker-end="url(#agr)"/>
+  <text x="128" y="76" class="s" style="font-weight: 700; fill: #15803d">committed offset = 100 (카프카에 기록됨)</text>
+  <path d="M120,146 V152 H380 V146" fill="none" stroke="#15803d" stroke-width="1.6"/>
+  <text x="250" y="168" class="s" text-anchor="middle" style="font-size: 11.5px; fill: #15803d">C2가 처리한 구간</text>
+  <text x="565" y="160" class="s" text-anchor="middle" style="font-size: 11.5px; fill: #6b7280">C2가 처리하던 범위는 100~200</text>
+  <rect x="40" y="210" width="300" height="68" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <circle cx="40" cy="210" r="12" fill="#111827"/><text x="40" y="214" class="num" text-anchor="middle">1</text>
+  <use href="#app" x="56" y="230"/>
+  <text x="100" y="236" class="t">C2</text>
+  <text x="100" y="258" class="s">151 처리 중 장애</text>
+  <g opacity="0" class="anim"><rect x="40" y="210" width="300" height="68" rx="10" fill="#fde8e8" stroke="#dc2626" stroke-width="2.5"/><use href="#xmark" x="72" y="244"/><text x="100" y="236" class="badt">C2 장애</text><text x="100" y="258" class="bads">메모리의 position도 함께 사라짐</text><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.31;0.32;0.97;0.98;1"/></g>
+  <rect x="220" y="306" width="320" height="50" rx="10" fill="#fdf3d7" stroke="#d4a845" stroke-width="1.5"/>
+  <rect x="220" y="306" width="320" height="50" rx="10" fill="none" stroke="#d97706" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.44;0.46;0.52;0.53;1"/></rect>
+  <circle cx="220" cy="306" r="12" fill="#111827"/><text x="220" y="310" class="num" text-anchor="middle">2</text>
+  <text x="380" y="337" class="t" text-anchor="middle">리밸런싱 — logs-1: C2 → C1</text>
+  <path d="M190,278 V331 H218" fill="none" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <rect x="420" y="210" width="320" height="68" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <rect x="420" y="210" width="320" height="68" rx="10" fill="none" stroke="#2563eb" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.5862;0.5962;0.6862;0.6962;1"/></rect>
+  <circle cx="420" cy="210" r="12" fill="#111827"/><text x="420" y="214" class="num" text-anchor="middle">3</text>
+  <use href="#app" x="436" y="230"/>
+  <text x="480" y="236" class="t">C1</text>
+  <text x="480" y="258" class="s">logs-1을 새로 할당받음</text>
+  <rect x="220" y="380" width="520" height="52" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <rect x="220" y="380" width="520" height="52" rx="10" fill="none" stroke="#16a34a" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.89;0.9;0.97;0.98;1"/></rect>
+  <use href="#vmark" x="244" y="406"/>
+  <text x="262" y="402" class="okt">C1은 offset <tspan class="m">100</tspan>부터 다시 컨슘</text>
+  <text x="262" y="421" class="oks">이미 처리된 100~150도 다시 컨슘하게 된다</text>
+  <g class="anim" opacity="0">
+    <use href="#pkt"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" path="M132,118 H405" keyPoints="0;0;1;1;1;1" keyTimes="0;0.03;0.32;0.38;0.38;1"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.025;0.03;0.38;0.39;1"/>
+  </g>
+  <g class="anim" opacity="0">
+    <use href="#pkt2"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" path="M380,331 H580 V244 V178 H132 V136" keyPoints="0;0;0.3405;0.3405;1;1;1" keyTimes="0;0.46;0.5962;0.6362;0.9;0.9;1"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.455;0.46;0.9;0.91;1"/>
+  </g>
+</svg>

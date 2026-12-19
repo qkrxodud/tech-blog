@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 410" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>카프카의 두 가지 commit — Consumer commit은 컨슈머가 처리한 마지막 offset에 1을 더한 값을 Group Coordinator에 커밋하는 것이고, Broker-side commit은 ISR의 모든 replica에 복제되면 leader replica가 HW를 전진시키는 것이다</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14.5px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .lbl { font-size: 12px; fill: #4b5563; }
+    .ml { font-family: Menlo, Consolas, monospace; font-size: 11px; }
+    .nt { font-size: 11.5px; fill: #1f2937; }
+    .cell { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1f2937; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 11px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 13px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .spine { stroke: #1f2937; stroke-width: 1.5; fill: none; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <marker id="abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="apu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="srv">
+      <rect x="0" y="0" width="34" height="13" rx="3" fill="#cbd5e1" class="o"/>
+      <rect x="0" y="16" width="34" height="13" rx="3" fill="#cbd5e1" class="o"/>
+      <circle cx="7" cy="6.5" r="2.2" fill="#22c55e"/><circle cx="7" cy="22.5" r="2.2" fill="#22c55e"/>
+      <path d="M14,6.5 h14 M14,22.5 h14" stroke="#64748b" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="app">
+      <rect x="0" y="0" width="30" height="26" rx="4" fill="#fed7aa" class="o"/>
+      <rect x="0" y="0" width="30" height="7" rx="3" fill="#fb923c" class="o"/>
+      <path d="M6,13 h18 M6,19 h12" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="cons">
+      <rect x="0" y="0" width="30" height="26" rx="4" fill="#bfdbfe" class="o"/>
+      <rect x="0" y="0" width="30" height="7" rx="3" fill="#60a5fa" class="o"/>
+      <path d="M6,13 h18 M6,19 h12" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="doc">
+      <path d="M0,0 h18 l8,8 v24 h-26 z" fill="#ffffff" class="o"/>
+      <path d="M18,0 v8 h8" fill="#e5e7eb" class="o"/>
+      <path d="M5,13 h14 M5,19 h14 M5,25 h9" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="clock">
+      <circle cx="13" cy="13" r="12" fill="#fde68a" class="o"/>
+      <path d="M13,6 V13 L18,16" fill="none" class="o"/>
+    </g>
+  </defs>
+  <rect width="760" height="410" fill="#ffffff"/>
+  <text x="24" y="32" class="h">카프카에 존재하는 두 가지 commit — 누가, 무엇을 커밋하는가</text>
+  <rect x="16" y="56" width="352" height="300" rx="16" fill="#f3f6fb" stroke="#9fb3d1" stroke-width="1.5"/>
+  <rect x="32" y="44" width="180" height="26" rx="6" fill="#5b7194"/>
+  <text x="122" y="62" class="tab" text-anchor="middle">1. Consumer commit</text>
+  <rect x="392" y="56" width="352" height="300" rx="16" fill="#f3f6fb" stroke="#9fb3d1" stroke-width="1.5"/>
+  <rect x="408" y="44" width="180" height="26" rx="6" fill="#5b7194"/>
+  <text x="498" y="62" class="tab" text-anchor="middle">2. Broker-side commit</text>
+  <rect x="40" y="90" width="150" height="58" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <use href="#cons" x="52" y="106"/>
+  <text x="92" y="116" class="t" style="font-size: 13.5px">Consumer</text>
+  <text x="92" y="134" class="s">offset 4까지 처리</text>
+  <line x1="192" y1="119" x2="220" y2="119" stroke="#2563eb" stroke-width="1.6" marker-end="url(#abl)"/>
+  <rect x="222" y="90" width="126" height="58" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <use href="#doc" x="230" y="103"/>
+  <text x="264" y="116" class="t" style="font-size: 12.5px">Group</text>
+  <text x="264" y="133" class="t" style="font-size: 12.5px">Coordinator</text>
+  <text x="206" y="111" class="ml" text-anchor="middle" style="fill: #1d4ed8; font-weight: 700">5</text>
+  <text x="44" y="186" class="s" style="font-weight: 700; fill: #1f2937">무엇을</text>
+  <text x="104" y="186" class="s">처리한 마지막 offset + 1</text>
+  <text x="104" y="208" class="s">(다음 차례의 offset)</text>
+  <text x="44" y="230" class="s" style="font-weight: 700; fill: #1f2937">의미</text>
+  <text x="104" y="230" class="s">커밋된 offset의 직전까지</text>
+  <text x="104" y="252" class="s">consumer에서 처리 완료</text>
+  <rect x="40" y="290" width="308" height="44" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="194" y="317" class="s" text-anchor="middle">예: offset 0~4 처리 → <tspan class="m" style="font-weight: 700">offset 5</tspan> 커밋</text>
+  <rect x="416" y="90" width="130" height="58" rx="10" fill="#e3f3e6" stroke="#16a34a" stroke-width="1.5"/>
+  <use href="#srv" x="426" y="104.5"/>
+  <text x="468" y="116" class="t" style="font-size: 13.5px">leader</text>
+  <text x="468" y="134" class="s">replica</text>
+  <line x1="548" y1="119" x2="590" y2="119" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#apu)"/>
+  <text x="569" y="111" class="lbl" text-anchor="middle" style="fill: #6d28d9; font-size: 11px">복제</text>
+  <rect x="592" y="90" width="132" height="58" rx="10" fill="#ece8fb" stroke="#9b88d6" stroke-width="1.5"/>
+  <use href="#srv" x="602" y="104.5"/>
+  <text x="644" y="116" class="t" style="font-size: 13.5px">ISR의</text>
+  <text x="644" y="134" class="s">모든 replica</text>
+  <text x="420" y="186" class="s" style="font-weight: 700; fill: #1f2937">언제</text>
+  <text x="480" y="186" class="s">ISR에 속한 모든 replica에</text>
+  <text x="480" y="208" class="s">레코드가 복제되면</text>
+  <text x="420" y="230" class="s" style="font-weight: 700; fill: #1f2937">무엇을</text>
+  <text x="480" y="230" class="s">HW를 그 레코드의 오프셋</text>
+  <text x="480" y="252" class="s">다음까지 전진</text>
+  <rect x="416" y="290" width="308" height="44" rx="8" fill="#ffffff" stroke="#cbd5e1"/>
+  <text x="570" y="317" class="s" text-anchor="middle">의미: 복제가 안전하게 완료됨</text>
+  <text x="380" y="386" class="s" text-anchor="middle">이름은 같은 commit이지만, 왼쪽은 컨슈머의 처리 위치이고 오른쪽은 리더가 정하는 복제 완료 위치다</text>
+</svg>

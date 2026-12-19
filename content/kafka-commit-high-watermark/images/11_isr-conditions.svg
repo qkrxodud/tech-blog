@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 396" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>ISR 제외 조건 — replica.lag.time.max.ms(30secs) 동안 FetchRequest를 보내지 않거나 리더의 LEO를 따라잡지 못하면 ISR에서 제외된다. replica.lag.max.messages(4,000)는 0.9.0.0부터 제외됐다. leader가 다운되면 ISR 중 하나가 leader가 된다</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14.5px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .lbl { font-size: 12px; fill: #4b5563; }
+    .ml { font-family: Menlo, Consolas, monospace; font-size: 11px; }
+    .nt { font-size: 11.5px; fill: #1f2937; }
+    .cell { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1f2937; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 11px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 13px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .spine { stroke: #1f2937; stroke-width: 1.5; fill: none; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <marker id="abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="apu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="srv">
+      <rect x="0" y="0" width="34" height="13" rx="3" fill="#cbd5e1" class="o"/>
+      <rect x="0" y="16" width="34" height="13" rx="3" fill="#cbd5e1" class="o"/>
+      <circle cx="7" cy="6.5" r="2.2" fill="#22c55e"/><circle cx="7" cy="22.5" r="2.2" fill="#22c55e"/>
+      <path d="M14,6.5 h14 M14,22.5 h14" stroke="#64748b" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="app">
+      <rect x="0" y="0" width="30" height="26" rx="4" fill="#fed7aa" class="o"/>
+      <rect x="0" y="0" width="30" height="7" rx="3" fill="#fb923c" class="o"/>
+      <path d="M6,13 h18 M6,19 h12" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="cons">
+      <rect x="0" y="0" width="30" height="26" rx="4" fill="#bfdbfe" class="o"/>
+      <rect x="0" y="0" width="30" height="7" rx="3" fill="#60a5fa" class="o"/>
+      <path d="M6,13 h18 M6,19 h12" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="doc">
+      <path d="M0,0 h18 l8,8 v24 h-26 z" fill="#ffffff" class="o"/>
+      <path d="M18,0 v8 h8" fill="#e5e7eb" class="o"/>
+      <path d="M5,13 h14 M5,19 h14 M5,25 h9" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="clock">
+      <circle cx="13" cy="13" r="12" fill="#fde68a" class="o"/>
+      <path d="M13,6 V13 L18,16" fill="none" class="o"/>
+    </g>
+  </defs>
+  <rect width="760" height="396" fill="#ffffff"/>
+  <text x="24" y="32" class="h">팔로워 레플리카가 ISR에서 제외되는 조건</text>
+  <rect x="16" y="58" width="452" height="230" rx="16" fill="#f3f6fb" stroke="#9fb3d1" stroke-width="1.5"/>
+  <rect x="32" y="46" width="230" height="26" rx="6" fill="#5b7194"/>
+  <text x="147" y="64" class="tab" text-anchor="middle">replica.lag.time.max.ms</text>
+  <use href="#clock" x="36" y="88"/>
+  <text x="74" y="99" class="t" style="font-size: 13.5px">브로커 설정, 30secs</text>
+  <text x="74" y="117" class="s">이 시간 동안 아래 둘 중 하나에 해당하면 제외</text>
+  <rect x="36" y="140" width="412" height="56" rx="10" fill="#fde8e8" stroke="#e08a8a" stroke-width="1.2"/>
+  <use href="#xmark" x="58" y="168"/>
+  <text x="78" y="164" class="badt">follower가 leader에게</text>
+  <text x="78" y="182" class="bads">FetchRequest를 보내지 않음</text>
+  <rect x="36" y="210" width="412" height="56" rx="10" fill="#fde8e8" stroke="#e08a8a" stroke-width="1.2"/>
+  <use href="#xmark" x="58" y="238"/>
+  <text x="78" y="234" class="badt">follower가 leader의 LEO를</text>
+  <text x="78" y="252" class="bads">따라잡지 못함</text>
+  <rect x="492" y="58" width="252" height="230" rx="16" fill="#f9fafb" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <rect x="508" y="46" width="220" height="26" rx="6" fill="#9ca3af"/>
+  <text x="618" y="64" class="tab" text-anchor="middle">replica.lag.max.messages</text>
+  <text x="512" y="99" class="t" style="font-size: 13.5px; fill: #6b7280">브로커 설정, 4,000</text>
+  <text x="512" y="125" class="s">follower가 이 메시지(=레코드) 수</text>
+  <text x="512" y="143" class="s">이상으로 리더와 간격이 벌어지면</text>
+  <text x="512" y="161" class="s">ISR에서 제외</text>
+  <rect x="512" y="200" width="212" height="56" rx="10" fill="#ffffff" stroke="#9ca3af" stroke-dasharray="4 3"/>
+  <text x="618" y="224" class="s" text-anchor="middle" style="font-weight: 700; fill: #374151">0.9.0.0 버전부터</text>
+  <text x="618" y="242" class="s" text-anchor="middle" style="font-weight: 700; fill: #374151">이 옵션은 제외됨</text>
+  <rect x="16" y="310" width="728" height="70" rx="14" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <use href="#srv" x="36" y="330"/>
+  <text x="84" y="340" class="okt">브로커 장애 관점에서 ISR이 중요한 이유</text>
+  <text x="84" y="360" class="oks">leader가 다운되면 ISR 중에 하나의 replica가 leader가 된다</text>
+</svg>

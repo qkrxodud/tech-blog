@@ -1,0 +1,98 @@
+[
+ {
+  "id": "kafka-what-is",
+  "category": "kafka-challenge",
+  "order": 1,
+  "title": "카프카는 무엇인가: 탄생 배경과 쓰기 좋은 경우"
+ },
+ {
+  "id": "kafka-core-concepts",
+  "category": "kafka-challenge",
+  "order": 2,
+  "title": "카프카의 주요 개념들"
+ },
+ {
+  "id": "kafka-producer-record",
+  "category": "kafka-challenge",
+  "order": 3,
+  "title": "프로듀서와 레코드"
+ },
+ {
+  "id": "kafka-producer-config",
+  "category": "kafka-challenge",
+  "order": 4,
+  "title": "카프카 프로듀서의 주요 설정"
+ },
+ {
+  "id": "kafka-commit-high-watermark",
+  "category": "kafka-challenge",
+  "order": 5,
+  "title": "카프카의 commit과 High Watermark"
+ },
+ {
+  "id": "kafka-leader-epoch",
+  "category": "kafka-challenge",
+  "order": 6,
+  "title": "Leader Epoch와 리더 교체 후의 데이터 정합성"
+ },
+ {
+  "id": "kafka-consumer-skeleton",
+  "category": "kafka-challenge",
+  "order": 7,
+  "title": "카프카 컨슈머 뼈대 잡기"
+ },
+ {
+  "id": "kafka-consumer-rebalancing",
+  "category": "kafka-challenge",
+  "order": 8,
+  "title": "컨슈머 리밸런싱"
+ },
+ {
+  "id": "kafka-rebalancing-deep-dive",
+  "category": "kafka-challenge",
+  "order": 9,
+  "title": "컨슈머 리밸런싱 심화: JoinGroup과 SyncGroup"
+ },
+ {
+  "id": "kafka-async-consumer",
+  "category": "kafka-challenge",
+  "order": 10,
+  "title": "AsyncKafkaConsumer와 새 리밸런싱 프로토콜"
+ },
+ {
+  "id": "kafka-offset-commit",
+  "category": "kafka-challenge",
+  "order": 11,
+  "title": "카프카 Offset Commit"
+ },
+ {
+  "id": "kafka-auto-commit",
+  "category": "kafka-challenge",
+  "order": 12,
+  "title": "카프카 Auto Commit"
+ },
+ {
+  "id": "kafka-manual-commit",
+  "category": "kafka-challenge",
+  "order": 13,
+  "title": "카프카 Manual Commit"
+ },
+ {
+  "id": "kafka-rebalance-listener",
+  "category": "kafka-challenge",
+  "order": 14,
+  "title": "ConsumerRebalanceListener"
+ },
+ {
+  "id": "kafka-idempotent-producer",
+  "category": "kafka-challenge",
+  "order": 15,
+  "title": "Idempotent Producer의 중복 방지와 순서 보장"
+ },
+ {
+  "id": "kafka-consumer-idempotency",
+  "category": "kafka-challenge",
+  "order": 16,
+  "title": "컨슈머의 멱등성"
+ }
+]

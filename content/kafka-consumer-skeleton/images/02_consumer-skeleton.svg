@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 572" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>컨슈머 뼈대 — 설정 props로 KafkaConsumer를 만들고 logs 토픽을 구독한 뒤, while 반복 안에서 poll()로 레코드를 받아 처리하기를 되풀이하고, try를 빠져나오면 finally에서 close()로 정리한다</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14.5px; font-weight: 700; fill: #1f2937; }
+    .t2 { font-size: 13px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .lbl { font-size: 12px; fill: #4b5563; }
+    .cell { font-family: Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 13px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .spine { stroke: #1f2937; stroke-width: 1.5; fill: none; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <marker id="abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="apu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <marker id="agy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9ca3af"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="pkt2">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#fdba74" stroke="#c2410c" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#c2410c" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="srv">
+      <rect x="0" y="0" width="34" height="13" rx="3" fill="#cbd5e1" class="o"/>
+      <rect x="0" y="16" width="34" height="13" rx="3" fill="#cbd5e1" class="o"/>
+      <circle cx="7" cy="6.5" r="2.2" fill="#22c55e"/><circle cx="7" cy="22.5" r="2.2" fill="#22c55e"/>
+      <path d="M14,6.5 h14 M14,22.5 h14" stroke="#64748b" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="app">
+      <rect x="0" y="0" width="30" height="26" rx="4" fill="#bfdbfe" class="o"/>
+      <rect x="0" y="0" width="30" height="7" rx="3" fill="#60a5fa" class="o"/>
+      <path d="M6,13 h18 M6,19 h12" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="doc">
+      <path d="M0,0 h18 l8,8 v24 h-26 z" fill="#ffffff" class="o"/>
+      <path d="M18,0 v8 h8" fill="#e5e7eb" class="o"/>
+      <path d="M5,13 h14 M5,19 h14 M5,25 h9" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="gear">
+      <circle cx="14" cy="14" r="11" fill="#fbbf24" class="o"/>
+      <circle cx="14" cy="14" r="4.5" fill="#ffffff" class="o"/>
+      <path d="M14,0 v5 M14,23 v5 M0,14 h5 M23,14 h5 M4,4 l3.5,3.5 M20.5,20.5 l3.5,3.5 M24,4 l-3.5,3.5 M7.5,20.5 l-3.5,3.5" class="o"/>
+    </g>
+    <g id="key">
+      <circle cx="8" cy="8" r="7" fill="#fbbf24" class="o"/>
+      <circle cx="8" cy="8" r="2.4" fill="#ffffff" class="o"/>
+      <path d="M14,10 l14,0 M24,10 v5 M20,10 v4" class="o" fill="none"/>
+    </g>
+    <g id="bytes">
+      <rect x="0" y="0" width="34" height="24" rx="4" fill="#e5e7eb" class="o"/>
+      <text x="17" y="16" text-anchor="middle" style="font-family: Menlo, Consolas, monospace; font-size: 9px; font-weight: 700; fill: #1f2937">0101</text>
+    </g>
+    <g id="obj">
+      <rect x="0" y="0" width="30" height="26" rx="6" fill="#a7f3d0" class="o"/>
+      <text x="15" y="18" text-anchor="middle" style="font-size: 12px; font-weight: 700; fill: #065f46">{ }</text>
+    </g>
+    <g id="thread">
+      <path d="M2,4 c8,0 8,8 16,8 s8,-8 16,-8" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+      <path d="M2,16 c8,0 8,8 16,8 s8,-8 16,-8" fill="none" stroke="#93c5fd" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g id="clock">
+      <circle cx="13" cy="13" r="12" fill="#fde68a" class="o"/>
+      <path d="M13,6 v7 l5,3" fill="none" class="o"/>
+    </g>
+  </defs>
+  <rect width="760" height="572" fill="#ffffff"/>
+  <text x="24" y="32" class="h">컨슈머 뼈대 — 코드가 실행되는 순서</text>
+  <rect x="130" y="272" width="400" height="176" rx="16" fill="#f3f6fb" stroke="#9fb3d1" stroke-width="1.5"/>
+  <rect x="146" y="260" width="120" height="26" rx="6" fill="#5b7194"/>
+  <text x="206" y="278" class="tab" text-anchor="middle">while (true)</text>
+  <rect x="130" y="476" width="400" height="84" rx="16" fill="#f3f6fb" stroke="#9fb3d1" stroke-width="1.5"/>
+  <rect x="146" y="464" width="80" height="26" rx="6" fill="#5b7194"/>
+  <text x="186" y="482" class="tab" text-anchor="middle">finally</text>
+  <line x1="330" y1="108" x2="330" y2="126" class="spine" marker-end="url(#ak)"/>
+  <line x1="330" y1="180" x2="330" y2="198" class="spine" marker-end="url(#ak)"/>
+  <line x1="330" y1="252" x2="330" y2="294" class="spine" marker-end="url(#ak)"/>
+  <line x1="330" y1="348" x2="330" y2="374" class="spine" marker-end="url(#ak)"/>
+  <line x1="330" y1="428" x2="330" y2="492" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#agy)"/>
+  <text x="342" y="466" class="s">try를 빠져나오면</text>
+  <path d="M150,402 H110 V322 H148" fill="none" stroke="#2563eb" stroke-width="1.6" marker-end="url(#abl)"/>
+  <text x="84" y="366" class="lbl" text-anchor="middle" style="fill: #1d4ed8; font-weight: 700">반복</text>
+  <rect x="150" y="56" width="360" height="52" rx="10" fill="#f9fafb" stroke="#374151" stroke-width="1.5"/>
+  <rect x="150" y="56" width="360" height="52" rx="10" fill="none" stroke="#374151" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.0527;0.0627;0.1327;0.1427;1"/></rect>
+  <circle cx="150" cy="56" r="12" fill="#111827"/><text x="150" y="60" class="num" text-anchor="middle">1</text>
+  <use href="#doc" x="168" y="69"/>
+  <text x="212" y="78" class="t">설정 props</text>
+  <text x="212" y="96" class="s">bootstrap · deserializer · group ID · auto commit</text>
+  <rect x="150" y="128" width="360" height="52" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <rect x="150" y="128" width="360" height="52" rx="10" fill="none" stroke="#2563eb" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1087;0.1187;0.1887;0.1987;1"/></rect>
+  <circle cx="150" cy="128" r="12" fill="#111827"/><text x="150" y="132" class="num" text-anchor="middle">2</text>
+  <use href="#app" x="168" y="141"/>
+  <text x="212" y="150" class="t">KafkaConsumer 생성</text>
+  <text x="212" y="168" class="s m" style="font-size: 11.5px">new KafkaConsumer&lt;&gt;(props)</text>
+  <text x="546" y="159" class="s">group.protocol로 Classic / Async</text>
+  <rect x="150" y="200" width="360" height="52" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <rect x="150" y="200" width="360" height="52" rx="10" fill="none" stroke="#2563eb" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1647;0.1747;0.2447;0.2547;1"/></rect>
+  <circle cx="150" cy="200" r="12" fill="#111827"/><text x="150" y="204" class="num" text-anchor="middle">3</text>
+  <use href="#doc" x="168" y="213"/>
+  <text x="212" y="222" class="t">토픽 구독 등록</text>
+  <text x="212" y="240" class="s m" style="font-size: 11.5px">subscribe(List.of("logs"))</text>
+  <text x="546" y="231" class="s">브로커와 통신하지 않음</text>
+  <rect x="150" y="296" width="360" height="52" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <rect x="150" y="296" width="360" height="52" rx="10" fill="none" stroke="#2563eb" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;0.2393;0.2493;0.3193;0.3293;0.706;0.716;0.776;0.786;1"/></rect>
+  <circle cx="150" cy="296" r="12" fill="#111827"/><text x="150" y="300" class="num" text-anchor="middle">4</text>
+  <use href="#srv" x="168" y="308"/>
+  <text x="212" y="318" class="t">레코드 가져오기</text>
+  <text x="212" y="336" class="s m" style="font-size: 11.5px">poll(Duration.ofMillis(500))</text>
+  <text x="546" y="327" class="s">push가 아니라 poll 방식</text>
+  <rect x="150" y="376" width="360" height="52" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <rect x="150" y="376" width="360" height="52" rx="10" fill="none" stroke="#2563eb" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0;1;1;0;0" keyTimes="0;0.3016;0.3116;0.3816;0.3916;0.7682;0.7782;0.8382;0.8482;1"/></rect>
+  <circle cx="150" cy="376" r="12" fill="#111827"/><text x="150" y="380" class="num" text-anchor="middle">5</text>
+  <use href="#obj" x="168" y="389"/>
+  <text x="212" y="398" class="t">레코드마다 처리</text>
+  <text x="212" y="416" class="s m" style="font-size: 11.5px">for (r : rs) log.info(...)</text>
+  <text x="546" y="407" class="s">샘플은 로그를 남긴다</text>
+  <rect x="150" y="494" width="360" height="52" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <rect x="150" y="494" width="360" height="52" rx="10" fill="none" stroke="#16a34a" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.86;0.87;0.95;0.96;1"/></rect>
+  <circle cx="150" cy="494" r="12" fill="#111827"/><text x="150" y="498" class="num" text-anchor="middle">6</text>
+  <use href="#clock" x="168" y="507"/>
+  <text x="212" y="516" class="t">정리</text>
+  <text x="212" y="534" class="s"><tspan class="m">close()</tspan> — 최대 30초 대기</text>
+  <text x="546" y="525" class="s">auto commit이면 남은 것 커밋</text>
+  <g class="anim" opacity="0">
+    <use href="#pkt"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" path="M330,40 L330,82 L330,154 L330,226 L330,322 L330,402 L110,402 L110,322 L330,322 L330,402 L330,520" keyPoints="0;0;0.0389;0.1056;0.1722;0.2611;0.3352;0.8167;0.8907;1;1;1" keyTimes="0;0.03;0.0627;0.1187;0.1747;0.2493;0.3116;0.716;0.7782;0.87;0.93;1"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.025;0.03;0.93;0.94;1"/>
+  </g>
+</svg>

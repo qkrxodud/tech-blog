@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>리밸런싱이 끝날 때 onPartitionsAssigned가 받는 partitions 예시 — C3가 합류해 logs-2가 C3로 옮겨 갈 때, Eager에서는 C1이 logs-0, C2가 logs-1, C3가 logs-2를 받고, Cooperative와 AsyncKafkaConsumer에서는 C1과 C2가 empty list, C3가 logs-2를 받는다. 두 방식 모두 세 컨슈머에서 호출된다</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14.5px; font-weight: 700; fill: #1f2937; }
+    .t2 { font-size: 13px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .xs { font-size: 11px; fill: #6b7280; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 13px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .chip { font-size: 11.5px; font-weight: 700; fill: #1f2937; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .spine { stroke: #1f2937; stroke-width: 1.5; fill: none; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <marker id="agy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9ca3af"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="pkt2">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#fdba74" stroke="#c2410c" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#c2410c" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="srv">
+      <rect x="0" y="0" width="34" height="13" rx="3" fill="#cbd5e1" class="o"/>
+      <rect x="0" y="16" width="34" height="13" rx="3" fill="#cbd5e1" class="o"/>
+      <circle cx="7" cy="6.5" r="2.2" fill="#22c55e"/><circle cx="7" cy="22.5" r="2.2" fill="#22c55e"/>
+      <path d="M14,6.5 h14 M14,22.5 h14" stroke="#64748b" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="app">
+      <rect x="0" y="0" width="30" height="26" rx="4" fill="#bfdbfe" class="o"/>
+      <rect x="0" y="0" width="30" height="7" rx="3" fill="#60a5fa" class="o"/>
+      <path d="M6,13 h18 M6,19 h12" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="gear">
+      <circle cx="13" cy="13" r="11" fill="#fcd34d" class="o"/>
+      <circle cx="13" cy="13" r="4.5" fill="#ffffff" class="o"/>
+    </g>
+    <g id="clock">
+      <circle cx="13" cy="13" r="12" fill="#fde68a" class="o"/>
+      <path d="M13,6 V13 L18,16" fill="none" class="o"/>
+    </g>
+    <g id="cminus">
+      <rect x="0" y="2" width="30" height="22" rx="5" fill="#fca5a5" class="o"/>
+      <path d="M9,13 h12" stroke="#1f2937" stroke-width="2.4" stroke-linecap="round"/>
+    </g>
+    <g id="cplus">
+      <rect x="0" y="2" width="30" height="22" rx="5" fill="#86efac" class="o"/>
+      <path d="M9,13 h12 M15,7 v12" stroke="#1f2937" stroke-width="2.4" stroke-linecap="round"/>
+    </g>
+    <g id="cbang">
+      <rect x="0" y="2" width="30" height="22" rx="5" fill="#c4b5fd" class="o"/>
+      <path d="M15,7 v7" stroke="#1f2937" stroke-width="2.4" stroke-linecap="round"/><circle cx="15" cy="18.5" r="1.6" fill="#1f2937"/>
+    </g>
+    <g id="plane">
+      <path d="M0,12 L28,2 L20,26 L14,16 z" fill="#fdba74" class="o"/>
+      <path d="M14,16 L28,2" fill="none" class="o"/>
+    </g>
+    <g id="db">
+      <path d="M1,5 v18 a13,5 0 0 0 26,0 v-18 a13,5 0 0 1 -26,0 z" fill="#60a5fa" class="o"/>
+      <path d="M1,14 a13,5 0 0 0 26,0" fill="none" class="o"/>
+      <ellipse cx="14" cy="5" rx="13" ry="5" fill="#bfdbfe" class="o"/>
+    </g>
+    <g id="door">
+      <rect x="2" y="0" width="20" height="28" rx="2" fill="#a7f3d0" class="o"/>
+      <path d="M22,14 h8 M26,10 l4,4 l-4,4" fill="none" class="o"/>
+      <circle cx="17" cy="15" r="1.6" fill="#1f2937"/>
+    </g>
+  </defs>
+  <rect width="760" height="400" fill="#ffffff"/>
+  <text x="24" y="32" class="h">리밸런싱이 끝날 때 onPartitionsAssigned가 받는 partitions — C3 합류 (예시)</text>
+  <rect x="10" y="48" width="740" height="338" rx="12" fill="#fafafa" stroke="#e5e7eb"/>
+  <text x="130" y="78" class="t2">리밸런싱 전 할당</text>
+  <text x="310" y="78" class="t2">Eager</text>
+  <text x="310" y="95" class="xs">ClassicKafkaConsumer</text>
+  <text x="310" y="111" class="xs" style="font-weight: 700; fill: #374151">할당된 모든 파티션 · 항상 호출</text>
+  <text x="520" y="78" class="t2">Cooperative</text>
+  <text x="520" y="95" class="xs">AsyncKafkaConsumer도 동일</text>
+  <text x="520" y="111" class="xs" style="font-weight: 700; fill: #374151">추가된 파티션만 · 항상 호출</text>
+  <line x1="26" y1="124" x2="734" y2="124" stroke="#e5e7eb"/>
+  <line x1="296" y1="62" x2="296" y2="280" stroke="#e5e7eb"/>
+  <line x1="506" y1="62" x2="506" y2="280" stroke="#e5e7eb"/>
+  <use href="#app" x="30" y="140"/>
+  <text x="70" y="158" class="t2">C1</text>
+  <line x1="26" y1="178" x2="734" y2="178" stroke="#eef0f3"/>
+  <rect x="130" y="142" width="72" height="24" rx="6" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.3"/><text x="166" y="158.5" class="chip" text-anchor="middle" style="fill: #1f2937"><tspan font-family="Menlo, Consolas, monospace">logs-0</tspan></text>
+  <rect x="210" y="142" width="72" height="24" rx="6" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.3"/><text x="246" y="158.5" class="chip" text-anchor="middle" style="fill: #1f2937"><tspan font-family="Menlo, Consolas, monospace">logs-2</tspan></text>
+  <rect x="310" y="142" width="72" height="24" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.3"/><text x="346" y="158.5" class="chip" text-anchor="middle" style="fill: #15803d"><tspan font-family="Menlo, Consolas, monospace">logs-0</tspan></text>
+  <rect x="520" y="142" width="96" height="24" rx="6" fill="#fef9c3" stroke="#d4a845" stroke-width="1.3"/><text x="568" y="158.5" class="chip" text-anchor="middle" style="fill: #92400e"><tspan font-family="Menlo, Consolas, monospace">empty list</tspan></text>
+  <use href="#app" x="30" y="188"/>
+  <text x="70" y="206" class="t2">C2</text>
+  <line x1="26" y1="226" x2="734" y2="226" stroke="#eef0f3"/>
+  <rect x="130" y="190" width="72" height="24" rx="6" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.3"/><text x="166" y="206.5" class="chip" text-anchor="middle" style="fill: #1f2937"><tspan font-family="Menlo, Consolas, monospace">logs-1</tspan></text>
+  <rect x="310" y="190" width="72" height="24" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.3"/><text x="346" y="206.5" class="chip" text-anchor="middle" style="fill: #15803d"><tspan font-family="Menlo, Consolas, monospace">logs-1</tspan></text>
+  <rect x="520" y="190" width="96" height="24" rx="6" fill="#fef9c3" stroke="#d4a845" stroke-width="1.3"/><text x="568" y="206.5" class="chip" text-anchor="middle" style="fill: #92400e"><tspan font-family="Menlo, Consolas, monospace">empty list</tspan></text>
+  <use href="#app" x="30" y="236"/>
+  <text x="70" y="254" class="t2">C3</text>
+  <text x="130" y="254" class="xs" style="">할당 없음 (새로 합류)</text>
+  <rect x="310" y="238" width="72" height="24" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.3"/><text x="346" y="254.5" class="chip" text-anchor="middle" style="fill: #15803d"><tspan font-family="Menlo, Consolas, monospace">logs-2</tspan></text>
+  <rect x="520" y="238" width="72" height="24" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.3"/><text x="556" y="254.5" class="chip" text-anchor="middle" style="fill: #15803d"><tspan font-family="Menlo, Consolas, monospace">logs-2</tspan></text>
+  <line x1="26" y1="288" x2="734" y2="288" stroke="#e5e7eb"/>
+  <rect x="30" y="300" width="118" height="24" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.3"/><text x="89" y="316.5" class="chip" text-anchor="middle" style="fill: #15803d">전달되는 파티션</text>
+  <rect x="158" y="300" width="128" height="24" rx="6" fill="#fef9c3" stroke="#d4a845" stroke-width="1.3"/><text x="222" y="316.5" class="chip" text-anchor="middle" style="fill: #92400e">empty list로 호출</text>
+  <rect x="296" y="300" width="176" height="24" rx="6" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.3"/><text x="384" y="316.5" class="chip" text-anchor="middle" style="fill: #1f2937">리밸런싱 전에 가진 파티션</text>
+  <text x="30" y="346" class="s">리밸런싱 후 할당: C1 <tspan font-family="Menlo, Consolas, monospace">logs-0</tspan> · C2 <tspan font-family="Menlo, Consolas, monospace">logs-1</tspan> · C3 <tspan font-family="Menlo, Consolas, monospace">logs-2</tspan></text>
+  <text x="30" y="364" class="s">Cooperative는 C3가 logs-2를 받는 리밸런싱 기준으로 그렸다</text>
+</svg>

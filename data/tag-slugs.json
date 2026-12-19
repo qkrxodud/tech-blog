@@ -112,5 +112,11 @@
   "컨테이너": "container",
   "캐시": "cache",
   "에이전트 메모리": "agent-memory",
-  "하네스": "harness"
+  "하네스": "harness",
+  "컨슈머 그룹": "consumer-group",
+  "프로듀서": "producer",
+  "컨슈머": "consumer",
+  "리밸런싱": "rebalancing",
+  "재시도": "retry",
+  "복제": "replication"
 }

@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>C1이 다음 poll() 호출 순간 죽어 logs-0과 logs-2가 C2에게 리밸런싱된다. C2는 position이 없어 OffsetFetch로 coordinator(Broker1)에서 committed offset logs-0 1000, logs-2 0을 받고 그 오프셋부터 컨슘한다. C1이 이미 처리한 logs-0 1000~1401과 logs-2 0~596이 C2에서 한 번 더 처리된다</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14px; font-weight: 700; fill: #1f2937; }
+    .t2 { font-size: 13px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .cell { font-family: Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .nums { font-size: 10px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 12px; fill: #b91c1c; }
+    .okt { font-size: 13px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 12px; fill: #15803d; }
+    .ort { font-size: 13px; font-weight: 700; fill: #c2410c; }
+    .ors { font-size: 12px; fill: #c2410c; }
+    .gt { font-size: 13px; font-weight: 700; fill: #6b7280; }
+    .note { font-size: 11.5px; fill: #6b7280; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .spine { stroke: #1f2937; stroke-width: 1.5; fill: none; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="agy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9ca3af"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="pkt2">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#fdba74" stroke="#c2410c" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#c2410c" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="srv">
+      <rect x="0" y="0" width="30" height="12" rx="3" fill="#cbd5e1" class="o"/>
+      <rect x="0" y="15" width="30" height="12" rx="3" fill="#cbd5e1" class="o"/>
+      <circle cx="6.5" cy="6" r="2.2" fill="#22c55e"/><circle cx="6.5" cy="21" r="2.2" fill="#22c55e"/>
+      <path d="M13,6 h12 M13,21 h12" stroke="#64748b" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="app">
+      <rect x="0" y="0" width="28" height="24" rx="4" fill="#bfdbfe" class="o"/>
+      <rect x="0" y="0" width="28" height="7" rx="3" fill="#60a5fa" class="o"/>
+      <path d="M6,13 h16 M6,18 h10" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="doc">
+      <path d="M0,0 h16 l7,7 v21 h-23 z" fill="#ffffff" class="o"/>
+      <path d="M16,0 v7 h7" fill="#e5e7eb" class="o"/>
+      <path d="M5,12 h12 M5,17 h12 M5,22 h8" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="cdoc">
+      <path d="M0,0 h16 l7,7 v21 h-23 z" fill="#bbf7d0" class="o"/>
+      <path d="M16,0 v7 h7" fill="#86efac" class="o"/>
+      <path d="M5,17 l4,4 l8,-9" fill="none" stroke="#15803d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="gear">
+      <path d="M12,0 h4 l1,4 l3,1.3 l3.3,-2 l2.8,2.8 l-2,3.3 l1.3,3 l4,1 v4 l-4,1 l-1.3,3 l2,3.3 l-2.8,2.8 l-3.3,-2 l-3,1.3 l-1,4 h-4 l-1,-4 l-3,-1.3 l-3.3,2 l-2.8,-2.8 l2,-3.3 l-1.3,-3 l-4,-1 v-4 l4,-1 l1.3,-3 l-2,-3.3 l2.8,-2.8 l3.3,2 l3,-1.3 z" fill="#a78bfa" class="o"/>
+      <circle cx="14" cy="14" r="4.5" fill="#ffffff" class="o"/>
+    </g>
+    <g id="stack">
+      <rect x="0" y="0" width="28" height="7" rx="2" fill="#93c5fd" class="o"/>
+      <rect x="0" y="9.5" width="28" height="7" rx="2" fill="#93c5fd" class="o"/>
+      <rect x="0" y="19" width="28" height="7" rx="2" fill="#bfdbfe" class="o"/>
+    </g>
+    <g id="plane">
+      <path d="M0,11 L28,0 L21,26 L13,17 Z" fill="#fdba74" class="o"/>
+      <path d="M13,17 L28,0" fill="none" class="o"/>
+    </g>
+    <g id="clock">
+      <circle cx="14" cy="14" r="13" fill="#fde68a" class="o"/>
+      <path d="M14,6 V14 L20,18" fill="none" class="o" stroke-width="2"/>
+    </g>
+    <g id="search">
+      <circle cx="11" cy="11" r="9" fill="#bfdbfe" class="o"/>
+      <path d="M18,18 L26,26" fill="none" class="o" stroke-width="3"/>
+    </g>
+    <g id="db">
+      <path d="M1,5 v18 a12,5 0 0 0 24,0 v-18 a12,5 0 0 1 -24,0 z" fill="#86efac" class="o"/>
+      <path d="M1,14 a12,5 0 0 0 24,0" fill="none" class="o"/>
+      <ellipse cx="13" cy="5" rx="12" ry="5" fill="#bbf7d0" class="o"/>
+    </g>
+    <g id="loop">
+      <path d="M4,14 a10,10 0 1 1 4,8" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M2,24 L8,22 L6,16" fill="none" stroke="#1f2937" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="stop">
+      <rect x="0" y="0" width="26" height="26" rx="6" fill="#fca5a5" class="o"/>
+      <rect x="8" y="8" width="10" height="10" rx="1.5" fill="#1f2937"/>
+    </g>
+  </defs>
+  <rect width="760" height="500" fill="#ffffff"/>
+  <text x="24" y="32" class="h">C1이 죽으면 — C2는 committed offset부터 다시 컨슘한다</text>
+  <rect x="36" y="66" width="260" height="60" rx="10" fill="#fde8e8" stroke="#e08a8a" stroke-width="1.5"/>
+  <use href="#app" x="52" y="82"/>
+  <text x="92" y="93" class="t">C1 종료</text>
+  <text x="92" y="110" class="s">position 1402 · 597도 사라짐</text>
+  <use href="#xmark" x="296" y="66"/>
+  <path d="M166,126 V184" fill="none" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#agy)"/>
+  <text x="180" y="160" class="s">리밸런싱: logs-0, logs-2 → C2</text>
+  <rect x="36" y="186" width="260" height="60" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <use href="#app" x="52" y="202"/>
+  <text x="92" y="213" class="t">C2</text>
+  <text x="92" y="230" class="s">logs-1 + logs-0, logs-2</text>
+  <rect x="500" y="66" width="244" height="66" rx="10" fill="#f9fafb" stroke="#374151" stroke-width="1.5"/>
+  <use href="#gear" x="514" y="85"/>
+  <text x="554" y="94" class="t">Broker1</text>
+  <text x="554" y="112" class="s">group coordinator</text>
+  <rect x="500" y="140" width="244" height="56" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <text x="516" y="162" class="oks" style="font-weight: 700">committed offset</text>
+  <text x="516" y="182" class="cell" style="font-size: 11px">logs-0: 1000 · logs-2: 0</text>
+  <line x1="296" y1="206" x2="498" y2="206" stroke="#c2410c" stroke-width="1.5" class="run" marker-end="url(#aor)"/>
+  <line x1="498" y1="226" x2="298" y2="226" stroke="#c2410c" stroke-width="1.5" class="run" marker-end="url(#aor)"/>
+  <text x="398" y="198" class="cell" text-anchor="middle" style="font-size: 11px">3.1 OffsetFetch</text>
+  <text x="398" y="244" class="cell" text-anchor="middle" style="font-size: 11px; fill: #15803d">1000 · 0</text>
+  <rect x="16" y="284" width="728" height="200" rx="16" fill="#f3f6fb" stroke="#9fb3d1" stroke-width="1.5"/>
+  <rect x="32" y="272" width="142" height="26" rx="6" fill="#5b7194"/>
+  <text x="103.2" y="290" class="tab" text-anchor="middle">다시 컨슘하는 구간</text>
+  <text x="36" y="352" class="cell" style="font-size: 11px">logs-0</text>
+  <rect x="96" y="336" width="250" height="24" rx="4" fill="#e5e7eb" stroke="#b6bcc6" stroke-width="1"/>
+  <text x="221.0" y="352.0" class="cell" text-anchor="middle" style="font-size: 11px; fill: #6b7280">0 ~ 999</text>
+  <rect x="346" y="336" width="200" height="24" rx="4" fill="#fed7aa" stroke="#c2410c" stroke-width="1.5"/>
+  <text x="446.0" y="352.0" class="cell" text-anchor="middle" style="font-size: 11px">1000 ~ 1401</text>
+  <rect x="546" y="336" width="180" height="24" rx="4" fill="#e6edfa" stroke="#7b93c9" stroke-width="1"/>
+  <text x="636.0" y="352.0" class="cell" text-anchor="middle" style="font-size: 11px">1402 ~</text>
+  <path d="M346,330 V320 H545 V330" fill="none" stroke="#c2410c" stroke-width="1.2"/>
+  <text x="446" y="315" class="ors" text-anchor="middle" style="font-size: 11.5px">C1이 처리 → C2가 다시 처리</text>
+  <text x="36" y="420" class="cell" style="font-size: 11px">logs-2</text>
+  <rect x="96" y="404" width="270" height="24" rx="4" fill="#fed7aa" stroke="#c2410c" stroke-width="1.5"/>
+  <text x="231.0" y="420.0" class="cell" text-anchor="middle" style="font-size: 11px">0 ~ 596</text>
+  <rect x="366" y="404" width="180" height="24" rx="4" fill="#e6edfa" stroke="#7b93c9" stroke-width="1"/>
+  <text x="456.0" y="420.0" class="cell" text-anchor="middle" style="font-size: 11px">597 ~</text>
+  <path d="M96,398 V388 H365 V398" fill="none" stroke="#c2410c" stroke-width="1.2"/>
+  <text x="231" y="383" class="ors" text-anchor="middle" style="font-size: 11.5px">C1이 처리 → C2가 다시 처리</text>
+  <rect x="566" y="410" width="12" height="10" rx="2" fill="#e5e7eb" stroke="#b6bcc6"/><text x="584" y="419" class="note">committed offset 이전</text>
+  <use href="#vmark" x="40" y="458"/>
+  <text x="56" y="463" class="okt">빠지는 레코드는 없지만 중복 처리가 생긴다 — at-least-once</text>
+  <rect x="346" y="336" width="200" height="24" rx="4" fill="none" stroke="#ea580c" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.6741;0.6841;0.7341;0.7441;1"/></rect>
+  <rect x="96" y="404" width="270" height="24" rx="4" fill="none" stroke="#ea580c" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.8500;0.8600;0.9200;0.9300;1"/></rect>
+  <rect x="36" y="66" width="260" height="60" rx="10" fill="none" stroke="#dc2626" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.0100;0.0200;0.0700;0.0800;1"/></rect>
+  <rect x="36" y="186" width="260" height="60" rx="10" fill="none" stroke="#2563eb" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.0846;0.0946;0.1446;0.1546;1"/></rect>
+  <rect x="500" y="140" width="244" height="56" rx="10" fill="none" stroke="#16a34a" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.3953;0.4053;0.5153;0.5253;1"/></rect>
+  <g class="anim" opacity="0"><use href="#pkt"/><animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" path="M166,96 V216 H620 V170 V216 H446 V348 V416 H231" keyPoints="0;0;0;0.0956;0.494;0.494;0.6693;0.7745;1;1;1" keyTimes="0;0.02;0.02;0.0946;0.4053;0.4653;0.6021;0.6841;0.86;0.86;1"/><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.015;0.02;0.86;0.87;1"/></g>
+</svg>

@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 304" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>카프카의 장점 High Throughput, Low Latency, High Scalability, Permanent Storage, High Availability와 각각의 뜻</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14.5px; font-weight: 700; fill: #1f2937; }
+    .t2 { font-size: 13px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .xs { font-size: 11.5px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .lbl { font-size: 12px; fill: #4b5563; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 13px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .spine { stroke: #1f2937; stroke-width: 1.5; fill: none; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9ca3af"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="apu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="i-server">
+      <rect x="0" y="0" width="30" height="11" rx="3" fill="#cbd5e1" class="o"/>
+      <rect x="0" y="14" width="30" height="11" rx="3" fill="#cbd5e1" class="o"/>
+      <circle cx="6" cy="5.5" r="2" fill="#22c55e"/><circle cx="6" cy="19.5" r="2" fill="#22c55e"/>
+      <path d="M12,5.5 h13 M12,19.5 h13" stroke="#64748b" stroke-width="1.4" stroke-linecap="round"/>
+    </g>
+    <g id="i-db">
+      <path d="M1,5 v18 a12,5 0 0 0 24,0 v-18 a12,5 0 0 1 -24,0 z" fill="#60a5fa" class="o"/>
+      <path d="M1,14 a12,5 0 0 0 24,0" fill="none" class="o"/>
+      <ellipse cx="13" cy="5" rx="12" ry="5" fill="#bfdbfe" class="o"/>
+    </g>
+    <g id="i-app">
+      <rect x="0" y="0" width="28" height="22" rx="4" fill="#e0f2fe" class="o"/>
+      <rect x="0" y="0" width="28" height="6" rx="3" fill="#38bdf8" class="o"/>
+      <path d="M6,12 h16 M6,17 h10" stroke="#64748b" stroke-width="1.4" stroke-linecap="round"/>
+    </g>
+    <g id="i-kafka">
+      <circle cx="14" cy="14" r="13" fill="#c4b5fd" class="o"/>
+      <circle cx="14" cy="14" r="3.6" fill="#ffffff" class="o" stroke-width="1.2"/>
+      <circle cx="14" cy="5" r="2.6" fill="#ffffff" class="o" stroke-width="1.2"/>
+      <circle cx="14" cy="23" r="2.6" fill="#ffffff" class="o" stroke-width="1.2"/>
+      <circle cx="22" cy="9.5" r="2.6" fill="#ffffff" class="o" stroke-width="1.2"/>
+      <circle cx="22" cy="18.5" r="2.6" fill="#ffffff" class="o" stroke-width="1.2"/>
+      <path d="M14,7.6 V10.4 M14,17.6 V20.4 M17.2,12.3 L19.8,10.8 M17.2,15.7 L19.8,17.2" stroke="#1f2937" stroke-width="1.2"/>
+    </g>
+  </defs>
+  <rect width="760" height="304" fill="#ffffff"/>
+  <text x="24" y="32" class="h">카프카의 다섯 가지 장점</text>
+  <rect x="18" y="52" width="136" height="236" rx="12" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <circle cx="18" cy="52" r="12" fill="#111827"/><text x="18" y="56" class="num" text-anchor="middle">1</text>
+  <text x="86" y="82" class="t" text-anchor="middle" style="fill: #1d4ed8">High</text>
+  <text x="86" y="100" class="t" text-anchor="middle" style="fill: #1d4ed8">Throughput</text>
+  <use href="#pkt" x="62" y="138"/>
+  <use href="#pkt" x="86" y="138"/>
+  <use href="#pkt" x="110" y="138"/>
+  <use href="#pkt" x="74" y="156"/>
+  <use href="#pkt" x="98" y="156"/>
+  <text x="86" y="214" class="xs" text-anchor="middle" style="fill: #374151">초당 수백만 개의</text>
+  <text x="86" y="234" class="xs" text-anchor="middle" style="fill: #374151">메시지 처리</text>
+  <rect x="166" y="52" width="136" height="236" rx="12" fill="#fdf3d7" stroke="#d4a845" stroke-width="1.5"/>
+  <circle cx="166" cy="52" r="12" fill="#111827"/><text x="166" y="56" class="num" text-anchor="middle">2</text>
+  <text x="234" y="82" class="t" text-anchor="middle" style="fill: #b45309">Low</text>
+  <text x="234" y="100" class="t" text-anchor="middle" style="fill: #b45309">Latency</text>
+  <g transform="translate(218,130)">
+    <circle cx="16" cy="18" r="15" fill="#fde68a" class="o"/>
+    <path d="M16,8 V18 L23,22" fill="none" class="o" stroke-width="2"/>
+    <rect x="12" y="0" width="8" height="4" rx="1" fill="#f59e0b" class="o" stroke-width="1"/>
+  </g>
+  <text x="234" y="214" class="xs" text-anchor="middle" style="fill: #374151">producing부터</text>
+  <text x="234" y="234" class="xs" text-anchor="middle" style="fill: #374151">consuming까지 수 ms</text>
+  <text x="234" y="254" class="xs" text-anchor="middle" style="fill: #374151">(이상적인 상황)</text>
+  <rect x="314" y="52" width="136" height="236" rx="12" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <circle cx="314" cy="52" r="12" fill="#111827"/><text x="314" y="56" class="num" text-anchor="middle">3</text>
+  <text x="382" y="82" class="t" text-anchor="middle" style="fill: #15803d">High</text>
+  <text x="382" y="100" class="t" text-anchor="middle" style="fill: #15803d">Scalability</text>
+  <use href="#i-server" x="320" y="136"/>
+  <use href="#i-server" x="353" y="136"/>
+  <use href="#i-server" x="386" y="136"/>
+  <rect x="420" y="136" width="24" height="25" rx="3" fill="#ffffff" stroke="#16a34a" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <path d="M432,142 v13 M425.5,148.5 h13" stroke="#16a34a" stroke-width="2" stroke-linecap="round"/>
+  <text x="382" y="214" class="xs" text-anchor="middle" style="fill: #374151">트래픽이 늘어도</text>
+  <text x="382" y="234" class="xs" text-anchor="middle" style="fill: #374151">쉽게 scale out</text>
+  <rect x="462" y="52" width="136" height="236" rx="12" fill="#ece8fb" stroke="#9b88d6" stroke-width="1.5"/>
+  <circle cx="462" cy="52" r="12" fill="#111827"/><text x="462" y="56" class="num" text-anchor="middle">4</text>
+  <text x="530" y="82" class="t" text-anchor="middle" style="fill: #6d28d9">Permanent</text>
+  <text x="530" y="100" class="t" text-anchor="middle" style="fill: #6d28d9">Storage</text>
+  <g transform="translate(513,128) scale(1.3)"><use href="#i-db"/></g>
+  <text x="530" y="214" class="xs" text-anchor="middle" style="fill: #374151">데이터를 잃지 않고</text>
+  <text x="530" y="234" class="xs" text-anchor="middle" style="fill: #374151">오래 보관</text>
+  <rect x="610" y="52" width="136" height="236" rx="12" fill="#fbebdd" stroke="#d99a6c" stroke-width="1.5"/>
+  <circle cx="610" cy="52" r="12" fill="#111827"/><text x="610" y="56" class="num" text-anchor="middle">5</text>
+  <text x="678" y="82" class="t" text-anchor="middle" style="fill: #c2410c">High</text>
+  <text x="678" y="100" class="t" text-anchor="middle" style="fill: #c2410c">Availability</text>
+  <use href="#i-server" x="628" y="136"/>
+  <use href="#i-server" x="664" y="136"/>
+  <use href="#i-server" x="700" y="136"/>
+  <use href="#xmark" x="643" y="168"/>
+  <use href="#vmark" x="679" y="168"/><use href="#vmark" x="715" y="168"/>
+  <text x="678" y="214" class="xs" text-anchor="middle" style="fill: #374151">일부 장비가 고장 나도</text>
+  <text x="678" y="234" class="xs" text-anchor="middle" style="fill: #374151">멈추지 않고 동작</text>
+</svg>

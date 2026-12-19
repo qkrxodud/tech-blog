@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 452" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>commitAsync() 재시도 — 실패한 요청을 재시도하도록 허용하면 그 사이 성공한 뒤의 커밋을 덮어써 committed offset이 앞으로 돌아가고, 재시도하지 않으면 다음 라운드의 커밋이 성공하면서 이전 실패분까지 commit된다</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14.5px; font-weight: 700; fill: #1f2937; }
+    .t2 { font-size: 13px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .lbl { font-size: 12px; fill: #4b5563; }
+    .cell { font-family: Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+    .code { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1f2937; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .okt { font-size: 13px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .note { font-size: 11.5px; fill: #6b7280; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .spine { stroke: #1f2937; stroke-width: 1.5; fill: none; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="agy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9ca3af"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="pkt2">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#fdba74" stroke="#c2410c" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#c2410c" stroke-width="1.5"/>
+    </g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="srv">
+      <rect x="0" y="0" width="34" height="13" rx="3" fill="#cbd5e1" class="o"/>
+      <rect x="0" y="16" width="34" height="13" rx="3" fill="#cbd5e1" class="o"/>
+      <circle cx="7" cy="6.5" r="2.2" fill="#22c55e"/><circle cx="7" cy="22.5" r="2.2" fill="#22c55e"/>
+      <path d="M14,6.5 h14 M14,22.5 h14" stroke="#64748b" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="app">
+      <rect x="0" y="0" width="30" height="26" rx="4" fill="#bfdbfe" class="o"/>
+      <rect x="0" y="0" width="30" height="7" rx="3" fill="#60a5fa" class="o"/>
+      <path d="M6,13 h18 M6,19 h12" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="doc">
+      <path d="M0,0 h18 l8,8 v24 h-26 z" fill="#ffffff" class="o"/>
+      <path d="M18,0 v8 h8" fill="#e5e7eb" class="o"/>
+      <path d="M5,13 h14 M5,19 h14 M5,25 h9" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="gear">
+      <path d="M13,0 h4 l1,4 l3.5,1.5 l3.5,-2 l3,3 l-2,3.5 l1.5,3.5 l4,1 v4 l-4,1 l-1.5,3.5 l2,3.5 l-3,3 l-3.5,-2 l-3.5,1.5 l-1,4 h-4 l-1,-4 l-3.5,-1.5 l-3.5,2 l-3,-3 l2,-3.5 l-1.5,-3.5 l-4,-1 v-4 l4,-1 l1.5,-3.5 l-2,-3.5 l3,-3 l3.5,2 l3.5,-1.5 z" fill="#a78bfa" class="o"/>
+      <circle cx="15" cy="15" r="5" fill="#ffffff" class="o"/>
+    </g>
+    <g id="key">
+      <circle cx="8" cy="8" r="7" fill="#fbbf24" class="o"/>
+      <circle cx="8" cy="8" r="2.5" fill="#ffffff" class="o"/>
+      <path d="M13,13 L26,26 M20,20 l3,-3 M23,23 l3,-3" fill="none" class="o" stroke-width="2"/>
+    </g>
+    <g id="stack">
+      <rect x="0" y="0" width="30" height="8" rx="2" fill="#93c5fd" class="o"/>
+      <rect x="0" y="10" width="30" height="8" rx="2" fill="#93c5fd" class="o"/>
+      <rect x="0" y="20" width="30" height="8" rx="2" fill="#bfdbfe" class="o"/>
+    </g>
+    <g id="plane">
+      <path d="M0,12 L30,0 L22,28 L14,18 Z" fill="#fdba74" class="o"/>
+      <path d="M14,18 L30,0" fill="none" class="o"/>
+    </g>
+    <g id="thread">
+      <circle cx="15" cy="15" r="14" fill="#fde68a" class="o"/>
+      <path d="M15,6 V15 L21,19" fill="none" class="o" stroke-width="2"/>
+    </g>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="wmark"><circle r="9" fill="#f59e0b"/><path d="M0,-4.5 V1" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="0" cy="4.5" r="1.4" fill="#fff"/></g>
+    <g id="rmark"><circle r="9" fill="#2563eb"/><path d="M4,-1 A4.5,4.5 0 1 1 1,-4.4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="M0,-7 L3,-4.4 L0,-2" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="usr">
+      <circle cx="15" cy="9" r="7" fill="#93c5fd" class="o"/>
+      <path d="M2,29 c0,-9 6,-13 13,-13 s13,4 13,13 z" fill="#60a5fa" class="o"/>
+    </g>
+  </defs>
+  <rect width="760" height="452" fill="#ffffff"/>
+  <text x="24" y="32" class="h">commitAsync()가 재시도하지 않는 이유 — 커밋 순서가 꼬인다</text>
+
+  <rect x="16" y="52" width="728" height="178" rx="12" fill="#fafafa" stroke="#e5e7eb" stroke-width="1"/>
+  <use href="#xmark" x="40" y="78"/>
+  <text x="58" y="83" class="t">재시도를 허용하면</text>
+  <line x1="40" y1="174" x2="720" y2="174" stroke="#c4c8ce" stroke-width="1.2" marker-end="url(#agy)"/>
+  <text x="724" y="192" class="note" text-anchor="end">시간</text>
+  <rect x="40" y="104" width="200" height="52" rx="10" fill="#fde8e8" stroke="#e08a8a" stroke-width="1.5"/>
+  <use href="#xmark" x="60" y="130"/>
+  <text x="78" y="126" class="t2">commitAsync — 100</text>
+  <text x="78" y="145" class="s" style="fill: #b91c1c; font-size: 11.5px">실패</text>
+  <circle cx="140" cy="174" r="4" fill="#6b7280"/>
+  <rect x="270" y="104" width="200" height="52" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <use href="#vmark" x="290" y="130"/>
+  <text x="308" y="126" class="t2">commitAsync — 200</text>
+  <text x="308" y="145" class="oks">성공</text>
+  <circle cx="370" cy="174" r="4" fill="#6b7280"/>
+  <text x="370" y="194" class="cell" text-anchor="middle" style="font-size: 11px">committed 200</text>
+  <rect x="500" y="104" width="200" height="52" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <use href="#vmark" x="520" y="130"/>
+  <text x="538" y="126" class="t2">100을 재시도</text>
+  <text x="538" y="145" class="oks">성공</text>
+  <circle cx="600" cy="174" r="4" fill="#6b7280"/>
+  <text x="600" y="194" class="cell" text-anchor="middle" style="font-size: 11px">committed 100</text>
+  <text x="380" y="218" class="badt" text-anchor="middle">뒤에 성공한 200을 100이 덮어써 committed offset이 앞으로 돌아간다</text>
+  <rect x="16" y="244" width="728" height="178" rx="12" fill="#fafafa" stroke="#e5e7eb" stroke-width="1"/>
+  <use href="#vmark" x="40" y="270"/>
+  <text x="58" y="275" class="t">재시도하지 않으면</text>
+  <line x1="40" y1="366" x2="720" y2="366" stroke="#c4c8ce" stroke-width="1.2" marker-end="url(#agy)"/>
+  <text x="724" y="384" class="note" text-anchor="end">시간</text>
+  <rect x="40" y="296" width="200" height="52" rx="10" fill="#fde8e8" stroke="#e08a8a" stroke-width="1.5"/>
+  <use href="#xmark" x="60" y="322"/>
+  <text x="78" y="318" class="t2">commitAsync — 100</text>
+  <text x="78" y="337" class="s" style="fill: #b91c1c; font-size: 11.5px">실패</text>
+  <circle cx="140" cy="366" r="4" fill="#6b7280"/>
+  <rect x="270" y="296" width="200" height="52" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <use href="#vmark" x="290" y="322"/>
+  <text x="308" y="318" class="t2">commitAsync — 200</text>
+  <text x="308" y="337" class="oks">성공</text>
+  <circle cx="370" cy="366" r="4" fill="#6b7280"/>
+  <text x="370" y="386" class="cell" text-anchor="middle" style="font-size: 11px">committed 200</text>
+  <text x="380" y="410" class="okt" text-anchor="middle">다음 라운드의 커밋이 성공하면 이전 실패분까지 commit된다</text>
+  <text x="380" y="444" class="note" text-anchor="middle">예시 — 100, 200은 커밋하는 offset 값을 가정한 것</text>
+</svg>

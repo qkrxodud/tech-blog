@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>Topic과 Partition — 새 메시지가 user_info_change 토픽의 세 파티션 중 partition0 하나에만 들어가 맨 끝 offset 9 자리에 이어 붙는다</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14.5px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .lbl { font-size: 12px; fill: #4b5563; }
+    .cell { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1f2937; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 13px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .spine { stroke: #1f2937; stroke-width: 1.5; fill: none; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <marker id="abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="apu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="srv">
+      <rect x="0" y="0" width="34" height="13" rx="3" fill="#cbd5e1" class="o"/>
+      <rect x="0" y="16" width="34" height="13" rx="3" fill="#cbd5e1" class="o"/>
+      <circle cx="7" cy="6.5" r="2.2" fill="#22c55e"/><circle cx="7" cy="22.5" r="2.2" fill="#22c55e"/>
+      <path d="M14,6.5 h14 M14,22.5 h14" stroke="#64748b" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="app">
+      <rect x="0" y="0" width="30" height="26" rx="4" fill="#bfdbfe" class="o"/>
+      <rect x="0" y="0" width="30" height="7" rx="3" fill="#60a5fa" class="o"/>
+      <path d="M6,13 h18 M6,19 h12" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="doc">
+      <path d="M0,0 h18 l8,8 v24 h-26 z" fill="#ffffff" class="o"/>
+      <path d="M18,0 v8 h8" fill="#e5e7eb" class="o"/>
+      <path d="M5,13 h14 M5,19 h14 M5,25 h9" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="lock">
+      <path d="M4,10 v-4 a6,6 0 0 1 12,0 v4" fill="none" class="o"/>
+      <rect x="0" y="10" width="20" height="14" rx="3" fill="#fbbf24" class="o"/>
+      <circle cx="10" cy="17" r="2" fill="#1f2937"/>
+    </g>
+  </defs>
+  <rect width="760" height="400" fill="#ffffff"/>
+  <text x="24" y="32" class="h">Topic과 Partition — 메시지는 파티션 하나의 맨 끝에 이어 붙는다</text>
+  <rect x="40" y="56" width="200" height="46" rx="10" fill="#f9fafb" stroke="#374151" stroke-width="1.5"/>
+  <circle cx="40" cy="56" r="12" fill="#111827"/><text x="40" y="60" class="num" text-anchor="middle">1</text>
+  <use href="#doc" x="58" y="63"/>
+  <text x="100" y="76" class="t">새 메시지</text>
+  <text x="100" y="93" class="s">토픽에 쓰기(write)</text>
+  <rect x="16" y="124" width="728" height="228" rx="16" fill="#f3f6fb" stroke="#9fb3d1" stroke-width="1.5"/>
+  <rect x="32" y="112" width="210" height="26" rx="6" fill="#5b7194"/>
+  <text x="137.0" y="130" class="tab" text-anchor="middle">Topic: user_info_change</text>
+  <text x="40" y="170" class="t" style="font-size: 13.5px">partition0</text>
+  <rect x="150" y="150" width="40" height="30" fill="#fef3c7" stroke="#d4a845" stroke-width="1"/>
+  <text x="170.0" y="169.5" class="cell" text-anchor="middle">0</text>
+  <rect x="190" y="150" width="40" height="30" fill="#fef3c7" stroke="#d4a845" stroke-width="1"/>
+  <text x="210.0" y="169.5" class="cell" text-anchor="middle">1</text>
+  <rect x="230" y="150" width="40" height="30" fill="#fef3c7" stroke="#d4a845" stroke-width="1"/>
+  <text x="250.0" y="169.5" class="cell" text-anchor="middle">2</text>
+  <rect x="270" y="150" width="40" height="30" fill="#fef3c7" stroke="#d4a845" stroke-width="1"/>
+  <text x="290.0" y="169.5" class="cell" text-anchor="middle">3</text>
+  <rect x="310" y="150" width="40" height="30" fill="#fef3c7" stroke="#d4a845" stroke-width="1"/>
+  <text x="330.0" y="169.5" class="cell" text-anchor="middle">4</text>
+  <rect x="350" y="150" width="40" height="30" fill="#fef3c7" stroke="#d4a845" stroke-width="1"/>
+  <text x="370.0" y="169.5" class="cell" text-anchor="middle">5</text>
+  <rect x="390" y="150" width="40" height="30" fill="#fef3c7" stroke="#d4a845" stroke-width="1"/>
+  <text x="410.0" y="169.5" class="cell" text-anchor="middle">6</text>
+  <rect x="430" y="150" width="40" height="30" fill="#fef3c7" stroke="#d4a845" stroke-width="1"/>
+  <text x="450.0" y="169.5" class="cell" text-anchor="middle">7</text>
+  <rect x="470" y="150" width="40" height="30" fill="#fef3c7" stroke="#d4a845" stroke-width="1"/>
+  <text x="490.0" y="169.5" class="cell" text-anchor="middle">8</text>
+  <text x="40" y="242" class="t" style="font-size: 13.5px">partition1</text>
+  <rect x="150" y="222" width="40" height="30" fill="#fef3c7" stroke="#d4a845" stroke-width="1"/>
+  <text x="170.0" y="241.5" class="cell" text-anchor="middle">0</text>
+  <rect x="190" y="222" width="40" height="30" fill="#fef3c7" stroke="#d4a845" stroke-width="1"/>
+  <text x="210.0" y="241.5" class="cell" text-anchor="middle">1</text>
+  <rect x="230" y="222" width="40" height="30" fill="#fef3c7" stroke="#d4a845" stroke-width="1"/>
+  <text x="250.0" y="241.5" class="cell" text-anchor="middle">2</text>
+  <rect x="270" y="222" width="40" height="30" fill="#fef3c7" stroke="#d4a845" stroke-width="1"/>
+  <text x="290.0" y="241.5" class="cell" text-anchor="middle">3</text>
+  <rect x="310" y="222" width="40" height="30" fill="#fef3c7" stroke="#d4a845" stroke-width="1"/>
+  <text x="330.0" y="241.5" class="cell" text-anchor="middle">4</text>
+  <rect x="350" y="222" width="40" height="30" fill="#fef3c7" stroke="#d4a845" stroke-width="1"/>
+  <text x="370.0" y="241.5" class="cell" text-anchor="middle">5</text>
+  <rect x="390" y="222" width="40" height="30" fill="#fef3c7" stroke="#d4a845" stroke-width="1"/>
+  <text x="410.0" y="241.5" class="cell" text-anchor="middle">6</text>
+  <rect x="430" y="222" width="40" height="30" fill="#fef3c7" stroke="#d4a845" stroke-width="1"/>
+  <text x="450.0" y="241.5" class="cell" text-anchor="middle">7</text>
+  <rect x="470" y="222" width="40" height="30" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1"/>
+  <rect x="510" y="222" width="40" height="30" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1"/>
+  <rect x="550" y="222" width="40" height="30" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1"/>
+  <rect x="590" y="222" width="40" height="30" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1"/>
+  <rect x="630" y="222" width="40" height="30" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1"/>
+  <text x="40" y="314" class="t" style="font-size: 13.5px">partition2</text>
+  <rect x="150" y="294" width="40" height="30" fill="#fef3c7" stroke="#d4a845" stroke-width="1"/>
+  <text x="170.0" y="313.5" class="cell" text-anchor="middle">0</text>
+  <rect x="190" y="294" width="40" height="30" fill="#fef3c7" stroke="#d4a845" stroke-width="1"/>
+  <text x="210.0" y="313.5" class="cell" text-anchor="middle">1</text>
+  <rect x="230" y="294" width="40" height="30" fill="#fef3c7" stroke="#d4a845" stroke-width="1"/>
+  <text x="250.0" y="313.5" class="cell" text-anchor="middle">2</text>
+  <rect x="270" y="294" width="40" height="30" fill="#fef3c7" stroke="#d4a845" stroke-width="1"/>
+  <text x="290.0" y="313.5" class="cell" text-anchor="middle">3</text>
+  <rect x="310" y="294" width="40" height="30" fill="#fef3c7" stroke="#d4a845" stroke-width="1"/>
+  <text x="330.0" y="313.5" class="cell" text-anchor="middle">4</text>
+  <rect x="350" y="294" width="40" height="30" fill="#fef3c7" stroke="#d4a845" stroke-width="1"/>
+  <text x="370.0" y="313.5" class="cell" text-anchor="middle">5</text>
+  <rect x="390" y="294" width="40" height="30" fill="#fef3c7" stroke="#d4a845" stroke-width="1"/>
+  <text x="410.0" y="313.5" class="cell" text-anchor="middle">6</text>
+  <rect x="430" y="294" width="40" height="30" fill="#fef3c7" stroke="#d4a845" stroke-width="1"/>
+  <text x="450.0" y="313.5" class="cell" text-anchor="middle">7</text>
+  <rect x="470" y="294" width="40" height="30" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1"/>
+  <rect x="510" y="294" width="40" height="30" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1"/>
+  <rect x="550" y="294" width="40" height="30" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1"/>
+  <rect x="590" y="294" width="40" height="30" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1"/>
+  <rect x="630" y="294" width="40" height="30" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1"/>
+  <rect x="510" y="150" width="40" height="30" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <rect x="510" y="150" width="40" height="30" fill="none" stroke="#16a34a" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.54;0.55;0.6;0.61;1"/></rect>
+  <text x="530" y="169.5" class="cell" text-anchor="middle" opacity="0" fill="#15803d" style="font-weight: 700">9<animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.549;0.55;0.96;0.97;1"/></text>
+  <circle cx="510" cy="150" r="12" fill="#111827"/><text x="510" y="154" class="num" text-anchor="middle">2</text>
+  <text x="566" y="162" class="okt">끝에 append</text>
+  <text x="566" y="178" class="oks">쓴 칸은 고치지 않음</text>
+  <text x="380" y="384" class="s" text-anchor="middle">칸의 숫자 = offset — 파티션마다 0부터 따로 늘어난다 (partition0은 8, partition1·2는 7까지)</text>
+  <g class="anim" opacity="0">
+    <use href="#pkt"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" path="M140,102 V138 H530 V165" keyPoints="0;0;1;1" keyTimes="0;0.02;0.55;1"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.015;0.02;0.55;0.56;1"/>
+  </g>
+</svg>

@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>Producer의 레코드 중복 생성 시나리오 — m1은 commit되고 ack를 받는다. m2도 commit되지만 ack가 네트워크 문제로 유실되어 Producer는 timeout 뒤 m2를 재시도하고, Kafka는 m2를 한 번 더 commit해 topicA-partition0에 m1, m2, m2가 남는다</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14.5px; font-weight: 700; fill: #1f2937; }
+    .t2 { font-size: 13px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .lbl { font-size: 12px; fill: #4b5563; }
+    .cell { font-family: Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+    .code { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1f2937; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .okt { font-size: 13px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .note { font-size: 11.5px; fill: #6b7280; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .spine { stroke: #1f2937; stroke-width: 1.5; fill: none; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    .still { display: none; }
+    @media (prefers-reduced-motion: reduce) { .still { display: inline; } .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="agy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9ca3af"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="pkt2">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#fdba74" stroke="#c2410c" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#c2410c" stroke-width="1.5"/>
+    </g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="srv">
+      <rect x="0" y="0" width="34" height="13" rx="3" fill="#cbd5e1" class="o"/>
+      <rect x="0" y="16" width="34" height="13" rx="3" fill="#cbd5e1" class="o"/>
+      <circle cx="7" cy="6.5" r="2.2" fill="#22c55e"/><circle cx="7" cy="22.5" r="2.2" fill="#22c55e"/>
+      <path d="M14,6.5 h14 M14,22.5 h14" stroke="#64748b" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="app">
+      <rect x="0" y="0" width="30" height="26" rx="4" fill="#bfdbfe" class="o"/>
+      <rect x="0" y="0" width="30" height="7" rx="3" fill="#60a5fa" class="o"/>
+      <path d="M6,13 h18 M6,19 h12" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="doc">
+      <path d="M0,0 h18 l8,8 v24 h-26 z" fill="#ffffff" class="o"/>
+      <path d="M18,0 v8 h8" fill="#e5e7eb" class="o"/>
+      <path d="M5,13 h14 M5,19 h14 M5,25 h9" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="gear">
+      <path d="M13,0 h4 l1,4 l3.5,1.5 l3.5,-2 l3,3 l-2,3.5 l1.5,3.5 l4,1 v4 l-4,1 l-1.5,3.5 l2,3.5 l-3,3 l-3.5,-2 l-3.5,1.5 l-1,4 h-4 l-1,-4 l-3.5,-1.5 l-3.5,2 l-3,-3 l2,-3.5 l-1.5,-3.5 l-4,-1 v-4 l4,-1 l1.5,-3.5 l-2,-3.5 l3,-3 l3.5,2 l3.5,-1.5 z" fill="#a78bfa" class="o"/>
+      <circle cx="15" cy="15" r="5" fill="#ffffff" class="o"/>
+    </g>
+    <g id="key">
+      <circle cx="8" cy="8" r="7" fill="#fbbf24" class="o"/>
+      <circle cx="8" cy="8" r="2.5" fill="#ffffff" class="o"/>
+      <path d="M13,13 L26,26 M20,20 l3,-3 M23,23 l3,-3" fill="none" class="o" stroke-width="2"/>
+    </g>
+    <g id="stack">
+      <rect x="0" y="0" width="30" height="8" rx="2" fill="#93c5fd" class="o"/>
+      <rect x="0" y="10" width="30" height="8" rx="2" fill="#93c5fd" class="o"/>
+      <rect x="0" y="20" width="30" height="8" rx="2" fill="#bfdbfe" class="o"/>
+    </g>
+    <g id="plane">
+      <path d="M0,12 L30,0 L22,28 L14,18 Z" fill="#fdba74" class="o"/>
+      <path d="M14,18 L30,0" fill="none" class="o"/>
+    </g>
+    <g id="thread">
+      <circle cx="15" cy="15" r="14" fill="#fde68a" class="o"/>
+      <path d="M15,6 V15 L21,19" fill="none" class="o" stroke-width="2"/>
+    </g>
+  
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-3.8,-3.8 L3.8,3.8 M3.8,-3.8 L-3.8,3.8" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="idcard">
+      <rect x="0" y="0" width="30" height="22" rx="3" fill="#c7d2fe" class="o"/>
+      <circle cx="9" cy="10" r="4" fill="#ffffff" class="o"/>
+      <path d="M16,8 h9 M16,14 h7" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="cyl">
+      <ellipse cx="14" cy="5" rx="13" ry="5" fill="#a7f3d0" class="o"/>
+      <path d="M1,5 v18 a13,5 0 0 0 26,0 v-18" fill="#a7f3d0" class="o"/>
+      <path d="M1,5 a13,5 0 0 0 26,0" fill="none" class="o"/>
+    </g>
+    <g id="warnic">
+      <path d="M15,1 L29,27 H1 Z" fill="#fcd34d" class="o"/>
+      <path d="M15,10 V18" stroke="#1f2937" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="15" cy="22.5" r="1.4" fill="#1f2937"/>
+    </g>
+  </defs>
+  <rect width="760" height="470" fill="#ffffff"/>
+  <text x="24" y="32" class="h">Producer의 레코드 중복 생성 시나리오 — ack가 유실되면</text>
+
+  <rect x="128" y="50" width="184" height="46" rx="10" fill="#fbebdd" stroke="#d99a6c" stroke-width="1.5"/>
+  <use href="#app" x="154" y="60"/>
+  <text x="232" y="78" class="t" text-anchor="middle">Producer</text>
+  <line x1="220" y1="96" x2="220" y2="372" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <rect x="388" y="50" width="184" height="46" rx="10" fill="#f9fafb" stroke="#374151" stroke-width="1.5"/>
+  <use href="#srv" x="398" y="59"/>
+  <text x="502" y="70" class="t" text-anchor="middle">Kafka</text>
+  <text x="502" y="87" class="code" style="font-size: 10.5px" text-anchor="middle">topicA-partition0</text>
+  <line x1="480" y1="96" x2="480" y2="372" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <path d="M174,222 q-8,0 -8,8 V254.0 l-6,6 l6,6 V290 q0,8 8,8" fill="none" stroke="#6b7280" stroke-width="1.3"/>
+  <use href="#thread" x="70" y="245.0"/>
+  <text x="108" y="265.0" class="s" style="font-weight: 700">timeout</text>
+  <line x1="220" y1="130" x2="478" y2="130" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <circle cx="200" cy="130" r="10" fill="#111827"/><text x="200" y="134" class="num" text-anchor="middle" style="font-size: 11px">1</text>
+  <text x="234" y="123" style="font-size: 12.5px" text-anchor="start"><tspan font-family="Menlo, Consolas, monospace" font-weight="700" fill="#1f2937">send(m1)</tspan></text>
+  <rect x="494" y="117" width="132" height="26" rx="7" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.3"/>
+  <rect x="494" y="117" width="132" height="26" rx="7" fill="none" stroke="#16a34a" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1442;0.1542;0.2342;0.2442;1"/></rect>
+  <text x="560.0" y="134" style="font-size: 12px; font-weight: 700; fill: #15803d" text-anchor="middle">commit(m1)</text>
+  <line x1="480" y1="166" x2="222" y2="166" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#agr)"/>
+  <circle cx="200" cy="166" r="10" fill="#111827"/><text x="200" y="170" class="num" text-anchor="middle" style="font-size: 11px">2</text>
+  <text x="466" y="159" style="font-size: 12.5px" text-anchor="end"><tspan font-family="Menlo, Consolas, monospace" font-weight="700" fill="#15803d">ack</tspan></text>
+  <line x1="220" y1="214" x2="478" y2="214" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <circle cx="200" cy="214" r="10" fill="#111827"/><text x="200" y="218" class="num" text-anchor="middle" style="font-size: 11px">3</text>
+  <text x="234" y="207" style="font-size: 12.5px" text-anchor="start"><tspan font-family="Menlo, Consolas, monospace" font-weight="700" fill="#1f2937">send(m2)</tspan></text>
+  <rect x="494" y="201" width="132" height="26" rx="7" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.3"/>
+  <rect x="494" y="201" width="132" height="26" rx="7" fill="none" stroke="#16a34a" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.4427;0.4527;0.5327;0.5427;1"/></rect>
+  <text x="560.0" y="218" style="font-size: 12px; font-weight: 700; fill: #15803d" text-anchor="middle">commit(m2)</text>
+  <line x1="480" y1="250" x2="250" y2="250" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <use href="#xmark" x="240" y="250"/>
+  <circle cx="240" cy="250" r="13" fill="none" stroke="#dc2626" stroke-width="3" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.5915;0.6015;0.6515;0.6615;1"/></circle>
+  <circle cx="200" cy="250" r="10" fill="#111827"/><text x="200" y="254" class="num" text-anchor="middle" style="font-size: 11px">4</text>
+  <text x="466" y="243" style="font-size: 12.5px" text-anchor="end"><tspan font-family="Menlo, Consolas, monospace" font-weight="700" fill="#b91c1c">ack </tspan><tspan font-size="11px" fill="#6b7280">(network failed)</tspan></text>
+  <line x1="220" y1="306" x2="478" y2="306" stroke="#c2410c" stroke-width="1.6" class="run" marker-end="url(#aor)"/>
+  <circle cx="200" cy="306" r="10" fill="#111827"/><text x="200" y="310" class="num" text-anchor="middle" style="font-size: 11px">5</text>
+  <text x="234" y="299" style="font-size: 12.5px" text-anchor="start"><tspan font-family="Menlo, Consolas, monospace" font-weight="700" fill="#c2410c">m2 retry</tspan></text>
+  <rect x="494" y="293" width="132" height="26" rx="7" fill="#fde8e8" stroke="#e08a8a" stroke-width="1.3"/>
+  <rect x="494" y="293" width="132" height="26" rx="7" fill="none" stroke="#dc2626" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.7258;0.7358;0.8158;0.8258;1"/></rect>
+  <text x="560.0" y="310" style="font-size: 12px; font-weight: 700; fill: #b91c1c" text-anchor="middle">commit(m2) 중복</text>
+  <line x1="480" y1="342" x2="222" y2="342" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#agr)"/>
+  <circle cx="200" cy="342" r="10" fill="#111827"/><text x="200" y="346" class="num" text-anchor="middle" style="font-size: 11px">6</text>
+  <text x="466" y="335" style="font-size: 12.5px" text-anchor="end"><tspan font-family="Menlo, Consolas, monospace" font-weight="700" fill="#15803d">ack</tspan></text>
+  <rect x="24" y="388" width="712" height="52" rx="10" fill="#f9fafb" stroke="#374151" stroke-width="1.3"/>
+  <use href="#cyl" x="40" y="399"/>
+  <text x="80" y="411" class="t2">topicA-partition0</text>
+  <text x="80" y="428" class="note">기록된 순서</text>
+  <g class="anim" opacity="0"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1532;0.1542;0.9850;0.9950;1"/><rect x="250" y="400" width="46" height="28" rx="6" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.3"/><text x="273.0" y="419" class="code" style="font-weight: 700; fill: #15803d" text-anchor="middle">m1</text></g>
+  <g class="still"><rect x="250" y="400" width="46" height="28" rx="6" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.3"/><text x="273.0" y="419" class="code" style="font-weight: 700; fill: #15803d" text-anchor="middle">m1</text></g>
+  <g class="anim" opacity="0"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.4517;0.4527;0.9850;0.9950;1"/><rect x="306" y="400" width="46" height="28" rx="6" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.3"/><text x="329.0" y="419" class="code" style="font-weight: 700; fill: #15803d" text-anchor="middle">m2</text></g>
+  <g class="still"><rect x="306" y="400" width="46" height="28" rx="6" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.3"/><text x="329.0" y="419" class="code" style="font-weight: 700; fill: #15803d" text-anchor="middle">m2</text></g>
+  <g class="anim" opacity="0"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.7348;0.7358;0.9850;0.9950;1"/><rect x="362" y="400" width="46" height="28" rx="6" fill="#fde8e8" stroke="#e08a8a" stroke-width="1.3"/><text x="385.0" y="419" class="code" style="font-weight: 700; fill: #b91c1c" text-anchor="middle">m2</text></g>
+  <g class="still"><rect x="362" y="400" width="46" height="28" rx="6" fill="#fde8e8" stroke="#e08a8a" stroke-width="1.3"/><text x="385.0" y="419" class="code" style="font-weight: 700; fill: #b91c1c" text-anchor="middle">m2</text></g>
+  <text x="426" y="419" style="font-size: 12.5px; font-weight: 700; fill: #b91c1c">같은 m2가 두 번 기록됨</text>
+  <text x="380" y="462" class="note" text-anchor="middle">Kafka는 다시 온 m2가 이미 기록한 레코드인지 구분하지 못한다</text>
+  <g class="anim" opacity="0"><use href="#pkt"/><animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" path="M220,130 H480 M480,166 H220 M220,214 H480 M480,250 H250 M220,306 H480 M480,342 H220" keyPoints="0;0;0.1699;0.1699;0.3399;0.5098;0.5098;0.6601;0.8301;0.8301;1;1;1" keyTimes="0;0.02;0.1542;0.1842;0.3185;0.4527;0.4827;0.6015;0.7358;0.7658;0.9;0.9;1"/><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.015;0.02;0.9;0.91;1"/></g>
+</svg>

@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>Leader Epoch — 리더가 바뀔 때마다 1씩 늘고 새 에포크의 startOffset은 그때의 LEO이며, 팔로워는 OffsetsForLeaderEpoch로 이전 에포크의 end offset을 받아 그 뒤를 지운다</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14.5px; font-weight: 700; fill: #1f2937; }
+    .t2 { font-size: 13px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .xs { font-size: 11px; fill: #6b7280; }
+    .lg { font-size: 12.5px; fill: #1f2937; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .cell { font-family: Menlo, Consolas, monospace; font-size: 13px; font-weight: 700; fill: #1f2937; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .num2 { font-size: 11px; font-weight: 700; fill: #ffffff; }
+    .hwt { font-size: 8.5px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 13px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .ept { font-size: 10.5px; fill: #4b5563; }
+    .epv { font-family: Menlo, Consolas, monospace; font-size: 11px; font-weight: 700; fill: #1f2937; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="aks" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10 z" fill="#7c3aed"/></marker>
+    <marker id="apu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <marker id="api" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#a21caf"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="pkt2">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#fdba74" stroke="#c2410c" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#c2410c" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="srv">
+      <rect x="0" y="0" width="30" height="11" rx="3" fill="#cbd5e1" class="o"/>
+      <rect x="0" y="14" width="30" height="11" rx="3" fill="#cbd5e1" class="o"/>
+      <circle cx="6" cy="5.5" r="2" fill="#22c55e"/><circle cx="6" cy="19.5" r="2" fill="#22c55e"/>
+      <path d="M12,5.5 h13 M12,19.5 h13" stroke="#64748b" stroke-width="1.4" stroke-linecap="round"/>
+    </g>
+    <g id="srvd">
+      <rect x="0" y="0" width="30" height="11" rx="3" fill="#e5e7eb" class="o"/>
+      <rect x="0" y="14" width="30" height="11" rx="3" fill="#e5e7eb" class="o"/>
+      <circle cx="6" cy="5.5" r="2" fill="#ef4444"/><circle cx="6" cy="19.5" r="2" fill="#ef4444"/>
+      <path d="M12,5.5 h13 M12,19.5 h13" stroke="#9ca3af" stroke-width="1.4" stroke-linecap="round"/>
+    </g>
+    <g id="doc">
+      <path d="M0,0 h18 l8,8 v24 h-26 z" fill="#ffffff" class="o"/>
+      <path d="M18,0 v8 h8" fill="#e5e7eb" class="o"/>
+      <path d="M5,13 h14 M5,19 h14 M5,25 h9" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <rect width="760" height="420" fill="#ffffff"/>
+  <text x="24" y="32" class="h">Leader Epoch — 리더가 바뀔 때마다 에포크를 늘리고, 끝 위치는 리더에게 묻는다</text>
+  <rect x="24" y="60" width="330" height="330" rx="14" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.6"/>
+  <circle cx="24" cy="60" r="12" fill="#111827"/><text x="24" y="64" class="num" text-anchor="middle">1</text>
+  <text x="46" y="90" class="t2">새 리더가 되면 에포크 + 1</text>
+  <text x="46" y="110" class="s">새 에포크의 startOffset = 그때의 LEO</text>
+  <text x="114" y="142" class="s" text-anchor="middle">처음</text>
+  <rect x="44" y="150" width="140" height="18" fill="#d1d5db"/>
+  <text x="78" y="163" class="ept" text-anchor="middle">epoch #</text>
+  <text x="146" y="163" class="ept" text-anchor="middle">startOffset</text>
+  <rect x="44" y="168" width="140" height="20" fill="#ffffff" stroke="#d1d5db"/>
+  <text x="78" y="182" class="epv" text-anchor="middle">0</text>
+  <text x="146" y="182" class="epv" text-anchor="middle">0</text>
+  <line x1="188" y1="178" x2="202" y2="178" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+  <text x="276" y="142" class="s" text-anchor="middle">Broker2가 새 리더</text>
+  <rect x="206" y="150" width="140" height="18" fill="#d1d5db"/>
+  <text x="240" y="163" class="ept" text-anchor="middle">epoch #</text>
+  <text x="308" y="163" class="ept" text-anchor="middle">startOffset</text>
+  <rect x="206" y="168" width="140" height="20" fill="#ffffff" stroke="#d1d5db"/>
+  <text x="240" y="182" class="epv" text-anchor="middle">0</text>
+  <text x="308" y="182" class="epv" text-anchor="middle">0</text>
+  <rect x="206" y="188" width="140" height="20" fill="#bbf7d0" stroke="#d1d5db"/>
+  <text x="240" y="202" class="epv" text-anchor="middle">1</text>
+  <text x="308" y="202" class="epv" text-anchor="middle">0</text>
+  <text x="46" y="246" class="s">Broker2가 리더가 될 때 LEO가 0이었으므로 (1, 0)</text>
+  <text x="46" y="276" class="s">· 리더 에포크는 32bit 정수</text>
+  <text x="46" y="298" class="s">· 파티션 단위로 관리</text>
+  <text x="58" y="316" class="s">(<tspan font-family="Menlo, Consolas, monospace">leader-epoch-checkpoint</tspan> 파일)</text>
+  <text x="46" y="342" class="s">· fetch로 받는 records는 RecordBatch 타입이고,</text>
+  <text x="58" y="360" class="s">RecordBatch 헤더에 리더의 epoch 정보가 담긴다</text>
+  <rect x="374" y="60" width="362" height="330" rx="14" fill="#ece8fb" stroke="#9b88d6" stroke-width="1.6"/>
+  <circle cx="374" cy="60" r="12" fill="#111827"/><text x="374" y="64" class="num" text-anchor="middle">2</text>
+  <text x="396" y="90" class="t2">팔로워는 리더에게 끝 위치를 묻는다</text>
+  <text x="396" y="110" class="s">리더가 바뀌었거나 자신이 재시작·복구했을 때</text>
+  <rect x="396" y="128" width="120" height="44" rx="8" fill="#ffffff" stroke="#9b88d6"/>
+  <text x="456" y="148" class="t2" text-anchor="middle">팔로워</text>
+  <text x="456" y="164" class="xs" text-anchor="middle">에포크 0까지 앎</text>
+  <rect x="596" y="128" width="120" height="44" rx="8" fill="#e3f3e6" stroke="#16a34a"/>
+  <text x="656" y="148" class="t2" text-anchor="middle">새 리더</text>
+  <text x="656" y="164" class="xs" text-anchor="middle">(0, 0) (1, 0)</text>
+  <line x1="518" y1="140" x2="592" y2="140" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#apu)"/>
+  <line x1="592" y1="162" x2="518" y2="162" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#apu)"/>
+  <text x="396" y="204" class="s"><tspan font-family="Menlo, Consolas, monospace">OffsetsForLeaderEpochRequest (leader_epoch=0)</tspan></text>
+  <text x="408" y="222" class="s">= 리더에게 epoch-0의 end offset을 달라</text>
+  <text x="396" y="252" class="s">리더는 자기 에포크 정보를 기준으로 답한다</text>
+  <text x="408" y="270" class="s">epoch-0의 end offset = epoch-1의 start offset = 0</text>
+  <text x="396" y="300" class="s"><tspan font-family="Menlo, Consolas, monospace">OffsetsForLeaderEpochResponse (end_offset=0)</tspan></text>
+  <rect x="396" y="318" width="320" height="50" rx="8" fill="#fde8e8" stroke="#e08a8a"/>
+  <text x="556" y="339" class="badt" text-anchor="middle">offset=0 포함 그 이후 레코드는 모두 삭제</text>
+  <text x="556" y="358" class="bads" text-anchor="middle">HW가 아니라 리더가 알려 준 end offset이 기준</text>
+</svg>

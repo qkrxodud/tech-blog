@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>파티션 2개, replication-factor 3 — partition0은 Broker1이 리더이고 Broker2·3이 팔로워, partition1은 Broker2가 리더이고 Broker3·4가 팔로워다</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14.5px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .lbl { font-size: 12px; fill: #4b5563; }
+    .cell { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1f2937; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 13px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .spine { stroke: #1f2937; stroke-width: 1.5; fill: none; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <marker id="abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="apu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="srv">
+      <rect x="0" y="0" width="34" height="13" rx="3" fill="#cbd5e1" class="o"/>
+      <rect x="0" y="16" width="34" height="13" rx="3" fill="#cbd5e1" class="o"/>
+      <circle cx="7" cy="6.5" r="2.2" fill="#22c55e"/><circle cx="7" cy="22.5" r="2.2" fill="#22c55e"/>
+      <path d="M14,6.5 h14 M14,22.5 h14" stroke="#64748b" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="app">
+      <rect x="0" y="0" width="30" height="26" rx="4" fill="#bfdbfe" class="o"/>
+      <rect x="0" y="0" width="30" height="7" rx="3" fill="#60a5fa" class="o"/>
+      <path d="M6,13 h18 M6,19 h12" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="doc">
+      <path d="M0,0 h18 l8,8 v24 h-26 z" fill="#ffffff" class="o"/>
+      <path d="M18,0 v8 h8" fill="#e5e7eb" class="o"/>
+      <path d="M5,13 h14 M5,19 h14 M5,25 h9" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="lock">
+      <path d="M4,10 v-4 a6,6 0 0 1 12,0 v4" fill="none" class="o"/>
+      <rect x="0" y="10" width="20" height="14" rx="3" fill="#fbbf24" class="o"/>
+      <circle cx="10" cy="17" r="2" fill="#1f2937"/>
+    </g>
+  </defs>
+  <rect width="760" height="420" fill="#ffffff"/>
+  <text x="24" y="32" class="h">파티션 2개, replication-factor 3 — 파티션마다 리더가 다르다</text>
+  <rect x="16" y="64" width="728" height="296" rx="16" fill="#f3f6fb" stroke="#9fb3d1" stroke-width="1.5"/>
+  <rect x="32" y="52" width="300" height="26" rx="6" fill="#5b7194"/>
+  <text x="182.0" y="70" class="tab" text-anchor="middle">Kafka cluster — Topic: user_info_change</text>
+  <rect x="40" y="90" width="310" height="110" rx="12" fill="#ece8fb" stroke="#9b88d6" stroke-width="1.5"/>
+  <use href="#srv" x="54" y="102"/>
+  <text x="98" y="122" class="t">Broker1</text>
+  <rect x="98" y="136" width="22" height="22" fill="#fef3c7" stroke="#d4a845" stroke-width="1"/>
+  <text x="109.0" y="151.5" class="cell" text-anchor="middle">0</text>
+  <rect x="120" y="136" width="22" height="22" fill="#fef3c7" stroke="#d4a845" stroke-width="1"/>
+  <text x="131.0" y="151.5" class="cell" text-anchor="middle">1</text>
+  <rect x="142" y="136" width="22" height="22" fill="#fef3c7" stroke="#d4a845" stroke-width="1"/>
+  <text x="153.0" y="151.5" class="cell" text-anchor="middle">2</text>
+  <rect x="164" y="136" width="22" height="22" fill="#fef3c7" stroke="#d4a845" stroke-width="1"/>
+  <text x="175.0" y="151.5" class="cell" text-anchor="middle">3</text>
+  <rect x="186" y="136" width="22" height="22" fill="#fef3c7" stroke="#d4a845" stroke-width="1"/>
+  <text x="197.0" y="151.5" class="cell" text-anchor="middle">4</text>
+  <text x="218" y="152" class="okt">partition0 (L)</text>
+  <rect x="410" y="90" width="310" height="110" rx="12" fill="#ece8fb" stroke="#9b88d6" stroke-width="1.5"/>
+  <use href="#srv" x="424" y="102"/>
+  <text x="468" y="122" class="t">Broker2</text>
+  <rect x="468" y="136" width="22" height="22" fill="#fef3c7" stroke="#d4a845" stroke-width="1"/>
+  <text x="479.0" y="151.5" class="cell" text-anchor="middle">0</text>
+  <rect x="490" y="136" width="22" height="22" fill="#fef3c7" stroke="#d4a845" stroke-width="1"/>
+  <text x="501.0" y="151.5" class="cell" text-anchor="middle">1</text>
+  <rect x="512" y="136" width="22" height="22" fill="#fef3c7" stroke="#d4a845" stroke-width="1"/>
+  <text x="523.0" y="151.5" class="cell" text-anchor="middle">2</text>
+  <rect x="534" y="136" width="22" height="22" fill="#fef3c7" stroke="#d4a845" stroke-width="1"/>
+  <text x="545.0" y="151.5" class="cell" text-anchor="middle">3</text>
+  <rect x="556" y="136" width="22" height="22" fill="#fef3c7" stroke="#d4a845" stroke-width="1"/>
+  <text x="567.0" y="151.5" class="cell" text-anchor="middle">4</text>
+  <text x="588" y="152" class="s">partition0 (F)</text>
+  <rect x="468" y="166" width="22" height="22" fill="#dbeafe" stroke="#7b93c9" stroke-width="1"/>
+  <text x="479.0" y="181.5" class="cell" text-anchor="middle">0</text>
+  <rect x="490" y="166" width="22" height="22" fill="#dbeafe" stroke="#7b93c9" stroke-width="1"/>
+  <text x="501.0" y="181.5" class="cell" text-anchor="middle">1</text>
+  <rect x="512" y="166" width="22" height="22" fill="#dbeafe" stroke="#7b93c9" stroke-width="1"/>
+  <text x="523.0" y="181.5" class="cell" text-anchor="middle">2</text>
+  <rect x="534" y="166" width="22" height="22" fill="#dbeafe" stroke="#7b93c9" stroke-width="1"/>
+  <text x="545.0" y="181.5" class="cell" text-anchor="middle">3</text>
+  <rect x="556" y="166" width="22" height="22" fill="#dbeafe" stroke="#7b93c9" stroke-width="1"/>
+  <text x="567.0" y="181.5" class="cell" text-anchor="middle">4</text>
+  <rect x="578" y="166" width="22" height="22" fill="#dbeafe" stroke="#7b93c9" stroke-width="1"/>
+  <text x="589.0" y="181.5" class="cell" text-anchor="middle">5</text>
+  <text x="610" y="182" class="okt">partition1 (L)</text>
+  <rect x="40" y="232" width="310" height="110" rx="12" fill="#ece8fb" stroke="#9b88d6" stroke-width="1.5"/>
+  <use href="#srv" x="54" y="244"/>
+  <text x="98" y="264" class="t">Broker3</text>
+  <rect x="98" y="278" width="22" height="22" fill="#fef3c7" stroke="#d4a845" stroke-width="1"/>
+  <text x="109.0" y="293.5" class="cell" text-anchor="middle">0</text>
+  <rect x="120" y="278" width="22" height="22" fill="#fef3c7" stroke="#d4a845" stroke-width="1"/>
+  <text x="131.0" y="293.5" class="cell" text-anchor="middle">1</text>
+  <rect x="142" y="278" width="22" height="22" fill="#fef3c7" stroke="#d4a845" stroke-width="1"/>
+  <text x="153.0" y="293.5" class="cell" text-anchor="middle">2</text>
+  <rect x="164" y="278" width="22" height="22" fill="#fef3c7" stroke="#d4a845" stroke-width="1"/>
+  <text x="175.0" y="293.5" class="cell" text-anchor="middle">3</text>
+  <rect x="186" y="278" width="22" height="22" fill="#fef3c7" stroke="#d4a845" stroke-width="1"/>
+  <text x="197.0" y="293.5" class="cell" text-anchor="middle">4</text>
+  <text x="218" y="294" class="s">partition0 (F)</text>
+  <rect x="98" y="308" width="22" height="22" fill="#dbeafe" stroke="#7b93c9" stroke-width="1"/>
+  <text x="109.0" y="323.5" class="cell" text-anchor="middle">0</text>
+  <rect x="120" y="308" width="22" height="22" fill="#dbeafe" stroke="#7b93c9" stroke-width="1"/>
+  <text x="131.0" y="323.5" class="cell" text-anchor="middle">1</text>
+  <rect x="142" y="308" width="22" height="22" fill="#dbeafe" stroke="#7b93c9" stroke-width="1"/>
+  <text x="153.0" y="323.5" class="cell" text-anchor="middle">2</text>
+  <rect x="164" y="308" width="22" height="22" fill="#dbeafe" stroke="#7b93c9" stroke-width="1"/>
+  <text x="175.0" y="323.5" class="cell" text-anchor="middle">3</text>
+  <rect x="186" y="308" width="22" height="22" fill="#dbeafe" stroke="#7b93c9" stroke-width="1"/>
+  <text x="197.0" y="323.5" class="cell" text-anchor="middle">4</text>
+  <rect x="208" y="308" width="22" height="22" fill="#dbeafe" stroke="#7b93c9" stroke-width="1"/>
+  <text x="219.0" y="323.5" class="cell" text-anchor="middle">5</text>
+  <text x="240" y="324" class="s">partition1 (F)</text>
+  <rect x="410" y="232" width="310" height="110" rx="12" fill="#ece8fb" stroke="#9b88d6" stroke-width="1.5"/>
+  <use href="#srv" x="424" y="244"/>
+  <text x="468" y="264" class="t">Broker4</text>
+  <rect x="468" y="278" width="22" height="22" fill="#dbeafe" stroke="#7b93c9" stroke-width="1"/>
+  <text x="479.0" y="293.5" class="cell" text-anchor="middle">0</text>
+  <rect x="490" y="278" width="22" height="22" fill="#dbeafe" stroke="#7b93c9" stroke-width="1"/>
+  <text x="501.0" y="293.5" class="cell" text-anchor="middle">1</text>
+  <rect x="512" y="278" width="22" height="22" fill="#dbeafe" stroke="#7b93c9" stroke-width="1"/>
+  <text x="523.0" y="293.5" class="cell" text-anchor="middle">2</text>
+  <rect x="534" y="278" width="22" height="22" fill="#dbeafe" stroke="#7b93c9" stroke-width="1"/>
+  <text x="545.0" y="293.5" class="cell" text-anchor="middle">3</text>
+  <rect x="556" y="278" width="22" height="22" fill="#dbeafe" stroke="#7b93c9" stroke-width="1"/>
+  <text x="567.0" y="293.5" class="cell" text-anchor="middle">4</text>
+  <rect x="578" y="278" width="22" height="22" fill="#dbeafe" stroke="#7b93c9" stroke-width="1"/>
+  <text x="589.0" y="293.5" class="cell" text-anchor="middle">5</text>
+  <text x="610" y="294" class="s">partition1 (F)</text>
+  <line x1="352" y1="147" x2="406" y2="147" stroke="#d97706" stroke-width="1.8" marker-end="url(#aor)"/>
+  <line x1="110" y1="200" x2="110" y2="228" stroke="#d97706" stroke-width="1.8" marker-end="url(#aor)"/>
+  <line x1="470" y1="200" x2="470" y2="228" stroke="#2563eb" stroke-width="1.8" marker-end="url(#abl)"/>
+  <line x1="426" y1="200" x2="330" y2="230" stroke="#2563eb" stroke-width="1.8" marker-end="url(#abl)"/>
+  <rect x="60" y="378" width="14" height="14" fill="#fef3c7" stroke="#d4a845"/>
+  <text x="82" y="390" class="s">partition0 — Leader: Broker1, Follower: Broker2·3 (주황 화살표)</text>
+  <rect x="60" y="398" width="14" height="14" fill="#dbeafe" stroke="#7b93c9"/>
+  <text x="82" y="410" class="s">partition1 — Leader: Broker2, Follower: Broker3·4 (파랑 화살표)</text>
+</svg>

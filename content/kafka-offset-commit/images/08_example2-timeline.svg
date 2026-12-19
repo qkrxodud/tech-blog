@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>예제 2 — ClassicKafkaConsumer 기준 C2의 logs-1에서 poll() [0, 1] 뒤 position이 2가 되고 commit에서 committed offset이 2가 된다. 이어서 poll() [2, 2] 뒤 position이 3, commit 뒤 committed offset이 3이 된다</title>
+    <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14.5px; font-weight: 700; fill: #1f2937; }
+    .t2 { font-size: 13px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .lbl { font-size: 12px; fill: #4b5563; }
+    .cell { font-family: Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 13px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .spine { stroke: #1f2937; stroke-width: 1.5; fill: none; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <marker id="abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="apu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <marker id="agy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9ca3af"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="pkt2">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#fdba74" stroke="#c2410c" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#c2410c" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="srv">
+      <rect x="0" y="0" width="34" height="13" rx="3" fill="#cbd5e1" class="o"/>
+      <rect x="0" y="16" width="34" height="13" rx="3" fill="#cbd5e1" class="o"/>
+      <circle cx="7" cy="6.5" r="2.2" fill="#22c55e"/><circle cx="7" cy="22.5" r="2.2" fill="#22c55e"/>
+      <path d="M14,6.5 h14 M14,22.5 h14" stroke="#64748b" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="app">
+      <rect x="0" y="0" width="30" height="26" rx="4" fill="#bfdbfe" class="o"/>
+      <rect x="0" y="0" width="30" height="7" rx="3" fill="#60a5fa" class="o"/>
+      <path d="M6,13 h18 M6,19 h12" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="doc">
+      <path d="M0,0 h18 l8,8 v24 h-26 z" fill="#ffffff" class="o"/>
+      <path d="M18,0 v8 h8" fill="#e5e7eb" class="o"/>
+      <path d="M5,13 h14 M5,19 h14 M5,25 h9" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="gear">
+      <circle cx="14" cy="14" r="11" fill="#fbbf24" class="o"/>
+      <circle cx="14" cy="14" r="4.5" fill="#ffffff" class="o"/>
+      <path d="M14,0 v5 M14,23 v5 M0,14 h5 M23,14 h5 M4,4 l3.5,3.5 M20.5,20.5 l3.5,3.5 M24,4 l-3.5,3.5 M7.5,20.5 l-3.5,3.5" class="o"/>
+    </g>
+    <g id="key">
+      <circle cx="8" cy="8" r="7" fill="#fbbf24" class="o"/>
+      <circle cx="8" cy="8" r="2.4" fill="#ffffff" class="o"/>
+      <path d="M14,10 l14,0 M24,10 v5 M20,10 v4" class="o" fill="none"/>
+    </g>
+    <g id="bytes">
+      <rect x="0" y="0" width="34" height="24" rx="4" fill="#e5e7eb" class="o"/>
+      <text x="17" y="16" text-anchor="middle" style="font-family: Menlo, Consolas, monospace; font-size: 9px; font-weight: 700; fill: #1f2937">0101</text>
+    </g>
+    <g id="obj">
+      <rect x="0" y="0" width="30" height="26" rx="6" fill="#a7f3d0" class="o"/>
+      <text x="15" y="18" text-anchor="middle" style="font-size: 12px; font-weight: 700; fill: #065f46">{ }</text>
+    </g>
+    <g id="thread">
+      <path d="M2,4 c8,0 8,8 16,8 s8,-8 16,-8" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+      <path d="M2,16 c8,0 8,8 16,8 s8,-8 16,-8" fill="none" stroke="#93c5fd" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g id="clock">
+      <circle cx="13" cy="13" r="12" fill="#fde68a" class="o"/>
+      <path d="M13,6 v7 l5,3" fill="none" class="o"/>
+    </g>
+  </defs>
+
+  <rect width="760" height="360" fill="#ffffff"/>
+  <text x="24" y="32" class="h">예제 2 — position은 poll()에서, committed offset은 commit에서</text>
+  <text x="40" y="64" class="s" style="fill: #6b7280">ClassicKafkaConsumer 기준, C2의 logs-1</text>
+  <text x="40" y="170" class="s" style="font-weight: 700; fill: #15803d">committed</text>
+  <text x="40" y="186" class="s" style="font-weight: 700; fill: #15803d">offset</text>
+  <text x="40" y="230" class="s" style="font-weight: 700; fill: #1d4ed8">position</text>
+  <rect x="128" y="76" width="80" height="44" rx="8" fill="#f9fafb" stroke="#9ca3af" stroke-width="1.2"/>
+  <text x="168" y="103" class="s" text-anchor="middle" style="font-weight: 700; fill: #1f2937">초기값</text>
+  <rect x="134" y="152" width="68" height="36" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1.2"/>
+  <text x="168.0" y="174.0" text-anchor="middle" style="font-family: Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937">-</text>
+  <rect x="134" y="208" width="68" height="36" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1.2"/>
+  <text x="168.0" y="230.0" text-anchor="middle" style="font-family: Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937">0</text>
+  <rect x="124" y="70" width="88" height="182" rx="10" fill="none" stroke="#d97706" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.0555;0.0655;0.1855;0.1955;1"/></rect>
+  <rect x="216" y="76" width="80" height="44" rx="8" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.2"/>
+  <text x="256" y="94" class="s" text-anchor="middle" style="font-weight: 700; fill: #1f2937">poll()</text>
+  <text x="256" y="111" class="cell" text-anchor="middle" style="font-size: 11px">[0, 1]</text>
+  <rect x="222" y="152" width="68" height="36" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1.2"/>
+  <text x="256.0" y="174.0" text-anchor="middle" style="font-family: Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937">-</text>
+  <rect x="222" y="208" width="68" height="36" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="256.0" y="230.0" text-anchor="middle" style="font-family: Menlo, Consolas, monospace; font-size: 11.5px; fill: #1e40af">2</text>
+  <rect x="212" y="70" width="88" height="182" rx="10" fill="none" stroke="#d97706" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1879;0.1979;0.3179;0.3279;1"/></rect>
+  <rect x="304" y="76" width="80" height="44" rx="8" fill="#f9fafb" stroke="#9ca3af" stroke-width="1.2"/>
+  <text x="344" y="103" class="s" text-anchor="middle" style="font-weight: 700; fill: #1f2937">컨슈머 로직</text>
+  <rect x="310" y="152" width="68" height="36" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1.2"/>
+  <text x="344.0" y="174.0" text-anchor="middle" style="font-family: Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937">-</text>
+  <rect x="310" y="208" width="68" height="36" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1.2"/>
+  <text x="344.0" y="230.0" text-anchor="middle" style="font-family: Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937">2</text>
+  <rect x="300" y="70" width="88" height="182" rx="10" fill="none" stroke="#d97706" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.3203;0.3303;0.4503;0.4603;1"/></rect>
+  <rect x="392" y="76" width="80" height="44" rx="8" fill="#fbebdd" stroke="#d99a6c" stroke-width="1.2"/>
+  <text x="432" y="103" class="s" text-anchor="middle" style="font-weight: 700; fill: #1f2937">commit</text>
+  <rect x="398" y="152" width="68" height="36" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.2"/>
+  <text x="432.0" y="174.0" text-anchor="middle" style="font-family: Menlo, Consolas, monospace; font-size: 11.5px; fill: #15803d">2</text>
+  <rect x="398" y="208" width="68" height="36" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1.2"/>
+  <text x="432.0" y="230.0" text-anchor="middle" style="font-family: Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937">2</text>
+  <rect x="388" y="70" width="88" height="182" rx="10" fill="none" stroke="#d97706" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.4527;0.4627;0.5827;0.5927;1"/></rect>
+  <rect x="480" y="76" width="80" height="44" rx="8" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.2"/>
+  <text x="520" y="94" class="s" text-anchor="middle" style="font-weight: 700; fill: #1f2937">poll()</text>
+  <text x="520" y="111" class="cell" text-anchor="middle" style="font-size: 11px">[2, 2]</text>
+  <rect x="486" y="152" width="68" height="36" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1.2"/>
+  <text x="520.0" y="174.0" text-anchor="middle" style="font-family: Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937">2</text>
+  <rect x="486" y="208" width="68" height="36" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="520.0" y="230.0" text-anchor="middle" style="font-family: Menlo, Consolas, monospace; font-size: 11.5px; fill: #1e40af">3</text>
+  <rect x="476" y="70" width="88" height="182" rx="10" fill="none" stroke="#d97706" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.5852;0.5952;0.7152;0.7252;1"/></rect>
+  <rect x="568" y="76" width="80" height="44" rx="8" fill="#f9fafb" stroke="#9ca3af" stroke-width="1.2"/>
+  <text x="608" y="103" class="s" text-anchor="middle" style="font-weight: 700; fill: #1f2937">컨슈머 로직</text>
+  <rect x="574" y="152" width="68" height="36" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1.2"/>
+  <text x="608.0" y="174.0" text-anchor="middle" style="font-family: Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937">2</text>
+  <rect x="574" y="208" width="68" height="36" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1.2"/>
+  <text x="608.0" y="230.0" text-anchor="middle" style="font-family: Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937">3</text>
+  <rect x="564" y="70" width="88" height="182" rx="10" fill="none" stroke="#d97706" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.7176;0.7276;0.8476;0.8576;1"/></rect>
+  <rect x="656" y="76" width="80" height="44" rx="8" fill="#fbebdd" stroke="#d99a6c" stroke-width="1.2"/>
+  <text x="696" y="103" class="s" text-anchor="middle" style="font-weight: 700; fill: #1f2937">commit</text>
+  <rect x="662" y="152" width="68" height="36" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.2"/>
+  <text x="696.0" y="174.0" text-anchor="middle" style="font-family: Menlo, Consolas, monospace; font-size: 11.5px; fill: #15803d">3</text>
+  <rect x="662" y="208" width="68" height="36" fill="#f3f4f6" stroke="#d1d5db" stroke-width="1.2"/>
+  <text x="696.0" y="230.0" text-anchor="middle" style="font-family: Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937">3</text>
+  <rect x="652" y="70" width="88" height="182" rx="10" fill="none" stroke="#d97706" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.85;0.86;0.98;0.99;1"/></rect>
+  <rect x="150" y="286" width="18" height="14" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="176" y="298" class="s" style="font-size: 11.5px">position이 바뀐 칸 — poll() 때</text>
+  <rect x="420" y="286" width="18" height="14" fill="#bbf7d0" stroke="#16a34a" stroke-width="1.2"/>
+  <text x="446" y="298" class="s" style="font-size: 11.5px">committed offset이 바뀐 칸 — commit 때</text>
+  <text x="380" y="334" class="s" text-anchor="middle" style="fill: #6b7280">[0, 1]은 offset 0~1 레코드, [2, 2]는 offset 2 레코드 하나를 받았다는 뜻</text>
+  <g class="anim" opacity="0">
+    <use href="#pkt"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" path="M118,132 H696" keyPoints="0;0;0.0865;0.0865;0.2388;0.2388;0.391;0.391;0.5433;0.5433;0.6955;0.6955;0.8478;0.8478;1;1;1;1" keyTimes="0;0.03;0.0655;0.1355;0.1979;0.2679;0.3303;0.4003;0.4627;0.5327;0.5952;0.6652;0.7276;0.7976;0.86;0.93;0.93;1"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.025;0.03;0.93;0.94;1"/>
+  </g>
+</svg>

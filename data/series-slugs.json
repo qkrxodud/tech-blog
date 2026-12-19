@@ -21,5 +21,6 @@
   "고성능 JPA & Hibernate": "high-performance-jpa",
   "결제 시스템 챌린지": "payment-challenge",
   "인프라 흐름 공부": "infra-flow",
-  "AI로 개발하는 방식": "ai-dev-setup"
+  "AI로 개발하는 방식": "ai-dev-setup",
+  "Kafka 챌린지": "kafka-challenge"
 }

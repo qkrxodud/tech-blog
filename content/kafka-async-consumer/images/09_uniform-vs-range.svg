@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>예시: 파티션이 3개씩인 Topic A, Topic B를 컨슈머 C1, C2가 구독할 때 Uniform은 파티션 6개를 3개씩 나누고, Range는 토픽마다 연속 구간으로 잘라 C1이 A0 A1 B0 B1, C2가 A2 B2를 받는다</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14.5px; font-weight: 700; fill: #1f2937; }
+    .t2 { font-size: 13px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .xs { font-size: 11px; fill: #6b7280; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .lbl { font-size: 12.5px; font-weight: 700; fill: #1f2937; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 12.5px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 12.5px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .code { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1f2937; }
+    .chip { font-size: 11.5px; font-weight: 700; fill: #1f2937; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .spine { stroke: #1f2937; stroke-width: 1.5; fill: none; }
+    .life { stroke: #9ca3af; stroke-width: 1.2; stroke-dasharray: 4 4; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <marker id="abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="apu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="pkt2">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#fdba74" stroke="#c2410c" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#c2410c" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="srv">
+      <rect x="0" y="0" width="34" height="13" rx="3" fill="#cbd5e1" class="o"/>
+      <rect x="0" y="16" width="34" height="13" rx="3" fill="#cbd5e1" class="o"/>
+      <circle cx="7" cy="6.5" r="2.2" fill="#22c55e"/><circle cx="7" cy="22.5" r="2.2" fill="#22c55e"/>
+      <path d="M14,6.5 h14 M14,22.5 h14" stroke="#64748b" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="app">
+      <rect x="0" y="0" width="30" height="26" rx="4" fill="#bfdbfe" class="o"/>
+      <rect x="0" y="0" width="30" height="7" rx="3" fill="#60a5fa" class="o"/>
+      <path d="M6,13 h18 M6,19 h12" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="appn">
+      <rect x="0" y="0" width="30" height="26" rx="4" fill="#bbf7d0" class="o"/>
+      <rect x="0" y="0" width="30" height="7" rx="3" fill="#4ade80" class="o"/>
+      <path d="M6,13 h18 M6,19 h12" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="heart">
+      <path d="M13,24 C2,16 0,10 3,5 C6,0 12,1 13,6 C14,1 20,0 23,5 C26,10 24,16 13,24 z" fill="#fb7185" class="o"/>
+    </g>
+    <g id="gear">
+      <circle cx="13" cy="13" r="11" fill="#fcd34d" class="o"/>
+      <circle cx="13" cy="13" r="4.5" fill="#ffffff" class="o"/>
+    </g>
+    <g id="clock">
+      <circle cx="13" cy="13" r="12" fill="#fde68a" class="o"/>
+      <path d="M13,6 V13 L18,16" fill="none" class="o"/>
+    </g>
+    <g id="doc">
+      <path d="M0,0 h18 l8,8 v24 h-26 z" fill="#ffffff" class="o"/>
+      <path d="M18,0 v8 h8" fill="#e5e7eb" class="o"/>
+      <path d="M5,13 h14 M5,19 h14 M5,25 h9" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <rect width="760" height="380" fill="#ffffff"/>
+  <text x="24" y="32" class="h">Uniform과 Range — 무엇을 단위로 나누는가 (예시)</text>
+  <rect x="16" y="52" width="356" height="290" rx="12" fill="#fafafa" stroke="#e5e7eb" stroke-width="1.5"/>
+  <text x="36" y="78" class="t2">Uniform Assignor</text>
+  <text x="36" y="96" class="xs">두 토픽의 파티션 6개를 모아 균등하게</text>
+  <rect x="36" y="120" width="316" height="82" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <use href="#app" x="48" y="132"/>  <text x="63" y="182" class="t2" text-anchor="middle">C1</text>
+  <rect x="96" y="148" width="50" height="26" rx="6" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.5"/>
+  <text x="121" y="166" class="chip m" text-anchor="middle">A0</text>
+  <rect x="158" y="148" width="50" height="26" rx="6" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.5"/>
+  <text x="183" y="166" class="chip m" text-anchor="middle">A2</text>
+  <rect x="220" y="148" width="50" height="26" rx="6" fill="#fde68a" stroke="#d4a845" stroke-width="1.5"/>
+  <text x="245" y="166" class="chip m" text-anchor="middle">B1</text>
+  <text x="336" y="140" class="lbl" text-anchor="end">3개</text>
+  <rect x="36" y="220" width="316" height="82" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <use href="#app" x="48" y="232"/>  <text x="63" y="282" class="t2" text-anchor="middle">C2</text>
+  <rect x="96" y="248" width="50" height="26" rx="6" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.5"/>
+  <text x="121" y="266" class="chip m" text-anchor="middle">A1</text>
+  <rect x="158" y="248" width="50" height="26" rx="6" fill="#fde68a" stroke="#d4a845" stroke-width="1.5"/>
+  <text x="183" y="266" class="chip m" text-anchor="middle">B0</text>
+  <rect x="220" y="248" width="50" height="26" rx="6" fill="#fde68a" stroke="#d4a845" stroke-width="1.5"/>
+  <text x="245" y="266" class="chip m" text-anchor="middle">B2</text>
+  <text x="336" y="240" class="lbl" text-anchor="end">3개</text>
+  <text x="194" y="330" class="xs" text-anchor="middle">수량이 3·3으로 균등 (어느 파티션인지는 예시)</text>
+  <rect x="388" y="52" width="356" height="290" rx="12" fill="#fafafa" stroke="#e5e7eb" stroke-width="1.5"/>
+  <text x="408" y="78" class="t2">Range Assignor</text>
+  <text x="408" y="96" class="xs">토픽마다 번호순 연속 구간으로</text>
+  <rect x="408" y="120" width="316" height="82" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <use href="#app" x="420" y="132"/>  <text x="435" y="182" class="t2" text-anchor="middle">C1</text>
+  <rect x="468" y="148" width="50" height="26" rx="6" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.5"/>
+  <text x="493" y="166" class="chip m" text-anchor="middle">A0</text>
+  <rect x="530" y="148" width="50" height="26" rx="6" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.5"/>
+  <text x="555" y="166" class="chip m" text-anchor="middle">A1</text>
+  <rect x="592" y="148" width="50" height="26" rx="6" fill="#fde68a" stroke="#d4a845" stroke-width="1.5"/>
+  <text x="617" y="166" class="chip m" text-anchor="middle">B0</text>
+  <rect x="654" y="148" width="50" height="26" rx="6" fill="#fde68a" stroke="#d4a845" stroke-width="1.5"/>
+  <text x="679" y="166" class="chip m" text-anchor="middle">B1</text>
+  <text x="708" y="140" class="lbl" text-anchor="end">4개</text>
+  <rect x="408" y="220" width="316" height="82" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+  <use href="#app" x="420" y="232"/>  <text x="435" y="282" class="t2" text-anchor="middle">C2</text>
+  <rect x="468" y="248" width="50" height="26" rx="6" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.5"/>
+  <text x="493" y="266" class="chip m" text-anchor="middle">A2</text>
+  <rect x="530" y="248" width="50" height="26" rx="6" fill="#fde68a" stroke="#d4a845" stroke-width="1.5"/>
+  <text x="555" y="266" class="chip m" text-anchor="middle">B2</text>
+  <text x="708" y="240" class="lbl" text-anchor="end">2개</text>
+  <text x="566" y="330" class="xs" text-anchor="middle">같은 번호(A0·B0, A1·B1, A2·B2)는 같은 컨슈머로</text>
+</svg>

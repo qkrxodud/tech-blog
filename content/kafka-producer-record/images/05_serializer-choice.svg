@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 370" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>Serializer 고르기 — String, Integer 같은 기본 타입은 org.apache.kafka.common.serialization 패키지의 Serializer를 쓰고, User, Order 같은 사용자 정의 객체는 범용 라이브러리(추천) 또는 Serializer 인터페이스 구현을 쓰며, Header는 Serializer가 필요 없다</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14.5px; font-weight: 700; fill: #1f2937; }
+    .t2 { font-size: 13px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .lbl { font-size: 12px; fill: #4b5563; }
+    .cell { font-family: Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+    .code { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1f2937; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .okt { font-size: 13px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .note { font-size: 11.5px; fill: #6b7280; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .spine { stroke: #1f2937; stroke-width: 1.5; fill: none; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="agy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9ca3af"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="pkt2">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#fdba74" stroke="#c2410c" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#c2410c" stroke-width="1.5"/>
+    </g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="srv">
+      <rect x="0" y="0" width="34" height="13" rx="3" fill="#cbd5e1" class="o"/>
+      <rect x="0" y="16" width="34" height="13" rx="3" fill="#cbd5e1" class="o"/>
+      <circle cx="7" cy="6.5" r="2.2" fill="#22c55e"/><circle cx="7" cy="22.5" r="2.2" fill="#22c55e"/>
+      <path d="M14,6.5 h14 M14,22.5 h14" stroke="#64748b" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="app">
+      <rect x="0" y="0" width="30" height="26" rx="4" fill="#bfdbfe" class="o"/>
+      <rect x="0" y="0" width="30" height="7" rx="3" fill="#60a5fa" class="o"/>
+      <path d="M6,13 h18 M6,19 h12" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="doc">
+      <path d="M0,0 h18 l8,8 v24 h-26 z" fill="#ffffff" class="o"/>
+      <path d="M18,0 v8 h8" fill="#e5e7eb" class="o"/>
+      <path d="M5,13 h14 M5,19 h14 M5,25 h9" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="gear">
+      <path d="M13,0 h4 l1,4 l3.5,1.5 l3.5,-2 l3,3 l-2,3.5 l1.5,3.5 l4,1 v4 l-4,1 l-1.5,3.5 l2,3.5 l-3,3 l-3.5,-2 l-3.5,1.5 l-1,4 h-4 l-1,-4 l-3.5,-1.5 l-3.5,2 l-3,-3 l2,-3.5 l-1.5,-3.5 l-4,-1 v-4 l4,-1 l1.5,-3.5 l-2,-3.5 l3,-3 l3.5,2 l3.5,-1.5 z" fill="#a78bfa" class="o"/>
+      <circle cx="15" cy="15" r="5" fill="#ffffff" class="o"/>
+    </g>
+    <g id="key">
+      <circle cx="8" cy="8" r="7" fill="#fbbf24" class="o"/>
+      <circle cx="8" cy="8" r="2.5" fill="#ffffff" class="o"/>
+      <path d="M13,13 L26,26 M20,20 l3,-3 M23,23 l3,-3" fill="none" class="o" stroke-width="2"/>
+    </g>
+    <g id="stack">
+      <rect x="0" y="0" width="30" height="8" rx="2" fill="#93c5fd" class="o"/>
+      <rect x="0" y="10" width="30" height="8" rx="2" fill="#93c5fd" class="o"/>
+      <rect x="0" y="20" width="30" height="8" rx="2" fill="#bfdbfe" class="o"/>
+    </g>
+    <g id="plane">
+      <path d="M0,12 L30,0 L22,28 L14,18 Z" fill="#fdba74" class="o"/>
+      <path d="M14,18 L30,0" fill="none" class="o"/>
+    </g>
+    <g id="thread">
+      <circle cx="15" cy="15" r="14" fill="#fde68a" class="o"/>
+      <path d="M15,6 V15 L21,19" fill="none" class="o" stroke-width="2"/>
+    </g>
+  </defs>
+  <rect width="760" height="370" fill="#ffffff"/>
+  <text x="24" y="32" class="h">Serializer 고르기 — 타입에 따라 달라진다</text>
+
+  <rect x="30" y="70" width="220" height="56" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <text x="48" y="94" class="t">기본 타입</text>
+  <text x="48" y="113" class="s">String, Integer</text>
+  <rect x="30" y="170" width="220" height="56" rx="10" fill="#fdf3d7" stroke="#d4a845" stroke-width="1.5"/>
+  <text x="48" y="194" class="t">사용자 정의 객체</text>
+  <text x="48" y="213" class="s">User, Order</text>
+  <rect x="30" y="290" width="220" height="56" rx="10" fill="#f9fafb" stroke="#9ca3af" stroke-width="1.5"/>
+  <text x="48" y="314" class="t">Header</text>
+  <text x="48" y="333" class="s">key String · value byte[]</text>
+  <line x1="250" y1="98" x2="298" y2="98" class="spine" marker-end="url(#ak)"/>
+  <rect x="300" y="70" width="430" height="56" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <use href="#gear" x="314" y="83"/>
+  <text x="356" y="93" class="t2">카프카가 제공하는 Serializer</text>
+  <text x="356" y="112" class="code" style="font-size: 11.5px">org.apache.kafka.common.serialization</text>
+  <path d="M250,198 H274 V164 H298 M274,198 V232 H298" fill="none" class="spine"/>
+  <line x1="286" y1="164" x2="298" y2="164" class="spine" marker-end="url(#ak)"/>
+  <line x1="286" y1="232" x2="298" y2="232" class="spine" marker-end="url(#ak)"/>
+  <rect x="300" y="142" width="430" height="46" rx="10" fill="#e3f3e6" stroke="#16a34a" stroke-width="1.5"/>
+  <use href="#vmark" x="320" y="165"/>
+  <text x="340" y="170" class="t2">범용 라이브러리 — Avro · JSON · Protobuf · Thrift</text>
+  <text x="716" y="170" class="okt" text-anchor="end">추천</text>
+  <rect x="300" y="208" width="430" height="46" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <text x="320" y="236" class="t2">custom serializer — <tspan class="m" style="font-weight: 400">Serializer&lt;T&gt;</tspan> 인터페이스 구현</text>
+  <line x1="250" y1="318" x2="298" y2="318" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#agy)"/>
+  <rect x="300" y="290" width="430" height="56" rx="10" fill="#ffffff" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="320" y="314" class="t2">별도의 Serializer가 필요 없음</text>
+  <text x="320" y="333" class="s">value가 이미 <tspan class="m">byte[]</tspan> 타입</text>
+</svg>

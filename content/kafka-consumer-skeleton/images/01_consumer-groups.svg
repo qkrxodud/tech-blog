@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 480" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>Consumer Group — logs 토픽의 두 파티션 중 logs-0의 리더는 Broker0, logs-1의 리더는 Broker1에 있다. 첫 번째 그룹은 컨슈머 셋 중 둘이 파티션을 하나씩 맡고 셋째는 맡을 파티션이 없으며, 두 번째 그룹은 컨슈머 둘이 같은 두 파티션을 따로 읽는다</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14.5px; font-weight: 700; fill: #1f2937; }
+    .t2 { font-size: 13px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .lbl { font-size: 12px; fill: #4b5563; }
+    .cell { font-family: Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 13px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .spine { stroke: #1f2937; stroke-width: 1.5; fill: none; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <marker id="abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="apu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <marker id="agy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9ca3af"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="pkt2">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#fdba74" stroke="#c2410c" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#c2410c" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="srv">
+      <rect x="0" y="0" width="34" height="13" rx="3" fill="#cbd5e1" class="o"/>
+      <rect x="0" y="16" width="34" height="13" rx="3" fill="#cbd5e1" class="o"/>
+      <circle cx="7" cy="6.5" r="2.2" fill="#22c55e"/><circle cx="7" cy="22.5" r="2.2" fill="#22c55e"/>
+      <path d="M14,6.5 h14 M14,22.5 h14" stroke="#64748b" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="app">
+      <rect x="0" y="0" width="30" height="26" rx="4" fill="#bfdbfe" class="o"/>
+      <rect x="0" y="0" width="30" height="7" rx="3" fill="#60a5fa" class="o"/>
+      <path d="M6,13 h18 M6,19 h12" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="doc">
+      <path d="M0,0 h18 l8,8 v24 h-26 z" fill="#ffffff" class="o"/>
+      <path d="M18,0 v8 h8" fill="#e5e7eb" class="o"/>
+      <path d="M5,13 h14 M5,19 h14 M5,25 h9" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="gear">
+      <circle cx="14" cy="14" r="11" fill="#fbbf24" class="o"/>
+      <circle cx="14" cy="14" r="4.5" fill="#ffffff" class="o"/>
+      <path d="M14,0 v5 M14,23 v5 M0,14 h5 M23,14 h5 M4,4 l3.5,3.5 M20.5,20.5 l3.5,3.5 M24,4 l-3.5,3.5 M7.5,20.5 l-3.5,3.5" class="o"/>
+    </g>
+    <g id="key">
+      <circle cx="8" cy="8" r="7" fill="#fbbf24" class="o"/>
+      <circle cx="8" cy="8" r="2.4" fill="#ffffff" class="o"/>
+      <path d="M14,10 l14,0 M24,10 v5 M20,10 v4" class="o" fill="none"/>
+    </g>
+    <g id="bytes">
+      <rect x="0" y="0" width="34" height="24" rx="4" fill="#e5e7eb" class="o"/>
+      <text x="17" y="16" text-anchor="middle" style="font-family: Menlo, Consolas, monospace; font-size: 9px; font-weight: 700; fill: #1f2937">0101</text>
+    </g>
+    <g id="obj">
+      <rect x="0" y="0" width="30" height="26" rx="6" fill="#a7f3d0" class="o"/>
+      <text x="15" y="18" text-anchor="middle" style="font-size: 12px; font-weight: 700; fill: #065f46">{ }</text>
+    </g>
+    <g id="thread">
+      <path d="M2,4 c8,0 8,8 16,8 s8,-8 16,-8" fill="none" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+      <path d="M2,16 c8,0 8,8 16,8 s8,-8 16,-8" fill="none" stroke="#93c5fd" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g id="clock">
+      <circle cx="13" cy="13" r="12" fill="#fde68a" class="o"/>
+      <path d="M13,6 v7 l5,3" fill="none" class="o"/>
+    </g>
+  </defs>
+  <rect width="760" height="480" fill="#ffffff"/>
+  <text x="24" y="32" class="h">Consumer Group — 그룹 안에서는 나눠 맡고, 그룹끼리는 따로 읽는다</text>
+  <rect x="16" y="64" width="728" height="182" rx="16" fill="#f3f6fb" stroke="#9fb3d1" stroke-width="1.5"/>
+  <rect x="32" y="52" width="130" height="26" rx="6" fill="#5b7194"/>
+  <text x="97" y="70" class="tab" text-anchor="middle">Kafka cluster</text>
+  <text x="728" y="84" class="s" text-anchor="end">토픽 <tspan class="m">logs</tspan> · 파티션 2개 · 복제본 3개</text>
+  <rect x="40" y="96" width="200" height="136" rx="10" fill="#ffffff" stroke="#9fb3d1" stroke-width="1.5"/>
+  <use href="#srv" x="54" y="103"/>
+  <text x="98" y="123" class="t">Broker0</text>
+  <text x="54" y="146" class="okt" style="font-size: 12px"><tspan class="m">logs-0 (L)</tspan> 리더</text>
+  <rect x="54" y="152" width="22" height="20" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/><text x="65" y="166" class="cell" text-anchor="middle">0</text>
+  <rect x="76" y="152" width="22" height="20" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/><text x="87" y="166" class="cell" text-anchor="middle">1</text>
+  <rect x="98" y="152" width="22" height="20" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/><text x="109" y="166" class="cell" text-anchor="middle">2</text>
+  <rect x="120" y="152" width="22" height="20" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/><text x="131" y="166" class="cell" text-anchor="middle">3</text>
+  <text x="54" y="188" class="s" style="font-size: 12px"><tspan class="m">logs-1 (F)</tspan></text>
+  <rect x="54" y="194" width="22" height="20" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1"/><text x="65" y="208" class="cell" text-anchor="middle">0</text>
+  <rect x="76" y="194" width="22" height="20" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1"/><text x="87" y="208" class="cell" text-anchor="middle">1</text>
+  <rect x="98" y="194" width="22" height="20" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1"/><text x="109" y="208" class="cell" text-anchor="middle">2</text>
+  <rect x="280" y="96" width="200" height="136" rx="10" fill="#ffffff" stroke="#9fb3d1" stroke-width="1.5"/>
+  <use href="#srv" x="294" y="103"/>
+  <text x="338" y="123" class="t">Broker1</text>
+  <text x="294" y="146" class="s" style="font-size: 12px"><tspan class="m">logs-0 (F)</tspan></text>
+  <rect x="294" y="152" width="22" height="20" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1"/><text x="305" y="166" class="cell" text-anchor="middle">0</text>
+  <rect x="316" y="152" width="22" height="20" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1"/><text x="327" y="166" class="cell" text-anchor="middle">1</text>
+  <rect x="338" y="152" width="22" height="20" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1"/><text x="349" y="166" class="cell" text-anchor="middle">2</text>
+  <rect x="360" y="152" width="22" height="20" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1"/><text x="371" y="166" class="cell" text-anchor="middle">3</text>
+  <text x="294" y="188" class="okt" style="font-size: 12px"><tspan class="m">logs-1 (L)</tspan> 리더</text>
+  <rect x="294" y="194" width="22" height="20" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/><text x="305" y="208" class="cell" text-anchor="middle">0</text>
+  <rect x="316" y="194" width="22" height="20" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/><text x="327" y="208" class="cell" text-anchor="middle">1</text>
+  <rect x="338" y="194" width="22" height="20" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/><text x="349" y="208" class="cell" text-anchor="middle">2</text>
+  <rect x="360" y="194" width="22" height="20" fill="#dcfce7" stroke="#16a34a" stroke-width="1"/><text x="371" y="208" class="cell" text-anchor="middle">3</text>
+  <rect x="520" y="96" width="200" height="136" rx="10" fill="#ffffff" stroke="#9fb3d1" stroke-width="1.5"/>
+  <use href="#srv" x="534" y="103"/>
+  <text x="578" y="123" class="t">Broker2</text>
+  <text x="534" y="146" class="s" style="font-size: 12px"><tspan class="m">logs-0 (F)</tspan></text>
+  <rect x="534" y="152" width="22" height="20" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1"/><text x="545" y="166" class="cell" text-anchor="middle">0</text>
+  <rect x="556" y="152" width="22" height="20" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1"/><text x="567" y="166" class="cell" text-anchor="middle">1</text>
+  <rect x="578" y="152" width="22" height="20" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1"/><text x="589" y="166" class="cell" text-anchor="middle">2</text>
+  <rect x="600" y="152" width="22" height="20" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1"/><text x="611" y="166" class="cell" text-anchor="middle">3</text>
+  <text x="534" y="188" class="s" style="font-size: 12px"><tspan class="m">logs-1 (F)</tspan></text>
+  <rect x="534" y="194" width="22" height="20" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1"/><text x="545" y="208" class="cell" text-anchor="middle">0</text>
+  <rect x="556" y="194" width="22" height="20" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1"/><text x="567" y="208" class="cell" text-anchor="middle">1</text>
+  <rect x="578" y="194" width="22" height="20" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1"/><text x="589" y="208" class="cell" text-anchor="middle">2</text>
+  <rect x="16" y="316" width="420" height="88" rx="14" fill="#eef4ff" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <rect x="452" y="316" width="292" height="88" rx="14" fill="#f5f0ff" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <rect x="46" y="334" width="108" height="54" rx="10" fill="#e6edfa" stroke="#2563eb" stroke-width="1.5"/>
+  <use href="#app" x="54" y="348"/>
+  <text x="92" y="356" class="t">C1</text>
+  <text x="92" y="375" class="s" style="font-family: Menlo, Consolas, monospace; font-size: 11.5px">logs-0</text>
+  <rect x="172" y="334" width="108" height="54" rx="10" fill="#e6edfa" stroke="#2563eb" stroke-width="1.5"/>
+  <use href="#app" x="180" y="348"/>
+  <text x="218" y="356" class="t">C2</text>
+  <text x="218" y="375" class="s" style="font-family: Menlo, Consolas, monospace; font-size: 11.5px">logs-1</text>
+  <rect x="298" y="334" width="108" height="54" rx="10" fill="#f9fafb" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <use href="#app" x="306" y="348"/>
+  <text x="344" y="356" class="t">C3</text>
+  <text x="344" y="375" class="s">할당 없음</text>
+  <rect x="486" y="334" width="108" height="54" rx="10" fill="#ece8fb" stroke="#7c3aed" stroke-width="1.5"/>
+  <use href="#app" x="494" y="348"/>
+  <text x="532" y="356" class="t">C1</text>
+  <text x="532" y="375" class="s" style="font-family: Menlo, Consolas, monospace; font-size: 11.5px">logs-0</text>
+  <rect x="606" y="334" width="108" height="54" rx="10" fill="#ece8fb" stroke="#7c3aed" stroke-width="1.5"/>
+  <use href="#app" x="614" y="348"/>
+  <text x="652" y="356" class="t">C2</text>
+  <text x="652" y="375" class="s" style="font-family: Menlo, Consolas, monospace; font-size: 11.5px">logs-1</text>
+  <path d="M100,232 V330" fill="none" stroke="#2563eb" stroke-width="1.6" marker-end="url(#abl)"/>
+  <path d="M330,232 V268 H226 V330" fill="none" stroke="#2563eb" stroke-width="1.6" marker-end="url(#abl)"/>
+  <path d="M180,232 V292 H540 V330" fill="none" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#apu)"/>
+  <path d="M420,232 V276 H660 V330" fill="none" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#apu)"/>
+  <text x="226" y="428" class="t2" text-anchor="middle" style="fill: #1d4ed8">Consumer Group 1</text>
+  <text x="598" y="428" class="t2" text-anchor="middle" style="fill: #6d28d9">Consumer Group 2</text>
+  <text x="226" y="446" class="s" text-anchor="middle">파티션 2개를 컨슈머 셋이 나눔 — 하나는 남음</text>
+  <text x="598" y="446" class="s" text-anchor="middle">같은 토픽을 그룹 1과 따로, offset도 따로</text>
+  <text x="380" y="470" class="s" text-anchor="middle">같은 그룹 안에서는 한 파티션을 두 컨슈머가 함께 consume하지 않는다 — 순서 보장, offset 관리 편의</text>
+</svg>

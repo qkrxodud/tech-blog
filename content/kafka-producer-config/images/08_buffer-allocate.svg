@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 570" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>append()와 allocate() — 기존 batch에 자리가 있으면 거기에 추가하고, 없으면 BufferPool의 allocate()가 1 deque의 batch, 2 buffer.memory 안의 여유 공간 순으로 할당하고, 3 그래도 없으면 max.block.ms 동안 producer.send()가 블락되며, 4 끝내 자리가 나지 않으면 exception이 발생한다. 봉투는 자리가 끝내 나지 않는 경로</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14.5px; font-weight: 700; fill: #1f2937; }
+    .t2 { font-size: 13px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .xs { font-size: 11px; fill: #6b7280; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .code { font-family: Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+    .codeb { font-family: Menlo, Consolas, monospace; font-size: 12.5px; font-weight: 700; fill: #1f2937; }
+    .lbl { font-size: 12px; fill: #4b5563; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 13px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .ort { font-size: 12.5px; font-weight: 700; fill: #c2410c; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .spine { stroke: #1f2937; stroke-width: 1.5; fill: none; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <marker id="agy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9ca3af"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="pkt2">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#fdba74" stroke="#c2410c" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#c2410c" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="srv">
+      <rect x="0" y="0" width="34" height="13" rx="3" fill="#cbd5e1" class="o"/>
+      <rect x="0" y="16" width="34" height="13" rx="3" fill="#cbd5e1" class="o"/>
+      <circle cx="7" cy="6.5" r="2.2" fill="#22c55e"/><circle cx="7" cy="22.5" r="2.2" fill="#22c55e"/>
+      <path d="M14,6.5 h14 M14,22.5 h14" stroke="#64748b" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="srvx">
+      <rect x="0" y="0" width="34" height="13" rx="3" fill="#e5e7eb" class="o"/>
+      <rect x="0" y="16" width="34" height="13" rx="3" fill="#e5e7eb" class="o"/>
+      <circle cx="7" cy="6.5" r="2.2" fill="#ef4444"/><circle cx="7" cy="22.5" r="2.2" fill="#ef4444"/>
+      <path d="M14,6.5 h14 M14,22.5 h14" stroke="#9ca3af" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="app">
+      <rect x="0" y="0" width="30" height="26" rx="4" fill="#bfdbfe" class="o"/>
+      <rect x="0" y="0" width="30" height="7" rx="3" fill="#60a5fa" class="o"/>
+      <path d="M6,13 h18 M6,19 h12" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="doc">
+      <path d="M0,0 h18 l8,8 v24 h-26 z" fill="#ffffff" class="o"/>
+      <path d="M18,0 v8 h8" fill="#e5e7eb" class="o"/>
+      <path d="M5,13 h14 M5,19 h14 M5,25 h9" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="clock">
+      <circle cx="13" cy="13" r="12" fill="#fde68a" class="o"/>
+      <path d="M13,6 V13 L18,16" fill="none" class="o"/>
+    </g>
+    <g id="gear">
+      <path d="M13,1 l3,4 5,-1 1,5 4,3 -3,4 1,5 -5,1 -3,4 -3,-3 -5,1 -1,-5 -4,-3 3,-4 -1,-5 5,-1 z" fill="#a5b4fc" class="o"/>
+      <circle cx="13" cy="13" r="4.5" fill="#ffffff" class="o"/>
+    </g>
+    <g id="box">
+      <path d="M0,8 L14,2 L28,8 L14,14 z" fill="#fcd34d" class="o"/>
+      <path d="M0,8 V22 L14,28 V14 z" fill="#f59e0b" class="o"/>
+      <path d="M28,8 V22 L14,28 V14 z" fill="#fbbf24" class="o"/>
+    </g>
+    <g id="bytes">
+      <rect x="0" y="2" width="30" height="24" rx="4" fill="#ddd6fe" class="o"/>
+      <text x="15" y="18.5" text-anchor="middle" style="font-family: Menlo, Consolas, monospace; font-size: 9.5px; font-weight: 700; fill: #4c1d95">0101</text>
+    </g>
+    <g id="send">
+      <path d="M0,13 L28,2 L20,26 L14,16 z" fill="#fdba74" class="o"/>
+      <path d="M14,16 L28,2" fill="none" class="o"/>
+    </g>
+  </defs>
+  <rect width="760" height="570" fill="#ffffff"/>
+  <text x="24" y="32" class="h">append()와 allocate() — 배치 자리를 찾는 순서</text>
+  <rect x="80" y="50" width="240" height="38" rx="10" fill="#f9fafb" stroke="#374151" stroke-width="1.5"/>
+  <text x="200" y="74" class="code" text-anchor="middle"><tspan style="font-weight:700">accumulator.append()</tspan></text>
+  <text x="330" y="66" class="xs"><tspan font-family="Menlo, Consolas, monospace">producer.send()</tspan> →</text>
+  <line x1="200" y1="88" x2="200" y2="96" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+  <polygon points="200,98 360,132 200,166 40,132" fill="#fdf3d7" stroke="#d4a845" stroke-width="1.5"/>
+  <polygon points="200,98 360,132 200,166 40,132" fill="none" stroke="#d97706" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.078;0.088;0.138;0.148;1"/></polygon>
+  <text x="200" y="129" class="s" text-anchor="middle">이미 batch가 있고</text>
+  <text x="200" y="146" class="t2" text-anchor="middle">잔여 공간이 있나?</text>
+  <line x1="360" y1="132" x2="418" y2="132" stroke="#16a34a" stroke-width="1.5" marker-end="url(#agr)"/>
+  <text x="388" y="125" class="oks" text-anchor="middle">예</text>
+  <rect x="420" y="112" width="300" height="40" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <use href="#vmark" x="440" y="132"/>
+  <text x="458" y="137" class="okt">해당 배치에 레코드 추가</text>
+<rect x="24" y="204" width="712" height="262" rx="16" fill="#f3f6fb" stroke="#9fb3d1" stroke-width="1.5"/>
+  <rect x="230" y="192" width="360" height="26" rx="6" fill="#5b7194"/>
+  <text x="410" y="210" class="tab" text-anchor="middle">BufferPool — allocate(size, maxTimeToBlockMs)</text>
+  <line x1="200" y1="166" x2="200" y2="218" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+  <text x="208" y="190" class="xs">아니오</text>
+  <polygon points="200,220 360,254 200,288 40,254" fill="#fdf3d7" stroke="#d4a845" stroke-width="1.5"/>
+  <polygon points="200,220 360,254 200,288 40,254" fill="none" stroke="#d97706" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.2665;0.2765;0.3265;0.3365;1"/></polygon>
+  <circle cx="40" cy="254" r="12" fill="#111827"/><text x="40" y="258" class="num" text-anchor="middle">1</text>
+  <text x="200" y="251" class="s" text-anchor="middle">size = <tspan font-family="Menlo, Consolas, monospace">batch.size</tspan>이고</text>
+  <text x="200" y="268" class="t2" text-anchor="middle">deque에 batch가 있나?</text>
+  <line x1="360" y1="254" x2="418" y2="254" stroke="#16a34a" stroke-width="1.5" marker-end="url(#agr)"/>
+  <text x="388" y="247" class="oks" text-anchor="middle">예</text>
+  <rect x="420" y="234" width="300" height="40" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <use href="#vmark" x="440" y="254"/>
+  <text x="458" y="259" class="okt">deque의 batch를 할당</text>
+  <line x1="200" y1="288" x2="200" y2="304" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+  <text x="208" y="300" class="xs">아니오</text>
+  <polygon points="200,306 360,340 200,374 40,340" fill="#ece8fb" stroke="#9b88d6" stroke-width="1.5"/>
+  <polygon points="200,306 360,340 200,374 40,340" fill="none" stroke="#7c3aed" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.3995;0.4095;0.4595;0.4695;1"/></polygon>
+  <circle cx="40" cy="340" r="12" fill="#111827"/><text x="40" y="344" class="num" text-anchor="middle">2</text>
+  <text x="200" y="337" class="s" text-anchor="middle">최대 메모리(<tspan font-family="Menlo, Consolas, monospace">buffer.memory</tspan>) 대비</text>
+  <text x="200" y="354" class="t2" text-anchor="middle">여유 공간이 있나?</text>
+  <line x1="360" y1="340" x2="418" y2="340" stroke="#16a34a" stroke-width="1.5" marker-end="url(#agr)"/>
+  <text x="388" y="333" class="oks" text-anchor="middle">예</text>
+  <rect x="420" y="320" width="300" height="40" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <use href="#vmark" x="440" y="340"/>
+  <text x="458" y="345" class="okt">새로 만들어서 할당</text>
+  <line x1="200" y1="374" x2="200" y2="394" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+  <text x="208" y="390" class="xs">아니오</text>
+  <rect x="40" y="396" width="320" height="54" rx="10" fill="#fbebdd" stroke="#d99a6c" stroke-width="1.5"/>
+  <rect x="40" y="396" width="320" height="54" rx="10" fill="none" stroke="#ea580c" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.5277;0.5377;0.7077;0.7177;1"/></rect>
+  <circle cx="40" cy="396" r="12" fill="#111827"/><text x="40" y="400" class="num" text-anchor="middle">3</text>
+  <use href="#clock" x="54" y="410"/>
+  <text x="92" y="418" class="t2">최대 <tspan font-family="Menlo, Consolas, monospace">max.block.ms</tspan> 동안 대기</text>
+  <text x="92" y="437" class="bads">여유 공간이 생기길 기다림 · <tspan font-family="Menlo, Consolas, monospace">producer.send()</tspan> 블락</text>
+  <rect x="420" y="402" width="300" height="42" rx="10" fill="#f3f4f6" stroke="#c4c8ce" stroke-width="1.5"/>
+  <text x="436" y="420" class="s">if BufferPool is full,</text>
+  <text x="436" y="437" class="s"><tspan font-family="Menlo, Consolas, monospace">producer.send()</tspan>는 block</text>
+  <line x1="200" y1="450" x2="200" y2="504" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+  <text x="208" y="496" class="xs">max.block.ms가 지나도 자리 없음</text>
+  <rect x="40" y="506" width="320" height="44" rx="10" fill="#fde8e8" stroke="#e08a8a" stroke-width="1.5"/>
+  <rect x="40" y="506" width="320" height="44" rx="10" fill="none" stroke="#dc2626" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.81;0.82;0.91;0.92;1"/></rect>
+  <circle cx="40" cy="506" r="12" fill="#111827"/><text x="40" y="510" class="num" text-anchor="middle">4</text>
+  <use href="#xmark" x="66" y="528"/>
+  <text x="84" y="533" class="badt">exception 발생</text>
+  <g class="anim" opacity="0">
+    <use href="#pkt"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" path="M200,88 V528" keyPoints="0;0;0.1;0.3773;0.5727;0.7614;0.7614;1;1;1;1" keyTimes="0;0.02;0.088;0.2765;0.4095;0.5377;0.6577;0.82;0.86;0.86;1"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.015;0.02;0.86;0.87;1"/>
+  </g>
+</svg>

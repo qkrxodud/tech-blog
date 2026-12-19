@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 587" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>R2, R3와 Broker2 — 리더가 R2, R3을 쓰고 바로 OK를 응답한다. Broker2가 FetchRequest(offset=1)로 R1, R2, R3을 한 번에 가져가고, FetchRequest(offset=4)를 보내면 리더 표가 2, 4, 4가 되어 최소값 2까지 HW가 전진한다</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14.5px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .lbl { font-size: 12px; fill: #4b5563; }
+    .ml { font-family: Menlo, Consolas, monospace; font-size: 11px; }
+    .nt { font-size: 11.5px; fill: #1f2937; }
+    .cell { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1f2937; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 11px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 13px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .spine { stroke: #1f2937; stroke-width: 1.5; fill: none; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <marker id="abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="apu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="srv">
+      <rect x="0" y="0" width="34" height="13" rx="3" fill="#cbd5e1" class="o"/>
+      <rect x="0" y="16" width="34" height="13" rx="3" fill="#cbd5e1" class="o"/>
+      <circle cx="7" cy="6.5" r="2.2" fill="#22c55e"/><circle cx="7" cy="22.5" r="2.2" fill="#22c55e"/>
+      <path d="M14,6.5 h14 M14,22.5 h14" stroke="#64748b" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="app">
+      <rect x="0" y="0" width="30" height="26" rx="4" fill="#fed7aa" class="o"/>
+      <rect x="0" y="0" width="30" height="7" rx="3" fill="#fb923c" class="o"/>
+      <path d="M6,13 h18 M6,19 h12" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="cons">
+      <rect x="0" y="0" width="30" height="26" rx="4" fill="#bfdbfe" class="o"/>
+      <rect x="0" y="0" width="30" height="7" rx="3" fill="#60a5fa" class="o"/>
+      <path d="M6,13 h18 M6,19 h12" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="doc">
+      <path d="M0,0 h18 l8,8 v24 h-26 z" fill="#ffffff" class="o"/>
+      <path d="M18,0 v8 h8" fill="#e5e7eb" class="o"/>
+      <path d="M5,13 h14 M5,19 h14 M5,25 h9" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="clock">
+      <circle cx="13" cy="13" r="12" fill="#fde68a" class="o"/>
+      <path d="M13,6 V13 L18,16" fill="none" class="o"/>
+    </g>
+  </defs>
+  <rect width="760" height="587" fill="#ffffff"/>
+  <text x="24" y="32" class="h">R2, R3 — Broker2가 따라잡자 LEO 최소값 2까지 HW가 오른다</text>
+  <rect x="30.0" y="50" width="150" height="46" rx="10" fill="#ece8fb" stroke="#9b88d6" stroke-width="1.5"/>
+  <use href="#srv" x="42.0" y="58.5"/>
+  <text x="86.0" y="70" class="t" style="font-size: 13.5px">Broker0</text>
+  <text x="86.0" y="87" class="s">logs-0 (F)</text>
+  <rect x="260.0" y="50" width="150" height="46" rx="10" fill="#e3f3e6" stroke="#16a34a" stroke-width="1.5"/>
+  <use href="#srv" x="272.0" y="58.5"/>
+  <text x="316.0" y="70" class="t" style="font-size: 13.5px">Broker1</text>
+  <text x="316.0" y="87" class="s">logs-0 (L)</text>
+  <rect x="490.0" y="50" width="150" height="46" rx="10" fill="#ece8fb" stroke="#9b88d6" stroke-width="1.5"/>
+  <use href="#srv" x="502.0" y="58.5"/>
+  <text x="546.0" y="70" class="t" style="font-size: 13.5px">Broker2</text>
+  <text x="546.0" y="87" class="s">logs-0 (F)</text>
+  <rect x="650.0" y="50" width="100" height="46" rx="10" fill="#fbebdd" stroke="#d99a6c" stroke-width="1.5"/>
+  <use href="#app" x="660.0" y="60"/>
+  <text x="696.0" y="71" class="t" style="font-size: 13px">P</text>
+  <text x="696.0" y="87" class="s m" style="font-size: 10.5px">acks=1</text>
+  <line x1="105" y1="96" x2="105" y2="553" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <line x1="335" y1="96" x2="335" y2="553" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <line x1="565" y1="96" x2="565" y2="553" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <line x1="700" y1="96" x2="700" y2="553" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <line x1="688" y1="138" x2="337" y2="138" stroke="#c2410c" stroke-width="1.6" marker-end="url(#aor)"/>
+  <circle cx="700" cy="138" r="10" fill="#111827"/><text x="700" y="142" class="num" text-anchor="middle">1</text>
+  <text x="632.5" y="132" class="ml" text-anchor="middle" style="fill: #c2410c; font-weight: 700">produce [R2, R3]</text>
+  <rect x="225.4" y="152" width="219.1" height="40" rx="7" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.2"/>
+  <rect x="225.4" y="152" width="219.1" height="40" rx="7" fill="none" stroke="#2563eb" stroke-width="3" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1738;0.1818;0.2718;0.2818;1"/></rect>
+  <text x="335.0" y="170" class="nt" text-anchor="middle">R2, R3 append · LEO 2 → 4</text>
+  <text x="335.0" y="185" class="nt" text-anchor="middle">리더가 아는 LEO: F0 2 · L1 4 · F2 1</text>
+  <line x1="347" y1="222" x2="698" y2="222" stroke="#c2410c" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#aor)"/>
+  <circle cx="335" cy="222" r="10" fill="#111827"/><text x="335" y="226" class="num" text-anchor="middle">2</text>
+  <text x="450.0" y="216" class="ml" text-anchor="middle" style="fill: #c2410c; font-weight: 700">OK</text>
+  <line x1="553" y1="266" x2="337" y2="266" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#apu)"/>
+  <circle cx="565" cy="266" r="10" fill="#111827"/><text x="565" y="270" class="num" text-anchor="middle">3</text>
+  <text x="450.0" y="248" class="ml" text-anchor="middle" style="fill: #6d28d9; font-weight: 700">FetchRequest</text>
+  <text x="450.0" y="261" class="ml" text-anchor="middle" style="fill: #6d28d9">(offset=1, ...)</text>
+  <line x1="347" y1="310" x2="563" y2="310" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#apu)"/>
+  <circle cx="335" cy="310" r="10" fill="#111827"/><text x="335" y="314" class="num" text-anchor="middle">4</text>
+  <text x="450.0" y="292" class="ml" text-anchor="middle" style="fill: #6d28d9; font-weight: 700">FetchResponse</text>
+  <text x="450.0" y="305" class="ml" text-anchor="middle" style="fill: #6d28d9">(hw=1, records=[R1, R2, R3])</text>
+  <rect x="500.2" y="324" width="129.6" height="40" rx="7" fill="#fde8e8" stroke="#e08a8a" stroke-width="1.2"/>
+  <rect x="500.2" y="324" width="129.6" height="40" rx="7" fill="none" stroke="#dc2626" stroke-width="3" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.5838;0.5918;0.6818;0.6918;1"/></rect>
+  <text x="565.0" y="342" class="nt" text-anchor="middle">R1~R3 저장 · LEO 4</text>
+  <text x="565.0" y="357" class="nt" text-anchor="middle">리더 표에는 아직 1</text>
+  <line x1="553" y1="404" x2="337" y2="404" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#apu)"/>
+  <circle cx="565" cy="404" r="10" fill="#111827"/><text x="565" y="408" class="num" text-anchor="middle">5</text>
+  <text x="450.0" y="386" class="ml" text-anchor="middle" style="fill: #6d28d9; font-weight: 700">FetchRequest</text>
+  <text x="450.0" y="399" class="ml" text-anchor="middle" style="fill: #6d28d9">(offset=4, ...)</text>
+  <rect x="225.4" y="418" width="219.1" height="40" rx="7" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.2"/>
+  <rect x="225.4" y="418" width="219.1" height="40" rx="7" fill="none" stroke="#16a34a" stroke-width="3" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.7329;0.7409;0.8309;0.8409;1"/></rect>
+  <text x="335.0" y="436" class="nt" text-anchor="middle">리더가 아는 LEO: F0 2 · L1 4 · F2 4</text>
+  <text x="335.0" y="451" class="nt" text-anchor="middle">최소값 2 → HW 1 → 2</text>
+  <line x1="347" y1="498" x2="563" y2="498" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#apu)"/>
+  <circle cx="335" cy="498" r="10" fill="#111827"/><text x="335" y="502" class="num" text-anchor="middle">6</text>
+  <text x="450.0" y="480" class="ml" text-anchor="middle" style="fill: #6d28d9; font-weight: 700">FetchResponse</text>
+  <text x="450.0" y="493" class="ml" text-anchor="middle" style="fill: #6d28d9">(hw=2, records=[], ...)</text>
+  <rect x="528.6" y="512" width="72.8" height="25" rx="7" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.2"/>
+  <rect x="528.6" y="512" width="72.8" height="25" rx="7" fill="none" stroke="#16a34a" stroke-width="3" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.882;0.89;0.98;0.99;1"/></rect>
+  <text x="565.0" y="530" class="nt" text-anchor="middle">HW 1 → 2</text>
+  <text x="380" y="573" class="s" text-anchor="middle">LEO들의 최소값이 2 — offset 2 직전까지는 모두 복제됐다는 뜻</text>
+  <g class="anim" opacity="0">
+    <use href="#pkt"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" path="M688,138 H337" keyPoints="0;0;1;1" keyTimes="0;0.03;0.1818;1"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.025;0.03;0.1818;0.1898;1"/>
+  </g>
+  <g class="anim" opacity="0">
+    <use href="#pkt"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" path="M347,222 H698" keyPoints="0;0;1;1" keyTimes="0;0.2218;0.3736;1"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.2168;0.2218;0.3736;0.3816;1"/>
+  </g>
+  <g class="anim" opacity="0">
+    <use href="#pkt"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" path="M553,266 H337" keyPoints="0;0;1;1" keyTimes="0;0.3736;0.4827;1"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.3686;0.3736;0.4827;0.4907;1"/>
+  </g>
+  <g class="anim" opacity="0">
+    <use href="#pkt"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" path="M347,310 H563" keyPoints="0;0;1;1" keyTimes="0;0.4827;0.5918;1"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.4777;0.4827;0.5918;0.5998;1"/>
+  </g>
+  <g class="anim" opacity="0">
+    <use href="#pkt"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" path="M553,404 H337" keyPoints="0;0;1;1" keyTimes="0;0.6318;0.7409;1"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.6268;0.6318;0.7409;0.7489;1"/>
+  </g>
+  <g class="anim" opacity="0">
+    <use href="#pkt"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" path="M347,498 H563" keyPoints="0;0;1;1" keyTimes="0;0.7809;0.89;1"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.7759;0.7809;0.89;0.898;1"/>
+  </g>
+</svg>

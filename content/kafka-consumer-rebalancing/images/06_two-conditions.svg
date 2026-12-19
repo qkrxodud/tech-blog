@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>두 조건 비교 — session.timeout.ms는 브로커(group coordinator)가 heartbeat 도착을 감시하고, max.poll.interval.ms는 컨슈머의 Heartbeat Thread가 마지막 poll() 호출 시간을 감시한다. 둘 다 결과는 그룹에서 제거와 리밸런싱이다</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14.5px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .lbl { font-size: 12px; fill: #4b5563; }
+    .cell { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1f2937; }
+    .chip { font-family: Menlo, Consolas, monospace; font-size: 12.5px; font-weight: 700; fill: #1f2937; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 13px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .ex { font-size: 11.5px; fill: #9ca3af; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <marker id="abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="apu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="pkt2">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#fdba74" stroke="#c2410c" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#c2410c" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="srv">
+      <rect x="0" y="0" width="34" height="13" rx="3" fill="#cbd5e1" class="o"/>
+      <rect x="0" y="16" width="34" height="13" rx="3" fill="#cbd5e1" class="o"/>
+      <circle cx="7" cy="6.5" r="2.2" fill="#22c55e"/><circle cx="7" cy="22.5" r="2.2" fill="#22c55e"/>
+      <path d="M14,6.5 h14 M14,22.5 h14" stroke="#64748b" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="app">
+      <rect x="0" y="0" width="30" height="26" rx="4" fill="#bfdbfe" class="o"/>
+      <rect x="0" y="0" width="30" height="7" rx="3" fill="#60a5fa" class="o"/>
+      <path d="M6,13 h18 M6,19 h12" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="doc">
+      <path d="M0,0 h18 l8,8 v24 h-26 z" fill="#ffffff" class="o"/>
+      <path d="M18,0 v8 h8" fill="#e5e7eb" class="o"/>
+      <path d="M5,13 h14 M5,19 h14 M5,25 h9" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="heart">
+      <path d="M14,26 C4,18 0,13 0,8 A6.5,6.5 0 0 1 14,5 A6.5,6.5 0 0 1 28,8 C28,13 24,18 14,26 z" fill="#fb7185" class="o"/>
+      <path d="M4,13 h6 l2,-4 l3,8 l2,-4 h7" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="clock">
+      <circle cx="14" cy="14" r="13" fill="#fde68a" class="o"/>
+      <path d="M14,6 V14 L20,18" fill="none" stroke="#1f2937" stroke-width="1.8" stroke-linecap="round"/>
+    </g>
+    <g id="key">
+      <circle cx="8" cy="12" r="7" fill="#fbbf24" class="o"/>
+      <circle cx="8" cy="12" r="2.2" fill="#ffffff" class="o"/>
+      <path d="M15,12 h14 v5 M24,12 v4" fill="none" class="o"/>
+    </g>
+    <g id="gear">
+      <circle cx="14" cy="14" r="9" fill="#a5b4fc" class="o"/>
+      <path d="M14,1 v5 M14,22 v5 M1,14 h5 M22,14 h5 M5,5 l3.5,3.5 M19.5,19.5 l3.5,3.5 M23,5 l-3.5,3.5 M8.5,19.5 l-3.5,3.5" stroke="#1f2937" stroke-width="2.4" stroke-linecap="round"/>
+      <circle cx="14" cy="14" r="3.5" fill="#ffffff" class="o"/>
+    </g>
+  </defs>
+  <rect width="760" height="400" fill="#ffffff"/>
+
+  <text x="24" y="32" class="h">두 조건 비교 — 누가 무엇을 감시하는가</text>
+  <rect x="16" y="62" width="356" height="250" rx="12" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.6"/>
+  <use href="#srv" x="34" y="80"/>
+  <text x="78" y="96" class="t"><tspan class="m">session.timeout.ms</tspan></text>
+  <text x="78" y="116" class="s">기본 45초</text>
+  <circle cx="16" cy="62" r="12" fill="#111827"/><text x="16" y="66" class="num" text-anchor="middle">1</text>
+  <rect x="32" y="140" width="324" height="44" rx="8" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+  <text x="44" y="158" class="ex">감시하는 쪽</text>
+  <text x="44" y="176" class="s" style="font-weight: 700; fill: #1f2937">브로커 (group coordinator)</text>
+  <rect x="32" y="194" width="324" height="44" rx="8" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+  <text x="44" y="212" class="ex">보는 것</text>
+  <text x="44" y="230" class="s" style="font-weight: 700; fill: #1f2937">heartbeat 도착 여부</text>
+  <rect x="32" y="248" width="324" height="44" rx="8" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+  <text x="44" y="266" class="ex">걸리는 예</text>
+  <text x="44" y="284" class="s" style="font-weight: 700; fill: #1f2937">네트워크 등으로 heartbeat 전달 안 됨</text>
+  <line x1="194" y1="312" x2="330" y2="338" stroke="#dc2626" stroke-width="1.6" marker-end="url(#arr)"/>
+  <rect x="388" y="62" width="356" height="250" rx="12" fill="#fdf3d7" stroke="#d4a845" stroke-width="1.6"/>
+  <use href="#clock" x="406" y="80"/>
+  <text x="450" y="96" class="t"><tspan class="m">max.poll.interval.ms</tspan></text>
+  <text x="450" y="116" class="s">기본 5분</text>
+  <circle cx="388" cy="62" r="12" fill="#111827"/><text x="388" y="66" class="num" text-anchor="middle">2</text>
+  <rect x="404" y="140" width="324" height="44" rx="8" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+  <text x="416" y="158" class="ex">감시하는 쪽</text>
+  <text x="416" y="176" class="s" style="font-weight: 700; fill: #1f2937">컨슈머 (Heartbeat Thread)</text>
+  <rect x="404" y="194" width="324" height="44" rx="8" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+  <text x="416" y="212" class="ex">보는 것</text>
+  <text x="416" y="230" class="s" style="font-weight: 700; fill: #1f2937">마지막 poll() 호출 시간</text>
+  <rect x="404" y="248" width="324" height="44" rx="8" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+  <text x="416" y="266" class="ex">걸리는 예</text>
+  <text x="416" y="284" class="s" style="font-weight: 700; fill: #1f2937">레코드 처리가 너무 오래 걸림</text>
+  <line x1="566" y1="312" x2="430" y2="338" stroke="#dc2626" stroke-width="1.6" marker-end="url(#arr)"/>
+  <rect x="190" y="340" width="380" height="46" rx="12" fill="#fde8e8" stroke="#e08a8a" stroke-width="1.6"/>
+  <use href="#xmark" x="212" y="363"/>
+  <text x="230" y="360" class="badt">그룹에서 제거 → 리밸런싱</text>
+  <text x="230" y="378" class="bads">(2에서 static membership이면 heartbeat 전송만 중단)</text>
+</svg>

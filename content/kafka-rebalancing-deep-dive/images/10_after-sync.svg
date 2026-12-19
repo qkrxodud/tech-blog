@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 510" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>SyncGroup 응답 처리 — C3가 onPartitionsAssigned() 콜백을 호출하고, group coordinator인 Broker1에 OffsetFetch로 logs-2의 commit된 offset을 묻고, logs-2의 리더가 있는 Broker2에서 그 offset부터 Fetch한 뒤 비즈니스 로직을 처리한다</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14.5px; font-weight: 700; fill: #1f2937; }
+    .t2 { font-size: 13px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .xs { font-size: 11px; fill: #6b7280; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .lbl { font-size: 12.5px; font-weight: 700; fill: #1f2937; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 12.5px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 12.5px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .chip { font-size: 11.5px; font-weight: 700; fill: #1f2937; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .spine { stroke: #1f2937; stroke-width: 1.5; fill: none; }
+    .life { stroke: #9ca3af; stroke-width: 1.2; stroke-dasharray: 4 4; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <marker id="abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="apu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="pkt2">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#fdba74" stroke="#c2410c" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#c2410c" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="srv">
+      <rect x="0" y="0" width="34" height="13" rx="3" fill="#cbd5e1" class="o"/>
+      <rect x="0" y="16" width="34" height="13" rx="3" fill="#cbd5e1" class="o"/>
+      <circle cx="7" cy="6.5" r="2.2" fill="#22c55e"/><circle cx="7" cy="22.5" r="2.2" fill="#22c55e"/>
+      <path d="M14,6.5 h14 M14,22.5 h14" stroke="#64748b" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="app">
+      <rect x="0" y="0" width="30" height="26" rx="4" fill="#bfdbfe" class="o"/>
+      <rect x="0" y="0" width="30" height="7" rx="3" fill="#60a5fa" class="o"/>
+      <path d="M6,13 h18 M6,19 h12" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="appn">
+      <rect x="0" y="0" width="30" height="26" rx="4" fill="#bbf7d0" class="o"/>
+      <rect x="0" y="0" width="30" height="7" rx="3" fill="#4ade80" class="o"/>
+      <path d="M6,13 h18 M6,19 h12" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="heart">
+      <path d="M13,24 C2,16 0,10 3,5 C6,0 12,1 13,6 C14,1 20,0 23,5 C26,10 24,16 13,24 z" fill="#fb7185" class="o"/>
+    </g>
+    <g id="gear">
+      <circle cx="13" cy="13" r="11" fill="#fcd34d" class="o"/>
+      <circle cx="13" cy="13" r="4.5" fill="#ffffff" class="o"/>
+    </g>
+    <g id="clock">
+      <circle cx="13" cy="13" r="12" fill="#fde68a" class="o"/>
+      <path d="M13,6 V13 L18,16" fill="none" class="o"/>
+    </g>
+    <g id="doc">
+      <path d="M0,0 h18 l8,8 v24 h-26 z" fill="#ffffff" class="o"/>
+      <path d="M18,0 v8 h8" fill="#e5e7eb" class="o"/>
+      <path d="M5,13 h14 M5,19 h14 M5,25 h9" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <rect width="760" height="510" fill="#ffffff"/>
+  <text x="24" y="32" class="h">SyncGroup 응답 처리 — 콜백, OffsetFetch, Fetch, 비즈니스 로직</text>
+  <rect x="25.0" y="52" width="220" height="50" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <use href="#appn" x="37.0" y="63"/>
+  <text x="77.0" y="74" class="t">C3</text>
+  <text x="77.0" y="91" class="xs">SyncGroup 응답으로 logs-2</text>
+  <line x1="135" y1="102" x2="135" y2="490" class="life"/>
+  <rect x="325.0" y="52" width="210" height="50" rx="10" fill="#f9fafb" stroke="#374151" stroke-width="1.5"/>
+  <use href="#srv" x="337.0" y="63"/>
+  <text x="377.0" y="74" class="t">Broker1</text>
+  <text x="377.0" y="91" class="xs">group coordinator</text>
+  <line x1="430" y1="102" x2="430" y2="490" class="life"/>
+  <rect x="545.0" y="52" width="190" height="50" rx="10" fill="#f9fafb" stroke="#374151" stroke-width="1.5"/>
+  <use href="#srv" x="557.0" y="63"/>
+  <text x="597.0" y="74" class="t">Broker2</text>
+  <text x="597.0" y="91" class="xs">logs-2의 리더</text>
+  <line x1="640" y1="102" x2="640" y2="490" class="life"/>
+  <rect x="16" y="456" width="728" height="40" rx="8" fill="#f9fafb" stroke="#d1d5db" stroke-width="1.5"/>
+  <text x="30" y="481" class="t2">리밸런싱 후 할당</text>
+  <text x="160" y="481" class="t2">C1</text>
+  <rect x="186" y="465" width="70" height="22" rx="6" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.2"/><text x="221.0" y="480.0" class="chip" text-anchor="middle"><tspan font-family="Menlo, Consolas, monospace">logs-0</tspan></text>
+  <text x="290" y="481" class="t2">C2</text>
+  <rect x="316" y="465" width="70" height="22" rx="6" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.2"/><text x="351.0" y="480.0" class="chip" text-anchor="middle"><tspan font-family="Menlo, Consolas, monospace">logs-1</tspan></text>
+  <text x="420" y="481" class="t2">C3</text>
+  <rect x="446" y="465" width="70" height="22" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/><text x="481.0" y="480.0" class="chip" text-anchor="middle"><tspan font-family="Menlo, Consolas, monospace">logs-2</tspan></text>
+  <rect x="20.0" y="129.0" width="230" height="42" rx="10" fill="#fbebdd" stroke="#d99a6c" stroke-width="1.5"/>
+  <text x="135.0" y="147" class="t2" text-anchor="middle"><tspan font-family="Menlo, Consolas, monospace">onPartitionsAssigned()</tspan></text>
+  <text x="135.0" y="163" class="xs" text-anchor="middle">ConsumerRebalanceListener 콜백</text>
+  <circle cx="20.0" cy="129.0" r="11" fill="#111827"/><text x="20.0" y="133.0" class="num" text-anchor="middle">1</text>
+  <line x1="139" y1="212" x2="424" y2="212" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <rect x="232.465" y="190" width="100.07000000000001" height="18" fill="#ffffff"/>
+  <text x="282.5" y="204" class="lbl" text-anchor="middle"><tspan font-family="Menlo, Consolas, monospace">OffsetFetch</tspan></text>
+  <rect x="211.52" y="216" width="141.95999999999998" height="16" fill="#ffffff"/>
+  <text x="282.5" y="228" class="xs" text-anchor="middle">logs-2의 commit된 offset</text>
+  <circle cx="218.465" cy="199" r="11" fill="#111827"/><text x="218.465" y="203" class="num" text-anchor="middle">2</text>
+  <line x1="426" y1="262" x2="141" y2="262" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#agr)"/>
+  <rect x="225.25" y="240" width="114.5" height="18" fill="#ffffff"/>
+  <text x="282.5" y="254" class="okt" text-anchor="middle">commit된 offset</text>
+  <line x1="139" y1="322" x2="634" y2="322" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <rect x="550.075" y="300" width="49.85" height="18" fill="#ffffff"/>
+  <text x="575" y="314" class="lbl" text-anchor="middle"><tspan font-family="Menlo, Consolas, monospace">Fetch</tspan></text>
+  <rect x="517.77" y="326" width="114.46" height="16" fill="#ffffff"/>
+  <text x="575" y="338" class="xs" text-anchor="middle">commit된 offset부터</text>
+  <circle cx="536.075" cy="309" r="11" fill="#111827"/><text x="536.075" y="313" class="num" text-anchor="middle">3</text>
+  <line x1="636" y1="372" x2="141" y2="372" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#agr)"/>
+  <rect x="552.25" y="350" width="45.5" height="18" fill="#ffffff"/>
+  <text x="575" y="364" class="okt" text-anchor="middle">레코드</text>
+  <rect x="20.0" y="399.0" width="230" height="42" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <text x="135.0" y="425" class="t2" text-anchor="middle">비즈니스 로직 처리</text>
+  <circle cx="20.0" cy="399.0" r="11" fill="#111827"/><text x="20.0" y="403.0" class="num" text-anchor="middle">4</text>
+  <rect x="20.0" y="129.0" width="230" height="42" rx="10" fill="none" stroke="#ea580c" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.025;0.03;0.1672;0.1722;1"/></rect>
+  <rect x="20.0" y="399.0" width="230" height="42" rx="10" fill="none" stroke="#16a34a" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.7978;0.8028;0.94;0.945;1"/></rect>
+  <g class="anim" opacity="0">
+    <use href="#pkt"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" path="M135,212 H430" keyPoints="0;0;1;1" keyTimes="0;0.1272;0.2637;1"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1222;0.1272;0.2837;0.2887;1"/>
+  </g>
+  <g class="anim" opacity="0">
+    <use href="#pkt"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" path="M430,262 H135" keyPoints="0;0;1;1" keyTimes="0;0.2637;0.4002;1"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.2587;0.2637;0.4202;0.4252;1"/>
+  </g>
+  <g class="anim" opacity="0">
+    <use href="#pkt"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" path="M135,322 H640" keyPoints="0;0;1;1" keyTimes="0;0.4002;0.6015;1"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.3952;0.4002;0.6215;0.6265;1"/>
+  </g>
+  <g class="anim" opacity="0">
+    <use href="#pkt"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" path="M640,372 H135" keyPoints="0;0;1;1" keyTimes="0;0.6015;0.8028;1"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.5965;0.6015;0.8228;0.8278;1"/>
+  </g>
+</svg>

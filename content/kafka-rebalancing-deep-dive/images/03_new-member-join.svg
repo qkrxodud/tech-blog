@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>새 컨슈머 합류 — C3가 member id 없이 1차 JoinGroup을 보내 MEMBER_ID_REQUIRED와 새 member id를 받고, 2차 JoinGroup을 보내면 coordinator가 Stable에서 PreparingRebalance로 바꾸고 요청을 대기 큐에 넣는다</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14.5px; font-weight: 700; fill: #1f2937; }
+    .t2 { font-size: 13px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .xs { font-size: 11px; fill: #6b7280; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .lbl { font-size: 12.5px; font-weight: 700; fill: #1f2937; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 12.5px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 12.5px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .chip { font-size: 11.5px; font-weight: 700; fill: #1f2937; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .spine { stroke: #1f2937; stroke-width: 1.5; fill: none; }
+    .life { stroke: #9ca3af; stroke-width: 1.2; stroke-dasharray: 4 4; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <marker id="abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="apu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="pkt2">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#fdba74" stroke="#c2410c" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#c2410c" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="srv">
+      <rect x="0" y="0" width="34" height="13" rx="3" fill="#cbd5e1" class="o"/>
+      <rect x="0" y="16" width="34" height="13" rx="3" fill="#cbd5e1" class="o"/>
+      <circle cx="7" cy="6.5" r="2.2" fill="#22c55e"/><circle cx="7" cy="22.5" r="2.2" fill="#22c55e"/>
+      <path d="M14,6.5 h14 M14,22.5 h14" stroke="#64748b" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="app">
+      <rect x="0" y="0" width="30" height="26" rx="4" fill="#bfdbfe" class="o"/>
+      <rect x="0" y="0" width="30" height="7" rx="3" fill="#60a5fa" class="o"/>
+      <path d="M6,13 h18 M6,19 h12" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="appn">
+      <rect x="0" y="0" width="30" height="26" rx="4" fill="#bbf7d0" class="o"/>
+      <rect x="0" y="0" width="30" height="7" rx="3" fill="#4ade80" class="o"/>
+      <path d="M6,13 h18 M6,19 h12" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="heart">
+      <path d="M13,24 C2,16 0,10 3,5 C6,0 12,1 13,6 C14,1 20,0 23,5 C26,10 24,16 13,24 z" fill="#fb7185" class="o"/>
+    </g>
+    <g id="gear">
+      <circle cx="13" cy="13" r="11" fill="#fcd34d" class="o"/>
+      <circle cx="13" cy="13" r="4.5" fill="#ffffff" class="o"/>
+    </g>
+    <g id="clock">
+      <circle cx="13" cy="13" r="12" fill="#fde68a" class="o"/>
+      <path d="M13,6 V13 L18,16" fill="none" class="o"/>
+    </g>
+    <g id="doc">
+      <path d="M0,0 h18 l8,8 v24 h-26 z" fill="#ffffff" class="o"/>
+      <path d="M18,0 v8 h8" fill="#e5e7eb" class="o"/>
+      <path d="M5,13 h14 M5,19 h14 M5,25 h9" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <rect width="760" height="430" fill="#ffffff"/>
+  <text x="24" y="32" class="h">새 컨슈머 합류 — member id 발급, 다시 JoinGroup, 대기 큐</text>
+  <rect x="55.0" y="52" width="230" height="50" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <use href="#appn" x="67.0" y="63"/>
+  <text x="107.0" y="74" class="t">C3</text>
+  <text x="107.0" y="91" class="xs">새로 합류 · member id 없음</text>
+  <line x1="170" y1="102" x2="170" y2="410" class="life"/>
+  <rect x="425.0" y="52" width="230" height="50" rx="10" fill="#f9fafb" stroke="#374151" stroke-width="1.5"/>
+  <use href="#srv" x="437.0" y="63"/>
+  <text x="477.0" y="74" class="t">Broker1</text>
+  <text x="477.0" y="91" class="xs">group coordinator</text>
+  <line x1="540" y1="102" x2="540" y2="410" class="life"/>
+  <line x1="174" y1="150" x2="534" y2="150" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <rect x="315.1575" y="128" width="79.685" height="18" fill="#ffffff"/>
+  <text x="355.0" y="142" class="lbl" text-anchor="middle"><tspan font-family="Menlo, Consolas, monospace">JoinGroup</tspan></text>
+  <rect x="264.44000000000005" y="154" width="181.11999999999992" height="16" fill="#ffffff"/>
+  <text x="355.0" y="166" class="xs" text-anchor="middle">1차 · member id 없음 · poll() 내부</text>
+  <circle cx="301.1575" cy="137" r="11" fill="#111827"/><text x="301.1575" y="141" class="num" text-anchor="middle">1</text>
+  <line x1="536" y1="205" x2="176" y2="205" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#arr)"/>
+  <rect x="275.67" y="183" width="158.66" height="18" fill="#ffffff"/>
+  <text x="355.0" y="197" class="badt" text-anchor="middle"><tspan font-family="Menlo, Consolas, monospace">MEMBER_ID_REQUIRED</tspan></text>
+  <rect x="287.815" y="209" width="134.36999999999998" height="16" fill="#ffffff"/>
+  <text x="355.0" y="221" class="bads" text-anchor="middle">새 member id도 같이 반환</text>
+  <circle cx="261.67" cy="192" r="11" fill="#111827"/><text x="261.67" y="196" class="num" text-anchor="middle">2</text>
+  <line x1="174" y1="260" x2="534" y2="260" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <rect x="315.1575" y="238" width="79.685" height="18" fill="#ffffff"/>
+  <text x="355.0" y="252" class="lbl" text-anchor="middle"><tspan font-family="Menlo, Consolas, monospace">JoinGroup</tspan></text>
+  <rect x="291.83000000000004" y="264" width="126.33999999999995" height="16" fill="#ffffff"/>
+  <text x="355.0" y="276" class="xs" text-anchor="middle">2차 · w/ new member id</text>
+  <circle cx="301.1575" cy="247" r="11" fill="#111827"/><text x="301.1575" y="251" class="num" text-anchor="middle">3</text>
+  <rect x="425.0" y="297.0" width="230" height="42" rx="10" fill="#ece8fb" stroke="#9b88d6" stroke-width="1.5"/>
+  <text x="540.0" y="315" class="t2" text-anchor="middle">Stable → PreparingRebalance</text>
+  <text x="540.0" y="331" class="xs" text-anchor="middle">리밸런싱을 해야 할 상태로 변경</text>
+  <circle cx="425.0" cy="297.0" r="11" fill="#111827"/><text x="425.0" y="301.0" class="num" text-anchor="middle">4</text>
+  <rect x="425.0" y="358.0" width="230" height="44" rx="8" fill="#fff7ed" stroke="#d99a6c" stroke-width="1.5" stroke-dasharray="5 3"/>
+  <text x="443.0" y="353.0" class="xs" style="font-weight: 700; fill: #9a3412">대기 큐 (응답 보류)</text>
+  <g opacity="0"><rect x="437.0" y="369" width="74" height="22" rx="6" fill="#fed7aa" stroke="#c2410c" stroke-width="1.2"/><text x="474.0" y="384.0" class="chip" text-anchor="middle"><tspan font-family="Menlo, Consolas, monospace">C3_join</tspan></text><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.885;0.89;0.97;0.975;1"/></g>
+  <circle cx="425.0" cy="358.0" r="11" fill="#111827"/><text x="425.0" y="362.0" class="num" text-anchor="middle">5</text>
+  <g opacity="0"><text x="170" y="381" class="xs" text-anchor="middle">C3는 2차 요청의 응답을 기다린다</text><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.895;0.9;0.97;0.975;1"/></g>
+  <rect x="425.0" y="297.0" width="230" height="42" rx="10" fill="none" stroke="#7c3aed" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.6437;0.6487;0.8143;0.8193;1"/></rect>
+  <rect x="425.0" y="358.0" width="230" height="44" rx="8" fill="none" stroke="#ea580c" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.8322;0.8372;0.95;0.955;1"/></rect>
+  <g class="anim" opacity="0">
+    <use href="#pkt"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" path="M170,150 H540" keyPoints="0;0;1;1" keyTimes="0;0.03;0.2362;1"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.025;0.03;0.2562;0.2612;1"/>
+  </g>
+  <g class="anim" opacity="0">
+    <use href="#pkt"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" path="M540,205 H170" keyPoints="0;0;1;1" keyTimes="0;0.2362;0.4425;1"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.2312;0.2362;0.4625;0.4675;1"/>
+  </g>
+  <g class="anim" opacity="0">
+    <use href="#pkt"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" path="M170,260 H540" keyPoints="0;0;1;1" keyTimes="0;0.4425;0.6487;1"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.4375;0.4425;0.6687;0.6737;1"/>
+  </g>
+</svg>

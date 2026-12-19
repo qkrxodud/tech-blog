@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>protocol 결정 — 예시로 C1, C2, C3가 모두 디폴트 partition.assignment.strategy인 RangeAssignor, CooperativeStickyAssignor를 protocols에 담아 JoinGroup을 보내면, coordinator가 공통 protocol 중 우선순위가 가장 높은 것을 골라 JoinGroup 응답에 담고 리더가 그 방식으로 할당한다</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14.5px; font-weight: 700; fill: #1f2937; }
+    .t2 { font-size: 13px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .xs { font-size: 11px; fill: #6b7280; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .lbl { font-size: 12.5px; font-weight: 700; fill: #1f2937; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 12.5px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 12.5px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .chip { font-size: 11.5px; font-weight: 700; fill: #1f2937; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .spine { stroke: #1f2937; stroke-width: 1.5; fill: none; }
+    .life { stroke: #9ca3af; stroke-width: 1.2; stroke-dasharray: 4 4; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <marker id="abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="apu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="pkt2">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#fdba74" stroke="#c2410c" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#c2410c" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="srv">
+      <rect x="0" y="0" width="34" height="13" rx="3" fill="#cbd5e1" class="o"/>
+      <rect x="0" y="16" width="34" height="13" rx="3" fill="#cbd5e1" class="o"/>
+      <circle cx="7" cy="6.5" r="2.2" fill="#22c55e"/><circle cx="7" cy="22.5" r="2.2" fill="#22c55e"/>
+      <path d="M14,6.5 h14 M14,22.5 h14" stroke="#64748b" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="app">
+      <rect x="0" y="0" width="30" height="26" rx="4" fill="#bfdbfe" class="o"/>
+      <rect x="0" y="0" width="30" height="7" rx="3" fill="#60a5fa" class="o"/>
+      <path d="M6,13 h18 M6,19 h12" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="appn">
+      <rect x="0" y="0" width="30" height="26" rx="4" fill="#bbf7d0" class="o"/>
+      <rect x="0" y="0" width="30" height="7" rx="3" fill="#4ade80" class="o"/>
+      <path d="M6,13 h18 M6,19 h12" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="heart">
+      <path d="M13,24 C2,16 0,10 3,5 C6,0 12,1 13,6 C14,1 20,0 23,5 C26,10 24,16 13,24 z" fill="#fb7185" class="o"/>
+    </g>
+    <g id="gear">
+      <circle cx="13" cy="13" r="11" fill="#fcd34d" class="o"/>
+      <circle cx="13" cy="13" r="4.5" fill="#ffffff" class="o"/>
+    </g>
+    <g id="clock">
+      <circle cx="13" cy="13" r="12" fill="#fde68a" class="o"/>
+      <path d="M13,6 V13 L18,16" fill="none" class="o"/>
+    </g>
+    <g id="doc">
+      <path d="M0,0 h18 l8,8 v24 h-26 z" fill="#ffffff" class="o"/>
+      <path d="M18,0 v8 h8" fill="#e5e7eb" class="o"/>
+      <path d="M5,13 h14 M5,19 h14 M5,25 h9" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <rect width="760" height="400" fill="#ffffff"/>
+  <text x="24" y="32" class="h">protocol 결정 — 공통 protocol 중 우선순위가 가장 높은 것</text>
+  <text x="24" y="60" class="xs" style="font-weight: 700; fill: #92400e">예시: 세 컨슈머 모두 디폴트 설정</text>
+  <rect x="24" y="72" width="324" height="74" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <use href="#app" x="36" y="82"/>
+  <text x="76" y="94" class="t2">C1 — JoinGroup의 protocols</text>
+  <rect x="34" y="112" width="102" height="22" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2"/><text x="85.0" y="127.0" class="chip" text-anchor="middle"><tspan font-family="Menlo, Consolas, monospace">RangeAssignor</tspan></text>
+  <rect x="142" y="112" width="198" height="22" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2"/><text x="241.0" y="127.0" class="chip" text-anchor="middle"><tspan font-family="Menlo, Consolas, monospace">CooperativeStickyAssignor</tspan></text>
+  <line x1="348" y1="109" x2="376" y2="186" stroke="#1f2937" stroke-width="1.4" marker-end="url(#ak)"/>
+  <rect x="24" y="160" width="324" height="74" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <use href="#app" x="36" y="170"/>
+  <text x="76" y="182" class="t2">C2 — JoinGroup의 protocols</text>
+  <rect x="34" y="200" width="102" height="22" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2"/><text x="85.0" y="215.0" class="chip" text-anchor="middle"><tspan font-family="Menlo, Consolas, monospace">RangeAssignor</tspan></text>
+  <rect x="142" y="200" width="198" height="22" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2"/><text x="241.0" y="215.0" class="chip" text-anchor="middle"><tspan font-family="Menlo, Consolas, monospace">CooperativeStickyAssignor</tspan></text>
+  <line x1="348" y1="197" x2="376" y2="186" stroke="#1f2937" stroke-width="1.4" marker-end="url(#ak)"/>
+  <rect x="24" y="248" width="324" height="74" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <use href="#appn" x="36" y="258"/>
+  <text x="76" y="270" class="t2">C3 — JoinGroup의 protocols</text>
+  <rect x="34" y="288" width="102" height="22" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2"/><text x="85.0" y="303.0" class="chip" text-anchor="middle"><tspan font-family="Menlo, Consolas, monospace">RangeAssignor</tspan></text>
+  <rect x="142" y="288" width="198" height="22" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-width="1.2"/><text x="241.0" y="303.0" class="chip" text-anchor="middle"><tspan font-family="Menlo, Consolas, monospace">CooperativeStickyAssignor</tspan></text>
+  <line x1="348" y1="285" x2="376" y2="186" stroke="#1f2937" stroke-width="1.4" marker-end="url(#ak)"/>
+  <rect x="378" y="140" width="196" height="92" rx="10" fill="#fdf3d7" stroke="#d4a845" stroke-width="1.5"/>
+  <use href="#srv" x="390" y="152"/>
+  <text x="432" y="166" class="t2">coordinator</text>
+  <text x="392" y="196" class="s">모두가 공통으로 가진</text>
+  <text x="392" y="214" class="s">protocol 중 우선순위 최상</text>
+  <line x1="574" y1="186" x2="600" y2="186" class="spine" marker-end="url(#ak)"/>
+  <rect x="602" y="150" width="140" height="72" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <text x="672" y="178" class="t2" text-anchor="middle">JoinGroup 응답</text>
+  <text x="672" y="198" class="s" text-anchor="middle">의 protocol</text>
+  <line x1="672" y1="222" x2="672" y2="262" class="spine" marker-end="url(#ak)"/>
+  <rect x="560" y="264" width="182" height="70" rx="10" fill="#e6edfa" stroke="#2563eb" stroke-width="2"/>
+  <use href="#app" x="572" y="286"/>
+  <text x="612" y="292" class="t2">리더 C1</text>
+  <text x="612" y="312" class="s">이 방식으로 할당</text>
+  <text x="24" y="356" class="xs">디폴트 <tspan font-family="Menlo, Consolas, monospace">partition.assignment.strategy</tspan> = [RangeAssignor class, CooperativeStickyAssignor class]</text>
+  <text x="24" y="376" class="xs">설정 값은 리스트이고, JoinGroup 요청의 protocols 필드에 담겨 간다</text>
+</svg>

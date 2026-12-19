@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>롤링 배포 — 컨슈머 세 개를 한 대씩 배포하면 컨슈머마다 내릴 때 LeaveGroup으로 한 번, 다시 올라와 JoinGroup으로 한 번 리밸런싱이 일어나 모두 여섯 번 리밸런싱된다</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14.5px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .lbl { font-size: 12px; fill: #4b5563; }
+    .cell { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1f2937; }
+    .chip { font-family: Menlo, Consolas, monospace; font-size: 12.5px; font-weight: 700; fill: #1f2937; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 13px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .ex { font-size: 11.5px; fill: #9ca3af; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <marker id="abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="apu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="pkt2">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#fdba74" stroke="#c2410c" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#c2410c" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="srv">
+      <rect x="0" y="0" width="34" height="13" rx="3" fill="#cbd5e1" class="o"/>
+      <rect x="0" y="16" width="34" height="13" rx="3" fill="#cbd5e1" class="o"/>
+      <circle cx="7" cy="6.5" r="2.2" fill="#22c55e"/><circle cx="7" cy="22.5" r="2.2" fill="#22c55e"/>
+      <path d="M14,6.5 h14 M14,22.5 h14" stroke="#64748b" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="app">
+      <rect x="0" y="0" width="30" height="26" rx="4" fill="#bfdbfe" class="o"/>
+      <rect x="0" y="0" width="30" height="7" rx="3" fill="#60a5fa" class="o"/>
+      <path d="M6,13 h18 M6,19 h12" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="doc">
+      <path d="M0,0 h18 l8,8 v24 h-26 z" fill="#ffffff" class="o"/>
+      <path d="M18,0 v8 h8" fill="#e5e7eb" class="o"/>
+      <path d="M5,13 h14 M5,19 h14 M5,25 h9" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="heart">
+      <path d="M14,26 C4,18 0,13 0,8 A6.5,6.5 0 0 1 14,5 A6.5,6.5 0 0 1 28,8 C28,13 24,18 14,26 z" fill="#fb7185" class="o"/>
+      <path d="M4,13 h6 l2,-4 l3,8 l2,-4 h7" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="clock">
+      <circle cx="14" cy="14" r="13" fill="#fde68a" class="o"/>
+      <path d="M14,6 V14 L20,18" fill="none" stroke="#1f2937" stroke-width="1.8" stroke-linecap="round"/>
+    </g>
+    <g id="key">
+      <circle cx="8" cy="12" r="7" fill="#fbbf24" class="o"/>
+      <circle cx="8" cy="12" r="2.2" fill="#ffffff" class="o"/>
+      <path d="M15,12 h14 v5 M24,12 v4" fill="none" class="o"/>
+    </g>
+    <g id="gear">
+      <circle cx="14" cy="14" r="9" fill="#a5b4fc" class="o"/>
+      <path d="M14,1 v5 M14,22 v5 M1,14 h5 M22,14 h5 M5,5 l3.5,3.5 M19.5,19.5 l3.5,3.5 M23,5 l-3.5,3.5 M8.5,19.5 l-3.5,3.5" stroke="#1f2937" stroke-width="2.4" stroke-linecap="round"/>
+      <circle cx="14" cy="14" r="3.5" fill="#ffffff" class="o"/>
+    </g>
+  </defs>
+  <rect width="760" height="440" fill="#ffffff"/>
+
+  <text x="24" y="32" class="h">롤링 배포 — 한 대씩 배포하면 리밸런싱이 여섯 번</text>
+  <text x="305" y="74" class="lbl" text-anchor="middle" style="font-weight: 700">내릴 때</text>
+  <text x="595" y="74" class="lbl" text-anchor="middle" style="font-weight: 700">다시 올라올 때</text>
+  <rect x="24" y="88" width="120" height="70" rx="12" fill="#f9fafb" stroke="#374151" stroke-width="1.6"/>
+  <use href="#app" x="38" y="110"/>
+  <text x="78" y="120" class="t">C1</text>
+  <text x="78" y="138" class="s">배포</text>
+  <rect x="180" y="88" width="250" height="70" rx="12" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.6"/>
+  <text x="200" y="116" class="t">LeaveGroup 전송</text>
+  <text x="200" y="136" class="s">그룹에서 빠짐</text>
+  <rect x="335" y="106" width="84" height="34" rx="8" fill="#fdf3d7" stroke="#d4a845" stroke-width="1.2"/>
+  <text x="377" y="128" class="s" text-anchor="middle" style="font-weight: 700; fill: #b45309">Rebal. #1</text>
+  <circle cx="180" cy="88" r="12" fill="#111827"/><text x="180" y="92" class="num" text-anchor="middle">1</text>
+  <rect x="180" y="88" width="250" height="70" rx="12" fill="none" stroke="#d97706" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.030;0.040;0.160;0.170;1"/></rect>
+  <rect x="470" y="88" width="250" height="70" rx="12" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.6"/>
+  <text x="490" y="116" class="t">JoinGroup</text>
+  <text x="490" y="136" class="s">재시작 후 다시 합류</text>
+  <rect x="625" y="106" width="84" height="34" rx="8" fill="#fdf3d7" stroke="#d4a845" stroke-width="1.2"/>
+  <text x="667" y="128" class="s" text-anchor="middle" style="font-weight: 700; fill: #b45309">Rebal. #2</text>
+  <circle cx="470" cy="88" r="12" fill="#111827"/><text x="470" y="92" class="num" text-anchor="middle">2</text>
+  <rect x="470" y="88" width="250" height="70" rx="12" fill="none" stroke="#d97706" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.198;0.208;0.328;0.338;1"/></rect>
+  <line x1="144" y1="123" x2="178" y2="123" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <line x1="430" y1="123" x2="468" y2="123" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <path d="M595,158 L305,196" fill="none" stroke="#9ca3af" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <rect x="24" y="196" width="120" height="70" rx="12" fill="#f9fafb" stroke="#374151" stroke-width="1.6"/>
+  <use href="#app" x="38" y="218"/>
+  <text x="78" y="228" class="t">C2</text>
+  <text x="78" y="246" class="s">배포</text>
+  <rect x="180" y="196" width="250" height="70" rx="12" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.6"/>
+  <text x="200" y="224" class="t">LeaveGroup 전송</text>
+  <text x="200" y="244" class="s">그룹에서 빠짐</text>
+  <rect x="335" y="214" width="84" height="34" rx="8" fill="#fdf3d7" stroke="#d4a845" stroke-width="1.2"/>
+  <text x="377" y="236" class="s" text-anchor="middle" style="font-weight: 700; fill: #b45309">Rebal. #3</text>
+  <circle cx="180" cy="196" r="12" fill="#111827"/><text x="180" y="200" class="num" text-anchor="middle">3</text>
+  <rect x="180" y="196" width="250" height="70" rx="12" fill="none" stroke="#d97706" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.376;0.386;0.506;0.516;1"/></rect>
+  <rect x="470" y="196" width="250" height="70" rx="12" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.6"/>
+  <text x="490" y="224" class="t">JoinGroup</text>
+  <text x="490" y="244" class="s">재시작 후 다시 합류</text>
+  <rect x="625" y="214" width="84" height="34" rx="8" fill="#fdf3d7" stroke="#d4a845" stroke-width="1.2"/>
+  <text x="667" y="236" class="s" text-anchor="middle" style="font-weight: 700; fill: #b45309">Rebal. #4</text>
+  <circle cx="470" cy="196" r="12" fill="#111827"/><text x="470" y="200" class="num" text-anchor="middle">4</text>
+  <rect x="470" y="196" width="250" height="70" rx="12" fill="none" stroke="#d97706" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.544;0.554;0.674;0.684;1"/></rect>
+  <line x1="144" y1="231" x2="178" y2="231" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <line x1="430" y1="231" x2="468" y2="231" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <path d="M595,266 L305,304" fill="none" stroke="#9ca3af" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <rect x="24" y="304" width="120" height="70" rx="12" fill="#f9fafb" stroke="#374151" stroke-width="1.6"/>
+  <use href="#app" x="38" y="326"/>
+  <text x="78" y="336" class="t">C3</text>
+  <text x="78" y="354" class="s">배포</text>
+  <rect x="180" y="304" width="250" height="70" rx="12" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.6"/>
+  <text x="200" y="332" class="t">LeaveGroup 전송</text>
+  <text x="200" y="352" class="s">그룹에서 빠짐</text>
+  <rect x="335" y="322" width="84" height="34" rx="8" fill="#fdf3d7" stroke="#d4a845" stroke-width="1.2"/>
+  <text x="377" y="344" class="s" text-anchor="middle" style="font-weight: 700; fill: #b45309">Rebal. #5</text>
+  <circle cx="180" cy="304" r="12" fill="#111827"/><text x="180" y="308" class="num" text-anchor="middle">5</text>
+  <rect x="180" y="304" width="250" height="70" rx="12" fill="none" stroke="#d97706" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.722;0.732;0.852;0.862;1"/></rect>
+  <rect x="470" y="304" width="250" height="70" rx="12" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.6"/>
+  <text x="490" y="332" class="t">JoinGroup</text>
+  <text x="490" y="352" class="s">재시작 후 다시 합류</text>
+  <rect x="625" y="322" width="84" height="34" rx="8" fill="#fdf3d7" stroke="#d4a845" stroke-width="1.2"/>
+  <text x="667" y="344" class="s" text-anchor="middle" style="font-weight: 700; fill: #b45309">Rebal. #6</text>
+  <circle cx="470" cy="304" r="12" fill="#111827"/><text x="470" y="308" class="num" text-anchor="middle">6</text>
+  <rect x="470" y="304" width="250" height="70" rx="12" fill="none" stroke="#d97706" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.890;0.900;0.970;0.980;1"/></rect>
+  <line x1="144" y1="339" x2="178" y2="339" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <line x1="430" y1="339" x2="468" y2="339" stroke="#1f2937" stroke-width="1.6" marker-end="url(#ak)"/>
+  <text x="380" y="410" class="s" text-anchor="middle" style="font-weight: 700; fill: #1f2937">컨슈머 3개 × (LeaveGroup 1번 + JoinGroup 1번) = 리밸런싱 6번</text>
+  <text x="380" y="430" class="ex" text-anchor="middle">Rebal. = Rebalancing</text>
+  <g class="anim" opacity="0">
+    <use href="#pkt"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" path="M305,123 H595 L305,231 H595 L305,339 H595" keyPoints="0;0;0;0.1948;0.4026;0.5974;0.8052;1;1;1" keyTimes="0;0.04;0.04;0.2075;0.3862;0.5538;0.7325;0.9;0.9;1"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.035;0.04;0.9;0.91;1"/>
+  </g>
+</svg>

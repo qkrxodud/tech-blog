@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 530" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>Spring-kafka syncCommits=true — 내부 루프는 commitSync(offsets, syncCommitTimeout)로 직전 루프에서 처리한 offsets를 커밋하고, offsets를 비운 뒤 poll()로 레코드를 받아 KafkaListener를 호출하고 offsets.put으로 처리한 레코드의 offset + 1을 채운다. 처리한 뒤 커밋하는 순서라 at-least-once다</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14.5px; font-weight: 700; fill: #1f2937; }
+    .t2 { font-size: 13px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .lbl { font-size: 12px; fill: #4b5563; }
+    .cell { font-family: Menlo, Consolas, monospace; font-size: 11.5px; fill: #1f2937; }
+    .code { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1f2937; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .okt { font-size: 13px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .note { font-size: 11.5px; fill: #6b7280; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .spine { stroke: #1f2937; stroke-width: 1.5; fill: none; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="agy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9ca3af"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="pkt2">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#fdba74" stroke="#c2410c" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#c2410c" stroke-width="1.5"/>
+    </g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="srv">
+      <rect x="0" y="0" width="34" height="13" rx="3" fill="#cbd5e1" class="o"/>
+      <rect x="0" y="16" width="34" height="13" rx="3" fill="#cbd5e1" class="o"/>
+      <circle cx="7" cy="6.5" r="2.2" fill="#22c55e"/><circle cx="7" cy="22.5" r="2.2" fill="#22c55e"/>
+      <path d="M14,6.5 h14 M14,22.5 h14" stroke="#64748b" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="app">
+      <rect x="0" y="0" width="30" height="26" rx="4" fill="#bfdbfe" class="o"/>
+      <rect x="0" y="0" width="30" height="7" rx="3" fill="#60a5fa" class="o"/>
+      <path d="M6,13 h18 M6,19 h12" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="doc">
+      <path d="M0,0 h18 l8,8 v24 h-26 z" fill="#ffffff" class="o"/>
+      <path d="M18,0 v8 h8" fill="#e5e7eb" class="o"/>
+      <path d="M5,13 h14 M5,19 h14 M5,25 h9" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="gear">
+      <path d="M13,0 h4 l1,4 l3.5,1.5 l3.5,-2 l3,3 l-2,3.5 l1.5,3.5 l4,1 v4 l-4,1 l-1.5,3.5 l2,3.5 l-3,3 l-3.5,-2 l-3.5,1.5 l-1,4 h-4 l-1,-4 l-3.5,-1.5 l-3.5,2 l-3,-3 l2,-3.5 l-1.5,-3.5 l-4,-1 v-4 l4,-1 l1.5,-3.5 l-2,-3.5 l3,-3 l3.5,2 l3.5,-1.5 z" fill="#a78bfa" class="o"/>
+      <circle cx="15" cy="15" r="5" fill="#ffffff" class="o"/>
+    </g>
+    <g id="key">
+      <circle cx="8" cy="8" r="7" fill="#fbbf24" class="o"/>
+      <circle cx="8" cy="8" r="2.5" fill="#ffffff" class="o"/>
+      <path d="M13,13 L26,26 M20,20 l3,-3 M23,23 l3,-3" fill="none" class="o" stroke-width="2"/>
+    </g>
+    <g id="stack">
+      <rect x="0" y="0" width="30" height="8" rx="2" fill="#93c5fd" class="o"/>
+      <rect x="0" y="10" width="30" height="8" rx="2" fill="#93c5fd" class="o"/>
+      <rect x="0" y="20" width="30" height="8" rx="2" fill="#bfdbfe" class="o"/>
+    </g>
+    <g id="plane">
+      <path d="M0,12 L30,0 L22,28 L14,18 Z" fill="#fdba74" class="o"/>
+      <path d="M14,18 L30,0" fill="none" class="o"/>
+    </g>
+    <g id="thread">
+      <circle cx="15" cy="15" r="14" fill="#fde68a" class="o"/>
+      <path d="M15,6 V15 L21,19" fill="none" class="o" stroke-width="2"/>
+    </g>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="wmark"><circle r="9" fill="#f59e0b"/><path d="M0,-4.5 V1" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="0" cy="4.5" r="1.4" fill="#fff"/></g>
+    <g id="rmark"><circle r="9" fill="#2563eb"/><path d="M4,-1 A4.5,4.5 0 1 1 1,-4.4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="M0,-7 L3,-4.4 L0,-2" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="usr">
+      <circle cx="15" cy="9" r="7" fill="#93c5fd" class="o"/>
+      <path d="M2,29 c0,-9 6,-13 13,-13 s13,4 13,13 z" fill="#60a5fa" class="o"/>
+    </g>
+  </defs>
+  <rect width="760" height="530" fill="#ffffff"/>
+  <text x="24" y="32" class="h">Spring-kafka syncCommits=true — 루프 맨 앞에서 직전 처리분을 커밋</text>
+
+  <rect x="16" y="62" width="470" height="440" rx="16" fill="#f3f6fb" stroke="#9fb3d1" stroke-width="1.5"/><rect x="32" y="50" width="344" height="26" rx="6" fill="#5b7194"/><text x="204.0" y="68" class="tab" text-anchor="middle">Spring-kafka 내부 루프 — while (isRunning())</text>
+  <rect x="70" y="96" width="340" height="46" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <rect x="70" y="96" width="340" height="46" rx="10" fill="none" stroke="#16a34a" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.4227;0.4327;0.4827;0.4927;1"/></rect>
+  <circle cx="70" cy="96" r="12" fill="#111827"/><text x="70" y="100" class="num" text-anchor="middle">1</text>
+  <use href="#thread" x="86" y="104"/>
+  <text x="126" y="116" class="code" style="font-size: 11.5px; font-weight: 700">commitSync(offsets, syncCommitTimeout)</text>
+  <text x="126" y="133" class="s" style="font-size: 11px">직전 루프에서 처리한 offsets 커밋</text>
+  <line x1="240" y1="142" x2="240" y2="168" class="spine" marker-end="url(#ak)"/>
+  <rect x="70" y="170" width="340" height="46" rx="10" fill="#f9fafb" stroke="#9ca3af" stroke-width="1.5"/>
+  <rect x="70" y="170" width="340" height="46" rx="10" fill="none" stroke="#374151" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.89;0.9;0.95;0.96;1"/></rect>
+  <circle cx="70" cy="170" r="12" fill="#111827"/><text x="70" y="174" class="num" text-anchor="middle">2</text>
+  <use href="#doc" x="86" y="178"/>
+  <text x="126" y="190" class="code" style="font-size: 11.5px; font-weight: 700">offsets.clear()</text>
+  <text x="126" y="207" class="s" style="font-size: 11px">offsets 비우기</text>
+  <line x1="240" y1="216" x2="240" y2="242" class="spine" marker-end="url(#ak)"/>
+  <rect x="70" y="244" width="340" height="46" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <rect x="70" y="244" width="340" height="46" rx="10" fill="none" stroke="#2563eb" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.0325;0.0425;0.0925;0.1025;1"/></rect>
+  <circle cx="70" cy="244" r="12" fill="#111827"/><text x="70" y="248" class="num" text-anchor="middle">3</text>
+  <use href="#stack" x="86" y="252"/>
+  <text x="126" y="264" class="code" style="font-size: 11.5px; font-weight: 700">poll(pollTimeout)</text>
+  <text x="126" y="281" class="s" style="font-size: 11px">레코드 반환</text>
+  <line x1="240" y1="290" x2="240" y2="316" class="spine" marker-end="url(#ak)"/>
+  <rect x="70" y="318" width="340" height="46" rx="10" fill="#ece8fb" stroke="#9b88d6" stroke-width="1.5"/>
+  <rect x="70" y="318" width="340" height="46" rx="10" fill="none" stroke="#7c3aed" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.0664;0.0764;0.1264;0.1364;1"/></rect>
+  <circle cx="70" cy="318" r="12" fill="#111827"/><text x="70" y="322" class="num" text-anchor="middle">4</text>
+  <use href="#gear" x="86" y="326"/>
+  <text x="126" y="338" class="t2">KafkaListener 호출</text>
+  <text x="126" y="355" class="s" style="font-size: 11px">listen(record) — 컨슈머 로직</text>
+  <line x1="240" y1="364" x2="240" y2="390" class="spine" marker-end="url(#ak)"/>
+  <rect x="70" y="392" width="340" height="46" rx="10" fill="#fdf3d7" stroke="#d4a845" stroke-width="1.5"/>
+  <rect x="70" y="392" width="340" height="46" rx="10" fill="none" stroke="#d97706" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1003;0.1103;0.1603;0.1703;1"/></rect>
+  <circle cx="70" cy="392" r="12" fill="#111827"/><text x="70" y="396" class="num" text-anchor="middle">5</text>
+  <use href="#key" x="86" y="400"/>
+  <text x="126" y="412" class="code" style="font-size: 11.5px; font-weight: 700">offsets.put(…, r.offset() + 1)</text>
+  <text x="126" y="429" class="s" style="font-size: 11px">처리한 레코드의 다음 offset 기록</text>
+  <path d="M70,415 H40 V119 H68" fill="none" class="spine" marker-end="url(#ak)"/>
+  <text x="30" y="270" class="note" text-anchor="middle" style="writing-mode: tb; letter-spacing: 1px">다음 루프</text>
+  <rect x="540" y="84" width="204" height="96" rx="12" fill="#f9fafb" stroke="#374151" stroke-width="1.5"/>
+  <use href="#srv" x="554" y="98"/>
+  <text x="598" y="112" class="t">Broker1</text>
+  <text x="598" y="130" class="s">group coordinator</text>
+  <rect x="552" y="142" width="180" height="26" rx="6" fill="#ffffff" stroke="#e08a8a" stroke-width="1.4"/>
+  <text x="642.0" y="159" class="cell" text-anchor="middle" style="font-size: 11px">__consumer_offsets-1 (L)</text>
+  <line x1="410" y1="112" x2="538" y2="112" stroke="#c2410c" stroke-width="1.5" class="run" marker-end="url(#aor)"/>
+  <line x1="538" y1="136" x2="412" y2="136" stroke="#c2410c" stroke-width="1.5" class="run" marker-end="url(#aor)"/>
+  <rect x="500" y="292" width="244" height="84" rx="8" fill="#1f2937" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="512" y="312" xml:space="preserve" style="font-family: Menlo, Consolas, monospace; font-size: 10.5px; fill: #e5e7eb">@KafkaListener(topics = "logs",</text>
+  <text x="512" y="329" xml:space="preserve" style="font-family: Menlo, Consolas, monospace; font-size: 10.5px; fill: #e5e7eb">    groupId = "analyzer-group")</text>
+  <text x="512" y="346" xml:space="preserve" style="font-family: Menlo, Consolas, monospace; font-size: 10.5px; fill: #e5e7eb">public void listen(...) {</text>
+  <text x="512" y="363" style="font-size: 10.5px; fill: #e5e7eb"><tspan font-family="Menlo, Consolas, monospace">... //</tspan> 컨슈머 로직 수행 <tspan font-family="Menlo, Consolas, monospace">}</tspan></text>
+  <line x1="410" y1="341" x2="498" y2="336" stroke="#7c3aed" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <rect x="520" y="440" width="130" height="24" rx="12.0" fill="#16a34a"/><text x="585.0" y="456.0" text-anchor="middle" style="font-size: 12px; font-weight: 700; fill: #ffffff">at-least-once</text>
+  <text x="585" y="482" class="note" text-anchor="middle">커밋하는 것은 position이 아니라</text>
+  <text x="585" y="498" class="note" text-anchor="middle">직전 루프에서 처리를 마친 offsets</text>
+  <g class="anim" opacity="0"><use href="#pkt"/><animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" path="M240,218 V415 H40 V112 H600 V136 H240 V193" keyPoints="0;0;0.0288;0.0723;0.1158;0.5291;0.7478;0.7478;1;1;1" keyTimes="0;0.02;0.0425;0.0764;0.1103;0.4327;0.6033;0.7033;0.9;0.9;1"/><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.015;0.02;0.9;0.91;1"/></g>
+</svg>

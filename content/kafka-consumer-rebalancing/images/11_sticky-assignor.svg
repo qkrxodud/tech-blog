@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>StickyAssignor — 최초 할당은 RoundRobin과 비슷하고, C4가 합류하면 모두 내려놓기는 하지만 기존 할당을 최대한 유지해 C1의 A0과 C2의 A1만 C4로 옮긴다. 결과는 2·2·3·2개다</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14.5px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .lbl { font-size: 12px; fill: #4b5563; }
+    .cell { font-family: Menlo, Consolas, monospace; font-size: 12px; fill: #1f2937; }
+    .chip { font-family: Menlo, Consolas, monospace; font-size: 12.5px; font-weight: 700; fill: #1f2937; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 13px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .ex { font-size: 11.5px; fill: #9ca3af; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <marker id="abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="apu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="pkt2">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#fdba74" stroke="#c2410c" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#c2410c" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="srv">
+      <rect x="0" y="0" width="34" height="13" rx="3" fill="#cbd5e1" class="o"/>
+      <rect x="0" y="16" width="34" height="13" rx="3" fill="#cbd5e1" class="o"/>
+      <circle cx="7" cy="6.5" r="2.2" fill="#22c55e"/><circle cx="7" cy="22.5" r="2.2" fill="#22c55e"/>
+      <path d="M14,6.5 h14 M14,22.5 h14" stroke="#64748b" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="app">
+      <rect x="0" y="0" width="30" height="26" rx="4" fill="#bfdbfe" class="o"/>
+      <rect x="0" y="0" width="30" height="7" rx="3" fill="#60a5fa" class="o"/>
+      <path d="M6,13 h18 M6,19 h12" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="doc">
+      <path d="M0,0 h18 l8,8 v24 h-26 z" fill="#ffffff" class="o"/>
+      <path d="M18,0 v8 h8" fill="#e5e7eb" class="o"/>
+      <path d="M5,13 h14 M5,19 h14 M5,25 h9" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="heart">
+      <path d="M14,26 C4,18 0,13 0,8 A6.5,6.5 0 0 1 14,5 A6.5,6.5 0 0 1 28,8 C28,13 24,18 14,26 z" fill="#fb7185" class="o"/>
+      <path d="M4,13 h6 l2,-4 l3,8 l2,-4 h7" fill="none" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="clock">
+      <circle cx="14" cy="14" r="13" fill="#fde68a" class="o"/>
+      <path d="M14,6 V14 L20,18" fill="none" stroke="#1f2937" stroke-width="1.8" stroke-linecap="round"/>
+    </g>
+    <g id="key">
+      <circle cx="8" cy="12" r="7" fill="#fbbf24" class="o"/>
+      <circle cx="8" cy="12" r="2.2" fill="#ffffff" class="o"/>
+      <path d="M15,12 h14 v5 M24,12 v4" fill="none" class="o"/>
+    </g>
+    <g id="gear">
+      <circle cx="14" cy="14" r="9" fill="#a5b4fc" class="o"/>
+      <path d="M14,1 v5 M14,22 v5 M1,14 h5 M22,14 h5 M5,5 l3.5,3.5 M19.5,19.5 l3.5,3.5 M23,5 l-3.5,3.5 M8.5,19.5 l-3.5,3.5" stroke="#1f2937" stroke-width="2.4" stroke-linecap="round"/>
+      <circle cx="14" cy="14" r="3.5" fill="#ffffff" class="o"/>
+    </g>
+  </defs>
+  <rect width="760" height="420" fill="#ffffff"/>
+
+  <text x="24" y="32" class="h">StickyAssignor — 기존 할당을 유지하고 필요한 만큼만 옮긴다</text>
+  <rect x="16" y="62" width="320" height="290" rx="12" fill="#fafafa" stroke="#e5e7eb" stroke-width="1.6"/>
+  <text x="34" y="88" class="t">C1~C3일 때</text>
+  <circle cx="16" cy="62" r="12" fill="#111827"/><text x="16" y="66" class="num" text-anchor="middle">1</text>
+  <rect x="30" y="104" width="292" height="48" rx="8" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+  <use href="#app" x="38" y="115"/>
+  <text x="78" y="133" class="t">C1</text>
+  <rect x="110" y="115" width="37" height="26" rx="6" fill="#dcefe0" stroke="#6aab78" stroke-width="1.2"/><text x="128.5" y="132.5" class="chip" text-anchor="middle" style="fill: #1f2937">A0</text>
+  <rect x="153" y="115" width="37" height="26" rx="6" fill="#dcefe0" stroke="#6aab78" stroke-width="1.2"/><text x="171.5" y="132.5" class="chip" text-anchor="middle" style="fill: #1f2937">A3</text>
+  <rect x="196" y="115" width="37" height="26" rx="6" fill="#ece8fb" stroke="#9b88d6" stroke-width="1.2"/><text x="214.5" y="132.5" class="chip" text-anchor="middle" style="fill: #1f2937">B1</text>
+  <text x="310" y="133" class="s" text-anchor="end">3개</text>
+  <rect x="30" y="164" width="292" height="48" rx="8" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+  <use href="#app" x="38" y="175"/>
+  <text x="78" y="193" class="t">C2</text>
+  <rect x="110" y="175" width="37" height="26" rx="6" fill="#dcefe0" stroke="#6aab78" stroke-width="1.2"/><text x="128.5" y="192.5" class="chip" text-anchor="middle" style="fill: #1f2937">A1</text>
+  <rect x="153" y="175" width="37" height="26" rx="6" fill="#dcefe0" stroke="#6aab78" stroke-width="1.2"/><text x="171.5" y="192.5" class="chip" text-anchor="middle" style="fill: #1f2937">A4</text>
+  <rect x="196" y="175" width="37" height="26" rx="6" fill="#ece8fb" stroke="#9b88d6" stroke-width="1.2"/><text x="214.5" y="192.5" class="chip" text-anchor="middle" style="fill: #1f2937">B2</text>
+  <text x="310" y="193" class="s" text-anchor="end">3개</text>
+  <rect x="30" y="224" width="292" height="48" rx="8" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+  <use href="#app" x="38" y="235"/>
+  <text x="78" y="253" class="t">C3</text>
+  <rect x="110" y="235" width="37" height="26" rx="6" fill="#dcefe0" stroke="#6aab78" stroke-width="1.2"/><text x="128.5" y="252.5" class="chip" text-anchor="middle" style="fill: #1f2937">A2</text>
+  <rect x="153" y="235" width="37" height="26" rx="6" fill="#ece8fb" stroke="#9b88d6" stroke-width="1.2"/><text x="171.5" y="252.5" class="chip" text-anchor="middle" style="fill: #1f2937">B0</text>
+  <rect x="196" y="235" width="37" height="26" rx="6" fill="#ece8fb" stroke="#9b88d6" stroke-width="1.2"/><text x="214.5" y="252.5" class="chip" text-anchor="middle" style="fill: #1f2937">B3</text>
+  <text x="310" y="253" class="s" text-anchor="end">3개</text>
+  <rect x="30" y="284" width="292" height="48" rx="8" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+  <use href="#app" x="38" y="295"/>
+  <text x="78" y="313" class="t">C4</text>
+  <text x="112" y="313" class="ex">아직 그룹에 없음</text>
+  <rect x="424" y="62" width="320" height="290" rx="12" fill="#fafafa" stroke="#e5e7eb" stroke-width="1.6"/>
+  <text x="442" y="88" class="t">C4 합류 후</text>
+  <circle cx="424" cy="62" r="12" fill="#111827"/><text x="424" y="66" class="num" text-anchor="middle">2</text>
+  <rect x="438" y="104" width="292" height="48" rx="8" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+  <use href="#app" x="446" y="115"/>
+  <text x="486" y="133" class="t">C1</text>
+  <rect x="518" y="115" width="37" height="26" rx="6" fill="#dcefe0" stroke="#6aab78" stroke-width="1.2"/><text x="536.5" y="132.5" class="chip" text-anchor="middle" style="fill: #1f2937">A3</text>
+  <rect x="561" y="115" width="37" height="26" rx="6" fill="#ece8fb" stroke="#9b88d6" stroke-width="1.2"/><text x="579.5" y="132.5" class="chip" text-anchor="middle" style="fill: #1f2937">B1</text>
+  <text x="718" y="133" class="s" text-anchor="end">2개</text>
+  <rect x="438" y="164" width="292" height="48" rx="8" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+  <use href="#app" x="446" y="175"/>
+  <text x="486" y="193" class="t">C2</text>
+  <rect x="518" y="175" width="37" height="26" rx="6" fill="#dcefe0" stroke="#6aab78" stroke-width="1.2"/><text x="536.5" y="192.5" class="chip" text-anchor="middle" style="fill: #1f2937">A4</text>
+  <rect x="561" y="175" width="37" height="26" rx="6" fill="#ece8fb" stroke="#9b88d6" stroke-width="1.2"/><text x="579.5" y="192.5" class="chip" text-anchor="middle" style="fill: #1f2937">B2</text>
+  <text x="718" y="193" class="s" text-anchor="end">2개</text>
+  <rect x="438" y="224" width="292" height="48" rx="8" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+  <use href="#app" x="446" y="235"/>
+  <text x="486" y="253" class="t">C3</text>
+  <rect x="518" y="235" width="37" height="26" rx="6" fill="#dcefe0" stroke="#6aab78" stroke-width="1.2"/><text x="536.5" y="252.5" class="chip" text-anchor="middle" style="fill: #1f2937">A2</text>
+  <rect x="561" y="235" width="37" height="26" rx="6" fill="#ece8fb" stroke="#9b88d6" stroke-width="1.2"/><text x="579.5" y="252.5" class="chip" text-anchor="middle" style="fill: #1f2937">B0</text>
+  <rect x="604" y="235" width="37" height="26" rx="6" fill="#ece8fb" stroke="#9b88d6" stroke-width="1.2"/><text x="622.5" y="252.5" class="chip" text-anchor="middle" style="fill: #1f2937">B3</text>
+  <text x="718" y="253" class="s" text-anchor="end">3개</text>
+  <rect x="438" y="284" width="292" height="48" rx="8" fill="#ffffff" stroke="#d1d5db" stroke-width="1"/>
+  <use href="#app" x="446" y="295"/>
+  <text x="486" y="313" class="t">C4</text>
+  <rect x="518" y="295" width="37" height="26" rx="6" fill="#dcefe0" stroke="#6aab78" stroke-width="1.2"/><rect x="515.5" y="292.5" width="42" height="31" rx="8" fill="none" stroke="#ea580c" stroke-width="2.2"/><text x="536.5" y="312.5" class="chip" text-anchor="middle" style="fill: #1f2937">A0</text>
+  <rect x="561" y="295" width="37" height="26" rx="6" fill="#dcefe0" stroke="#6aab78" stroke-width="1.2"/><rect x="558.5" y="292.5" width="42" height="31" rx="8" fill="none" stroke="#ea580c" stroke-width="2.2"/><text x="579.5" y="312.5" class="chip" text-anchor="middle" style="fill: #1f2937">A1</text>
+  <text x="718" y="313" class="s" text-anchor="end">2개</text>
+  <line x1="340" y1="207" x2="420" y2="207" stroke="#dc2626" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="380" y="192" class="lbl" text-anchor="middle" style="font-weight: 700; fill: #1f2937">C4 합류</text>
+  <text x="380" y="228" class="bads" text-anchor="middle">모두 revoke</text>
+  <text x="380" y="243" class="bads" text-anchor="middle">(STW)</text>
+  <text x="380" y="258" class="bads" text-anchor="middle">기존 할당 유지</text>
+  <rect x="24" y="366" width="18" height="14" rx="3" fill="#ffffff" stroke="#ea580c" stroke-width="2.2"/>
+  <text x="50" y="378" class="s">주인이 바뀐 파티션 2개 — 변화가 최소화되어 그만큼 빨리 끝난다</text>
+  <text x="50" y="400" class="s">9개를 4개에 나누므로 더 이상 균등 분배는 어렵다 (2·2·3·2)</text>
+</svg>
