@@ -1,6 +1,5 @@
 {
   "_comment": "연재 주소에 쓸 영문 이름. 한글 그대로 쓰면 북마크나 공유할 때 알아볼 수 없는 문자열이 된다. 화면에 보이는 연재 이름은 왼쪽(한글) 그대로다. 새 연재를 만들면 여기에 한 줄 더해야 하고, 빠뜨리면 빌드가 알려준다.",
-
   "스프링 핵심 원리": "spring-core",
   "스프링 입문": "spring-intro",
   "스프링 MVC": "spring-mvc",
@@ -22,5 +21,6 @@
   "결제 시스템 챌린지": "payment-challenge",
   "인프라 흐름 공부": "infra-flow",
   "AI로 개발하는 방식": "ai-dev-setup",
-  "Kafka 챌린지": "kafka-challenge"
+  "Kafka 챌린지": "kafka-challenge",
+  "쿠버네티스 챌린지": "k8s-challenge"
 }

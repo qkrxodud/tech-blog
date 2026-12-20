@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 540" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>물리 서버에서 가상화, 컨테이너로 넘어가며 문제와 해결책이 이어지는 흐름</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14.5px; font-weight: 700; fill: #1f2937; }
+    .t2 { font-size: 13px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .xs { font-size: 11.5px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .lbl { font-size: 12px; fill: #4b5563; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 13px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9ca3af"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="pkt2">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#fdba74" stroke="#c2410c" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#c2410c" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="i-server">
+      <rect x="0" y="0" width="30" height="11" rx="3" fill="#cbd5e1" class="o"/>
+      <rect x="0" y="14" width="30" height="11" rx="3" fill="#cbd5e1" class="o"/>
+      <circle cx="6" cy="5.5" r="2" fill="#22c55e"/><circle cx="6" cy="19.5" r="2" fill="#22c55e"/>
+      <path d="M12,5.5 h13 M12,19.5 h13" stroke="#64748b" stroke-width="1.4" stroke-linecap="round"/>
+    </g>
+    <g id="i-app">
+      <rect x="0" y="0" width="28" height="22" rx="4" fill="#e0f2fe" class="o"/>
+      <rect x="0" y="0" width="28" height="6" rx="3" fill="#38bdf8" class="o"/>
+      <path d="M6,12 h16 M6,17 h10" stroke="#64748b" stroke-width="1.4" stroke-linecap="round"/>
+    </g>
+    <g id="i-db">
+      <path d="M1,5 v18 a12,5 0 0 0 24,0 v-18 a12,5 0 0 1 -24,0 z" fill="#60a5fa" class="o"/>
+      <path d="M1,14 a12,5 0 0 0 24,0" fill="none" class="o"/>
+      <ellipse cx="13" cy="5" rx="12" ry="5" fill="#bfdbfe" class="o"/>
+    </g>
+    <g id="i-vol">
+      <path d="M1,5 v16 a12,5 0 0 0 24,0 v-16 a12,5 0 0 1 -24,0 z" fill="#fbbf24" class="o"/>
+      <ellipse cx="13" cy="5" rx="12" ry="5" fill="#fde68a" class="o"/>
+    </g>
+    <g id="i-ctr">
+      <rect x="0" y="3" width="30" height="20" rx="2" fill="#93c5fd" class="o"/>
+      <path d="M7.5,3 v20 M15,3 v20 M22.5,3 v20" stroke="#1f2937" stroke-width="1.2"/>
+    </g>
+    <g id="i-vm">
+      <rect x="0" y="0" width="30" height="24" rx="3" fill="#ede9fe" class="o"/>
+      <rect x="0" y="0" width="30" height="7" rx="3" fill="#a78bfa" class="o"/>
+      <rect x="5" y="11" width="20" height="8" rx="1.5" fill="#c4b5fd" class="o" stroke-width="1.2"/>
+    </g>
+    <g id="i-pod">
+      <rect x="0" y="0" width="30" height="26" rx="8" fill="#bbf7d0" class="o"/>
+      <rect x="5" y="7" width="9" height="12" rx="1.5" fill="#93c5fd" class="o" stroke-width="1.2"/>
+      <rect x="16" y="7" width="9" height="12" rx="1.5" fill="#93c5fd" class="o" stroke-width="1.2"/>
+    </g>
+    <g id="i-helm">
+      <circle cx="14" cy="14" r="13" fill="#93c5fd" class="o"/>
+      <circle cx="14" cy="14" r="7" fill="none" stroke="#ffffff" stroke-width="2"/>
+      <path d="M14,3 V25 M3,14 H25 M6.2,6.2 L21.8,21.8 M21.8,6.2 L6.2,21.8" stroke="#ffffff" stroke-width="1.8"/>
+      <circle cx="14" cy="14" r="3" fill="#ffffff" class="o" stroke-width="1.2"/>
+    </g>
+    <g id="i-svc">
+      <path d="M14,1 L26,8 V20 L14,27 L2,20 V8 Z" fill="#86efac" class="o"/>
+      <path d="M8,14 H20 M16,10 L20,14 L16,18" fill="none" stroke="#1f2937" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="i-tag">
+      <path d="M2,4 H18 L27,13 L18,22 H2 Z" fill="#fde68a" class="o"/>
+      <circle cx="8" cy="13" r="2.5" fill="#ffffff" class="o" stroke-width="1.2"/>
+    </g>
+    <g id="i-gear">
+      <circle cx="14" cy="14" r="10.5" fill="none" stroke="#1f2937" stroke-width="6.5" stroke-dasharray="4.2 3.05"/>
+      <circle cx="14" cy="14" r="10" fill="#fcd34d" class="o"/>
+      <circle cx="14" cy="14" r="4" fill="#ffffff" class="o" stroke-width="1.2"/>
+    </g>
+    <g id="i-doc">
+      <path d="M2,1 H18 L25,8 V28 H2 Z" fill="#e0e7ff" class="o"/>
+      <path d="M18,1 V8 H25" fill="none" class="o"/>
+      <path d="M7,13 h13 M7,18 h13 M7,23 h8" stroke="#6366f1" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="i-key">
+      <circle cx="9" cy="14" r="7" fill="#fbbf24" class="o"/>
+      <circle cx="9" cy="14" r="2.4" fill="#ffffff" class="o" stroke-width="1.2"/>
+      <path d="M16,14 H27 V19 M22,14 V18" fill="none" class="o" stroke-width="2"/>
+    </g>
+    <g id="i-clock">
+      <circle cx="14" cy="14" r="13" fill="#fde68a" class="o"/>
+      <path d="M14,6 V14 L20,18" fill="none" class="o" stroke-width="2"/>
+    </g>
+    <g id="i-eye">
+      <path d="M1,14 Q14,1 27,14 Q14,27 1,14 Z" fill="#e0f2fe" class="o"/>
+      <circle cx="14" cy="14" r="5" fill="#38bdf8" class="o"/>
+    </g>
+  </defs>
+  <rect width="760" height="540" fill="#ffffff"/>
+  <text x="24" y="32" class="h">배포 방식의 변천 — 문제와 해결책이 이어지는 흐름</text>
+  <rect x="20" y="62" width="400" height="196" rx="16" fill="#f3f6fb" stroke="#9fb3d1" stroke-width="1.5"/>
+  <rect x="36" y="50" width="139" height="26" rx="6" fill="#5b7194"/>
+  <text x="105.5" y="68" class="tab" text-anchor="middle">전통적인 배포 시대</text>
+  <rect x="20" y="292" width="400" height="96" rx="16" fill="#f3f6fb" stroke="#9fb3d1" stroke-width="1.5"/>
+  <rect x="36" y="280" width="139" height="26" rx="6" fill="#5b7194"/>
+  <text x="105.5" y="298" class="tab" text-anchor="middle">가상화된 배포 시대</text>
+  <rect x="20" y="422" width="400" height="96" rx="16" fill="#f3f6fb" stroke="#9fb3d1" stroke-width="1.5"/>
+  <rect x="36" y="410" width="139" height="26" rx="6" fill="#5b7194"/>
+  <text x="105.5" y="428" class="tab" text-anchor="middle">컨테이너 배포 시대</text>
+  <rect x="44" y="84" width="356" height="60" rx="10" fill="#f9fafb" stroke="#374151" stroke-width="1.5"/>
+  <use href="#i-server" x="58" y="101.0"/>
+  <text x="100" y="111.0" class="t2">물리 서버 하나에 여러 앱</text>
+  <text x="100" y="128.0" class="xs">앱마다 리소스 경계를 정할 수 없음</text>
+  <circle cx="44" cy="84" r="12" fill="#111827"/>
+  <text x="44" y="88" class="num" text-anchor="middle">1</text>
+  <line x1="400" y1="114" x2="436" y2="114" stroke="#9ca3af" stroke-width="1.5" marker-end="url(#ag)"/>
+  <rect x="438" y="84" width="298" height="60" rx="10" fill="#fde8e8" stroke="#e08a8a" stroke-width="1.5"/>
+  <text x="452" y="111.0" class="badt">한 앱이 리소스 대부분을 차지</text>
+  <text x="452" y="128.0" class="bads">다른 앱의 성능이 떨어짐</text>
+  <use href="#xmark" x="736" y="84"/>
+  <rect x="44" y="176" width="356" height="60" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <use href="#i-server" x="58" y="193.0"/>
+  <text x="100" y="203.0" class="t2">앱마다 물리 서버를 따로</text>
+  <text x="100" y="220.0" class="xs">서로 다른 서버에서 실행</text>
+  <circle cx="44" cy="176" r="12" fill="#111827"/>
+  <text x="44" y="180" class="num" text-anchor="middle">2</text>
+  <line x1="400" y1="206" x2="436" y2="206" stroke="#9ca3af" stroke-width="1.5" marker-end="url(#ag)"/>
+  <rect x="438" y="176" width="298" height="60" rx="10" fill="#fde8e8" stroke="#e08a8a" stroke-width="1.5"/>
+  <text x="452" y="203.0" class="badt">리소스가 충분히 쓰이지 않음</text>
+  <text x="452" y="220.0" class="bads">많은 서버를 유지하는 비용이 큼</text>
+  <use href="#xmark" x="736" y="176"/>
+  <rect x="44" y="314" width="356" height="60" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <use href="#i-vm" x="58" y="331.0"/>
+  <text x="100" y="341.0" class="t2">서버 하나의 CPU에서 VM 여러 개</text>
+  <text x="100" y="358.0" class="xs">VM마다 자체 OS를 포함</text>
+  <circle cx="44" cy="314" r="12" fill="#111827"/>
+  <text x="44" y="318" class="num" text-anchor="middle">3</text>
+  <line x1="400" y1="344" x2="436" y2="344" stroke="#9ca3af" stroke-width="1.5" marker-end="url(#ag)"/>
+  <rect x="438" y="314" width="298" height="60" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <text x="452" y="341.0" class="t2">VM 사이 격리와 일정 수준의 보안</text>
+  <text x="452" y="358.0" class="xs">리소스 활용·확장성 향상, 비용 절감</text>
+  <use href="#vmark" x="736" y="314"/>
+  <rect x="44" y="444" width="356" height="60" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <use href="#i-ctr" x="58" y="461.0"/>
+  <text x="100" y="471.0" class="t2">컨테이너: 앱끼리 OS를 공유</text>
+  <text x="100" y="488.0" class="xs">격리 속성을 완화</text>
+  <circle cx="44" cy="444" r="12" fill="#111827"/>
+  <text x="44" y="448" class="num" text-anchor="middle">4</text>
+  <line x1="400" y1="474" x2="436" y2="474" stroke="#9ca3af" stroke-width="1.5" marker-end="url(#ag)"/>
+  <rect x="438" y="444" width="298" height="60" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <text x="452" y="471.0" class="t2">가볍고, 인프라와 분리됨</text>
+  <text x="452" y="488.0" class="xs">여러 클라우드·OS 배포판으로 이식</text>
+  <use href="#vmark" x="736" y="444"/>
+  <line x1="222" y1="144" x2="222" y2="174" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+  <line x1="222" y1="236" x2="222" y2="312" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+  <text x="232" y="280" class="xs">해결책으로 가상화 도입</text>
+  <line x1="222" y1="374" x2="222" y2="442" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+  <text x="232" y="410" class="xs">VM과 비슷하지만 OS를 공유</text>
+  <rect x="44" y="84" width="356" height="60" rx="10" fill="none" stroke="#374151" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.0512;0.0612;0.1112;0.1212;1"/></rect>
+  <rect x="44" y="176" width="356" height="60" rx="10" fill="none" stroke="#2563eb" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.2565;0.2665;0.3165;0.3265;1"/></rect>
+  <rect x="44" y="314" width="356" height="60" rx="10" fill="none" stroke="#2563eb" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.5643;0.5743;0.6243;0.6343;1"/></rect>
+  <rect x="44" y="444" width="356" height="60" rx="10" fill="none" stroke="#2563eb" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.8543;0.8643;0.9143;0.9243;1"/></rect>
+  <g class="anim" opacity="0">
+    <use href="#pkt"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear"
+      path="M222,100 V490"
+      keyPoints="0;0;0.0359;0.2718;0.6256;0.959;1;1" keyTimes="0;0.03;0.0612;0.2665;0.5743;0.8643;0.9;1"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.025;0.03;0.9;0.91;1"/>
+  </g>
+</svg>

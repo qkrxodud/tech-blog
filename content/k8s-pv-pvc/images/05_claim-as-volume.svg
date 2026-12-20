@@ -1,0 +1,139 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>파드 mypod가 같은 네임스페이스의 PVC myclaim을 찾고, 그 PVC에 묶인 PV를 가져와 호스트에 마운트한 뒤 파드 안의 /var/www/html로 마운트한다</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14px; font-weight: 700; fill: #1f2937; }
+    .t2 { font-size: 13px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .s2 { font-size: 11.5px; fill: #4b5563; }
+    .chip { font-family: Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; }
+    .lbl { font-size: 12px; fill: #4b5563; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 13px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .note { font-size: 12px; fill: #6b7280; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <marker id="abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="apu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <marker id="agy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9ca3af"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="srv">
+      <rect x="0" y="0" width="30" height="12" rx="3" fill="#cbd5e1" class="o"/>
+      <rect x="0" y="15" width="30" height="12" rx="3" fill="#cbd5e1" class="o"/>
+      <circle cx="6.5" cy="6" r="2.2" fill="#22c55e"/><circle cx="6.5" cy="21" r="2.2" fill="#22c55e"/>
+      <path d="M13,6 h12 M13,21 h12" stroke="#64748b" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="gear">
+      <path d="M27.5,14.0 L27.2,16.6 L23.2,17.8 L22.3,19.6 L23.5,23.5 L21.5,25.2 L17.8,23.2 L16.0,23.8 L14.0,27.5 L11.4,27.2 L10.2,23.2 L8.4,22.3 L4.5,23.5 L2.8,21.5 L4.8,17.8 L4.2,16.0 L0.5,14.0 L0.8,11.4 L4.8,10.2 L5.7,8.4 L4.5,4.5 L6.5,2.8 L10.2,4.8 L12.0,4.2 L14.0,0.5 L16.6,0.8 L17.8,4.8 L19.6,5.7 L23.5,4.5 L25.2,6.5 L23.2,10.2 L23.8,12.0 Z" fill="#fbbf24" class="o"/>
+      <circle cx="14" cy="14" r="4.5" fill="#ffffff" class="o"/>
+    </g>
+    <g id="cube">
+      <path d="M14,1 L27,8 L14,15 L1,8 Z" fill="#c4b5fd" class="o"/>
+      <path d="M1,8 L14,15 V29 L1,22 Z" fill="#8b5cf6" class="o"/>
+      <path d="M27,8 L14,15 V29 L27,22 Z" fill="#a78bfa" class="o"/>
+    </g>
+    <g id="disk">
+      <rect x="0" y="4" width="28" height="21" rx="4" fill="#93c5fd" class="o"/>
+      <circle cx="21" cy="14.5" r="3.2" fill="#1e3a8a"/>
+      <path d="M5,10.5 h9 M5,18.5 h9" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="ticket">
+      <path d="M0,6 h28 v6 a3,3 0 0 0 0,6 v6 h-28 v-6 a3,3 0 0 0 0,-6 z" fill="#fcd34d" class="o"/>
+      <path d="M9,8 v14" stroke="#1f2937" stroke-width="1.3" stroke-dasharray="2 2"/>
+      <path d="M13,12 h10 M13,17 h7" stroke="#92400e" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="layers">
+      <path d="M1,19 L14,25 L27,19 L14,13 Z" fill="#7c3aed" class="o"/>
+      <path d="M1,14 L14,20 L27,14 L14,8 Z" fill="#a78bfa" class="o"/>
+      <path d="M1,9 L14,15 L27,9 L14,3 Z" fill="#ddd6fe" class="o"/>
+    </g>
+    <g id="user">
+      <circle cx="14" cy="8" r="6" fill="#fdba74" class="o"/>
+      <path d="M2,27 a12,10 0 0 1 24,0 z" fill="#60a5fa" class="o"/>
+    </g>
+    <g id="lock">
+      <path d="M8,13 v-4 a6,6 0 0 1 12,0 v4" fill="none" stroke="#1f2937" stroke-width="2"/>
+      <rect x="3" y="12" width="22" height="15" rx="3" fill="#fbbf24" class="o"/>
+      <circle cx="14" cy="19" r="2.2" fill="#1f2937"/>
+    </g>
+    <g id="folder">
+      <path d="M1,6 h10 l3,3 h13 v17 h-26 z" fill="#fde68a" class="o"/>
+      <path d="M1,12 h26" stroke="#1f2937" stroke-width="1.2"/>
+    </g>
+    <g id="trash">
+      <rect x="5" y="9" width="18" height="18" rx="2" fill="#fca5a5" class="o"/>
+      <path d="M2,9 h24 M10,9 v-4 h8 v4 M11,14 v9 M17,14 v9" fill="none" class="o"/>
+    </g>
+    <g id="cloud">
+      <path d="M7,24 a6,6 0 0 1 -1,-12 a9,9 0 0 1 17,-3 a7,7 0 0 1 3,15 z" fill="#bae6fd" class="o"/>
+    </g>
+  </defs>
+  <rect width="760" height="380" fill="#ffffff"/>
+  <text x="24" y="32" class="h">PVC를 볼륨으로 쓰기 — 파드 → PVC → PV → 마운트</text>
+  <rect x="16" y="66" width="470" height="112" rx="16" fill="#f3f6fb" stroke="#9fb3d1" stroke-width="1.5"/>
+  <rect x="32" y="54" width="150" height="26" rx="6" fill="#5b7194"/>
+  <text x="107.0" y="72" class="tab" text-anchor="middle">같은 네임스페이스</text>
+  <rect x="36" y="92" width="200" height="60" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <rect x="36" y="92" width="200" height="60" rx="10" fill="none" stroke="#2563eb" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.025;0.035;0.115;0.125;1"/></rect>
+  <circle cx="36" cy="92" r="12" fill="#111827"/><text x="36" y="96" class="num" text-anchor="middle">1</text>
+  <use href="#cube" x="50" y="108.0"/>
+  <text x="88" y="119.0" class="t">mypod</text>
+  <text x="88" y="136.0" class="s">볼륨 <tspan font-family="Menlo, Consolas, monospace">mypd</tspan></text>
+  <rect x="256" y="92" width="200" height="60" rx="10" fill="#fdf3d7" stroke="#d4a845" stroke-width="1.5"/>
+  <rect x="256" y="92" width="200" height="60" rx="10" fill="none" stroke="#d97706" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1938;0.2038;0.2838;0.2938;1"/></rect>
+  <circle cx="256" cy="92" r="12" fill="#111827"/><text x="256" y="96" class="num" text-anchor="middle">2</text>
+  <use href="#ticket" x="270" y="108.0"/>
+  <text x="308" y="119.0" class="t">myclaim</text>
+  <text x="308" y="136.0" class="s">PVC · Bound</text>
+  <rect x="545" y="92" width="190" height="60" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <rect x="545" y="92" width="190" height="60" rx="10" fill="none" stroke="#16a34a" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.4482;0.4582;0.5382;0.5482;1"/></rect>
+  <circle cx="545" cy="92" r="12" fill="#111827"/><text x="545" y="96" class="num" text-anchor="middle">3</text>
+  <use href="#disk" x="559" y="108.0"/>
+  <text x="597" y="119.0" class="t">PV</text>
+  <text x="597" y="136.0" class="s">묶인 볼륨</text>
+  <path d="M236,122 H254" fill="none" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+  <path d="M456,122 H543" fill="none" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+  <text x="500" y="114" class="lbl" text-anchor="middle">묶인 PV</text>
+  <rect x="16" y="228" width="728" height="112" rx="16" fill="#f3f6fb" stroke="#9fb3d1" stroke-width="1.5"/>
+  <rect x="32" y="216" width="70" height="26" rx="6" fill="#5b7194"/>
+  <text x="67.0" y="234" class="tab" text-anchor="middle">노드</text>
+  <rect x="545" y="262" width="190" height="60" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <rect x="545" y="262" width="190" height="60" rx="10" fill="none" stroke="#2563eb" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.6125;0.6225;0.7025;0.7125;1"/></rect>
+  <circle cx="545" cy="262" r="12" fill="#111827"/><text x="545" y="266" class="num" text-anchor="middle">4</text>
+  <use href="#srv" x="559" y="278.0"/>
+  <text x="597" y="289.0" class="t2">호스트에 마운트</text>
+  <text x="597" y="306.0" class="s">노드에 볼륨 연결</text>
+  <rect x="270" y="262" width="230" height="60" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <rect x="270" y="262" width="230" height="60" rx="10" fill="none" stroke="#16a34a" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.84;0.85;0.93;0.94;1"/></rect>
+  <circle cx="270" cy="262" r="12" fill="#111827"/><text x="270" y="266" class="num" text-anchor="middle">5</text>
+  <use href="#folder" x="284" y="278.0"/>
+  <text x="322" y="289.0" class="t">파드 안 경로</text>
+  <text x="322" y="306.0" class="s"><tspan font-family="Menlo, Consolas, monospace">/var/www/html</tspan></text>
+  <path d="M640,152 V260" fill="none" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+  <path d="M545,292 H502" fill="none" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+  <text x="36" y="290" class="note"><tspan font-family="Menlo, Consolas, monospace">claimName: myclaim</tspan>으로</text>
+  <text x="36" y="308" class="note">파드의 네임스페이스에서 찾는다</text>
+  <text x="24" y="366" class="note">PVC는 그것을 쓰는 파드와 같은 네임스페이스에 있어야 한다</text>
+  <g class="anim" opacity="0">
+    <use href="#pkt"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" path="M136,122 L356,122 L640,122 L640,292 L390,292" keyPoints="0;0;0.2381;0.2381;0.5455;0.5455;0.7294;0.7294;1;1;1" keyTimes="0;0.03;0.2038;0.2338;0.4582;0.4882;0.6225;0.6525;0.85;0.85;1"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.025;0.03;0.85;0.86;1"/>
+  </g>
+</svg>

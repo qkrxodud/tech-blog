@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>쿠버네티스를 소개하는 문장의 다섯 부분과 각각의 뜻</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14.5px; font-weight: 700; fill: #1f2937; }
+    .t2 { font-size: 13px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .xs { font-size: 11.5px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .lbl { font-size: 12px; fill: #4b5563; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 13px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9ca3af"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="pkt2">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#fdba74" stroke="#c2410c" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#c2410c" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="i-server">
+      <rect x="0" y="0" width="30" height="11" rx="3" fill="#cbd5e1" class="o"/>
+      <rect x="0" y="14" width="30" height="11" rx="3" fill="#cbd5e1" class="o"/>
+      <circle cx="6" cy="5.5" r="2" fill="#22c55e"/><circle cx="6" cy="19.5" r="2" fill="#22c55e"/>
+      <path d="M12,5.5 h13 M12,19.5 h13" stroke="#64748b" stroke-width="1.4" stroke-linecap="round"/>
+    </g>
+    <g id="i-app">
+      <rect x="0" y="0" width="28" height="22" rx="4" fill="#e0f2fe" class="o"/>
+      <rect x="0" y="0" width="28" height="6" rx="3" fill="#38bdf8" class="o"/>
+      <path d="M6,12 h16 M6,17 h10" stroke="#64748b" stroke-width="1.4" stroke-linecap="round"/>
+    </g>
+    <g id="i-db">
+      <path d="M1,5 v18 a12,5 0 0 0 24,0 v-18 a12,5 0 0 1 -24,0 z" fill="#60a5fa" class="o"/>
+      <path d="M1,14 a12,5 0 0 0 24,0" fill="none" class="o"/>
+      <ellipse cx="13" cy="5" rx="12" ry="5" fill="#bfdbfe" class="o"/>
+    </g>
+    <g id="i-vol">
+      <path d="M1,5 v16 a12,5 0 0 0 24,0 v-16 a12,5 0 0 1 -24,0 z" fill="#fbbf24" class="o"/>
+      <ellipse cx="13" cy="5" rx="12" ry="5" fill="#fde68a" class="o"/>
+    </g>
+    <g id="i-ctr">
+      <rect x="0" y="3" width="30" height="20" rx="2" fill="#93c5fd" class="o"/>
+      <path d="M7.5,3 v20 M15,3 v20 M22.5,3 v20" stroke="#1f2937" stroke-width="1.2"/>
+    </g>
+    <g id="i-vm">
+      <rect x="0" y="0" width="30" height="24" rx="3" fill="#ede9fe" class="o"/>
+      <rect x="0" y="0" width="30" height="7" rx="3" fill="#a78bfa" class="o"/>
+      <rect x="5" y="11" width="20" height="8" rx="1.5" fill="#c4b5fd" class="o" stroke-width="1.2"/>
+    </g>
+    <g id="i-pod">
+      <rect x="0" y="0" width="30" height="26" rx="8" fill="#bbf7d0" class="o"/>
+      <rect x="5" y="7" width="9" height="12" rx="1.5" fill="#93c5fd" class="o" stroke-width="1.2"/>
+      <rect x="16" y="7" width="9" height="12" rx="1.5" fill="#93c5fd" class="o" stroke-width="1.2"/>
+    </g>
+    <g id="i-helm">
+      <circle cx="14" cy="14" r="13" fill="#93c5fd" class="o"/>
+      <circle cx="14" cy="14" r="7" fill="none" stroke="#ffffff" stroke-width="2"/>
+      <path d="M14,3 V25 M3,14 H25 M6.2,6.2 L21.8,21.8 M21.8,6.2 L6.2,21.8" stroke="#ffffff" stroke-width="1.8"/>
+      <circle cx="14" cy="14" r="3" fill="#ffffff" class="o" stroke-width="1.2"/>
+    </g>
+    <g id="i-svc">
+      <path d="M14,1 L26,8 V20 L14,27 L2,20 V8 Z" fill="#86efac" class="o"/>
+      <path d="M8,14 H20 M16,10 L20,14 L16,18" fill="none" stroke="#1f2937" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="i-tag">
+      <path d="M2,4 H18 L27,13 L18,22 H2 Z" fill="#fde68a" class="o"/>
+      <circle cx="8" cy="13" r="2.5" fill="#ffffff" class="o" stroke-width="1.2"/>
+    </g>
+    <g id="i-gear">
+      <circle cx="14" cy="14" r="10.5" fill="none" stroke="#1f2937" stroke-width="6.5" stroke-dasharray="4.2 3.05"/>
+      <circle cx="14" cy="14" r="10" fill="#fcd34d" class="o"/>
+      <circle cx="14" cy="14" r="4" fill="#ffffff" class="o" stroke-width="1.2"/>
+    </g>
+    <g id="i-doc">
+      <path d="M2,1 H18 L25,8 V28 H2 Z" fill="#e0e7ff" class="o"/>
+      <path d="M18,1 V8 H25" fill="none" class="o"/>
+      <path d="M7,13 h13 M7,18 h13 M7,23 h8" stroke="#6366f1" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="i-key">
+      <circle cx="9" cy="14" r="7" fill="#fbbf24" class="o"/>
+      <circle cx="9" cy="14" r="2.4" fill="#ffffff" class="o" stroke-width="1.2"/>
+      <path d="M16,14 H27 V19 M22,14 V18" fill="none" class="o" stroke-width="2"/>
+    </g>
+    <g id="i-clock">
+      <circle cx="14" cy="14" r="13" fill="#fde68a" class="o"/>
+      <path d="M14,6 V14 L20,18" fill="none" class="o" stroke-width="2"/>
+    </g>
+    <g id="i-eye">
+      <path d="M1,14 Q14,1 27,14 Q14,27 1,14 Z" fill="#e0f2fe" class="o"/>
+      <circle cx="14" cy="14" r="5" fill="#38bdf8" class="o"/>
+    </g>
+  </defs>
+  <rect width="760" height="470" fill="#ffffff"/>
+  <text x="24" y="32" class="h">쿠버네티스를 소개하는 문장 — 말마다 뜻 풀기</text>
+  <rect x="24" y="50" width="712" height="62" rx="10" fill="#f9fafb" stroke="#374151" stroke-width="1.5"/>
+  <use href="#i-helm" x="40" y="67"/>
+  <text x="84" y="76" class="s">Kubernetes is a portable, extensible, open source platform for managing</text>
+  <text x="84" y="96" class="xs">containerized workloads and services that facilitate both declarative configuration and automation.</text>
+  <rect x="24" y="136" width="364" height="54" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <use href="#i-server" x="40" y="149"/>
+  <text x="82" y="168" class="t2">portable</text>
+  <circle cx="24" cy="136" r="12" fill="#111827"/>
+  <text x="24" y="140" class="num" text-anchor="middle">1</text>
+  <line x1="390" y1="163" x2="414" y2="163" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+  <rect x="416" y="136" width="320" height="54" rx="10" fill="#ffffff" stroke="#d1d5db" stroke-width="1.2"/>
+  <text x="432" y="168" class="s">인프라와 분리되어 여러 클라우드·OS로 옮겨 감</text>
+  <rect x="24" y="200" width="364" height="54" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <use href="#i-gear" x="40" y="213"/>
+  <text x="82" y="232" class="t2">extensible</text>
+  <circle cx="24" cy="200" r="12" fill="#111827"/>
+  <text x="24" y="204" class="num" text-anchor="middle">2</text>
+  <line x1="390" y1="227" x2="414" y2="227" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+  <rect x="416" y="200" width="320" height="54" rx="10" fill="#ffffff" stroke="#d1d5db" stroke-width="1.2"/>
+  <text x="432" y="232" class="s">업스트림 소스 코드를 고치지 않고 기능을 더함</text>
+  <rect x="24" y="264" width="364" height="54" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <use href="#i-helm" x="40" y="277"/>
+  <text x="82" y="296" class="t2">open source</text>
+  <circle cx="24" cy="264" r="12" fill="#111827"/>
+  <text x="24" y="268" class="num" text-anchor="middle">3</text>
+  <line x1="390" y1="291" x2="414" y2="291" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+  <rect x="416" y="264" width="320" height="54" rx="10" fill="#ffffff" stroke="#d1d5db" stroke-width="1.2"/>
+  <text x="432" y="296" class="s">구글이 2014년에 프로젝트를 공개</text>
+  <rect x="24" y="328" width="364" height="54" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <use href="#i-ctr" x="40" y="341"/>
+  <text x="82" y="360" class="t2">containerized workloads and services</text>
+  <circle cx="24" cy="328" r="12" fill="#111827"/>
+  <text x="24" y="332" class="num" text-anchor="middle">4</text>
+  <line x1="390" y1="355" x2="414" y2="355" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+  <rect x="416" y="328" width="320" height="54" rx="10" fill="#ffffff" stroke="#d1d5db" stroke-width="1.2"/>
+  <text x="432" y="360" class="s">컨테이너로 포장한 앱과 서비스를 관리</text>
+  <rect x="24" y="392" width="364" height="54" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <use href="#i-doc" x="40" y="405"/>
+  <text x="82" y="424" class="t2">declarative configuration and automation</text>
+  <circle cx="24" cy="392" r="12" fill="#111827"/>
+  <text x="24" y="396" class="num" text-anchor="middle">5</text>
+  <line x1="390" y1="419" x2="414" y2="419" stroke="#1f2937" stroke-width="1.5" marker-end="url(#ak)"/>
+  <rect x="416" y="392" width="320" height="54" rx="10" fill="#ffffff" stroke="#d1d5db" stroke-width="1.2"/>
+  <text x="432" y="424" class="s">원하는 상태를 서술하면 실제 상태를 자동으로 맞춤</text>
+</svg>

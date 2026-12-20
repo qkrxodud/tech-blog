@@ -1,0 +1,86 @@
+[
+ {
+  "id": "k8s-what-is",
+  "category": "k8s-challenge",
+  "order": 1,
+  "title": "쿠버네티스는 무엇인가: 탄생 배경과 하는 일, 하지 않는 일"
+ },
+ {
+  "id": "k8s-cluster-components",
+  "category": "k8s-challenge",
+  "order": 2,
+  "title": "클러스터 구성 요소: 컨트롤 플레인과 노드"
+ },
+ {
+  "id": "k8s-apply-to-pod",
+  "category": "k8s-challenge",
+  "order": 3,
+  "title": "kubectl apply에서 파드가 뜨기까지: 선언형과 조정 루프"
+ },
+ {
+  "id": "k8s-pod",
+  "category": "k8s-challenge",
+  "order": 4,
+  "title": "파드: 가장 작은 실행 단위와 생명주기"
+ },
+ {
+  "id": "k8s-replicaset-deployment",
+  "category": "k8s-challenge",
+  "order": 5,
+  "title": "레플리카셋과 디플로이먼트: 자가 치유"
+ },
+ {
+  "id": "k8s-rolling-update",
+  "category": "k8s-challenge",
+  "order": 6,
+  "title": "롤링 업데이트와 롤백"
+ },
+ {
+  "id": "k8s-scheduling",
+  "category": "k8s-challenge",
+  "order": 7,
+  "title": "스케줄링: requests·limits, 어피니티, 테인트"
+ },
+ {
+  "id": "k8s-service",
+  "category": "k8s-challenge",
+  "order": 8,
+  "title": "서비스: ClusterIP, EndpointSlice, kube-proxy"
+ },
+ {
+  "id": "k8s-ingress-gateway",
+  "category": "k8s-challenge",
+  "order": 9,
+  "title": "인그레스와 Gateway API"
+ },
+ {
+  "id": "k8s-configmap-secret",
+  "category": "k8s-challenge",
+  "order": 10,
+  "title": "컨피그맵과 시크릿: 설정 주입과 갱신 전파, 시크릿 보안"
+ },
+ {
+  "id": "k8s-pv-pvc",
+  "category": "k8s-challenge",
+  "order": 11,
+  "title": "퍼시스턴트 볼륨: PV, PVC, 스토리지클래스"
+ },
+ {
+  "id": "k8s-probes",
+  "category": "k8s-challenge",
+  "order": 12,
+  "title": "프로브: liveness, readiness, startup"
+ },
+ {
+  "id": "k8s-hpa",
+  "category": "k8s-challenge",
+  "order": 13,
+  "title": "오토스케일링: HPA와 metrics-server"
+ },
+ {
+  "id": "k8s-namespace-rbac",
+  "category": "k8s-challenge",
+  "order": 14,
+  "title": "네임스페이스와 RBAC"
+ }
+]

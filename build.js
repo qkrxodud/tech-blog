@@ -879,7 +879,7 @@ const flowMap = {};
 // 글 한 편이 레슨 하나인 연재 흐름 앱(learn-app/로 빌드, learn/<key>/app/). 레슨 id가 글 slug와 같다.
 const SERIES_APPS = {
   'GC 챌린지': 'gc', '결제 시스템 챌린지': 'payment', 'ElasticSearch 적용기': 'elasticsearch', '도메인 주도 개발 시작하기': 'ddd-start',
-  '만들면서 배우는 클린 아키텍처': 'clean-architecture', 'Kafka 챌린지': 'kafka-challenge',
+  '만들면서 배우는 클린 아키텍처': 'clean-architecture', 'Kafka 챌린지': 'kafka-challenge', '쿠버네티스 챌린지': 'k8s-challenge',
 };
 // 앱을 빌드한 연재(learn/<key>/lessons.json이 있는 연재)만 카테고리·연재 페이지에 학습 페이지 입구를 단다.
 for (const [name, key] of Object.entries(SERIES_APPS)) {

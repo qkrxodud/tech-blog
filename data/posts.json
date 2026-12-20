@@ -1741,5 +1741,103 @@
     "series": "Kafka 챌린지",
     "seriesOrder": 16,
     "date": "2026-12-19"
+  },
+  {
+    "slug": "k8s-what-is",
+    "category": "infra",
+    "series": "쿠버네티스 챌린지",
+    "seriesOrder": 1,
+    "date": "2026-12-20"
+  },
+  {
+    "slug": "k8s-cluster-components",
+    "category": "infra",
+    "series": "쿠버네티스 챌린지",
+    "seriesOrder": 2,
+    "date": "2026-12-20"
+  },
+  {
+    "slug": "k8s-apply-to-pod",
+    "category": "infra",
+    "series": "쿠버네티스 챌린지",
+    "seriesOrder": 3,
+    "date": "2026-12-20"
+  },
+  {
+    "slug": "k8s-pod",
+    "category": "infra",
+    "series": "쿠버네티스 챌린지",
+    "seriesOrder": 4,
+    "date": "2026-12-20"
+  },
+  {
+    "slug": "k8s-replicaset-deployment",
+    "category": "infra",
+    "series": "쿠버네티스 챌린지",
+    "seriesOrder": 5,
+    "date": "2026-12-20"
+  },
+  {
+    "slug": "k8s-rolling-update",
+    "category": "infra",
+    "series": "쿠버네티스 챌린지",
+    "seriesOrder": 6,
+    "date": "2026-12-20"
+  },
+  {
+    "slug": "k8s-scheduling",
+    "category": "infra",
+    "series": "쿠버네티스 챌린지",
+    "seriesOrder": 7,
+    "date": "2026-12-20"
+  },
+  {
+    "slug": "k8s-service",
+    "category": "infra",
+    "series": "쿠버네티스 챌린지",
+    "seriesOrder": 8,
+    "date": "2026-12-20"
+  },
+  {
+    "slug": "k8s-ingress-gateway",
+    "category": "infra",
+    "series": "쿠버네티스 챌린지",
+    "seriesOrder": 9,
+    "date": "2026-12-20"
+  },
+  {
+    "slug": "k8s-configmap-secret",
+    "category": "infra",
+    "series": "쿠버네티스 챌린지",
+    "seriesOrder": 10,
+    "date": "2026-12-20"
+  },
+  {
+    "slug": "k8s-pv-pvc",
+    "category": "infra",
+    "series": "쿠버네티스 챌린지",
+    "seriesOrder": 11,
+    "date": "2026-12-20"
+  },
+  {
+    "slug": "k8s-probes",
+    "category": "infra",
+    "series": "쿠버네티스 챌린지",
+    "seriesOrder": 12,
+    "date": "2026-12-20"
+  },
+  {
+    "slug": "k8s-hpa",
+    "category": "infra",
+    "series": "쿠버네티스 챌린지",
+    "seriesOrder": 13,
+    "date": "2026-12-20"
+  },
+  {
+    "slug": "k8s-namespace-rbac",
+    "category": "infra",
+    "series": "쿠버네티스 챌린지",
+    "seriesOrder": 14,
+    "date": "2026-12-20"
   }
 ]

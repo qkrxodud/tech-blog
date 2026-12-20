@@ -1,0 +1,204 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 572" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>Borg의 Job과 Task 묶음과, 쿠버네티스에서 파드에 붙인 레이블을 레이블 셀렉터로 골라 여러 방식으로 묶는 모습</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14.5px; font-weight: 700; fill: #1f2937; }
+    .t2 { font-size: 13px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .xs { font-size: 11.5px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .lbl { font-size: 12px; fill: #4b5563; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 13px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9ca3af"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="pkt2">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#fdba74" stroke="#c2410c" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#c2410c" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="i-server">
+      <rect x="0" y="0" width="30" height="11" rx="3" fill="#cbd5e1" class="o"/>
+      <rect x="0" y="14" width="30" height="11" rx="3" fill="#cbd5e1" class="o"/>
+      <circle cx="6" cy="5.5" r="2" fill="#22c55e"/><circle cx="6" cy="19.5" r="2" fill="#22c55e"/>
+      <path d="M12,5.5 h13 M12,19.5 h13" stroke="#64748b" stroke-width="1.4" stroke-linecap="round"/>
+    </g>
+    <g id="i-app">
+      <rect x="0" y="0" width="28" height="22" rx="4" fill="#e0f2fe" class="o"/>
+      <rect x="0" y="0" width="28" height="6" rx="3" fill="#38bdf8" class="o"/>
+      <path d="M6,12 h16 M6,17 h10" stroke="#64748b" stroke-width="1.4" stroke-linecap="round"/>
+    </g>
+    <g id="i-db">
+      <path d="M1,5 v18 a12,5 0 0 0 24,0 v-18 a12,5 0 0 1 -24,0 z" fill="#60a5fa" class="o"/>
+      <path d="M1,14 a12,5 0 0 0 24,0" fill="none" class="o"/>
+      <ellipse cx="13" cy="5" rx="12" ry="5" fill="#bfdbfe" class="o"/>
+    </g>
+    <g id="i-vol">
+      <path d="M1,5 v16 a12,5 0 0 0 24,0 v-16 a12,5 0 0 1 -24,0 z" fill="#fbbf24" class="o"/>
+      <ellipse cx="13" cy="5" rx="12" ry="5" fill="#fde68a" class="o"/>
+    </g>
+    <g id="i-ctr">
+      <rect x="0" y="3" width="30" height="20" rx="2" fill="#93c5fd" class="o"/>
+      <path d="M7.5,3 v20 M15,3 v20 M22.5,3 v20" stroke="#1f2937" stroke-width="1.2"/>
+    </g>
+    <g id="i-vm">
+      <rect x="0" y="0" width="30" height="24" rx="3" fill="#ede9fe" class="o"/>
+      <rect x="0" y="0" width="30" height="7" rx="3" fill="#a78bfa" class="o"/>
+      <rect x="5" y="11" width="20" height="8" rx="1.5" fill="#c4b5fd" class="o" stroke-width="1.2"/>
+    </g>
+    <g id="i-pod">
+      <rect x="0" y="0" width="30" height="26" rx="8" fill="#bbf7d0" class="o"/>
+      <rect x="5" y="7" width="9" height="12" rx="1.5" fill="#93c5fd" class="o" stroke-width="1.2"/>
+      <rect x="16" y="7" width="9" height="12" rx="1.5" fill="#93c5fd" class="o" stroke-width="1.2"/>
+    </g>
+    <g id="i-helm">
+      <circle cx="14" cy="14" r="13" fill="#93c5fd" class="o"/>
+      <circle cx="14" cy="14" r="7" fill="none" stroke="#ffffff" stroke-width="2"/>
+      <path d="M14,3 V25 M3,14 H25 M6.2,6.2 L21.8,21.8 M21.8,6.2 L6.2,21.8" stroke="#ffffff" stroke-width="1.8"/>
+      <circle cx="14" cy="14" r="3" fill="#ffffff" class="o" stroke-width="1.2"/>
+    </g>
+    <g id="i-svc">
+      <path d="M14,1 L26,8 V20 L14,27 L2,20 V8 Z" fill="#86efac" class="o"/>
+      <path d="M8,14 H20 M16,10 L20,14 L16,18" fill="none" stroke="#1f2937" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="i-tag">
+      <path d="M2,4 H18 L27,13 L18,22 H2 Z" fill="#fde68a" class="o"/>
+      <circle cx="8" cy="13" r="2.5" fill="#ffffff" class="o" stroke-width="1.2"/>
+    </g>
+    <g id="i-gear">
+      <circle cx="14" cy="14" r="10.5" fill="none" stroke="#1f2937" stroke-width="6.5" stroke-dasharray="4.2 3.05"/>
+      <circle cx="14" cy="14" r="10" fill="#fcd34d" class="o"/>
+      <circle cx="14" cy="14" r="4" fill="#ffffff" class="o" stroke-width="1.2"/>
+    </g>
+    <g id="i-doc">
+      <path d="M2,1 H18 L25,8 V28 H2 Z" fill="#e0e7ff" class="o"/>
+      <path d="M18,1 V8 H25" fill="none" class="o"/>
+      <path d="M7,13 h13 M7,18 h13 M7,23 h8" stroke="#6366f1" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="i-key">
+      <circle cx="9" cy="14" r="7" fill="#fbbf24" class="o"/>
+      <circle cx="9" cy="14" r="2.4" fill="#ffffff" class="o" stroke-width="1.2"/>
+      <path d="M16,14 H27 V19 M22,14 V18" fill="none" class="o" stroke-width="2"/>
+    </g>
+    <g id="i-clock">
+      <circle cx="14" cy="14" r="13" fill="#fde68a" class="o"/>
+      <path d="M14,6 V14 L20,18" fill="none" class="o" stroke-width="2"/>
+    </g>
+    <g id="i-eye">
+      <path d="M1,14 Q14,1 27,14 Q14,27 1,14 Z" fill="#e0f2fe" class="o"/>
+      <circle cx="14" cy="14" r="5" fill="#38bdf8" class="o"/>
+    </g>
+  </defs>
+  <rect width="760" height="572" fill="#ffffff"/>
+  <text x="24" y="32" class="h">레이블 — Job 하나보다 유연한 묶음</text>
+  <rect x="10" y="46" width="740" height="128" rx="12" fill="#fafafa" stroke="#e5e7eb"/>
+  <text x="30" y="72" class="t">Borg — 거의 같은 컨테이너 묶음이 Job, 각 복제본이 Task</text>
+  <rect x="30" y="86" width="390" height="74" rx="10" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.5"/>
+  <text x="44" y="106" class="t2">Job (예: Google Maps 프런트엔드)</text>
+  <rect x="44" y="118" width="84" height="30" rx="6" fill="#e5e7eb" stroke="#6b7280" stroke-width="1.2"/>
+  <text x="86" y="138" class="t2" text-anchor="middle">Task</text>
+  <rect x="136" y="118" width="84" height="30" rx="6" fill="#e5e7eb" stroke="#6b7280" stroke-width="1.2"/>
+  <text x="178" y="138" class="t2" text-anchor="middle">Task</text>
+  <rect x="228" y="118" width="84" height="30" rx="6" fill="#e5e7eb" stroke="#6b7280" stroke-width="1.2"/>
+  <text x="270" y="138" class="t2" text-anchor="middle">Task</text>
+  <rect x="320" y="118" width="84" height="30" rx="6" fill="#e5e7eb" stroke="#6b7280" stroke-width="1.2"/>
+  <text x="362" y="138" class="t2" text-anchor="middle">Task</text>
+  <use href="#xmark" x="448" y="104"/>
+  <text x="464" y="108" class="bads">서비스 전체(여러 Job)를 하나로 다루기 어려움</text>
+  <use href="#xmark" x="448" y="136"/>
+  <text x="464" y="140" class="bads">Job 안 일부만 다른 설정을 주기 어려움</text>
+  <rect x="10" y="188" width="740" height="352" rx="12" fill="#fafafa" stroke="#e5e7eb"/>
+  <text x="30" y="214" class="t">쿠버네티스 — 파드에 키/값 레이블을 붙이고 셀렉터로 고름</text>
+  <use href="#i-pod" x="345" y="226"/>
+  <text x="360" y="268" class="xs" text-anchor="middle">파드 1</text>
+  <use href="#i-pod" x="429" y="226"/>
+  <text x="444" y="268" class="xs" text-anchor="middle">파드 2</text>
+  <use href="#i-pod" x="513" y="226"/>
+  <text x="528" y="268" class="xs" text-anchor="middle">파드 3</text>
+  <use href="#i-pod" x="597" y="226"/>
+  <text x="612" y="268" class="xs" text-anchor="middle">파드 4</text>
+  <use href="#i-pod" x="681" y="226"/>
+  <text x="696" y="268" class="xs" text-anchor="middle">파드 5</text>
+  <text x="30" y="300" class="t2">파드에 붙인 레이블</text>
+  <text x="312" y="295" class="xs m" text-anchor="end">job:</text>
+  <rect x="322" y="280" width="76" height="22" rx="5" fill="#fef9c3" stroke="#d4a845" stroke-width="1.1"/>
+  <text x="360" y="295" class="xs m" text-anchor="middle" style="font-size:10.5px">frontend</text>
+  <rect x="406" y="280" width="76" height="22" rx="5" fill="#fef9c3" stroke="#d4a845" stroke-width="1.1"/>
+  <text x="444" y="295" class="xs m" text-anchor="middle" style="font-size:10.5px">frontend</text>
+  <rect x="490" y="280" width="76" height="22" rx="5" fill="#fef9c3" stroke="#d4a845" stroke-width="1.1"/>
+  <text x="528" y="295" class="xs m" text-anchor="middle" style="font-size:10.5px">frontend</text>
+  <rect x="574" y="280" width="76" height="22" rx="5" fill="#fef9c3" stroke="#d4a845" stroke-width="1.1"/>
+  <text x="612" y="295" class="xs m" text-anchor="middle" style="font-size:10.5px">backend</text>
+  <rect x="658" y="280" width="76" height="22" rx="5" fill="#fef9c3" stroke="#d4a845" stroke-width="1.1"/>
+  <text x="696" y="295" class="xs m" text-anchor="middle" style="font-size:10.5px">frontend</text>
+  <text x="312" y="321" class="xs m" text-anchor="end">instance:</text>
+  <rect x="322" y="306" width="76" height="22" rx="5" fill="#fef9c3" stroke="#d4a845" stroke-width="1.1"/>
+  <text x="360" y="321" class="xs m" text-anchor="middle" style="font-size:10.5px">production</text>
+  <rect x="406" y="306" width="76" height="22" rx="5" fill="#fef9c3" stroke="#d4a845" stroke-width="1.1"/>
+  <text x="444" y="321" class="xs m" text-anchor="middle" style="font-size:10.5px">production</text>
+  <rect x="490" y="306" width="76" height="22" rx="5" fill="#fef9c3" stroke="#d4a845" stroke-width="1.1"/>
+  <text x="528" y="321" class="xs m" text-anchor="middle" style="font-size:10.5px">production</text>
+  <rect x="574" y="306" width="76" height="22" rx="5" fill="#fef9c3" stroke="#d4a845" stroke-width="1.1"/>
+  <text x="612" y="321" class="xs m" text-anchor="middle" style="font-size:10.5px">production</text>
+  <rect x="658" y="306" width="76" height="22" rx="5" fill="#fef9c3" stroke="#d4a845" stroke-width="1.1"/>
+  <text x="696" y="321" class="xs m" text-anchor="middle" style="font-size:10.5px">staging</text>
+  <text x="312" y="347" class="xs m" text-anchor="end">track:</text>
+  <rect x="322" y="332" width="76" height="22" rx="5" fill="#fef9c3" stroke="#d4a845" stroke-width="1.1"/>
+  <text x="360" y="347" class="xs m" text-anchor="middle" style="font-size:10.5px">stable</text>
+  <rect x="406" y="332" width="76" height="22" rx="5" fill="#fef9c3" stroke="#d4a845" stroke-width="1.1"/>
+  <text x="444" y="347" class="xs m" text-anchor="middle" style="font-size:10.5px">stable</text>
+  <rect x="490" y="332" width="76" height="22" rx="5" fill="#fef9c3" stroke="#d4a845" stroke-width="1.1"/>
+  <text x="528" y="347" class="xs m" text-anchor="middle" style="font-size:10.5px">canary</text>
+  <rect x="574" y="332" width="76" height="22" rx="5" fill="#fef9c3" stroke="#d4a845" stroke-width="1.1"/>
+  <text x="612" y="347" class="xs m" text-anchor="middle" style="font-size:10.5px">stable</text>
+  <rect x="658" y="332" width="76" height="22" rx="5" fill="#fef9c3" stroke="#d4a845" stroke-width="1.1"/>
+  <text x="696" y="347" class="xs m" text-anchor="middle" style="font-size:10.5px">stable</text>
+  <line x1="30" y1="368" x2="730" y2="368" stroke="#e5e7eb"/>
+  <text x="30" y="390" class="t2">레이블 셀렉터로 고른 파드</text>
+  <rect x="30" y="400" width="280" height="40" rx="8" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.3"/>
+  <use href="#i-tag" x="40" y="407"/>
+  <text x="80" y="417" class="t2 m">job: frontend</text>
+  <text x="80" y="433" class="xs">Borg Job과 같은 묶음</text>
+  <use href="#vmark" x="360" y="420"/>
+  <use href="#vmark" x="444" y="420"/>
+  <use href="#vmark" x="528" y="420"/>
+  <circle cx="612" cy="420" r="5" fill="none" stroke="#9ca3af" stroke-width="1.3"/>
+  <use href="#vmark" x="696" y="420"/>
+  <rect x="30" y="444" width="280" height="40" rx="8" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.3"/>
+  <use href="#i-tag" x="40" y="451"/>
+  <text x="80" y="461" class="t2 m">track: canary</text>
+  <text x="80" y="477" class="xs">Job 안 일부만 골라 다른 설정</text>
+  <circle cx="360" cy="464" r="5" fill="none" stroke="#9ca3af" stroke-width="1.3"/>
+  <circle cx="444" cy="464" r="5" fill="none" stroke="#9ca3af" stroke-width="1.3"/>
+  <use href="#vmark" x="528" y="464"/>
+  <circle cx="612" cy="464" r="5" fill="none" stroke="#9ca3af" stroke-width="1.3"/>
+  <circle cx="696" cy="464" r="5" fill="none" stroke="#9ca3af" stroke-width="1.3"/>
+  <rect x="30" y="488" width="280" height="40" rx="8" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.3"/>
+  <use href="#i-tag" x="40" y="495"/>
+  <text x="80" y="505" class="t2 m">instance: production</text>
+  <text x="80" y="521" class="xs">여러 Job에 걸친 묶음</text>
+  <use href="#vmark" x="360" y="508"/>
+  <use href="#vmark" x="444" y="508"/>
+  <use href="#vmark" x="528" y="508"/>
+  <use href="#vmark" x="612" y="508"/>
+  <circle cx="696" cy="508" r="5" fill="none" stroke="#9ca3af" stroke-width="1.3"/>
+  <text x="24" y="560" class="xs">예시: 레이블 이름·값과 파드 개수는 설명을 위한 값 (원문 예: job:&lt;jobname&gt;, production·staging·test, canary·stable)</text>
+</svg>

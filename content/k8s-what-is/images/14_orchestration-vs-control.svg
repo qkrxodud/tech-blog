@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 548" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>정해진 A, B, C 순서를 실행하는 오케스트레이션과, 제어 프로세스가 현재 상태를 확인하고 원하는 상태와 비교해 차이를 줄이는 동작을 계속 되풀이하는 쿠버네티스의 비교</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14.5px; font-weight: 700; fill: #1f2937; }
+    .t2 { font-size: 13px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .xs { font-size: 11.5px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .lbl { font-size: 12px; fill: #4b5563; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 13px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9ca3af"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="pkt2">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#fdba74" stroke="#c2410c" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#c2410c" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <g id="i-server">
+      <rect x="0" y="0" width="30" height="11" rx="3" fill="#cbd5e1" class="o"/>
+      <rect x="0" y="14" width="30" height="11" rx="3" fill="#cbd5e1" class="o"/>
+      <circle cx="6" cy="5.5" r="2" fill="#22c55e"/><circle cx="6" cy="19.5" r="2" fill="#22c55e"/>
+      <path d="M12,5.5 h13 M12,19.5 h13" stroke="#64748b" stroke-width="1.4" stroke-linecap="round"/>
+    </g>
+    <g id="i-app">
+      <rect x="0" y="0" width="28" height="22" rx="4" fill="#e0f2fe" class="o"/>
+      <rect x="0" y="0" width="28" height="6" rx="3" fill="#38bdf8" class="o"/>
+      <path d="M6,12 h16 M6,17 h10" stroke="#64748b" stroke-width="1.4" stroke-linecap="round"/>
+    </g>
+    <g id="i-db">
+      <path d="M1,5 v18 a12,5 0 0 0 24,0 v-18 a12,5 0 0 1 -24,0 z" fill="#60a5fa" class="o"/>
+      <path d="M1,14 a12,5 0 0 0 24,0" fill="none" class="o"/>
+      <ellipse cx="13" cy="5" rx="12" ry="5" fill="#bfdbfe" class="o"/>
+    </g>
+    <g id="i-vol">
+      <path d="M1,5 v16 a12,5 0 0 0 24,0 v-16 a12,5 0 0 1 -24,0 z" fill="#fbbf24" class="o"/>
+      <ellipse cx="13" cy="5" rx="12" ry="5" fill="#fde68a" class="o"/>
+    </g>
+    <g id="i-ctr">
+      <rect x="0" y="3" width="30" height="20" rx="2" fill="#93c5fd" class="o"/>
+      <path d="M7.5,3 v20 M15,3 v20 M22.5,3 v20" stroke="#1f2937" stroke-width="1.2"/>
+    </g>
+    <g id="i-vm">
+      <rect x="0" y="0" width="30" height="24" rx="3" fill="#ede9fe" class="o"/>
+      <rect x="0" y="0" width="30" height="7" rx="3" fill="#a78bfa" class="o"/>
+      <rect x="5" y="11" width="20" height="8" rx="1.5" fill="#c4b5fd" class="o" stroke-width="1.2"/>
+    </g>
+    <g id="i-pod">
+      <rect x="0" y="0" width="30" height="26" rx="8" fill="#bbf7d0" class="o"/>
+      <rect x="5" y="7" width="9" height="12" rx="1.5" fill="#93c5fd" class="o" stroke-width="1.2"/>
+      <rect x="16" y="7" width="9" height="12" rx="1.5" fill="#93c5fd" class="o" stroke-width="1.2"/>
+    </g>
+    <g id="i-helm">
+      <circle cx="14" cy="14" r="13" fill="#93c5fd" class="o"/>
+      <circle cx="14" cy="14" r="7" fill="none" stroke="#ffffff" stroke-width="2"/>
+      <path d="M14,3 V25 M3,14 H25 M6.2,6.2 L21.8,21.8 M21.8,6.2 L6.2,21.8" stroke="#ffffff" stroke-width="1.8"/>
+      <circle cx="14" cy="14" r="3" fill="#ffffff" class="o" stroke-width="1.2"/>
+    </g>
+    <g id="i-svc">
+      <path d="M14,1 L26,8 V20 L14,27 L2,20 V8 Z" fill="#86efac" class="o"/>
+      <path d="M8,14 H20 M16,10 L20,14 L16,18" fill="none" stroke="#1f2937" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g id="i-tag">
+      <path d="M2,4 H18 L27,13 L18,22 H2 Z" fill="#fde68a" class="o"/>
+      <circle cx="8" cy="13" r="2.5" fill="#ffffff" class="o" stroke-width="1.2"/>
+    </g>
+    <g id="i-gear">
+      <circle cx="14" cy="14" r="10.5" fill="none" stroke="#1f2937" stroke-width="6.5" stroke-dasharray="4.2 3.05"/>
+      <circle cx="14" cy="14" r="10" fill="#fcd34d" class="o"/>
+      <circle cx="14" cy="14" r="4" fill="#ffffff" class="o" stroke-width="1.2"/>
+    </g>
+    <g id="i-doc">
+      <path d="M2,1 H18 L25,8 V28 H2 Z" fill="#e0e7ff" class="o"/>
+      <path d="M18,1 V8 H25" fill="none" class="o"/>
+      <path d="M7,13 h13 M7,18 h13 M7,23 h8" stroke="#6366f1" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="i-key">
+      <circle cx="9" cy="14" r="7" fill="#fbbf24" class="o"/>
+      <circle cx="9" cy="14" r="2.4" fill="#ffffff" class="o" stroke-width="1.2"/>
+      <path d="M16,14 H27 V19 M22,14 V18" fill="none" class="o" stroke-width="2"/>
+    </g>
+    <g id="i-clock">
+      <circle cx="14" cy="14" r="13" fill="#fde68a" class="o"/>
+      <path d="M14,6 V14 L20,18" fill="none" class="o" stroke-width="2"/>
+    </g>
+    <g id="i-eye">
+      <path d="M1,14 Q14,1 27,14 Q14,27 1,14 Z" fill="#e0f2fe" class="o"/>
+      <circle cx="14" cy="14" r="5" fill="#38bdf8" class="o"/>
+    </g>
+  </defs>
+  <rect width="760" height="548" fill="#ffffff"/>
+  <text x="24" y="32" class="h">오케스트레이션과 쿠버네티스의 제어 프로세스</text>
+  <rect x="10" y="46" width="740" height="150" rx="12" fill="#fafafa" stroke="#e5e7eb"/>
+  <text x="30" y="72" class="t">오케스트레이션 — 정의된 워크플로를 순서대로 실행</text>
+  <rect x="60" y="96" width="140" height="54" rx="10" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.5"/>
+  <text x="130" y="129" class="t2" text-anchor="middle">먼저 A</text>
+  <line x1="200" y1="123" x2="298" y2="123" stroke="#6b7280" stroke-width="1.5" marker-end="url(#ag)"/>
+  <rect x="300" y="96" width="140" height="54" rx="10" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.5"/>
+  <text x="370" y="129" class="t2" text-anchor="middle">다음 B</text>
+  <line x1="440" y1="123" x2="538" y2="123" stroke="#6b7280" stroke-width="1.5" marker-end="url(#ag)"/>
+  <rect x="540" y="96" width="140" height="54" rx="10" fill="#f3f4f6" stroke="#9ca3af" stroke-width="1.5"/>
+  <text x="610" y="129" class="t2" text-anchor="middle">그다음 C</text>
+  <text x="380" y="180" class="xs" text-anchor="middle">오케스트레이션의 기술적 정의 — 정해진 워크플로(A, B, C 순서)의 실행</text>
+  <rect x="10" y="212" width="740" height="320" rx="12" fill="#fafafa" stroke="#e5e7eb"/>
+  <text x="30" y="238" class="t">쿠버네티스 — 독립적인 제어 프로세스가 현재 상태를 원하는 상태로 계속 이끎</text>
+  <rect x="40" y="340" width="190" height="56" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <use href="#i-doc" x="54" y="355.0"/>
+  <text x="96" y="365.0" class="t2">원하는 상태</text>
+  <text x="96" y="382.0" class="xs">주어진 목표</text>
+  <rect x="290" y="256" width="200" height="54" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <use href="#i-eye" x="304" y="270.0"/>
+  <text x="346" y="288.0" class="t2">현재 상태 확인</text>
+  <circle cx="290" cy="256" r="12" fill="#111827"/>
+  <text x="290" y="260" class="num" text-anchor="middle">1</text>
+  <rect x="530" y="340" width="200" height="54" rx="10" fill="#fdf3d7" stroke="#d4a845" stroke-width="1.5"/>
+  <use href="#i-gear" x="544" y="354.0"/>
+  <text x="586" y="372.0" class="t2">원하는 상태와 비교</text>
+  <circle cx="530" cy="340" r="12" fill="#111827"/>
+  <text x="530" y="344" class="num" text-anchor="middle">2</text>
+  <rect x="290" y="424" width="200" height="54" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <use href="#i-ctr" x="304" y="438.0"/>
+  <text x="346" y="456.0" class="t2">차이를 줄이는 동작</text>
+  <circle cx="290" cy="424" r="12" fill="#111827"/>
+  <text x="290" y="428" class="num" text-anchor="middle">3</text>
+  <path d="M490,283 H630 V336" fill="none" stroke="#c2410c" stroke-width="1.6" class="run" marker-end="url(#aor)"/>
+  <path d="M630,394 V451 H494" fill="none" stroke="#c2410c" stroke-width="1.6" class="run" marker-end="url(#aor)"/>
+  <path d="M290,451 H260 V283 H286" fill="none" stroke="#c2410c" stroke-width="1.6" class="run" marker-end="url(#aor)"/>
+  <line x1="230" y1="368" x2="526" y2="368" stroke="#16a34a" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#agr)"/>
+  <text x="400" y="362" class="oks" text-anchor="middle">기준</text>
+  <text x="380" y="506" class="xs" text-anchor="middle">제어 프로세스마다 이 루프를 따로 되풀이 · A에서 C로 어떻게 가는지는 상관없음 · 중앙 제어 불필요</text>
+  <text x="380" y="524" class="xs" text-anchor="middle">이렇게 해서 시스템이 쓰기 쉽고, 견고하고, 회복력 있고, 확장 가능해짐</text>
+  <rect x="60" y="96" width="140" height="54" rx="10" fill="none" stroke="#6b7280" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.01;0.02;0.07;0.08;1"/></rect>
+  <rect x="300" y="96" width="140" height="54" rx="10" fill="none" stroke="#6b7280" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.13;0.14;0.19;0.2;1"/></rect>
+  <rect x="540" y="96" width="140" height="54" rx="10" fill="none" stroke="#6b7280" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.25;0.26;0.31;0.32;1"/></rect>
+  <rect x="290" y="256" width="200" height="54" rx="10" fill="none" stroke="#2563eb" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.31;0.32;0.37;0.38;1"/></rect>
+  <rect x="530" y="340" width="200" height="54" rx="10" fill="none" stroke="#d97706" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.4907;0.5007;0.5907;0.6007;1"/></rect>
+  <rect x="290" y="424" width="200" height="54" rx="10" fill="none" stroke="#2563eb" stroke-width="3.5" opacity="0" class="anim"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.7113;0.7213;0.7713;0.7813;1"/></rect>
+  <g class="anim" opacity="0">
+    <use href="#pkt"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear"
+      path="M130,123 H610"
+      keyPoints="0;0;0;0.5;1;1;1" keyTimes="0;0.02;0.02;0.14;0.26;0.26;1"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.015;0.02;0.26;0.27;1"/>
+  </g>
+  <g class="anim" opacity="0">
+    <use href="#pkt2"/>
+    <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear"
+      path="M390,283 H630 V451 H260 V283 H390"
+      keyPoints="0;0;0;0.3011;0.3011;0.6022;1;1" keyTimes="0;0.32;0.32;0.5007;0.5407;0.7213;0.96;1"/>
+    <animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.315;0.32;0.96;0.97;1"/>
+  </g>
+</svg>

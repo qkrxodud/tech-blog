@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" font-family="-apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif">
+  <title>노드 어피니티 — required 규칙(zone이 antarctica-east1 또는 antarctica-west1)으로 노드 3이 필터링에서 빠지고, 남은 노드 중 preferred 규칙 레이블을 가진 노드 1이 weight를 더 받아 배정된다(노드 레이블 일부와 결과는 예시)</title>
+  <style>
+    .h { font-size: 17px; font-weight: 700; fill: #1f2937; }
+    .t { font-size: 14.5px; font-weight: 700; fill: #1f2937; }
+    .t2 { font-size: 13px; font-weight: 700; fill: #1f2937; }
+    .s { font-size: 12px; fill: #4b5563; }
+    .s2 { font-size: 11.5px; fill: #4b5563; }
+    .m { font-family: Menlo, Consolas, monospace; }
+    .chip { font-family: Menlo, Consolas, monospace; font-size: 11px; fill: #1f2937; }
+    .chip2 { font-family: Menlo, Consolas, monospace; font-size: 10.5px; fill: #1f2937; }
+    .lbl { font-size: 12px; fill: #4b5563; }
+    .tab { font-size: 12.5px; font-weight: 700; fill: #ffffff; letter-spacing: 0.5px; }
+    .num { font-size: 12px; font-weight: 700; fill: #ffffff; }
+    .badt { font-size: 13px; font-weight: 700; fill: #b91c1c; }
+    .bads { font-size: 11.5px; fill: #b91c1c; }
+    .okt { font-size: 13px; font-weight: 700; fill: #15803d; }
+    .oks { font-size: 11.5px; fill: #15803d; }
+    .note { font-size: 12px; fill: #6b7280; }
+    .o { stroke: #1f2937; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+    .spine { stroke: #1f2937; stroke-width: 1.5; fill: none; }
+    .run { stroke-dasharray: 5 4; animation: run 0.9s linear infinite; }
+    @keyframes run { to { stroke-dashoffset: -18; } }
+    @media (prefers-reduced-motion: reduce) { .run { animation: none; } .anim { display: none; } }
+  </style>
+  <defs>
+    <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2937"/></marker>
+    <marker id="agr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#dc2626"/></marker>
+    <marker id="aor" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c2410c"/></marker>
+    <marker id="abl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+    <marker id="apu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    <marker id="agy" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9ca3af"/></marker>
+    <g id="pkt">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#2dd4bf" stroke="#0f766e" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    </g>
+    <g id="pkt2">
+      <rect x="-11" y="-8" width="22" height="16" rx="3" fill="#fdba74" stroke="#c2410c" stroke-width="1.5"/>
+      <path d="M-10,-7 L0,1 L10,-7" fill="none" stroke="#c2410c" stroke-width="1.5"/>
+    </g>
+    <g id="xmark"><circle r="9" fill="#ef4444"/><path d="M-4,-4 L4,4 M4,-4 L-4,4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <g id="vmark"><circle r="9" fill="#22c55e"/><path d="M-4.5,0 L-1.5,3.5 L4.5,-3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>
+
+    <g id="srv">
+      <rect x="0" y="0" width="30" height="12" rx="3" fill="#cbd5e1" class="o"/>
+      <rect x="0" y="15" width="30" height="12" rx="3" fill="#cbd5e1" class="o"/>
+      <circle cx="6.5" cy="6" r="2.2" fill="#22c55e"/><circle cx="6.5" cy="21" r="2.2" fill="#22c55e"/>
+      <path d="M13,6 h12 M13,21 h12" stroke="#64748b" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="db">
+      <path d="M1,5 v18 a12,5 0 0 0 24,0 v-18 a12,5 0 0 1 -24,0 z" fill="#86efac" class="o"/>
+      <path d="M1,14 a12,5 0 0 0 24,0" fill="none" class="o"/>
+      <ellipse cx="13" cy="5" rx="12" ry="5" fill="#dcfce7" class="o"/>
+    </g>
+    <g id="gear">
+      <path d="M27.5,14.0 L27.2,16.6 L23.2,17.8 L22.3,19.6 L23.5,23.5 L21.5,25.2 L17.8,23.2 L16.0,23.8 L14.0,27.5 L11.4,27.2 L10.2,23.2 L8.4,22.3 L4.5,23.5 L2.8,21.5 L4.8,17.8 L4.2,16.0 L0.5,14.0 L0.8,11.4 L4.8,10.2 L5.7,8.4 L4.5,4.5 L6.5,2.8 L10.2,4.8 L12.0,4.2 L14.0,0.5 L16.6,0.8 L17.8,4.8 L19.6,5.7 L23.5,4.5 L25.2,6.5 L23.2,10.2 L23.8,12.0 Z" fill="#fbbf24" class="o"/>
+      <circle cx="14" cy="14" r="4.5" fill="#ffffff" class="o"/>
+    </g>
+    <g id="clock">
+      <circle cx="14" cy="14" r="13" fill="#fde68a" class="o"/>
+      <path d="M14,6 V14 L20,18" fill="none" stroke="#1f2937" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <g id="cube">
+      <path d="M14,1 L27,8 L14,15 L1,8 Z" fill="#c4b5fd" class="o"/>
+      <path d="M1,8 L14,15 V29 L1,22 Z" fill="#8b5cf6" class="o"/>
+      <path d="M27,8 L14,15 V29 L27,22 Z" fill="#a78bfa" class="o"/>
+    </g>
+    <g id="ctr">
+      <rect x="0" y="2" width="28" height="22" rx="3" fill="#93c5fd" class="o"/>
+      <path d="M7,6 v14 M14,6 v14 M21,6 v14" stroke="#1f2937" stroke-width="1.3"/>
+    </g>
+    <g id="cloud">
+      <path d="M7,24 a6,6 0 0 1 -1,-12 a9,9 0 0 1 17,-3 a7,7 0 0 1 3,15 z" fill="#bae6fd" class="o"/>
+    </g>
+    <g id="doc">
+      <path d="M0,0 h18 l8,8 v22 h-26 z" fill="#ffffff" class="o"/>
+      <path d="M18,0 v8 h8" fill="#e5e7eb" class="o"/>
+      <path d="M5,13 h14 M5,19 h14 M5,25 h9" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="agent">
+      <rect x="2" y="7" width="24" height="19" rx="5" fill="#5eead4" class="o"/>
+      <path d="M14,7 V2" stroke="#1f2937" stroke-width="1.5"/><circle cx="14" cy="2" r="2" fill="#f87171" class="o"/>
+      <circle cx="9.5" cy="15" r="2.2" fill="#1f2937"/><circle cx="18.5" cy="15" r="2.2" fill="#1f2937"/>
+      <path d="M10,21 h8" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="net">
+      <circle cx="14" cy="14" r="13" fill="#a7f3d0" class="o"/>
+      <path d="M1,14 h26 M14,1 a8,13 0 0 1 0,26 a8,13 0 0 1 0,-26" fill="none" class="o"/>
+    </g>
+    <g id="filter">
+      <path d="M1,3 h26 l-10,11 v10 l-6,3 v-13 z" fill="#fcd34d" class="o"/>
+    </g>
+    <g id="screen">
+      <rect x="0" y="2" width="28" height="19" rx="3" fill="#bfdbfe" class="o"/>
+      <path d="M9,27 h10 M14,21 v6" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M5,15 l5,-5 l4,3 l6,-6" fill="none" stroke="#2563eb" stroke-width="1.6"/>
+    </g>
+    <g id="chart">
+      <rect x="0" y="0" width="28" height="26" rx="3" fill="#ffffff" class="o"/>
+      <rect x="5" y="14" width="4" height="8" fill="#f97316"/><rect x="12" y="8" width="4" height="14" fill="#f97316"/><rect x="19" y="11" width="4" height="11" fill="#f97316"/>
+    </g>
+    <g id="app">
+      <rect x="0" y="0" width="28" height="24" rx="4" fill="#bfdbfe" class="o"/>
+      <rect x="0" y="0" width="28" height="7" rx="3" fill="#60a5fa" class="o"/>
+      <path d="M6,13 h16 M6,18 h10" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="tag">
+      <path d="M2,8 L12,1 H27 V15 H12 Z" fill="#fcd34d" class="o"/>
+      <circle cx="9" cy="8" r="2" fill="#ffffff" class="o"/>
+    </g>
+    <g id="key">
+      <circle cx="8" cy="14" r="7" fill="#fbbf24" class="o"/>
+      <circle cx="8" cy="14" r="2.5" fill="#ffffff" class="o"/>
+      <path d="M15,14 H27 V19 M22,14 V18" fill="none" stroke="#1f2937" stroke-width="2" stroke-linecap="round"/>
+    </g>
+    <g id="ban">
+      <circle cx="14" cy="14" r="13" fill="#fca5a5" class="o"/>
+      <path d="M5,5 L23,23" stroke="#b91c1c" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <g id="cpu">
+      <rect x="5" y="5" width="18" height="18" rx="3" fill="#a5b4fc" class="o"/>
+      <rect x="10" y="10" width="8" height="8" rx="1" fill="#ffffff" class="o"/>
+      <path d="M10,1 v4 M18,1 v4 M10,23 v4 M18,23 v4 M1,10 h4 M1,18 h4 M23,10 h4 M23,18 h4" stroke="#1f2937" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+    <g id="mem">
+      <rect x="1" y="7" width="26" height="14" rx="2" fill="#86efac" class="o"/>
+      <path d="M6,11 v6 M11,11 v6 M16,11 v6 M21,11 v6" stroke="#1f2937" stroke-width="1.5"/>
+      <path d="M5,21 v4 M10,21 v4 M15,21 v4 M20,21 v4" stroke="#1f2937" stroke-width="1.3"/>
+    </g>
+  </defs>
+  <rect width="760" height="440" fill="#ffffff"/>
+  <text x="24" y="32" class="h">노드 어피니티 — required는 거르고, preferred는 점수를 더한다</text>
+  <rect x="16" y="70" width="368" height="330" rx="16" fill="#f3f6fb" stroke="#9fb3d1" stroke-width="1.5"/>
+  <rect x="32" y="58" width="150" height="26" rx="6" fill="#5b7194"/>
+  <text x="107.0" y="76" class="tab" text-anchor="middle">1 필터링 · required</text>
+  <rect x="400" y="70" width="344" height="330" rx="16" fill="#f3f6fb" stroke="#9fb3d1" stroke-width="1.5"/>
+  <rect x="416" y="58" width="186" height="26" rx="6" fill="#5b7194"/>
+  <text x="509.0" y="76" class="tab" text-anchor="middle">2 점수 매기기 · preferred</text>
+  <rect x="32" y="94" width="336" height="80" rx="10" fill="#fdf3d7" stroke="#d4a845" stroke-width="1.5"/>
+  <text x="48" y="116" class="t2">required 규칙 — 만족해야 한다</text>
+  <text x="48" y="140" class="chip2">topology.kubernetes.io/zone</text>
+  <text x="48" y="160" class="chip2">In antarctica-east1, antarctica-west1</text>
+  <rect x="416" y="94" width="312" height="80" rx="10" fill="#ece8fb" stroke="#9b88d6" stroke-width="1.5"/>
+  <text x="432" y="116" class="t2">preferred 규칙 — weight를 더한다</text>
+  <text x="432" y="140" class="chip2">another-node-label-key=</text>
+  <text x="432" y="160" class="chip2">another-node-label-value</text>
+  <rect x="32" y="192" width="336" height="52" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <use href="#srv" x="44" y="204"/>
+  <text x="84" y="223" class="t2">노드 1</text>
+  <text x="140" y="223" class="chip2">zone=antarctica-east1</text>
+  <use href="#vmark" x="368" y="192"/>
+  <rect x="32" y="256" width="336" height="52" rx="10" fill="#e3f3e6" stroke="#6aab78" stroke-width="1.5"/>
+  <use href="#srv" x="44" y="268"/>
+  <text x="84" y="287" class="t2">노드 2</text>
+  <text x="140" y="287" class="chip2">zone=antarctica-west1</text>
+  <use href="#vmark" x="368" y="256"/>
+  <rect x="32" y="320" width="336" height="52" rx="10" fill="#fde8e8" stroke="#e08a8a" stroke-width="1.5"/>
+  <use href="#srv" x="44" y="332"/>
+  <text x="84" y="351" class="t2">노드 3</text>
+  <text x="140" y="351" class="bads">zone이 다른 영역(예시)</text>
+  <use href="#xmark" x="368" y="320"/>
+  <path d="M368,218 H414" fill="none" stroke="#16a34a" stroke-width="1.5" marker-end="url(#agr)"/>
+  <path d="M368,282 H414" fill="none" stroke="#16a34a" stroke-width="1.5" marker-end="url(#agr)"/>
+  <rect x="416" y="192" width="312" height="52" rx="10" fill="#e3f3e6" stroke="#16a34a" stroke-width="2"/>
+  <use href="#srv" x="428" y="204"/>
+  <text x="468" y="216" class="t2">노드 1</text>
+  <text x="468" y="234" class="oks">레이블 있음 → 점수 + weight</text>
+  <use href="#vmark" x="728" y="192"/>
+  <rect x="416" y="256" width="312" height="52" rx="10" fill="#e6edfa" stroke="#7b93c9" stroke-width="1.5"/>
+  <use href="#srv" x="428" y="268"/>
+  <text x="468" y="280" class="t2">노드 2</text>
+  <text x="468" y="298" class="s2">레이블 없음 → 더하는 값 없음</text>
+  <rect x="416" y="320" width="312" height="52" rx="10" fill="#ffffff" stroke="#d1d5db" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <text x="572" y="351" class="note" text-anchor="middle">노드 3 — 필터링에서 빠짐</text>
+  <text x="380" y="426" class="note" text-anchor="middle">노드 3의 레이블과 고른 노드는 예시 — weight는 규칙마다 1에서 100 사이</text>
+</svg>

@@ -1,6 +1,5 @@
 {
   "_comment": "태그 주소에 쓸 영문 이름. 한글 그대로 쓰면 북마크나 공유할 때 %ED%81%B4… 처럼 알아볼 수 없는 문자열이 된다. 화면에 보이는 태그 이름은 왼쪽(한글) 그대로다.",
-
   "클린 코드": "clean-code",
   "리팩터링": "refactoring",
   "알고리즘": "algorithm",
@@ -118,5 +117,6 @@
   "컨슈머": "consumer",
   "리밸런싱": "rebalancing",
   "재시도": "retry",
-  "복제": "replication"
+  "복제": "replication",
+  "컨트롤러": "controller"
 }
