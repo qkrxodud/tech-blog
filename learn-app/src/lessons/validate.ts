@@ -28,7 +28,13 @@ export function validateLesson(lesson: Lesson): string[] {
     if (!lesson.section) errors.push(where('section 없음'))
     if (!lesson.steps.some((s) => s.lab)) errors.push(where('실습 카드(step.lab)가 있는 단계가 없음'))
   }
+  const sources = new Map((lesson.sources ?? []).map((c) => [c.id, c.code.split('\n').length]))
   for (const s of lesson.steps) {
+    if (s.source) {
+      const n = sources.get(s.source.id)
+      if (n === undefined) errors.push(where(`step ${s.id}: source "${s.source.id}" 없음`))
+      else for (const [a, b] of s.source.lines ?? []) if (a < 1 || b < a || b > n) errors.push(where(`step ${s.id}: 줄 범위 ${a}-${b}가 코드(${n}줄) 밖`))
+    }
     if (s.lab) {
       if (!s.lab.commands.length) errors.push(where(`step ${s.id} lab: 명령 0개`))
       for (const c of s.lab.commands) {

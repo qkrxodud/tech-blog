@@ -3,6 +3,7 @@
 @import './styles/panels.css';
 @import './styles/overview.css';
 @import './styles/lab.css';
+@import './styles/code.css';
 
 /* 토큰. 타입 스케일은 11 / 13 / 15 / 18 / 24 다섯 단계만 쓴다. */
 :root {

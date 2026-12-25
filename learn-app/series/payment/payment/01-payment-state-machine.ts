@@ -137,9 +137,84 @@ const lesson: Lesson = {
       "ORDINAL로 저장했을 때 상태의 뜻이 바뀌는 모습"
     ]
   },
+  "sources": [
+    {
+      "id": "status",
+      "title": "PaymentStatus — 상태 9개",
+      "lang": "java",
+      "code": "public enum PaymentStatus {\n    READY,              // 결제 생성, 인증 전\n    AUTHENTICATED,      // 결제수단 인증 완료, 승인 전\n    AUTH_FAILED,        // 인증 실패\n    APPROVED,           // 승인 완료, 매입 전\n    APPROVAL_FAILED,    // 승인 거절\n    EXPIRED,            // 승인 요청 없이 유효 시간이 지나 만료\n    CAPTURED,           // 매입 완료(대금 청구 확정)\n    APPROVAL_CANCELED,  // 매입 전 취소(승인 취소)\n    CAPTURE_CANCELED    // 매입 후 취소(매입 취소)\n}"
+    },
+    {
+      "id": "entity",
+      "title": "Payment 엔티티 — 출발 구조",
+      "lang": "java",
+      "code": "@Entity\n@Table(name = \"payment\")\n@Getter\n@NoArgsConstructor(access = AccessLevel.PROTECTED)\npublic class Payment {\n    // id, orderId 생략\n\n    @Column(name = \"amount\", nullable = false, updatable = false, precision = 19, scale = 2)\n    private BigDecimal amount;\n\n    @Enumerated(EnumType.STRING)\n    @Column(name = \"status\", nullable = false, length = 30)\n    private PaymentStatus status;\n\n    @Builder\n    private Payment(String orderId, BigDecimal amount, PaymentStatus status) {\n        this.orderId = orderId;\n        this.amount = amount;\n        this.status = status;\n    }\n\n    public static Payment create(String orderId, BigDecimal amount) {\n        return Payment.builder()\n                .orderId(orderId)\n                .amount(amount)\n                .status(PaymentStatus.READY)\n                .build();\n    }\n\n    public void approve() {\n        this.status = PaymentStatus.APPROVED;\n    }\n\n    public void capture() {\n        this.status = PaymentStatus.CAPTURED;\n    }\n\n    public void cancel() {\n        this.status = PaymentStatus.APPROVAL_CANCELED;\n    }\n    // authenticate(), failAuthentication(), failApproval(), expire()도 같은 모양\n}"
+    },
+    {
+      "id": "allowed",
+      "title": "테스트의 허용 전이 표 ALLOWED",
+      "lang": "java",
+      "code": "static final Map<PaymentStatus, Map<PaymentAction, PaymentStatus>> ALLOWED = Map.of(\n        READY, Map.of(\n                AUTHENTICATE, AUTHENTICATED,\n                FAIL_AUTHENTICATION, AUTH_FAILED,\n                EXPIRE, EXPIRED),\n        AUTHENTICATED, Map.of(\n                APPROVE, APPROVED,\n                FAIL_APPROVAL, APPROVAL_FAILED,\n                EXPIRE, EXPIRED),\n        APPROVED, Map.of(\n                CAPTURE, CAPTURED,\n                CANCEL, APPROVAL_CANCELED),\n        CAPTURED, Map.of(\n                CANCEL, CAPTURE_CANCELED));"
+    },
+    {
+      "id": "contract",
+      "title": "전이 규칙 테스트",
+      "lang": "java",
+      "code": "@ParameterizedTest(name = \"{0} 상태에서 {1} 요청\")\n@MethodSource(\"allCombinations\")\n@DisplayName(\"결제는 허용 표에 있는 다음 단계로만 넘어가고, 표에 없는 요청은 받지 않는다\")\nvoid followsTransitionTable(PaymentStatus from, PaymentAction action) {\n    // given\n    PaymentHandle payment = paymentIn(from);\n    PaymentStatus expected = ALLOWED.getOrDefault(from, Map.of()).get(action);\n\n    // when & then\n    if (isAllowed(expected)) {\n        payment.perform(action);\n        assertThat(payment.status()).isEqualTo(expected);\n        return;\n    }\n    assertThatThrownBy(() -> payment.perform(action))\n            .isInstanceOf(InvalidPaymentTransitionException.class);\n    assertThat(payment.status()).isEqualTo(from);\n}"
+    },
+    {
+      "id": "fail",
+      "title": "출발 구조의 테스트 결과",
+      "lang": "text",
+      "code": "tests=70 failures=61 errors=0 time=0.163s\nFAIL 승인 전에는 매입할 수 없다 | java.lang.AssertionError: Expecting code to raise a throwable.\nFAIL 취소된 결제는 매입할 수 없다 | java.lang.AssertionError: Expecting code to raise a throwable.\nFAIL 취소된 결제는 다시 승인할 수 없다 | java.lang.AssertionError: Expecting code to raise a throwable.\nPASS 승인만 된 결제를 취소하면 승인 취소가 된다\nFAIL 매입까지 끝난 결제를 취소하면 매입 취소가 된다 | org.opentest4j.AssertionFailedError: expected: CAPTURE_CANCELED but was: APPROVAL_CANCELED\nFAIL 인증에 실패한 결제는 승인할 수 없다 | java.lang.AssertionError: Expecting code to raise a throwable.\nFAIL 승인이 거절된 결제는 매입할 수 없다 | java.lang.AssertionError: Expecting code to raise a throwable.\nFAIL READY 상태에서 CAPTURE 요청 | java.lang.AssertionError: Expecting code to raise a throwable.\nFAIL CAPTURED 상태에서 CANCEL 요청 | org.opentest4j.AssertionFailedError: expected: CAPTURE_CANCELED but was: APPROVAL_CANCELED"
+    },
+    {
+      "id": "table",
+      "title": "PaymentStatus — 허용 전이 표와 next()",
+      "lang": "java",
+      "code": "// 허용 전이 표. 여기 없는 (상태, 행위) 조합은 모두 거부한다.\nprivate static final Map<PaymentStatus, Map<PaymentAction, PaymentStatus>> TRANSITIONS =\n        new EnumMap<>(PaymentStatus.class);\n\nstatic {\n    allow(READY, AUTHENTICATE, AUTHENTICATED);\n    allow(READY, FAIL_AUTHENTICATION, AUTH_FAILED);\n    allow(READY, EXPIRE, EXPIRED);\n\n    allow(AUTHENTICATED, APPROVE, APPROVED);\n    allow(AUTHENTICATED, FAIL_APPROVAL, APPROVAL_FAILED);\n    allow(AUTHENTICATED, EXPIRE, EXPIRED);\n\n    allow(APPROVED, CAPTURE, CAPTURED);\n    allow(APPROVED, CANCEL, APPROVAL_CANCELED);\n\n    allow(CAPTURED, CANCEL, CAPTURE_CANCELED);\n}\n\npublic PaymentStatus next(PaymentAction action) {\n    PaymentStatus to = TRANSITIONS.getOrDefault(this, Collections.emptyMap()).get(action);\n    if (Objects.isNull(to)) {\n        throw new InvalidPaymentTransitionException(name(), action.name());\n    }\n    return to;\n}"
+    },
+    {
+      "id": "state",
+      "title": "비교 구현 — State 패턴",
+      "lang": "java",
+      "code": "abstract static class State {\n    abstract PaymentStatus status();\n\n    State authenticate() { return reject(PaymentAction.AUTHENTICATE); }\n    State approve() { return reject(PaymentAction.APPROVE); }\n    State capture() { return reject(PaymentAction.CAPTURE); }\n    State cancel() { return reject(PaymentAction.CANCEL); }\n    // failAuthentication(), failApproval(), expire() 생략\n}\n\nstatic class Approved extends State {\n    PaymentStatus status() { return PaymentStatus.APPROVED; }\n    State capture() { return new Captured(); }\n    State cancel() { return new Terminal(PaymentStatus.APPROVAL_CANCELED); }\n}\n\nstatic class Captured extends State {\n    PaymentStatus status() { return PaymentStatus.CAPTURED; }\n    State cancel() { return new Terminal(PaymentStatus.CAPTURE_CANCELED); }\n}"
+    },
+    {
+      "id": "ssm",
+      "title": "비교 구현 — Spring Statemachine",
+      "lang": "java",
+      "code": "builder.configureTransitions()\n        .withExternal().source(READY).target(AUTHENTICATED).event(AUTHENTICATE).and()\n        .withExternal().source(AUTHENTICATED).target(APPROVED).event(APPROVE).and()\n        .withExternal().source(APPROVED).target(CAPTURED).event(CAPTURE).and()\n        .withExternal().source(APPROVED).target(APPROVAL_CANCELED).event(CANCEL).and()\n        .withExternal().source(CAPTURED).target(CAPTURE_CANCELED).event(CANCEL);\n        // 나머지 전이 생략\n\npublic void perform(PaymentAction action) {\n    PaymentStatus from = getStatus();\n    StateMachineEventResult<PaymentStatus, PaymentAction> result = machine\n            .sendEvent(Mono.just(MessageBuilder.withPayload(action).build()))\n            .blockLast();\n    if (isRejected(result)) {\n        throw new InvalidPaymentTransitionException(from.name(), action.name());\n    }\n}\n\n// 이벤트가 거부되어도 예외가 나지 않고 결과 타입이 DENIED 로 돌아온다\nprivate boolean isRejected(StateMachineEventResult<PaymentStatus, PaymentAction> result) {\n    return Objects.isNull(result) || result.getResultType() != StateMachineEventResult.ResultType.ACCEPTED;\n}"
+    },
+    {
+      "id": "exc",
+      "title": "InvalidPaymentTransitionException",
+      "lang": "java",
+      "code": "public InvalidPaymentTransitionException(String status, String action) {\n    super(ErrorCode.INVALID_PAYMENT_TRANSITION, \"Cannot \" + action + \" a payment in \" + status + \" status.\");\n}"
+    },
+    {
+      "id": "ordinal",
+      "title": "상태를 더하기 전과 후의 enum",
+      "lang": "java",
+      "code": "/** 상태를 추가하기 전 버전 */\npublic enum StatusV1 {\n    READY, APPROVED, CAPTURED, CANCELED\n}\n\n/** READY와 APPROVED 사이에 AUTHENTICATED를 추가한 버전 */\npublic enum StatusV2 {\n    READY, AUTHENTICATED, APPROVED, CAPTURED, CANCELED\n}"
+    },
+    {
+      "id": "schema",
+      "title": "schema.sql",
+      "lang": "sql",
+      "code": "create table if not exists payment (\n    id       bigint         not null auto_increment,\n    order_id varchar(64)    not null,\n    amount   decimal(19, 2) not null,\n    status   varchar(30)    not null,\n    primary key (id),\n    unique key uk_payment_order_id (order_id)\n);"
+    },
+    {
+      "id": "result",
+      "title": "1장 완성 코드의 테스트 결과",
+      "lang": "text",
+      "code": "결제 서버: tests=1 failures=0 errors=0\n결제 상태 바꾸기 — 허용 전이 표: tests=70 failures=0 errors=0\n결제 상태 바꾸기 — State 패턴(비교 구현): tests=70 failures=0 errors=0\n결제 상태 바꾸기 — Spring Statemachine(비교 구현): tests=70 failures=0 errors=0\n저장 구조를 서버가 직접 만들게 두면: tests=1 failures=0 errors=0\n    hibernate status column_type = enum('APPROVAL_CANCELED','APPROVAL_FAILED','APPROVED','AUTHENTICATED','AUTH_FAILED','CAPTURED','CAPTURE_CANCELED','EXPIRED','READY')\n결제 기록 — 실제 보관함에서: tests=2 failures=0 errors=0\n    status column_type = varchar(30)\n상태를 남기는 방식 비교 — 실제 보관함에서: tests=4 failures=0 errors=0\n    stored ordinal=1, V2 ordinal=AUTHENTICATED, V2 string=APPROVED\n    enum insert error: Data truncated for column 'enum_status' at row 1\ntotal 218\ncoverage INSTRUCTION 100%, BRANCH 100%, LINE 100%, COMPLEXITY 100%, METHOD 100%, CLASS 100%"
+    }
+  ],
   "steps": [
     {
       "id": "s1",
+      "source": {"id": "status", "lines": [[2, 10]], "caption": "상태 9개입니다. 취소는 매입 전이면 `APPROVAL_CANCELED`, 매입 후면 `CAPTURE_CANCELED`로 갈라집니다."},
       "title": "결제는 인증, 승인, 매입, 취소로 나뉜다",
       "detail": [
         "카드 결제는 고객, 가맹점 서버, PG(결제대행사), 카드사 사이에서 몇 단계로 나뉘어 진행됩니다. **인증**은 카드사가 이 거래를 허용해도 되는지 확인하는 과정이고, 고객이 결제창에서 카드사 인증을 마치면 `AUTHENTICATED`가 됩니다. **승인**은 가맹점 서버가 승인을 요청해 최종 결제 결과를 받는 단계이고, 끝나면 `APPROVED`입니다.",
@@ -348,6 +423,7 @@ const lesson: Lesson = {
     },
     {
       "id": "s2",
+      "source": {"id": "entity", "lines": [[30, 40]], "caption": "각 메서드는 지금 상태가 무엇인지 보지 않고 **목표 상태를 그대로 대입**합니다."},
       "title": "변경 메서드는 지금 상태를 보지 않는다",
       "detail": [
         "출발 코드는 결제 상태를 enum 하나로 두고, 결제는 `Payment.create()`로 만들며, 상태는 setter가 아니라 `approve()`, `capture()`, `cancel()`처럼 의도가 드러나는 메서드로만 바꿉니다.",
@@ -460,6 +536,7 @@ const lesson: Lesson = {
     },
     {
       "id": "s3",
+      "source": {"id": "allowed", "lines": [[10, 12]], "caption": "허용 표에서 매입(`CAPTURE`)은 `APPROVED`에만 있지만, 출발 코드에서는 `READY`에 매입을 요청해도 `CAPTURED`가 되었습니다."},
       "title": "승인 전 결제에 매입을 요청해도 매입된다",
       "detail": [
         "테스트는 결제를 `perform(action)`과 `status()`로만 다루는 `PaymentTransitionContract`로 만들고, 허용되는 전이만 적은 표(`ALLOWED`)에 없는 조합은 모두 거부되어야 한다고 적었습니다.",
@@ -548,6 +625,7 @@ const lesson: Lesson = {
     },
     {
       "id": "s4",
+      "source": {"id": "contract", "lines": [[7, 7], [15, 17]], "caption": "표에 없는 조합은 예외가 나고 상태가 그대로여야 하는데, 거부되어야 할 54개 조합 중 47개가 예외 없이 실행되었습니다."},
       "title": "거부되어야 할 조합이 예외 없이 실행된다",
       "detail": [
         "63개 조합 기준으로 실패는 두 종류로 나뉩니다. 첫째, 거부되어야 할 54개 조합 중 **47개가 예외 없이 실행**되었습니다. 40개는 상태가 바뀌었고(승인 전 매입, 취소 후 재승인, 인증 실패 후 승인 등), 7개는 `APPROVED`에서 다시 승인하는 경우처럼 같은 상태를 다시 대입했습니다.",
@@ -634,6 +712,7 @@ const lesson: Lesson = {
     },
     {
       "id": "s5",
+      "source": {"id": "entity", "lines": [[38, 40]], "caption": "`cancel()`은 언제나 `APPROVAL_CANCELED`를 대입해서, 매입까지 끝난 결제를 취소해도 승인 취소가 됩니다."},
       "title": "매입이 끝난 결제를 취소해도 승인 취소가 된다",
       "detail": [
         "출발 구조의 `cancel()`은 언제나 `APPROVAL_CANCELED`를 대입합니다. 그래서 매입까지 끝난 결제를 취소해도 `CAPTURE_CANCELED`가 아니라 `APPROVAL_CANCELED`가 되었습니다. 승인만 된 결제를 취소하는 테스트는 이 때문에 우연히 맞았습니다.",
@@ -720,6 +799,7 @@ const lesson: Lesson = {
     },
     {
       "id": "s6",
+      "source": {"id": "status", "lines": [[9, 10]], "caption": "상태가 한 필드에 있으면 취소가 두 갈래로 나뉘는 분기가 **전이 표 한 곳에** 모입니다."},
       "title": "결정 1. 인증·승인·매입을 상태 필드 하나에 둔다",
       "detail": [
         "이 장에서는 인증·승인·매입을 하나의 상태 필드에 모두 두기로 했습니다. 취소가 매입 여부에 따라 `APPROVAL_CANCELED`와 `CAPTURE_CANCELED`로 갈라져야 하는데, 상태가 한 필드에 있으면 **이 분기가 전이 표 한 곳에** 모입니다.",
@@ -827,6 +907,7 @@ const lesson: Lesson = {
     },
     {
       "id": "s7",
+      "source": {"id": "table", "lines": [[14, 14], [20, 26]], "caption": "`capture()`는 `changeStatus()`를 거쳐 `next()`에 묻고, 표에 없는 조합이면 `InvalidPaymentTransitionException`이 납니다."},
       "title": "결정 2. 변경 메서드가 허용 전이 표를 거친다",
       "detail": [
         "이 장에서는 enum에 허용 전이 표를 두고, 엔티티의 변경 메서드가 그 표를 거쳐서만 상태를 바꾸기로 했습니다. `capture()`는 `changeStatus()`를 거쳐 `next()`에 묻고, 표에 없는 조합이면 `InvalidPaymentTransitionException`이 납니다.",
@@ -912,6 +993,7 @@ const lesson: Lesson = {
     },
     {
       "id": "s8",
+      "source": {"id": "state", "lines": [[6, 6], [11, 14]], "caption": "기본 구현이 모든 행위를 `reject()`로 거부하고, 상태 클래스가 허용되는 행위만 재정의합니다."},
       "title": "비교. State 패턴은 기본 구현이 모두 거부한다",
       "detail": [
         "State 패턴은 기본 구현이 모든 행위를 거부하고, 상태 클래스가 허용되는 행위만 재정의합니다. 승인 전 결제에 매입을 요청하면 기본 구현의 `reject()`에서 걸려 `READY`가 그대로 남습니다.",
@@ -996,6 +1078,7 @@ const lesson: Lesson = {
     },
     {
       "id": "s9",
+      "source": {"id": "ssm", "lines": [[14, 16], [19, 22]], "caption": "이벤트가 거부되어도 예외가 나지 않고 결과 타입이 `DENIED`로 돌아와서, 예외로 바꾸는 코드를 직접 붙였습니다."},
       "title": "비교. Spring Statemachine은 거부를 예외로 바꿔야 한다",
       "detail": [
         "Spring Statemachine은 상태·이벤트·전이를 빌더로 선언합니다. 이벤트가 거부되어도 예외가 나지 않고 결과 타입이 `DENIED`로 돌아와서, 예외로 바꾸는 코드를 직접 붙여야 했습니다. 같은 70개 테스트를 통과했고 **47줄**이었습니다.",
@@ -1080,6 +1163,7 @@ const lesson: Lesson = {
     },
     {
       "id": "s10",
+      "source": {"id": "exc", "lines": [[1, 3]], "caption": "원래 상태와 시도한 행위를 이름(`String`)으로 받아 로그용 문장에 담습니다."},
       "title": "결정 3. 허용되지 않은 전이는 예외로 알린다",
       "detail": [
         "이 장에서는 허용되지 않은 전이를 예외로 알리기로 했습니다. 성공 여부를 반환하면 호출하는 쪽이 반환값을 확인하지 않을 때 잘못된 전이가 그대로 지나가고, 아무 일도 하지 않으면 조용히 넘어갑니다. 예외는 확인을 빠뜨려도 **호출이 그 자리에서 멈춥니다**.",
@@ -1191,6 +1275,7 @@ const lesson: Lesson = {
     },
     {
       "id": "s11",
+      "source": {"id": "ordinal", "lines": [[3, 3], [8, 8]], "caption": "V1이 `APPROVED`를 저장하면 숫자 1이 들어가고, V2에서는 1번이 `AUTHENTICATED`입니다."},
       "title": "비교. ORDINAL로 저장하면 상태를 더했을 때 뜻이 바뀐다",
       "detail": [
         "ORDINAL은 enum의 순서 번호를 숫자로 저장합니다. MySQL 8.4(Testcontainers)에서 V1 코드(`READY, APPROVED, CAPTURED, CANCELED`)가 저장한 행을, `READY`와 `APPROVED` 사이에 `AUTHENTICATED`를 끼운 V2 코드가 읽게 했습니다.",
@@ -1278,6 +1363,7 @@ const lesson: Lesson = {
     },
     {
       "id": "s12",
+      "source": {"id": "schema", "lines": [[5, 5]], "caption": "상태를 `varchar(30)` 컬럼에 enum 이름으로 저장합니다."},
       "title": "결정 4. 상태는 varchar(30)에 이름으로, 스키마는 직접 관리한다",
       "detail": [
         "이 장에서는 상태를 `varchar(30)` 컬럼에 enum 이름으로 저장하고, 스키마는 `schema.sql`로 직접 관리하기로 했습니다. `'APPROVED'`로 저장되어 V2에서도 `APPROVED`로 읽혔고, 새 상태도 그대로 저장되었습니다.",
@@ -1362,6 +1448,7 @@ const lesson: Lesson = {
     },
     {
       "id": "s13",
+      "source": {"id": "result", "lines": [[2, 4], [12, 12]], "caption": "전이 규칙 테스트는 세 방식 모두 70개를 통과했고, 전체 218개가 통과했습니다."},
       "title": "1장 완성 코드의 테스트 218개",
       "detail": [
         "출발 구조에서 61개가 실패하던 전이 규칙 테스트가 허용 전이 표 방식에서 **70개 모두 통과**했고, 비교 구현인 State 패턴과 Spring Statemachine도 같은 70개를 통과했습니다.",

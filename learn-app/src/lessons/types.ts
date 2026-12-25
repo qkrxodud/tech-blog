@@ -192,6 +192,9 @@ export interface Step {
   note?: string
   /** 실습 카드 (선택). lab 카테고리 레슨에서 쓴다. 있으면 code 대신 이것을 그린다. */
   lab?: StepLab
+  /** 흐름도 옆 코드 패널에 띄울 코드 (선택). lesson.sources의 id, 강조할 줄 범위(1부터, 양끝 포함),
+   *  패널 머리에 보일 "왜 이 줄인가" 한 문장(설명에서 가져온다) */
+  source?: { id: string; lines?: [number, number][]; caption?: string }
   /** 단계가 시작될 때 먼저 적용되는 패치 (애니메이션 없이) */
   enter?: {
     nodes?: Record<string, NodePatch>
@@ -225,6 +228,15 @@ export interface LessonLab {
   cleanup?: string[]
 }
 
+/** 흐름도 옆에 띄우는 코드 한 덩어리. 글(content/<id>/index.md)의 코드 블록을 그대로 옮긴다. */
+export interface CodeSource {
+  id: string
+  /** 패널 머리에 보이는 이름. 예: "Payment 엔티티 (출발 구조)" */
+  title: string
+  lang?: string
+  code: string
+}
+
 export interface Lesson {
   id: string // 예: "docker-image-container"
   category: Category
@@ -245,6 +257,8 @@ export interface Lesson {
   section?: string
   /** 실습 준비·정리 (실습 카테고리에서 필수) */
   lab?: LessonLab
+  /** 단계별 코드 패널에 쓰는 코드 (선택). 있으면 흐름도 옆에 코드 패널이 생긴다. */
+  sources?: CodeSource[]
 }
 
 /** 연재 하나의 학습 앱 설정 (series/<연재>/course.ts) */

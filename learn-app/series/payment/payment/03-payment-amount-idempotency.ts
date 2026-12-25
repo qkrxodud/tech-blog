@@ -75,9 +75,60 @@ const lesson: Lesson = {
       "같은 주문번호 준비와 0원 준비를 가르는 흐름"
     ]
   },
+  "sources": [
+    {
+      "id": "confirm0",
+      "title": "PaymentConfirmService — 출발 코드, 받은 금액을 그대로 보냄",
+      "lang": "java",
+      "code": "public PaymentResult confirm(ConfirmPaymentCommand command) {\n    Payment payment = paymentRecorder.authenticate(command.orderId());\n    PaymentApproval approval = paymentGateway.approve(command.paymentKey(), payment.getOrderId(), command.amount());\n    return paymentRecorder.recordApproval(command.orderId(), approval);\n}"
+    },
+    {
+      "id": "fail",
+      "title": "출발 코드의 3장 테스트 결과",
+      "lang": "text",
+      "code": "tests=23 failures=10 errors=0 time=16.627s\n## 승인 요청 확인 — 운영 구현\nPASS 승인된 결제에 다른 결제 키로 승인 요청이 오면 받아들이지 않는다 (0.033s)\nFAIL 승인이 거절된 결제에 같은 승인 요청이 다시 오면 카드사에 묻지 않고 거절로 답한다 (0.031s) | com.example.payment.global.error.exception.InvalidPaymentTransitionException: Cannot AUTHENTICATE a payment in APPROVAL_FAILED status.\nPASS 소수 자릿수만 다르게 적은 같은 금액이면 승인한다 (0.037s)\nFAIL 요청 금액이 준비한 금액과 다르면 결제는 준비 상태 그대로다 (0.036s) | org.opentest4j.AssertionFailedError: expected: READY but was: APPROVED\nFAIL 요청 금액이 준비한 금액과 다르면 카드사에 승인을 요청하지 않는다 (0.027s) | java.lang.AssertionError: Expecting empty but was: [100]\nPASS 승인된 결제에 같은 승인 요청이 다시 와도 카드사에는 한 번만 승인을 요청한다 (0.025s)\nFAIL 승인된 결제에 같은 승인 요청이 다시 오면 승인으로 답한다 (0.027s) | com.example.payment.global.error.exception.InvalidPaymentTransitionException: Cannot AUTHENTICATE a payment in APPROVED status.\n## 결제 API\nFAIL 같은 주문번호와 금액으로 다시 준비하면 처음과 같은 준비 응답을 받는다 (0.045s) | org.opentest4j.AssertionFailedError: expected: 201 but was: 500\nFAIL 금액이 0원인 결제는 준비하지 않는다 (0.01s) | org.opentest4j.AssertionFailedError: expected: 400 but was: 201\nFAIL 승인 요청 금액이 준비한 금액과 다르면 금액이 맞지 않는다고 답한다 (0.037s) | org.opentest4j.AssertionFailedError: expected: 400 but was: 200\nFAIL 금액 없이 승인을 요청하면 금액이 올바르지 않다고 답한다 (0.025s) | org.opentest4j.AssertionFailedError: expected: 400 but was: 200\nFAIL 같은 주문번호로 다른 금액을 준비하면 이미 있는 주문이라고 답한다 (0.015s) | org.opentest4j.AssertionFailedError: expected: 409 but was: 500\nFAIL 같은 승인 요청을 다시 보내면 처음과 같은 승인 응답을 받는다 (0.029s) | org.opentest4j.AssertionFailedError: expected: 200 but was: 409\n(통과한 API 테스트 10개 생략)"
+    },
+    {
+      "id": "entity",
+      "title": "Payment 엔티티 — 금액 확인과 결제 키",
+      "lang": "java",
+      "code": "// 결제창 인증 때 PG 가 준 키. 다시 온 승인 요청이 같은 요청인지 이것으로 가린다\n@Column(name = \"payment_key\", length = 200)\nprivate String paymentKey;\n\npublic static Payment create(String orderId, BigDecimal amount) {\n    if (isNotPositive(amount)) {\n        throw new InvalidAmountException(orderId);\n    }\n    return Payment.builder()\n            .orderId(orderId)\n            .amount(amount)\n            .status(PaymentStatus.READY)\n            .build();\n}\n\npublic void authenticate(String paymentKey) {\n    changeStatus(PaymentAction.AUTHENTICATE);\n    this.paymentKey = paymentKey;\n}\n\n// 금액은 값만 비교한다. DB 에서 읽은 15000.00 과 요청의 15000 은 같은 금액이다\npublic void verifyAmount(BigDecimal requested) {\n    if (Objects.isNull(requested)) {\n        throw new InvalidAmountException(orderId);\n    }\n    if (isDifferentAmount(requested)) {\n        throw new AmountMismatchException(orderId);\n    }\n}\n\n// 같은 주문번호로 다시 온 준비 요청. 금액 자체가 틀리면 새 결제를 만들 때와 같이 거부한다\npublic void verifyPreparedAmount(BigDecimal requested) {\n    if (isNotPositive(requested)) {\n        throw new InvalidAmountException(orderId);\n    }\n    if (isDifferentAmount(requested)) {\n        throw new DuplicateOrderException(orderId);\n    }\n}\n\n// 이 결제 키로 승인을 요청해 카드사 답까지 기록한 결제인가. 답을 기록하기 전(AUTHENTICATED)은 아니다\npublic boolean isConfirmedWith(String requestedKey) {\n    return Objects.nonNull(paymentKey)\n            && paymentKey.equals(requestedKey)\n            && status != PaymentStatus.AUTHENTICATED;\n}\n\nprivate boolean isDifferentAmount(BigDecimal requested) {\n    return amount.compareTo(requested) != 0;\n}\n\nprivate static boolean isNotPositive(BigDecimal amount) {\n    return Objects.isNull(amount) || amount.signum() <= 0;\n}"
+    },
+    {
+      "id": "confirm",
+      "title": "PaymentConfirmService — 같은 요청이면 PG를 부르지 않음",
+      "lang": "java",
+      "code": "public PaymentResult confirm(ConfirmPaymentCommand command) {\n    Payment payment = paymentRecorder.authenticate(command);\n    if (payment.isConfirmedWith(command.paymentKey())) {\n        return PaymentResult.from(payment);\n    }\n    PaymentApproval approval = paymentGateway.approve(command.paymentKey(), payment.getOrderId(), payment.getAmount());\n    return paymentRecorder.recordApproval(command.orderId(), approval);\n}"
+    },
+    {
+      "id": "prepare",
+      "title": "PaymentPrepareService — 같은 주문번호로 다시 온 준비",
+      "lang": "java",
+      "code": "// 같은 주문번호가 같은 금액으로 다시 오면 이미 있는 결제를 지금 상태 그대로 돌려준다. 금액이 다르면 거부한다\n@Transactional\npublic PaymentResult prepare(PreparePaymentCommand command) {\n    return paymentRepository.findByOrderId(command.orderId())\n            .map(existing -> repeat(existing, command))\n            .orElseGet(() -> PaymentResult.from(\n                    paymentRepository.save(Payment.create(command.orderId(), command.amount()))));\n}\n\nprivate static PaymentResult repeat(Payment existing, PreparePaymentCommand command) {\n    existing.verifyPreparedAmount(command.amount());\n    return PaymentResult.from(existing);\n}"
+    },
+    {
+      "id": "result",
+      "title": "3장 완성 코드의 테스트 결과",
+      "lang": "text",
+      "code": "승인 요청 확인 — 운영 구현: tests=7 failures=0 errors=0\n결제 금액과 승인 요청 확인: tests=16 failures=0 errors=0\n결제 API: tests=16 failures=0 errors=0\n오류 응답: tests=1 failures=0 errors=0\n결제 승인 — 운영 구현: tests=4 failures=0 errors=0\n(그 밖의 1·2장 테스트 모두 통과)\ntests=270 failures=0 errors=0\ncoverage INSTRUCTION 99.9%, BRANCH 97.6%, LINE 99.5%, COMPLEXITY 99.0%, METHOD 100.0%, CLASS 100.0%"
+    },
+    {
+      "id": "cmpB",
+      "title": "비교 B — 금액을 equals로 비교한 결과",
+      "lang": "text",
+      "code": "FAIL 승인된 결제에 다른 결제 키로 승인 요청이 오면 받아들이지 않는다 (0.709s) | com.example.payment.global.error.exception.AmountMismatchException: Requested amount does not match the prepared amount of order order-….\nFAIL 승인이 거절된 결제에 같은 승인 요청이 다시 오면 카드사에 묻지 않고 거절로 답한다 (0.057s) | com.example.payment.global.error.exception.AmountMismatchException: ...\nFAIL 소수 자릿수만 다르게 적은 같은 금액이면 승인한다 (0.012s) | com.example.payment.global.error.exception.AmountMismatchException: ...\nPASS 요청 금액이 준비한 금액과 다르면 결제는 준비 상태 그대로다 (0.03s)\nPASS 요청 금액이 준비한 금액과 다르면 카드사에 승인을 요청하지 않는다 (0.017s)\nFAIL 승인된 결제에 같은 승인 요청이 다시 와도 카드사에는 한 번만 승인을 요청한다 (0.01s) | com.example.payment.global.error.exception.AmountMismatchException: ...\nFAIL 승인된 결제에 같은 승인 요청이 다시 오면 승인으로 답한다 (0.01s) | com.example.payment.global.error.exception.AmountMismatchException: ..."
+    },
+    {
+      "id": "cmpD",
+      "title": "비교 D — 상태만으로 가린 결과",
+      "lang": "text",
+      "code": "FAIL 승인된 결제에 다른 결제 키로 승인 요청이 오면 받아들이지 않는다 (0.031s) | java.lang.AssertionError: Expecting actual not to be null\n(나머지 6개 통과)"
+    }
+  ],
   "steps": [
     {
       "id": "s1",
+      "source": {"id": "confirm0", "lines": [[3, 3]], "caption": "3장 출발 코드는 승인 요청에 금액을 더하고, **받은 금액을 그대로 PG에 보내도록** 바꿨습니다."},
       "title": "받은 금액을 그대로 PG에 보낸다",
       "detail": [
         "결제창에서 인증을 마친 고객이 돌아올 때 `paymentKey`, `orderId`, `amount`를 함께 받습니다. 3장 출발 코드는 승인 요청에 금액을 더하고, **받은 금액을 그대로 PG에 보내도록** 바꿨습니다.",
@@ -208,6 +259,7 @@ const lesson: Lesson = {
     },
     {
       "id": "s2",
+      "source": {"id": "fail", "lines": [[6, 7], [13, 14]], "caption": "15000원으로 준비한 결제에 100원으로 승인을 요청하자, 결제는 `APPROVED`가 되었고 Mock PG에는 **100원 승인**이 남았습니다(`Expecting empty but was: [100]`)."},
       "title": "15000원 결제가 100원으로 승인된다",
       "detail": [
         "15000원으로 준비한 결제에 100원으로 승인을 요청하자, 결제는 `APPROVED`가 되었고 Mock PG에는 **100원 승인**이 남았습니다(`Expecting empty but was: [100]`).",
@@ -320,6 +372,7 @@ const lesson: Lesson = {
     },
     {
       "id": "s3",
+      "source": {"id": "fail", "lines": [[4, 4], [9, 9], [16, 16]], "caption": "첫 요청에서 이미 `APPROVED`가 된 결제에 인증 전이를 다시 시도하므로, 상태 머신이 `Cannot AUTHENTICATE a payment in APPROVED status.`로 거부하고 API는 **409**로 답했습니다."},
       "title": "같은 승인 요청을 다시 보내면 409로 끝난다",
       "detail": [
         "첫 요청에서 이미 `APPROVED`가 된 결제에 인증 전이를 다시 시도하므로, 상태 머신이 `Cannot AUTHENTICATE a payment in APPROVED status.`로 거부하고 API는 **409**로 답했습니다.",
@@ -417,6 +470,7 @@ const lesson: Lesson = {
     },
     {
       "id": "s4",
+      "source": {"id": "fail", "lines": [[1, 1], [11, 11], [15, 15]], "caption": "같은 주문번호로 다시 준비하면 `order_id`의 고유 키에 걸려 저장이 실패하고, 이 오류를 처리하는 곳이 없어서 **500**이 됩니다."},
       "title": "같은 주문번호로 다시 준비하면 500",
       "detail": [
         "같은 주문번호로 다시 준비하면 `order_id`의 고유 키에 걸려 저장이 실패하고, 이 오류를 처리하는 곳이 없어서 **500**이 됩니다. 금액이 같든 다르든 똑같습니다.",
@@ -508,6 +562,7 @@ const lesson: Lesson = {
     },
     {
       "id": "s5",
+      "source": {"id": "confirm", "lines": [[2, 2], [6, 6]], "caption": "받은 금액을 저장한 금액과 비교하고, 통과하면 PG에는 요청 금액이 아니라 **저장한 금액**을 보냅니다."},
       "title": "결정 1. 저장한 금액과 비교하고, 다르면 PG를 부르지 않는다",
       "detail": [
         "이 장에서는 승인 요청으로 받은 금액을 저장한 금액과 비교하고, 다르면 PG를 부르지 않고 거부하기로 했습니다. 인증된 금액이 준비한 금액과 다르다는 사실을 우리 서버가 알 수 있는 곳은 돌아온 요청의 `amount`뿐입니다.",
@@ -616,6 +671,7 @@ const lesson: Lesson = {
     },
     {
       "id": "s6",
+      "source": {"id": "entity", "lines": [[21, 22], [26, 28], [48, 50]], "caption": "DB에서 다시 읽으면 `15000.00`이 되고 요청 JSON의 금액은 `15000`이지만, `compareTo`로 비교하면 0이라 금액 확인을 통과합니다."},
       "title": "결정 2. 금액은 값만 비교하는 compareTo로",
       "detail": [
         "이 장에서는 금액을 값만 비교하는 `compareTo`로 비교하기로 했습니다. DB 컬럼이 `decimal(19, 2)`라서 다시 읽으면 `15000.00`이 되고, 요청 JSON의 금액은 `15000`입니다.",
@@ -746,6 +802,7 @@ const lesson: Lesson = {
     },
     {
       "id": "s7",
+      "source": {"id": "cmpB", "lines": [[1, 3], [6, 7]], "caption": "`equals`는 DB에서 읽은 `15000.00`과 요청의 `15000`을 다른 금액으로 보고 거부해, 비교 B는 **계약 7개 중 5개가 실패**했습니다."},
       "title": "비교 B. equals로 비교하면 정상 승인까지 거부한다",
       "detail": [
         "`equals`는 수치와 소수 자릿수가 모두 같아야 같다고 봅니다. 그래서 DB에서 읽은 `15000.00`과 요청의 `15000`을 다른 금액으로 보고 `AMOUNT_MISMATCH`로 거부합니다.",
@@ -831,6 +888,7 @@ const lesson: Lesson = {
     },
     {
       "id": "s8",
+      "source": {"id": "entity", "lines": [[22, 28]], "caption": "금액이 다르면 `AMOUNT_MISMATCH`, 금액이 아예 없으면 `INVALID_AMOUNT`로 구분해 400으로 거부합니다."},
       "title": "결정 3. 금액이 다르면 상태를 바꾸지 않고 400으로 거부한다",
       "detail": [
         "이 장에서는 금액이 다르면 결제 상태를 바꾸지 않고 400으로 거부하기로 했습니다. PG에 승인을 요청하지 않았으니 정리할 것이 없고, 클라이언트 버그로 잘못된 금액이 올 수도 있어 **같은 결제로 다시 시도**할 수 있게 둡니다.",
@@ -966,6 +1024,7 @@ const lesson: Lesson = {
     },
     {
       "id": "s9",
+      "source": {"id": "confirm", "lines": [[3, 5]], "caption": "같은 키로 다시 온 요청에는 PG를 다시 부르지 않고 기록된 결과로 답합니다."},
       "title": "결정 4. paymentKey를 저장해 같은 요청에는 기록된 결과로 답한다",
       "detail": [
         "이 장에서는 결제에 `paymentKey`를 저장해, 같은 키로 다시 온 요청에는 PG를 다시 부르지 않고 기록된 결과로 답하기로 했습니다. 응답에 담기는 주문번호, 금액, 상태는 결제 한 행에서 언제든 다시 만들 수 있습니다.",
@@ -1059,6 +1118,7 @@ const lesson: Lesson = {
     },
     {
       "id": "s10",
+      "source": {"id": "cmpD", "lines": [[1, 1]], "caption": "재시도 테스트는 모두 통과했지만 **다른 결제 키로 온 요청까지 승인으로** 답해 계약 7개 중 1개가 실패했습니다."},
       "title": "비교 D. 결제 키 없이 상태만으로 가리면",
       "detail": [
         "비교 D는 결제가 `APPROVED`나 `APPROVAL_FAILED`이면 누가 보냈든 그 결과로 답합니다. 재시도 테스트는 모두 통과했지만 **다른 결제 키로 온 요청까지 승인으로** 답해 계약 7개 중 1개가 실패했습니다.",
@@ -1142,6 +1202,7 @@ const lesson: Lesson = {
     },
     {
       "id": "s11",
+      "source": {"id": "prepare", "lines": [[4, 5], [10, 12]], "caption": "같은 주문번호가 같은 금액으로 다시 오면 이미 있는 결제를 지금 상태로 돌려주고, 금액이 다르면 409로 거부합니다."},
       "title": "결정 5. 같은 주문번호·같은 금액이면 있는 결제를 돌려준다",
       "detail": [
         "이 장에서는 같은 주문번호가 같은 금액으로 다시 오면 이미 있는 결제를 지금 상태로 돌려주고, 금액이 다르면 409로 거부하기로 했습니다. 준비를 재시도한 클라이언트는 처음 요청이 저장됐는지와 상관없이 **201**을 받습니다.",
@@ -1233,6 +1294,7 @@ const lesson: Lesson = {
     },
     {
       "id": "s12",
+      "source": {"id": "entity", "lines": [[5, 8], [52, 54]], "caption": "금액이 0 이하인 준비를 `Payment.create`에서 막아, API가 아닌 경로로 결제를 만들어도 같은 규칙이 적용됩니다."},
       "title": "결정 6. 0 이하 금액은 Payment.create에서 막는다",
       "detail": [
         "이 장에서는 금액이 0 이하인 준비를 `Payment.create`에서 막기로 했습니다. 1장에서 상태 전이 규칙을 `Payment` 안에 둔 것과 같은 이유로, API가 아닌 경로로 결제를 만들어도 같은 규칙이 적용됩니다.",
@@ -1331,6 +1393,7 @@ const lesson: Lesson = {
     },
     {
       "id": "s13",
+      "source": {"id": "result", "lines": [[7, 8]], "caption": "전체 270개(2장까지 241개 + 3장 29개)가 통과했고, 라인 커버리지는 **99.5%**(214줄 중 213줄)입니다."},
       "title": "270개 통과, 비교 구현 4개의 실패",
       "detail": [
         "출발 코드에서 실패하던 10개가 모두 통과했고, 전체 270개(2장까지 241개 + 3장 29개)가 통과했습니다. 라인 커버리지는 **99.5%**(214줄 중 213줄)입니다.",

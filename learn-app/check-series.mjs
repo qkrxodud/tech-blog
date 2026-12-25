@@ -1,6 +1,7 @@
 // 연재 레슨을 빌드 없이 검사한다(여러 세션이 동시에 돌려도 안전 — src/를 건드리지 않음).
 //   node learn-app/check-series.mjs gc [파일 이름 일부…]
 // 참조 오류(validate.ts)와, 설명·이벤트·소개·요약에 나온 `코드`와 두 자리 이상 숫자가 글(content/<id>/index.md)에 있는지 본다.
+// 코드 패널(sources)의 코드는 글의 코드 블록 하나와 글자 그대로 같아야 한다.
 import { readdirSync, readFileSync, existsSync } from 'node:fs'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -18,10 +19,13 @@ for (const cat of readdirSync(SRC, { withFileTypes: true }).filter((d) => d.isDi
     const errs = validateLesson(L)
     const post = join(CONTENT, L.id, 'index.md')
     if (existsSync(post)) {
-      const flat = readFileSync(post, 'utf8').replace(/\s+/g, ' ')
+      const md = readFileSync(post, 'utf8')
+      const flat = md.replace(/\s+/g, ' ')
+      const blocks = [...md.matchAll(/^```[^\n]*\n([\s\S]*?)\n```$/gm)].map((m) => m[1])
+      for (const c of L.sources ?? []) if (!blocks.includes(c.code)) errs.push(`[${L.id}] 코드 패널 "${c.id}"가 글의 코드 블록과 다름`)
       const texts = [L.subtitle, L.intro.problem, ...L.intro.why, ...L.intro.goals, ...L.summary.points, ...(L.summary.commands ?? [])]
       for (const s of L.steps) {
-        texts.push(s.title, ...s.detail, s.note ?? '', s.code ?? '')
+        texts.push(s.title, ...s.detail, s.note ?? '', s.code ?? '', s.source?.caption ?? '')
         for (const e of s.events) texts.push(e.label, e.description)
       }
       for (const t of texts) {

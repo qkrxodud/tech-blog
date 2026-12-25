@@ -75,9 +75,72 @@ const lesson: Lesson = {
       "시간 제한으로 끝난 요청이 PG에는 승인을 남기는 순간"
     ]
   },
+  "sources": [
+    {
+      "id": "tx",
+      "title": "PaymentConfirmService — 출발 코드, 트랜잭션 하나로 묶은 승인",
+      "lang": "java",
+      "code": "@Transactional\npublic PaymentResult confirm(ConfirmPaymentCommand command) {\n    Payment payment = paymentRepository.findByOrderId(command.orderId())\n            .orElseThrow(() -> new PaymentNotFoundException(command.orderId()));\n    payment.authenticate();\n\n    PaymentApproval approval = paymentGateway.approve(command.paymentKey(), payment.getOrderId(), payment.getAmount());\n    if (approval.isDeclined()) {\n        payment.failApproval();\n        throw new PaymentDeclinedException(command.orderId(), approval.getDeclineCode());\n    }\n    payment.approve();\n    return PaymentResult.from(payment);\n}"
+    },
+    {
+      "id": "client0",
+      "title": "PG RestClient 설정 — 출발 코드, 시간 제한 없음",
+      "lang": "java",
+      "code": "@Bean\nRestClient pgRestClient(PgProperties pgProperties) {\n    return RestClient.builder()\n            .baseUrl(pgProperties.getBaseUrl())\n            .requestFactory(new JdkClientHttpRequestFactory(HttpClient.newHttpClient()))\n            .build();\n}"
+    },
+    {
+      "id": "mockpg",
+      "title": "Mock PG 승인 API",
+      "lang": "java",
+      "code": "@PostMapping(\"/v1/payments/confirm\")\npublic ResponseEntity<Object> confirm(@RequestBody ConfirmRequest request) throws InterruptedException {\n    Scenario scenario = scenarioStore.current();\n    scenarioStore.enter(request.orderId());\n    try {\n        Thread.sleep(scenario.getDelay().toMillis());\n    } finally {\n        scenarioStore.leave(request.orderId());\n    }\n    if (scenario.getOutcome().isFail()) {\n        return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)\n                .body(new ErrorResponse(\"FAILED_INTERNAL_SYSTEM_PROCESSING\", \"The gateway failed to process this request.\"));\n    }\n    if (scenario.getOutcome().isDecline()) {\n        return ResponseEntity.status(HttpStatus.BAD_REQUEST)\n                .body(new ErrorResponse(\"CARD_REJECTED\", \"The card company rejected this payment.\"));\n    }\n    // 결제 서버가 이미 기다리기를 그만뒀어도 PG 쪽 승인은 남는다\n    scenarioStore.recordApproval(request.orderId());\n    return ResponseEntity.ok(ConfirmResponse.done(request));\n}"
+    },
+    {
+      "id": "fail",
+      "title": "출발 코드의 테스트 결과",
+      "lang": "text",
+      "code": "tests=13 failures=6 errors=0 time=36.482s\n## 결제 승인 — 운영 구현\nFAIL 카드사 답을 기다리는 승인이 연결 수만큼 있어도 다른 결제를 조회할 수 있다 (1.913s) | org.opentest4j.AssertionFailedError: expected: null but was: org.springframework.transaction.CannotCreateTransactionException: Could not open JPA EntityManager for transaction\nFAIL 카드사 답이 정해진 시간 안에 오지 않으면 기다리지 않고 응답 없음을 알린다 (3.031s) | java.lang.AssertionError: Expecting actual not to be null\nPASS 카드사가 승인하면 결제는 승인 상태가 된다 (0.027s)\nFAIL 카드사가 승인을 거절하면 결제는 승인 거절 상태로 남는다 (0.026s) | org.opentest4j.AssertionFailedError: expected: APPROVAL_FAILED but was: READY\n## 결제 API\nFAIL 카드사가 정해진 시간 안에 답하지 않으면 결과를 알 수 없다고 답한다 (2.046s) | org.opentest4j.AssertionFailedError: expected: 504 but was: 200\nFAIL 카드사가 승인을 거절하면 승인 거절 상태로 답한다 (0.023s) | org.opentest4j.AssertionFailedError: expected: 200 but was: 422\n(통과한 API 테스트 6개 생략)\n## 승인 대기 중 조회 — 운영 설정\nFAIL 카드사 답을 기다리는 승인 요청이 연결 수만큼 있어도 다른 결제를 조회할 수 있다 (0.853s) | org.opentest4j.AssertionFailedError: expected: 200 but was: 500"
+    },
+    {
+      "id": "osivlog",
+      "title": "Open Session In View를 켰을 때 서버 로그",
+      "lang": "text",
+      "code": "Caused by: java.sql.SQLTransientConnectionException: HikariPool-4 - Connection is not available, request timed out after 260ms (total=2, active=2, idle=0, waiting=0)"
+    },
+    {
+      "id": "split",
+      "title": "PaymentConfirmService — 트랜잭션 밖에서 PG 호출",
+      "lang": "java",
+      "code": "@Service\n@RequiredArgsConstructor\npublic class PaymentConfirmService {\n\n    private final PaymentRecorder paymentRecorder;\n    private final PaymentGateway paymentGateway;\n\n    public PaymentResult confirm(ConfirmPaymentCommand command) {\n        Payment payment = paymentRecorder.authenticate(command.orderId());\n        PaymentApproval approval = paymentGateway.approve(command.paymentKey(), payment.getOrderId(), payment.getAmount());\n        return paymentRecorder.recordApproval(command.orderId(), approval);\n    }\n}"
+    },
+    {
+      "id": "recorder",
+      "title": "PaymentRecorder — 기록을 맡는 빈",
+      "lang": "java",
+      "code": "@Component\n@RequiredArgsConstructor\npublic class PaymentRecorder {\n\n    private final PaymentRepository paymentRepository;\n\n    @Transactional\n    public Payment authenticate(String orderId) {\n        Payment payment = find(orderId);\n        payment.authenticate();\n        return payment;\n    }\n\n    @Transactional\n    public PaymentResult recordApproval(String orderId, PaymentApproval approval) {\n        Payment payment = find(orderId);\n        if (approval.isDeclined()) {\n            payment.failApproval();\n            return PaymentResult.from(payment);\n        }\n        payment.approve();\n        return PaymentResult.from(payment);\n    }\n\n    private Payment find(String orderId) {\n        return paymentRepository.findByOrderId(orderId)\n                .orElseThrow(() -> new PaymentNotFoundException(orderId));\n    }\n}"
+    },
+    {
+      "id": "props",
+      "title": "application.properties — OSIV 끄기와 PG 시간 제한",
+      "lang": "properties",
+      "code": "# 웹 요청이 끝날 때까지 영속성 컨텍스트와 DB 연결을 붙잡지 않는다.\n# 켜 두면 트랜잭션을 나눠도 PG 답을 기다리는 동안 연결을 놓지 않는다.\nspring.jpa.open-in-view=false\n\npayment.pg.base-url=http://localhost:8090\n# 시간 제한은 Mock PG 기준으로 정한 값이다. 실제 값은 PG 가 안내하는 승인 처리 시간과\n# 이 서버가 고객에게 약속한 응답 시간을 보고 정한다.\npayment.pg.connect-timeout=1s\npayment.pg.read-timeout=5s"
+    },
+    {
+      "id": "result",
+      "title": "2장 완성 코드의 테스트 결과",
+      "lang": "text",
+      "code": "tests=241 failures=0 errors=0\n카드사 승인 뒤 승인 기록이 실패하면: tests=2 failures=0 errors=0\n카드사 답을 기다리다 그만두면: tests=1 failures=0 errors=0\n결제 승인 — 운영 구현: tests=4 failures=0 errors=0\n결제 승인 — 비교 B': TransactionTemplate 으로 나누기: tests=4 failures=0 errors=0\n결제 API: tests=11 failures=0 errors=0\n승인 대기 중 조회 — 운영 설정: tests=1 failures=0 errors=0\n(1장 테스트 218개 모두 통과)\ncoverage INSTRUCTION 99.6%, BRANCH 87.5%, LINE 98.9%, COMPLEXITY 97.3%, METHOD 100.0%, CLASS 100.0%"
+    },
+    {
+      "id": "compare",
+      "title": "비교 구현들의 테스트 결과",
+      "lang": "text",
+      "code": "tests=13 failures=6 errors=0 time=44.059s\n## 결제 승인 — 비교 A: 하나로 묶고 거절은 실패로 알림\nFAIL 카드사 답을 기다리는 승인이 연결 수만큼 있어도 다른 결제를 조회할 수 있다 (1.82s) | org.opentest4j.AssertionFailedError: expected: null but was: org.springframework.transaction.CannotCreateTransactionException: Could not open JPA EntityManager for transaction\nPASS 카드사 답이 정해진 시간 안에 오지 않으면 기다리지 않고 응답 없음을 알린다 (1.029s)\nPASS 카드사가 승인하면 결제는 승인 상태가 된다 (0.027s)\nFAIL 카드사가 승인을 거절하면 결제는 승인 거절 상태로 남는다 (0.02s) | org.opentest4j.AssertionFailedError: expected: APPROVAL_FAILED but was: READY\n## 결제 승인 — 비교 A': 하나로 묶되 거절로 실패해도 기록은 남김\nFAIL 카드사 답을 기다리는 승인이 연결 수만큼 있어도 다른 결제를 조회할 수 있다 (0.846s) | ... CannotCreateTransactionException ...\nPASS 카드사 답이 정해진 시간 안에 오지 않으면 기다리지 않고 응답 없음을 알린다 (1.024s)\nPASS 카드사가 승인하면 결제는 승인 상태가 된다 (0.02s)\nPASS 카드사가 승인을 거절하면 결제는 승인 거절 상태로 남는다 (0.019s)\n## 결제 승인 — 비교: 같은 클래스 안에서 기록 메서드 부르기\nPASS 카드사 답을 기다리는 승인이 연결 수만큼 있어도 다른 결제를 조회할 수 있다 (0.868s)\nPASS 카드사 답이 정해진 시간 안에 오지 않으면 기다리지 않고 응답 없음을 알린다 (1.025s)\nFAIL 카드사가 승인하면 결제는 승인 상태가 된다 (0.016s) | com.example.payment.global.error.exception.InvalidPaymentTransitionException: Cannot APPROVE a payment in READY status.\nFAIL 카드사가 승인을 거절하면 결제는 승인 거절 상태로 남는다 (0.021s) | org.opentest4j.AssertionFailedError: expected: APPROVAL_FAILED but was: READY\n## 승인 대기 중 조회 — 비교: Open Session In View 켬\nFAIL 카드사 답을 기다리는 승인 요청이 연결 수만큼 있어도 다른 결제를 조회할 수 있다 (0.876s) | org.opentest4j.AssertionFailedError: expected: 200 but was: 500"
+    }
+  ],
   "steps": [
     {
       "id": "s1",
+      "source": {"id": "tx", "lines": [[1, 2], [5, 12]], "caption": "결제를 읽어 인증을 기록하고, PG에 승인을 요청하고, 결과를 기록하는 일을 `@Transactional` 하나로 묶었습니다."},
       "title": "인증 기록, PG 호출, 결과 기록을 트랜잭션 하나로 묶었다",
       "detail": [
         "승인 API(`POST /api/v1/payments/{orderId}/confirm`)는 결제를 읽어 인증을 기록하고, PG에 승인을 요청하고, 결과를 기록하는 일을 `@Transactional` 하나로 묶었습니다. 거절이면 승인 거절로 바꾸고 예외를 던집니다.",
@@ -198,6 +261,7 @@ const lesson: Lesson = {
     },
     {
       "id": "s2",
+      "source": {"id": "tx", "lines": [[8, 11]], "caption": "거절이면 `failApproval()`로 승인 거절 상태로 바꾼 뒤 예외를 던지는데, 그 예외 때문에 트랜잭션이 롤백되면서 승인 거절 기록과 그 앞의 인증 기록까지 함께 사라집니다."},
       "title": "거절을 예외로 알리면 거절 기록이 롤백된다",
       "detail": [
         "거절이면 `failApproval()`로 승인 거절 상태로 바꾼 뒤 예외를 던지는데, 그 예외 때문에 트랜잭션이 롤백되면서 승인 거절 기록과 그 앞의 인증 기록까지 함께 사라집니다.",
@@ -332,6 +396,7 @@ const lesson: Lesson = {
     },
     {
       "id": "s3",
+      "source": {"id": "fail", "lines": [[3, 3], [12, 12]], "caption": "조회는 250ms 뒤 `CannotCreateTransactionException`으로 실패했고, API로 돌린 테스트에서는 **500** 응답이 되었습니다."},
       "title": "PG 답을 기다리는 동안 DB 연결이 바닥난다",
       "detail": [
         "트랜잭션이 PG 호출을 감싸고 있으므로, 승인 한 건은 PG가 답할 때까지 DB 연결 하나를 쥐고 있습니다. 연결이 2개뿐인데 승인 두 건이 모두 PG를 기다리면, PG와 상관없는 조회조차 연결을 얻지 못합니다.",
@@ -461,6 +526,7 @@ const lesson: Lesson = {
     },
     {
       "id": "s4",
+      "source": {"id": "client0", "lines": [[2, 5]], "caption": "출발 코드는 JDK `HttpClient`에 읽기 시간 제한을 주지 않았고, `PgProperties`에는 `baseUrl`만 있어 1초 설정도 읽지 않습니다."},
       "title": "시간 제한이 없어 느린 PG를 끝까지 기다린다",
       "detail": [
         "출발 코드는 JDK `HttpClient`에 읽기 시간 제한을 주지 않았고, PG 설정 클래스(`PgProperties`)에는 `baseUrl`만 있어 1초 설정도 읽지 않습니다. PG가 3초 뒤에 답하게 하자 테스트는 약 3초 뒤 승인으로 끝났습니다.",
@@ -547,6 +613,7 @@ const lesson: Lesson = {
     },
     {
       "id": "s5",
+      "source": {"id": "split", "lines": [[8, 12]], "caption": "인증을 기록하고 커밋한 뒤, 트랜잭션 없이 PG를 호출하고, 새 트랜잭션에서 결과를 기록합니다. PG를 기다리는 동안에는 **연결을 쓰지 않습니다**."},
       "title": "결정 1. PG 승인 호출을 트랜잭션 밖에서 한다",
       "detail": [
         "이 장에서는 트랜잭션을 나눠 PG 승인 호출을 트랜잭션 밖에서 하기로 했습니다. 인증을 기록하고 커밋한 뒤, 트랜잭션 없이 PG를 호출하고, 새 트랜잭션에서 결과를 기록합니다. PG를 기다리는 동안에는 **연결을 쓰지 않습니다**.",
@@ -668,6 +735,7 @@ const lesson: Lesson = {
     },
     {
       "id": "s6",
+      "source": {"id": "recorder", "lines": [[7, 9], [14, 16]], "caption": "인증 기록과 결과 기록은 `PaymentRecorder`의 짧은 트랜잭션에 맡기고, 결과를 기록할 때는 결제를 다시 읽습니다."},
       "title": "결정 2. 기록을 맡는 빈을 따로 둔다",
       "detail": [
         "이 장에서는 기록을 맡는 빈(`PaymentRecorder`)을 따로 두기로 했습니다. 승인 서비스에는 `@Transactional`이 없고, 인증 기록과 결과 기록은 `PaymentRecorder`의 짧은 트랜잭션에 맡깁니다. 결과를 기록할 때는 결제를 다시 읽습니다.",
@@ -771,6 +839,7 @@ const lesson: Lesson = {
     },
     {
       "id": "s7",
+      "source": {"id": "compare", "lines": [[12, 16]], "caption": "승인 테스트는 `Cannot APPROVE a payment in READY status.`로, 거절 테스트는 `APPROVAL_FAILED` 대신 `READY`로 **실패**했습니다."},
       "title": "비교. 같은 클래스 안에서 부르면 트랜잭션이 걸리지 않는다",
       "detail": [
         "같은 클래스 안에 `@Transactional` 기록 메서드를 두고 `this`로 부르면 스프링의 트랜잭션 프록시를 거치지 않습니다. 인증 기록이 저장되지 않았고, 결과를 기록할 때 다시 읽은 결제는 여전히 `READY`라서 승인 전이가 거부되었습니다.",
@@ -888,6 +957,7 @@ const lesson: Lesson = {
     },
     {
       "id": "s8",
+      "source": {"id": "recorder", "lines": [[17, 20]], "caption": "거절도 결과로 기록하고 커밋한 뒤, 200 응답의 `status`에 담아 알립니다."},
       "title": "결정 3. 거절도 결과로 기록하고 200의 status로 알린다",
       "detail": [
         "이 장에서는 거절도 결과로 기록하고 커밋한 뒤, 200 응답의 `status`에 담아 알리기로 했습니다. 카드사의 거절은 요청이 잘못된 것이 아니라 결제가 정상적으로 처리된 결과라고 보았습니다.",
@@ -979,6 +1049,7 @@ const lesson: Lesson = {
     },
     {
       "id": "s9",
+      "source": {"id": "props", "lines": [[1, 3]], "caption": "끄면 인증 기록과 결과 기록 트랜잭션이 끝날 때마다 연결을 반납해, **PG를 기다리는 동안 다른 조회가 연결을 얻습니다**."},
       "title": "결정 4. Open Session In View를 끈다",
       "detail": [
         "이 장에서는 Open Session In View를 끄기로(`spring.jpa.open-in-view=false`) 했습니다. 이 설정은 웹 요청이 끝날 때까지 영속성 컨텍스트와 그 DB 연결을 요청에 묶어 두고, Spring Boot에서는 기본으로 켜져 있습니다.",
@@ -1095,6 +1166,7 @@ const lesson: Lesson = {
     },
     {
       "id": "s10",
+      "source": {"id": "osivlog", "lines": [[1, 1]], "caption": "웹 요청이 끝날 때까지 연결이 요청에 묶여 있어, 서비스에서 트랜잭션을 나눠도 PG를 기다리는 동안 연결을 놓지 않은 것입니다."},
       "title": "비교. 켜 두면 트랜잭션을 나눠도 조회가 500으로 실패한다",
       "detail": [
         "트랜잭션을 나눈 구현에 Open Session In View만 다시 켜서 API 테스트를 돌리자 조회가 **500**으로 실패했습니다. 서버 로그에는 `Connection is not available, request timed out after 260ms`가 남았습니다.",
@@ -1216,6 +1288,7 @@ const lesson: Lesson = {
     },
     {
       "id": "s11",
+      "source": {"id": "props", "lines": [[6, 9]], "caption": "연결 1초, 읽기 5초는 Mock PG를 기준으로 정한 값이고 근거가 있는 운영 값은 아닙니다."},
       "title": "결정 5. PG 호출에 연결 1초, 읽기 5초 시간 제한을 둔다",
       "detail": [
         "이 장에서는 PG 호출에 연결 1초, 읽기 5초 시간 제한을 두기로 했습니다. Mock PG를 기준으로 정한 값이고 근거가 있는 운영 값은 아닙니다. 시간 안에 답이 오지 않으면 결제를 `AUTHENTICATED`로 둔 채 **504와 `PAYMENT_GATEWAY_NO_RESPONSE`**로 답합니다.",
@@ -1334,6 +1407,7 @@ const lesson: Lesson = {
     },
     {
       "id": "s12",
+      "source": {"id": "mockpg", "lines": [[1, 1], [6, 6], [10, 17]], "caption": "승인 API `POST /v1/payments/confirm`은 시나리오의 지연 시간만큼 기다렸다가 승인(200), 거절(400), 서버 오류(500) 중 하나로 답합니다."},
       "title": "결정 6. Mock PG를 실제 HTTP로 답하는 별도 모듈로 만든다",
       "detail": [
         "이 장에서는 Mock PG를 실제 HTTP로 답하는 별도 모듈로 직접 만들기로 했습니다. 읽기 시간 제한은 `JdkClientHttpRequestFactory`가 실제 HTTP 요청에서 거는 것이라, 인터페이스를 가짜로 대신하면 **시간 제한 설정을 지나가지 않습니다**.",
@@ -1410,6 +1484,7 @@ const lesson: Lesson = {
     },
     {
       "id": "s13",
+      "source": {"id": "result", "lines": [[1, 1], [9, 9]], "caption": "전체 241개(1장 218개 + 2장 23개)가 통과했고, 라인 커버리지는 98.9%입니다."},
       "title": "241개 테스트 통과, k6 조회 p95 10.09ms",
       "detail": [
         "전체 241개(1장 218개 + 2장 23개)가 통과했고, 출발 코드에서 실패하던 6개도 모두 통과했습니다. 라인 커버리지는 98.9%입니다. 계약을 지키지 못하는 비교 구현은 `./gradlew knownFailingTest`로 따로 돌려 13개 중 6개 실패를 기록합니다.",

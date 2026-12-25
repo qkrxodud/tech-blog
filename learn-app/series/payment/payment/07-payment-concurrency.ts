@@ -106,9 +106,84 @@ const lesson: Lesson = {
       "`job_lock`을 맡은 서버 한 대만 PG를 조회하는 모습"
     ]
   },
+  "sources": [
+    {
+      "id": "find",
+      "title": "PaymentRecorder.find — 출발 코드의 잠그지 않는 읽기",
+      "lang": "java",
+      "code": "// src/main/java/com/example/payment/application/payment/PaymentRecorder.java (ch07-start)\nprivate Payment find(String orderId) {\n    return paymentRepository.findByOrderId(orderId)\n            .orElseThrow(() -> new PaymentNotFoundException(orderId));\n}"
+    },
+    {
+      "id": "overTest",
+      "title": "PaymentLockContract — 남은 금액을 넘는 동시 취소",
+      "lang": "java",
+      "code": "// src/test/java/com/example/payment/application/payment/PaymentLockContract.java\n@Test\n@DisplayName(\"남은 금액을 함께 넘는 취소 두 건이 동시에 오면 나중 취소는 남은 금액보다 크다고 받지 않는다\")\nvoid laterCancelOverBalanceIsRefused() {\n    String orderId = approvedOrder();\n\n    Attempt<CancelResult> later = cancelTogether(orderId, \"cancel-1\", \"cancel-2\");\n\n    assertThat(later.errorCode()).isEqualTo(ErrorCode.CANCEL_AMOUNT_EXCEEDS_BALANCE);\n}\n\n// 먼저 보낸 10000원 취소가 요청을 남기다 붙잡힌 동안 두 번째 10000원 취소를 보낸다. 두 번째 취소의 결과를 돌려준다\nAttempt<CancelResult> cancelTogether(String orderId, String firstKey, String laterKey) {\n    slowWrites.holdNewCancel();\n    CompletableFuture<Attempt<CancelResult>> first = Attempt.start(\n            () -> paymentCancelService.cancel(cancelRequest(orderId, firstKey)));\n    slowWrites.awaitHeld();\n    Attempt<CancelResult> later = Attempt.of(() -> paymentCancelService.cancel(cancelRequest(orderId, laterKey)));\n    assertThat(first.join().isAnswered()).as(\"먼저 보낸 취소의 답: %s\", first.join().failure()).isTrue();\n    return later;\n}"
+    },
+    {
+      "id": "startFail",
+      "title": "출발 구조의 7장 테스트 결과",
+      "lang": "text",
+      "code": "tests=27 failures=15 errors=0 time=73.712s\n## 서버 여러 대의 주기 작업 — 운영 구현\nFAIL 서버 두 대가 같은 때 망취소 보정을 돌려도 결과 모름 결제마다 카드사에 취소는 한 번만 보낸다 (4.718s) | java.lang.AssertionError: [결제마다 카드사에 보낸 취소 횟수] Expecting ArrayList: [2, 2, 2] to contain only: [1] element(s) not found: [1] and element(s) not expected: [2, 2, 2]\nPASS 서버 두 대가 같은 때 받은 알림을 처리해도 남은 금액은 카드사 잔액과 같다 (1.765s)\nFAIL 서버 두 대가 같은 때 보정을 돌려도 결과 모름 취소가 있는 결제마다 카드사 조회는 한 번이다 (3.43s) | java.lang.AssertionError: [결제마다 카드사 조회 횟수] Expecting ArrayList: [2, 2, 2] to contain only: [1] element(s) not found: [1] and element(s) not expected: [2, 2, 2]\nPASS 서버 두 대가 같은 때 보정을 돌려도 결과 모름 결제는 카드사와 같은 승인으로 맞춰진다 (3.385s)\nFAIL 서버 두 대가 같은 때 받은 알림을 처리해도 알림이 온 결제마다 카드사 조회는 한 번이다 (1.681s) | java.lang.AssertionError: [결제마다 카드사 조회 횟수] Expecting ArrayList: [2, 1, 1] to contain only: [1] but the following element(s) were unexpected: [2]\nFAIL 서버 두 대가 같은 때 보정을 돌려도 결과 모름 결제마다 카드사 조회는 한 번이다 (3.362s) | java.lang.AssertionError: [결제마다 카드사 조회 횟수] Expecting ArrayList: [2, 2, 2] to contain only: [1] element(s) not found: [1] and element(s) not expected: [2, 2, 2]\n## 카드사 답을 기다리는 결제에 다시 온 승인 — 운영 구현\nPASS 카드사 답을 기다리는 결제에 다른 결제 키로 승인이 오면 지금 상태에서는 할 수 없다고 답한다 (0.846s)\nPASS 카드사 답을 기다리는 결제에 다른 결제 키로 승인이 와도 카드사에 요청하지 않는다 (0.844s)\nPASS 카드사 답을 기다리는 결제에 같은 결제 키로 승인이 다시 오면 카드사에 다시 요청하지 않는다 (0.836s)\nFAIL 카드사 답을 기다리는 결제에 같은 결제 키로 승인이 다시 와도 할 수 없다고 답하지 않는다 (0.836s) | org.opentest4j.AssertionFailedError: [다시 온 승인의 답: com.example.payment.global.error.exception.InvalidPaymentTransitionException: Cannot AUTHENTICATE a payment in AUTHENTICATED status.] expected: null but was: INVALID_PAYMENT_TRANSITION\n## 같은 결제를 바꾸는 동시 기록 — 운영 구현\nFAIL 다른 결제 키로 승인 두 건이 동시에 오면 카드사에는 한 건만 승인된다 (1.055s) | org.opentest4j.AssertionFailedError: expected: 1 but was: 2\nFAIL 남은 금액을 함께 넘는 취소 두 건이 동시에 오면 나중 취소는 남은 금액보다 크다고 받지 않는다 (1.083s) | org.opentest4j.AssertionFailedError: expected: CANCEL_AMOUNT_EXCEEDS_BALANCE but was: null\nPASS 부분 취소 두 건의 기록이 겹쳐도 보정 없이 우리 남은 금액이 카드사 잔액과 같다 (2.405s)\nFAIL 같은 결제 키로 승인 두 건이 동시에 와도 카드사에는 승인을 한 번만 요청한다 (1.048s) | org.opentest4j.AssertionFailedError: expected: 1 but was: 2\nPASS 같은 Idempotency-Key 로 취소 두 건이 동시에 와도 카드사에서는 한 번만 취소된다 (1.065s)\nPASS 같은 Idempotency-Key 로 취소 두 건이 동시에 와도 취소 기록은 하나만 남는다 (1.075s)\nFAIL 알림 반영이 끝나기 전에 승인 답 기록이 겹쳐도 결제는 카드사와 같다 (1.175s) | java.lang.AssertionError: [카드사 상태 CANCELED 와 짝] Expecting Set12: [CAPTURE_CANCELED, APPROVAL_CANCELED] to contain: [APPROVED] but could not find the following element(s): [APPROVED]\nPASS 같은 결제 키로 승인 두 건이 동시에 와도 서버 오류로 답하지 않는다 (1.053s)\nFAIL 남은 금액을 함께 넘는 취소 두 건이 동시에 오면 카드사에는 한 건만 보낸다 (1.071s) | org.opentest4j.AssertionFailedError: expected: 1 but was: 2\nPASS 남은 금액을 함께 넘는 취소 두 건이 동시에 와도 카드사에서 취소된 금액은 결제 금액을 넘지 않는다 (1.074s)\n## 같은 주문의 동시 준비 — 운영 구현\nPASS 같은 주문을 다른 금액으로 동시에 준비해도 결제 금액은 먼저 준비한 금액이다 (1.039s)\nPASS 같은 주문을 같은 금액으로 동시에 두 번 준비해도 결제는 하나만 생긴다 (1.034s)\nFAIL 같은 주문을 다른 금액으로 동시에 준비하면 나중 준비는 이미 있는 주문이라고 받지 않는다 (1.023s) | org.opentest4j.AssertionFailedError: expected: DUPLICATE_ORDER but was: INTERNAL_ERROR\n## 겹쳐 온 요청 — 결제 API\nFAIL 같은 주문을 같은 금액으로 동시에 두 번 준비하면 나중 준비도 준비 응답을 받는다 (1.059s) | org.opentest4j.AssertionFailedError: expected: 201 but was: 500\nFAIL 카드사 답을 기다리는 결제에 같은 승인 요청을 다시 보내면 확인 중이라고 답한다 (0.857s) | org.opentest4j.AssertionFailedError: expected: 202 but was: 409"
+    },
+    {
+      "id": "version",
+      "title": "비교 — 변경 번호 비교",
+      "lang": "java",
+      "code": "// src/test/java/com/example/payment/infrastructure/persistence/payment/comparison/VersionCheckPaymentRepository.java\nprivate void checkVersionBeforeCommit(Payment payment) {\n    Long readVersion = jdbcTemplate.queryForObject(\"select version from payment where id = ?\", Long.class, payment.getId());\n    TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {\n        @Override\n        public void beforeCommit(boolean readOnly) {\n            int changed = jdbcTemplate.update(\"update payment set version = version + 1 where id = ? and version = ?\",\n                    payment.getId(), readVersion);\n            if (changed == 0) {\n                throw new InvalidPaymentTransitionException(payment.getStatus().name(), \"CHANGE_CONCURRENTLY\");\n            }\n        }\n    });\n}"
+    },
+    {
+      "id": "versionFail",
+      "title": "비교 — @Version 그대로의 실패",
+      "lang": "text",
+      "code": "FAIL 남은 금액을 함께 넘는 취소 두 건이 동시에 오면 나중 취소는 남은 금액보다 크다고 받지 않는다 (1.122s) | org.opentest4j.AssertionFailedError: expected: CANCEL_AMOUNT_EXCEEDS_BALANCE but was: null\nFAIL 남은 금액을 함께 넘는 취소 두 건이 동시에 오면 카드사에는 한 건만 보낸다 (1.084s) | org.opentest4j.AssertionFailedError: expected: 1 but was: 2\nFAIL 같은 결제 키로 승인 두 건이 동시에 와도 서버 오류로 답하지 않는다 (1.051s) | org.opentest4j.AssertionFailedError: [나중 승인의 답: org.springframework.orm.ObjectOptimisticLockingFailureException: Unexpected row count (expected row count 1 but was 0) [update payment set authenticated_at=?,payment_key=?,status=?,version=? where id=? and version=?] for entity [com.example.payment.domain.payment.Payment with id '9']] Expecting value to be false but\n(나머지 7개 통과)"
+    },
+    {
+      "id": "lock",
+      "title": "SpringDataPaymentRepository — 결제 줄 잠금",
+      "lang": "java",
+      "code": "// src/main/java/com/example/payment/infrastructure/persistence/payment/SpringDataPaymentRepository.java\n// 7장: MySQL 에서는 select … for update 로 읽는다\n@Lock(LockModeType.PESSIMISTIC_WRITE)\n@Query(\"select p from Payment p where p.orderId = :orderId\")\nOptional<Payment> findLockedByOrderId(@Param(\"orderId\") String orderId);"
+    },
+    {
+      "id": "claim",
+      "title": "비교 — 결제마다 점유",
+      "lang": "java",
+      "code": "// src/test/java/com/example/payment/application/payment/comparison/RowClaimJobs.java\nprivate List<String> claimApprovalTargets(Instant requestedBefore) {\n    String claim = newClaim();\n    Instant now = clock.instant();\n    jdbcTemplate.update(\"update payment set claimed_by = ?, claimed_until = ? where \" + APPROVAL_TARGETS\n            + \" and (claimed_until is null or claimed_until <= ?) order by authenticated_at limit 100\",\n            claim, Timestamp.from(now.plus(CLAIM)), Timestamp.from(requestedBefore), Timestamp.from(now));\n    return claimedOrders(claim);\n}"
+    },
+    {
+      "id": "tryLock",
+      "title": "JobLockRepositoryAdapter — 작업 잠금 맡기",
+      "lang": "java",
+      "code": "// src/main/java/com/example/payment/infrastructure/persistence/job/JobLockRepositoryAdapter.java\n@Override\npublic boolean tryLock(String job, String owner, Instant now, Instant lockedUntil) {\n    int locked = jdbcTemplate.update(\n            \"update job_lock set locked_by = ?, locked_until = ? where name = ? and locked_until <= ?\",\n            owner, Timestamp.from(lockedUntil), job, Timestamp.from(now));\n    return locked == 1;\n}\n\n@Override\npublic void unlock(String job, String owner, Instant now) {\n    jdbcTemplate.update(\"update job_lock set locked_until = ? where name = ? and locked_by = ?\",\n            Timestamp.from(now), job, owner);\n}"
+    },
+    {
+      "id": "prepare",
+      "title": "PaymentPrepareService — 중복 거부 뒤 다시 읽기",
+      "lang": "java",
+      "code": "// src/main/java/com/example/payment/application/payment/PaymentPrepareService.java\npublic PaymentResult prepare(PreparePaymentCommand command) {\n    try {\n        return paymentPrepareRecorder.prepare(command);\n    } catch (DataIntegrityViolationException duplicated) {\n        return paymentPrepareRecorder.prepareAgain(command)\n                .orElseThrow(() -> duplicated);\n    }\n}"
+    },
+    {
+      "id": "sameKey",
+      "title": "PaymentCancelRecorder.request — 같은 키 취소",
+      "lang": "java",
+      "code": "// src/main/java/com/example/payment/application/payment/PaymentCancelRecorder.java\n// 같은 Idempotency-Key 로 이미 받은 취소가 결과를 남겼으면 그 결과를 돌려준다.\n// 아직 카드사 답을 남기지 못한 취소면 같은 키로 카드사에 다시 보낸다(5장 결정 5 — 카드사도 같은 키에는 다시 취소하지 않는다).\n// 새 취소면 받을 수 있는지 보고 카드사 답을 기다리는 취소로 남긴다\n@Transactional\npublic CancelAttempt request(CancelPaymentCommand command) {\n    Payment payment = find(command.orderId());\n    CancelRequest request = requestOf(command);\n    PaymentCancel repeated = payment.findRepeatedCancel(request).orElse(null);\n    if (Objects.isNull(repeated)) {\n        PaymentCancel cancel = payment.requestCancel(request, clock.instant());\n        return CancelAttempt.send(payment.getPaymentKey(), cancel.getAmount());\n    }\n    if (repeated.isAwaitingResult()) {\n        return CancelAttempt.send(payment.getPaymentKey(), repeated.getAmount());\n    }\n    return CancelAttempt.repeat(CancelResults.of(payment, repeated));\n}"
+    },
+    {
+      "id": "authenticate",
+      "title": "PaymentRecorder.authenticate — 같은 결제 키 승인",
+      "lang": "java",
+      "code": "// src/main/java/com/example/payment/application/payment/PaymentRecorder.java\n@Transactional\npublic ConfirmAttempt authenticate(ConfirmPaymentCommand command) {\n    Payment payment = find(command.orderId());\n    payment.verifyAmount(command.amount());\n    if (payment.isRequestedWith(command.paymentKey())) {\n        return ConfirmAttempt.repeat(PaymentResult.from(payment));\n    }\n    payment.authenticate(command.paymentKey(), clock.instant());\n    return ConfirmAttempt.send(payment.getOrderId(), payment.getAmount());\n}"
+    },
+    {
+      "id": "measure",
+      "title": "취소 N=30 측정 결과",
+      "lang": "text",
+      "code": "운영 구현(결제 줄 잠금) | 취소 N=30 #1 | {CANCEL_AMOUNT_EXCEEDS_BALANCE=15, DONE=15} | 응답 ms 중앙 90, 최대 145 | 카드사 취소 요청 15, 취소 15, 카드사 잔액 0, 우리 남은 금액 0\n운영 구현(결제 줄 잠금) | 취소 N=30 #2 | {CANCEL_AMOUNT_EXCEEDS_BALANCE=15, DONE=15} | 응답 ms 중앙 90, 최대 146 | 카드사 취소 요청 15, 취소 15, 카드사 잔액 0, 우리 남은 금액 0\n운영 구현(결제 줄 잠금) | 취소 N=30 #3 | {CANCEL_AMOUNT_EXCEEDS_BALANCE=15, DONE=15} | 응답 ms 중앙 88, 최대 138 | 카드사 취소 요청 15, 취소 15, 카드사 잔액 0, 우리 남은 금액 0\n잠그지 않음 | 취소 N=30 #1 | {CANCEL_AMOUNT_EXCEEDS_BALANCE=9, DONE=15, FAILED=6} | 응답 ms 중앙 65, 최대 77 | 카드사 취소 요청 21, 취소 15, 카드사 잔액 0, 우리 남은 금액 0\n잠그지 않음 | 취소 N=30 #2 | {CANCEL_AMOUNT_EXCEEDS_BALANCE=10, DONE=15, FAILED=5} | 응답 ms 중앙 42, 최대 52 | 카드사 취소 요청 20, 취소 15, 카드사 잔액 0, 우리 남은 금액 0\n잠그지 않음 | 취소 N=30 #3 | {CANCEL_AMOUNT_EXCEEDS_BALANCE=9, DONE=15, FAILED=6} | 응답 ms 중앙 51, 최대 63 | 카드사 취소 요청 21, 취소 15, 카드사 잔액 0, 우리 남은 금액 0\n상태 조건 UPDATE, 어긋나면 409 | 취소 N=30 #1 | {CANCEL_AMOUNT_EXCEEDS_BALANCE=6, DONE=15, FAILED=9} | 응답 ms 중앙 118, 최대 162 | 카드사 취소 요청 24, 취소 15, 카드사 잔액 0, 우리 남은 금액 0\n상태 조건 UPDATE, 어긋나면 409 | 취소 N=30 #2 | {CANCEL_AMOUNT_EXCEEDS_BALANCE=6, DONE=15, FAILED=9} | 응답 ms 중앙 105, 최대 136 | 카드사 취소 요청 24, 취소 15, 카드사 잔액 0, 우리 남은 금액 0\n상태 조건 UPDATE, 어긋나면 409 | 취소 N=30 #3 | {CANCEL_AMOUNT_EXCEEDS_BALANCE=6, DONE=15, FAILED=9} | 응답 ms 중앙 106, 최대 139 | 카드사 취소 요청 24, 취소 15, 카드사 잔액 0, 우리 남은 금액 0\n변경 번호 비교, 어긋나면 409 | 취소 N=30 #1 | {DONE=1, INVALID_PAYMENT_TRANSITION=29} | 응답 ms 중앙 77, 최대 103 | 카드사 취소 요청 3, 취소 3, 카드사 잔액 12000, 우리 남은 금액 14000\n변경 번호 비교, 어긋나면 409 | 취소 N=30 #2 | {DONE=1, INVALID_PAYMENT_TRANSITION=29} | 응답 ms 중앙 39, 최대 55 | 카드사 취소 요청 3, 취소 3, 카드사 잔액 12000, 우리 남은 금액 14000\n변경 번호 비교, 어긋나면 409 | 취소 N=30 #3 | {DONE=2, INVALID_PAYMENT_TRANSITION=28} | 응답 ms 중앙 24, 최대 50 | 카드사 취소 요청 3, 취소 3, 카드사 잔액 12000, 우리 남은 금액 13000\n@Version 그대로, 어긋나면 그대로 오류 | 취소 N=30 #1 | {CANCEL_AMOUNT_EXCEEDS_BALANCE=7, DONE=15, FAILED=8} | 응답 ms 중앙 97, 최대 136 | 카드사 취소 요청 23, 취소 15, 카드사 잔액 0, 우리 남은 금액 0\n@Version 그대로, 어긋나면 그대로 오류 | 취소 N=30 #2 | {CANCEL_AMOUNT_EXCEEDS_BALANCE=10, DONE=15, FAILED=5} | 응답 ms 중앙 96, 최대 113 | 카드사 취소 요청 20, 취소 15, 카드사 잔액 0, 우리 남은 금액 0\n@Version 그대로, 어긋나면 그대로 오류 | 취소 N=30 #3 | {CANCEL_AMOUNT_EXCEEDS_BALANCE=10, DONE=15, FAILED=5} | 응답 ms 중앙 65, 최대 81 | 카드사 취소 요청 20, 취소 15, 카드사 잔액 0, 우리 남은 금액 0"
+    }
+  ],
   "steps": [
     {
       "id": "s1",
+      "source": {"id": "find", "lines": [[2, 4]], "caption": "승인 기록(`PaymentRecorder`), 취소 기록(`PaymentCancelRecorder`), 알림 반영(`PaymentWebhookRecorder`) 셋 모두 결제를 주문번호로 그냥 읽어서 바꿉니다."},
       "title": "결제를 잠그지 않고 읽어 바꾼다",
       "detail": [
         "7장 출발 코드는 6장 완성 코드 그대로입니다. 승인 기록(`PaymentRecorder`), 취소 기록(`PaymentCancelRecorder`), 알림 반영(`PaymentWebhookRecorder`)이 짧은 트랜잭션이고, 셋 모두 결제를 주문번호로 그냥 읽어서 바꿉니다.",
@@ -243,6 +318,7 @@ const lesson: Lesson = {
     },
     {
       "id": "s2",
+      "source": {"id": "overTest", "lines": [[12, 12], [14, 18]], "caption": "취소 A가 요청 줄을 남기다 붙잡힌 사이 취소 B도 A의 요청 줄을 보지 못하고 같은 줄을 남겨, B는 \"남은 금액보다 큼\"을 받지 않고 PG까지 갑니다."},
       "title": "남은 금액을 함께 넘는 취소 두 건이 모두 PG로 간다",
       "detail": [
         "15000원 결제에 10000원 취소 두 건이 겹치면, 취소 A가 요청 줄을 남기다 붙잡힌 사이 취소 B도 A의 요청 줄을 보지 못하고 같은 줄을 남깁니다. B는 \"남은 금액보다 큼\"을 받지 않고 PG까지 갑니다.",
@@ -463,6 +539,7 @@ const lesson: Lesson = {
     },
     {
       "id": "s3",
+      "source": {"id": "startFail", "lines": [[15, 15], [18, 18], [21, 21]], "caption": "PG는 `CANCELED`인데 결제는 `APPROVED`로 남았고, 같은 결제 키로 승인 두 건이 겹치면 PG 승인 요청이 2번 갔습니다."},
       "title": "승인 답 기록이 알림 반영을 덮어쓴다",
       "detail": [
         "승인 답을 붙잡은 사이 가맹점 관리 화면의 전액 취소 알림을 반영하던 기록이 있었는데, 그 반영이 커밋되기 전에 읽은 승인 답 기록이 뒤에 커밋되면서 결제를 승인으로 덮어썼습니다. PG는 `CANCELED`인데 결제는 `APPROVED`로 남았습니다.",
@@ -581,6 +658,7 @@ const lesson: Lesson = {
     },
     {
       "id": "s4",
+      "source": {"id": "startFail", "lines": [[3, 3], [5, 5], [8, 8]], "caption": "서버 두 대가 같은 때 주기 작업을 돌리자, 승인 보정과 취소 보정에서 결제마다 PG 조회가 2번씩([2, 2, 2]) 갔습니다."},
       "title": "서버 두 대가 같은 주기 작업을 함께 돈다",
       "detail": [
         "서버 두 대가 같은 때 주기 작업을 돌리자, 결과 모름 결제 세 건의 승인 보정과 결과 모름 취소 세 건의 취소 보정에서 결제마다 PG 조회가 2번씩([2, 2, 2]) 갔습니다. 4장 비교 구현 망취소는 결제마다 PG 취소를 2번 보냈습니다. 결과(승인, 남은 금액)는 모두 PG와 맞았습니다.",
@@ -729,6 +807,7 @@ const lesson: Lesson = {
     },
     {
       "id": "s5",
+      "source": {"id": "lock", "lines": [[2, 5]], "caption": "같은 결제를 바꾸는 기록(승인 앞뒤, 취소, 보정, 알림 반영)이 결제 줄을 `select … for update`로 잠그고 읽습니다."},
       "title": "결정 1. 결제를 바꾸는 기록은 결제 줄을 잠그고 읽는다",
       "detail": [
         "이 장에서는 같은 결제를 바꾸는 기록(승인 앞뒤, 취소, 보정, 알림 반영)이 결제 줄을 `select … for update`로 잠그고 읽기로 했습니다. PG 호출은 2장에서 트랜잭션 밖으로 나가 있어서, 잠금은 기록하는 짧은 트랜잭션 동안만 쥡니다.",
@@ -929,6 +1008,7 @@ const lesson: Lesson = {
     },
     {
       "id": "s6",
+      "source": {"id": "version", "lines": [[7, 11]], "caption": "변경 번호 비교는 커밋 직전에 `update … where version = 읽은 번호`로 번호가 같을 때만 올리고, 어긋나면 409로 답합니다."},
       "title": "비교. 변경 번호 비교는 PG에 보낸 뒤의 답 기록을 되돌린다",
       "detail": [
         "변경 번호 비교는 커밋 직전에 `update … where version = 읽은 번호`로 번호가 같을 때만 올리고, 어긋나면 409로 답합니다. 취소 줄만 더하는 기록에서도 번호를 올리는 `OPTIMISTIC_FORCE_INCREMENT`와 같은 동작이고, 11개 중 **2개가 실패**했습니다.",
@@ -1095,6 +1175,7 @@ const lesson: Lesson = {
     },
     {
       "id": "s7",
+      "source": {"id": "versionFail", "lines": [[1, 3]], "caption": "취소 요청은 `payment_cancel`에 줄을 더할 뿐 결제 줄을 바꾸지 않아서 버전이 오르지 않고, 같은 결제 키 승인 둘에서는 나중 승인이 `ObjectOptimisticLockingFailureException`으로 500을 받았습니다."},
       "title": "비교. @Version 그대로는 취소 줄을 보지 못한다",
       "detail": [
         "결제에 JPA `@Version`을 그대로 둔 비교는 11개 중 **4개가 실패**했습니다. 취소 요청은 `payment_cancel`에 줄을 더할 뿐 결제 줄을 바꾸지 않아서 버전이 오르지 않고, 남은 금액을 함께 넘는 취소 둘이 모두 PG로 갔습니다.",
@@ -1243,6 +1324,7 @@ const lesson: Lesson = {
     },
     {
       "id": "s8",
+      "source": {"id": "authenticate", "lines": [[6, 8]], "caption": "운영 구현은 결과를 남긴 결제뿐 아니라 PG 답을 기다리는 결제도 포함하는 `isRequestedWith`로 판단해, 같은 결제 키로 다시 온 승인은 PG를 부르지 않습니다."},
       "title": "결정 2. PG 답을 기다리는 결제에 다시 온 같은 승인은 202",
       "detail": [
         "이 장에서는 PG 답을 기다리는 결제(`AUTHENTICATED`)에 같은 결제 키로 승인이 다시 오면, PG를 부르지 않고 4장의 결과 모름처럼 202 확인 중으로 답하기로 했습니다. 다른 결제 키는 지금처럼 409입니다.",
@@ -1411,6 +1493,7 @@ const lesson: Lesson = {
     },
     {
       "id": "s9",
+      "source": {"id": "prepare", "lines": [[3, 8]], "caption": "같은 주문의 준비가 동시에 오면 주문번호 중복 거부를 잡아, 새 트랜잭션에서 먼저 남은 결제를 다시 읽고 3장 규칙대로 답합니다."},
       "title": "결정 3. 같은 주문의 동시 준비는 중복 거부를 잡아 다시 읽는다",
       "detail": [
         "이 장에서는 같은 주문의 준비가 동시에 오면 주문번호 중복 거부(`uk_payment_order_id`)를 잡아, 새 트랜잭션에서 먼저 남은 결제를 다시 읽고 3장 규칙대로 답하기로 했습니다. 금액이 같으면 그 결제(201), 다르면 이미 있는 주문(409)입니다.",
@@ -1581,6 +1664,7 @@ const lesson: Lesson = {
     },
     {
       "id": "s10",
+      "source": {"id": "sameKey", "lines": [[7, 9], [14, 15]], "caption": "나중 취소는 결제 줄에서 기다렸다가 앞 취소가 남긴 요청 줄을 찾고, 아직 PG 답을 남기지 못한 취소면 같은 키로 PG에 다시 보냅니다."},
       "title": "결정 4. 같은 키 동시 취소는 잠금 뒤 5장 규칙으로",
       "detail": [
         "이 장에서는 같은 `Idempotency-Key`로 동시에 온 취소를 결정 1의 잠금 뒤 5장 규칙(같은 키로 다시 온 요청)대로 처리하기로 했습니다. 코드는 바꾸지 않았고, 테스트로 확인했습니다.",
@@ -1731,6 +1815,7 @@ const lesson: Lesson = {
     },
     {
       "id": "s11",
+      "source": {"id": "tryLock", "lines": [[3, 7]], "caption": "맡기는 \"맡은 시간이 지났을 때만 바꾼다\"는 UPDATE 한 문장이라, 나중 문장은 이미 바뀐 줄을 다시 보고 0줄을 바꿉니다."},
       "title": "결정 5. 주기 작업은 작업 잠금으로 서버 한 대만 돈다",
       "detail": [
         "이 장에서는 주기 작업(승인·취소 보정, 받은 알림 처리)을 작업 잠금 테이블(`job_lock`)로 한 번에 서버 한 대만 돌리기로 했습니다. 맡기는 \"맡은 시간이 지났을 때만 바꾼다\"는 UPDATE 한 문장이라, 나중 문장은 이미 바뀐 줄을 다시 보고 0줄을 바꿉니다.",
@@ -1876,6 +1961,7 @@ const lesson: Lesson = {
     },
     {
       "id": "s12",
+      "source": {"id": "claim", "lines": [[5, 8]], "caption": "결제·알림마다 점유 시각을 두는 비교는 대상 줄에 `claimed_by`, `claimed_until`을 조건부 UPDATE로 먼저 적고 자기가 맡은 줄만 처리합니다."},
       "title": "비교. 결제마다 점유해도 더 빠르지 않았다",
       "detail": [
         "결제·알림마다 점유 시각을 두는 비교는 대상 줄에 `claimed_by`, `claimed_until`을 조건부 UPDATE로 먼저 적고 자기가 맡은 줄만 처리합니다. 계약 6개를 모두 통과했습니다.",
@@ -2001,6 +2087,7 @@ const lesson: Lesson = {
     },
     {
       "id": "s13",
+      "source": {"id": "measure", "lines": [[1, 6], [13, 15]], "caption": "1000원 부분 취소 30개를 한꺼번에 보내자 결제 줄 잠금만 PG 취소 요청이 정확히 **15**였고, 잠그지 않음과 `@Version` 그대로는 20~23이 PG로 갔습니다."},
       "title": "같은 결제에 1000원 취소 30개를 보낸 측정",
       "detail": [
         "출발 코드에서 실패하던 15개가 모두 통과했고, 전체 테스트는 6장의 511개에서 **561개**가 되었습니다. 기본 테스트에 둔 비교 셋(첫 요청 기다리기, 이름 잠금, 결제마다 점유)도 계약을 모두 통과했습니다.",

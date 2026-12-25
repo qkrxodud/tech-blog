@@ -100,9 +100,66 @@ const lesson: Lesson = {
       "결과 모름 결제의 재요청에 202로 답하는 흐름"
     ]
   },
+  "sources": [
+    {
+      "id": "confirm0",
+      "title": "PaymentConfirmService — 출발 코드",
+      "lang": "java",
+      "code": "public PaymentResult confirm(ConfirmPaymentCommand command) {\n    Payment payment = paymentRecorder.authenticate(command);\n    if (payment.isConfirmedWith(command.paymentKey())) {\n        return PaymentResult.from(payment);\n    }\n    PaymentApproval approval = paymentGateway.approve(command.paymentKey(), payment.getOrderId(), payment.getAmount());\n    return paymentRecorder.recordApproval(command.orderId(), approval);\n}"
+    },
+    {
+      "id": "fail",
+      "title": "출발 코드의 4장 테스트 결과",
+      "lang": "text",
+      "code": "tests=320 failures=51 errors=0 time=35.594s\n## 결과 모름 보정 — 운영 구현\nPASS 이미 승인된 결제는 보정해도 승인 상태 그대로다 (1.088s)\nFAIL 카드사 승인 뒤 결과 기록이 실패해도, 보정 뒤 결제 기록이 카드사와 어긋나지 않는다 (0.097s) | org.opentest4j.AssertionFailedError: [카드사 상태 DONE 와 짝] expected: APPROVED but was: AUTHENTICATED\nFAIL 카드사가 거절했지만 답을 받지 못하면, 보정 뒤 승인 실패로 닫힌다 (1.57s) | org.opentest4j.AssertionFailedError: expected: APPROVAL_FAILED but was: AUTHENTICATED\nFAIL 카드사가 승인했지만 답이 시간 제한을 넘기면, 보정 뒤 결제 기록이 카드사와 어긋나지 않는다 (1.563s) | org.opentest4j.AssertionFailedError: [카드사 상태 DONE 와 짝] expected: APPROVED but was: AUTHENTICATED\nFAIL 결과를 모르는 결제에 같은 결제 키로 다시 오면 확인 중이라고 답한다 (1.034s) | com.example.payment.global.error.exception.InvalidPaymentTransitionException: Cannot AUTHENTICATE a payment in AUTHENTICATED status.\nPASS 결과를 모르는 결제에 같은 결제 키로 다시 오면 카드사에 다시 승인을 요청하지 않는다 (1.04s)\nPASS 보정 중 카드사에 보낸 확인 요청에도 답이 없으면 결제 상태를 바꾸지 않는다 (1.552s)\nFAIL 확인 요청에 답이 없던 결제는 다음 보정에서 다시 확인해 카드사와 맞춘다 (1.559s) | org.opentest4j.AssertionFailedError: [카드사 상태 DONE 와 짝] expected: APPROVED but was: AUTHENTICATED\nFAIL 승인 요청이 카드사에 닿지 않았으면, 보정 뒤 승인 실패로 닫힌다 (1.561s) | org.opentest4j.AssertionFailedError: expected: APPROVAL_FAILED but was: AUTHENTICATED\n## 결제 금액과 승인 요청 확인\nFAIL 결과를 모르는 결제는 같은 결제 키의 요청을 이미 카드사에 보낸 요청으로 본다 (0.0s) | com.example.payment.global.error.exception.InvalidPaymentTransitionException: Cannot MARK_APPROVAL_UNKNOWN a payment in AUTHENTICATED status.\n## 결제 상태 바꾸기 — 허용 전이 표\nFAIL 승인을 요청했지만 카드사 답을 받지 못한 결제는 결과 모름 상태가 된다 (0.001s) | com.example.payment.global.error.exception.InvalidPaymentTransitionException: Cannot MARK_APPROVAL_UNKNOWN a payment in AUTHENTICATED status.\n(같은 이유로 14개 실패. State 패턴, Spring Statemachine 비교 구현도 각 14개 실패)\n## 결제 API\nFAIL 카드사 답을 받지 못한 결제는 다시 조회하면 결과 모름 상태다 (0.536s) | org.opentest4j.AssertionFailedError: expected: \"APPROVAL_UNKNOWN\" but was: \"AUTHENTICATED\"\nFAIL 결과를 모르는 결제에 같은 승인 요청을 다시 보내면 확인 중이라고 답한다 (0.538s) | org.opentest4j.AssertionFailedError: expected: 202 but was: 409\n(통과한 API 테스트 16개 생략)"
+    },
+    {
+      "id": "transition",
+      "title": "PaymentStatus — 결과 모름 전이",
+      "lang": "java",
+      "code": "allow(AUTHENTICATED, MARK_APPROVAL_UNKNOWN, APPROVAL_UNKNOWN);\nallow(AUTHENTICATED, EXPIRE, EXPIRED);\n\n// 결과 모름은 카드사에 확인한 결과로만 닫는다. 승인이 남았을 수 있어 만료로 닫지 않는다\nallow(APPROVAL_UNKNOWN, APPROVE, APPROVED);\nallow(APPROVAL_UNKNOWN, FAIL_APPROVAL, APPROVAL_FAILED);"
+    },
+    {
+      "id": "cmpC",
+      "title": "비교 C — 시간 초과 직후 바로 조회한 결과",
+      "lang": "text",
+      "code": "FAIL 카드사가 승인했지만 답이 시간 제한을 넘기면, 보정 뒤 결제 기록이 카드사와 어긋나지 않는다 (1.604s) | org.opentest4j.AssertionFailedError: [카드사 상태 DONE 와 짝] expected: APPROVED but was: APPROVAL_FAILED"
+    },
+    {
+      "id": "targets",
+      "title": "PaymentReconciler — 보정 대상 상태",
+      "lang": "java",
+      "code": "// 보정 대상 상태. 카드사 승인 뒤 결과 기록이 실패하면 결과 모름조차 남지 않고 인증 상태에 머무르므로 함께 본다.\n// 비교 구현(망취소)도 같은 대상을 본다\npublic static final Set<PaymentStatus> TARGETS = Set.of(PaymentStatus.APPROVAL_UNKNOWN, PaymentStatus.AUTHENTICATED);"
+    },
+    {
+      "id": "inquire",
+      "title": "PG 조회 응답 읽기 — toInquiry",
+      "lang": "java",
+      "code": "private static PaymentInquiry toInquiry(String orderId, RestClient.RequestHeadersSpec.ConvertibleClientHttpResponse response)\n        throws IOException {\n    if (response.getStatusCode().is2xxSuccessful()) {\n        return PgPaymentStatus.inquiryOf(response.bodyTo(PgPaymentResponse.class).status());\n    }\n    if (isPaymentNotFound(response)) {\n        return PaymentInquiry.NOT_APPROVED;\n    }\n    throw new PaymentGatewayFailedException(orderId, response.getStatusCode().value());\n}\n\n// 404 라도 결제가 없다는 답일 때만 기록 없음으로 읽는다. 주소를 잘못 부른 404 를 승인 없음으로 읽으면 안 된다\nprivate static boolean isPaymentNotFound(RestClient.RequestHeadersSpec.ConvertibleClientHttpResponse response)\n        throws IOException {\n    return response.getStatusCode().value() == 404\n            && PAYMENT_NOT_FOUND.equals(response.bodyTo(PgErrorResponse.class).code());\n}"
+    },
+    {
+      "id": "controller",
+      "title": "PaymentController — 결과 모름이면 202",
+      "lang": "java",
+      "code": "// 결과를 모르는 결제에 다시 온 승인 요청: 카드사에 다시 묻지 않고 확인 중이라는 뜻으로 202 를 준다(4장).\n// 처음 요청이 시간 초과로 끝날 때는 504(PAYMENT_GATEWAY_NO_RESPONSE)를 그대로 준다\nprivate static HttpStatus statusOf(PaymentResult result) {\n    if (result.status().isApprovalUnknown()) {\n        return HttpStatus.ACCEPTED;\n    }\n    return HttpStatus.OK;\n}"
+    },
+    {
+      "id": "config",
+      "title": "application.properties — 보정 대기 시간과 주기",
+      "lang": "properties",
+      "code": "# 결과 모름 보정(4장). 승인을 요청한 지 wait-after-request 가 지난 결과 모름 결제를 interval 마다 카드사에 조회해 맞춘다.\n# wait-after-request 는 PG 연결·읽기 시간 제한(1s + 5s)보다 길게, 카드사가 늦게라도 처리를 마쳤을 만큼으로 둔다.\npayment.reconciliation.wait-after-request=1m\npayment.reconciliation.interval=1m"
+    },
+    {
+      "id": "batch",
+      "title": "같은 결제 12건 보정 결과",
+      "lang": "text",
+      "code": "## 운영 구현(조회 보정) / 보정 때 카드사가 바로 답함\n결제 12건\n카드사 승인 처리 6건, 카드사 취소 0건\n카드사 최종 상태 {ABORTED=3, DONE=6, NONE=3}\n승인 응답 직후 결제 상태 {APPROVAL_UNKNOWN=10, AUTHENTICATED=2}\n보정 뒤 결제 상태 {APPROVAL_FAILED=6, APPROVED=6}\n보정 뒤에도 승인 결과를 남기지 못한 결제(인증·결과 모름) 0건\n카드사와 어긋난 결제 0건\n카드사 승인이 남고 결제도 승인인 건(매출로 남는 결제) 6건\n보정 횟수 1번, 첫 보정부터 끝까지 1403ms\n\n## 비교 A 망취소 / 보정 때 카드사가 바로 답함\n결제 12건\n카드사 승인 처리 6건, 카드사 취소 6건\n카드사 최종 상태 {ABORTED=3, CANCELED=6, NONE=3}\n승인 응답 직후 결제 상태 {APPROVAL_UNKNOWN=10, AUTHENTICATED=2}\n보정 뒤 결제 상태 {APPROVAL_FAILED=12}\n보정 뒤에도 승인 결과를 남기지 못한 결제(인증·결과 모름) 0건\n카드사와 어긋난 결제 0건\n카드사 승인이 남고 결제도 승인인 건(매출로 남는 결제) 0건\n보정 횟수 1번, 첫 보정부터 끝까지 1424ms"
+    }
+  ],
   "steps": [
     {
       "id": "s1",
+      "source": {"id": "confirm0", "lines": [[2, 2], [6, 7]], "caption": "인증을 기록한 뒤 PG에 승인을 요청하고, 답을 받으면 결과를 기록합니다."},
       "title": "인증을 기록하고 PG에 승인을 요청한다",
       "detail": [
         "4장 출발 코드의 승인 서비스는 3장 완성 코드와 같습니다. 인증을 기록한 뒤 PG에 승인을 요청하고, 답을 받으면 결과를 기록합니다.",
@@ -235,6 +292,7 @@ const lesson: Lesson = {
     },
     {
       "id": "s2",
+      "source": {"id": "fail", "lines": [[6, 6]], "caption": "결제는 인증 기록 트랜잭션이 남긴 `AUTHENTICATED`에 머물지만, PG는 늦게라도 승인을 마칠 수 있습니다."},
       "title": "PG 답이 늦으면 결제는 인증 상태에 머문다",
       "detail": [
         "PG 답이 읽기 시간 제한 안에 오지 않으면 `PaymentGatewayNoResponseException`이 올라가 **504와 `PAYMENT_GATEWAY_NO_RESPONSE`**로 답합니다.",
@@ -371,6 +429,7 @@ const lesson: Lesson = {
     },
     {
       "id": "s3",
+      "source": {"id": "fail", "lines": [[4, 4]], "caption": "PG 승인 뒤 결과 기록이 실패해도 결제는 `AUTHENTICATED`로 남습니다."},
       "title": "PG가 승인했는데 결과 기록이 실패한다",
       "detail": [
         "2장에서 확인한 것처럼, PG 승인 뒤 결과 기록이 실패해도 결제는 `AUTHENTICATED`로 남습니다.",
@@ -484,6 +543,7 @@ const lesson: Lesson = {
     },
     {
       "id": "s4",
+      "source": {"id": "fail", "lines": [[1, 1], [7, 7], [19, 19]], "caption": "같은 결제 키로 다시 왔는데 결제가 `AUTHENTICATED`이면 409로 답해, 앞 요청이 PG 답을 기다리는 중인지, 시간 제한으로 결과를 모르는지, 502로 끝났는지 구분하지 못합니다."},
       "title": "다시 보내면 409, 이유를 구분하지 못한다",
       "detail": [
         "같은 결제 키로 다시 왔는데 결제가 `AUTHENTICATED`이면 409로 답합니다. 앞 요청이 PG 답을 기다리는 중인지, 시간 제한으로 결과를 모르는지, 502로 끝났는지 구분하지 못합니다.",
@@ -562,6 +622,7 @@ const lesson: Lesson = {
     },
     {
       "id": "s5",
+      "source": {"id": "transition", "lines": [[1, 1], [4, 6]], "caption": "결과 모름은 승인이 남았을 수 있으므로 **PG에 확인한 결과로만** 승인이나 승인 실패로 닫고, 만료나 매입으로는 닫지 않습니다."},
       "title": "결정 1. 결과 모름 상태를 새로 둔다",
       "detail": [
         "이 장에서는 PG 답을 받지 못한 결제를 새 상태 `APPROVAL_UNKNOWN`(결과 모름)으로 남기기로 했습니다.",
@@ -651,6 +712,7 @@ const lesson: Lesson = {
     },
     {
       "id": "s6",
+      "source": {"id": "inquire", "lines": [[3, 8], [15, 16]], "caption": "404는 본문 코드가 `NOT_FOUND_PAYMENT`일 때만 \"승인 없음\"으로 읽습니다."},
       "title": "결정 2. PG에 주문번호로 조회해 맞춘다",
       "detail": [
         "결과 모름 결제를 PG에 **주문번호로 조회**해, 조회 결과대로 승인이나 승인 실패로 닫기로 했습니다. 주문번호는 결제 서버가 만들어 준비 때부터 결제 행에 늘 있는 키입니다.",
@@ -752,6 +814,7 @@ const lesson: Lesson = {
     },
     {
       "id": "s7",
+      "source": {"id": "batch", "lines": [[9, 9], [14, 14], [20, 20]], "caption": "PG가 승인한 6건을 조회 보정은 모두 `APPROVED`로 남겼고, 망취소는 6건 모두 취소해 **승인으로 남은 결제가 0건**이었습니다."},
       "title": "비교 A. 묻지 않고 취소를 보내는 망취소",
       "detail": [
         "망취소는 결과를 묻지 않고 PG에 취소를 보낸 뒤 승인 실패로 닫습니다. 망취소도 **보정 계약 9개를 모두 통과**했습니다. 계약은 PG 취소와 우리 쪽 승인 실패를 짝이 맞는 것으로 보기 때문입니다.",
@@ -862,6 +925,7 @@ const lesson: Lesson = {
     },
     {
       "id": "s8",
+      "source": {"id": "cmpC", "lines": [[1, 1]], "caption": "1초 시간 초과 직후에 조회하면 PG에는 아직 기록이 없어 404 `NOT_FOUND_PAYMENT`를 받고 승인 실패로 닫습니다."},
       "title": "비교 C. 시간 초과 직후 바로 조회하면",
       "detail": [
         "Mock PG가 1.5초 뒤 승인하는 결제를 1초 시간 초과 직후에 조회하면, PG에는 아직 기록이 없어 404 `NOT_FOUND_PAYMENT`를 받고 승인 실패로 닫습니다.",
@@ -1001,6 +1065,7 @@ const lesson: Lesson = {
     },
     {
       "id": "s9",
+      "source": {"id": "config", "lines": [[3, 4]], "caption": "승인을 요청한 지 `wait-after-request`가 지난 결제만 조회하고, 앞 보정이 끝난 뒤 `interval`만큼 쉬고 다시 돌며, 기본값은 둘 다 1분입니다."},
       "title": "결정 3. 대기 시간이 지난 결제만 주기 보정에서 조회한다",
       "detail": [
         "승인을 요청한 지 `wait-after-request`가 지난 결제만, 따로 도는 주기 보정에서 조회하기로 했습니다. 대기 시간을 재려고 결제에 `authenticated_at` 컬럼을 더했습니다.",
@@ -1112,6 +1177,7 @@ const lesson: Lesson = {
     },
     {
       "id": "s10",
+      "source": {"id": "targets", "lines": [[3, 3]], "caption": "기록을 막는 DB 실패가 일어난 순간에는 결과 모름조차 기록할 수 없어서, 대기 시간이 지난 `AUTHENTICATED` 결제도 결과 모름과 같은 보정 대상에 넣었습니다."},
       "title": "결정 4. 인증 상태에 남은 결제도 보정 대상에 넣는다",
       "detail": [
         "기록을 막는 DB 실패가 일어난 순간에는 결과 모름조차 기록할 수 없습니다. 그래서 대기 시간이 지난 `AUTHENTICATED` 결제도 결과 모름과 같은 보정 대상에 넣기로 했습니다.",
@@ -1218,6 +1284,7 @@ const lesson: Lesson = {
     },
     {
       "id": "s11",
+      "source": {"id": "controller", "lines": [[1, 5]], "caption": "결과 모름 결제에 같은 결제 키로 다시 온 요청에는 PG를 부르지 않고 **202와 `APPROVAL_UNKNOWN`**으로 답합니다."},
       "title": "결정 5. 결과 모름 결제의 재요청에는 202로 답한다",
       "detail": [
         "첫 요청의 시간 초과는 지금처럼 **504**로 답합니다. 그 요청은 실제로 PG 답을 받지 못했고, 오류 응답 모양을 2장부터 전역 예외 처리기 한 곳에서 정해 왔기 때문입니다.",
@@ -1309,6 +1376,7 @@ const lesson: Lesson = {
     },
     {
       "id": "s12",
+      "source": {"id": "batch", "lines": [[2, 2], [8, 10], [19, 21]], "caption": "조회 보정과 망취소 모두 **PG와 어긋난 결제 0건, 보정 1번**에 끝났고, 매출로 남는 결제는 조회 보정 6건, 망취소 0건이었습니다."},
       "title": "같은 결제 12건으로 잰 결과",
       "detail": [
         "늦은 승인 4건, 늦은 거절 3건, 닿지 않은 요청 3건, 기록 실패 2건으로 이루어진 같은 12건을 구현마다 보정했습니다.",

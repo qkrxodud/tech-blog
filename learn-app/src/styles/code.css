@@ -1,0 +1,301 @@
+/* 흐름도 칸 최소 666px = 스테이지 최소 폭 640 + 여백·테두리. 이보다 좁으면 흐름도가 가로로 밀린다.
+   코드 패널: 레슨에 sources가 있으면 넓은 화면에서 흐름도 오른쪽에 붙는다.
+   단계 설명과 이벤트 흐름은 그 아래 두 칸으로 내린다. */
+.app:has(.code-panel) {
+  grid-template-columns: 248px minmax(666px, 1.25fr) minmax(360px, 1fr);
+  grid-template-rows: auto auto 1fr;
+  grid-template-areas:
+    'side head head'
+    'side main code'
+    'side details events';
+}
+
+.app:has(.code-panel) .details {
+  position: static;
+  max-height: none;
+  margin-top: 16px;
+  align-self: stretch;
+}
+
+.code-panel {
+  grid-area: code;
+  display: flex;
+  flex-direction: column;
+  /* 높이는 흐름도 칸이 정하고, 긴 코드는 패널 안에서 스크롤한다 */
+  contain: size;
+  min-height: 320px;
+  overflow: hidden;
+}
+
+/* 목차까지 두면 흐름도가 좁아지는 폭: 목차는 드로어로 */
+@media (min-width: 1101px) and (max-width: 1439px) {
+  .app:has(.code-panel) {
+    grid-template-columns: minmax(666px, 1.25fr) minmax(360px, 1fr);
+    grid-template-areas:
+      'head head'
+      'main code'
+      'details events';
+    padding: 0 20px;
+  }
+
+  .app:has(.code-panel) .sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 30;
+    width: min(300px, 84vw);
+    transform: translateX(-100%);
+    transition: transform 220ms var(--ease-out);
+    visibility: hidden;
+  }
+
+  .app.toc-open:has(.code-panel) .sidebar {
+    transform: none;
+    visibility: visible;
+  }
+
+  .app:has(.code-panel) .scrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    background: rgb(0 0 0 / 0.5);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 200ms var(--ease-out);
+  }
+
+  .app.toc-open:has(.code-panel) .scrim {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .app:has(.code-panel) .btn.toc-toggle,
+  .app:has(.code-panel) .btn.toc-close {
+    display: inline-flex;
+  }
+
+  .app:has(.code-panel) .toc-close {
+    grid-row: 1 / 3;
+    grid-column: 3;
+  }
+}
+
+.code-view {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.code-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 18px 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.code-head-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.code-title {
+  min-width: 0;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 단계 한 줄: 아래 설명까지 내려가지 않아도 "왜 이 줄인가"가 보이게 */
+.code-caption {
+  font-size: var(--fs-sm);
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.code-step {
+  margin-right: 8px;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.code-caption strong {
+  color: var(--text);
+  font-weight: 650;
+}
+
+.code-why {
+  display: block;
+  margin-top: 2px;
+}
+
+.code-scroll {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background: #0f1216;
+  border-radius: 0 0 10px 10px;
+  scrollbar-width: thin;
+}
+
+.code-src {
+  margin: 0;
+  padding: 10px 0 14px;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #c9d1d9;
+  tab-size: 4;
+}
+
+.code-src code {
+  display: block;
+}
+
+/* 줄 번호 | 코드. 긴 줄은 접어 내리고, 이어지는 줄은 그 줄 들여쓰기보다 4칸 더 들인다 */
+.code-line {
+  display: grid;
+  grid-template-columns: 3.2em minmax(0, 1fr);
+  padding-right: 14px;
+  border-left: 2px solid transparent;
+  transition: background-color 200ms var(--ease-out), opacity 200ms var(--ease-out);
+}
+
+.code-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  /* 인자 줄맞춤처럼 들여쓰기가 아주 깊은 줄은 좁은 칸에서 글자 둘 자리가 없어지므로 칸 폭의 절반에서 멈춘다 */
+  padding-left: min(calc((var(--ind, 0) + 4) * 1ch), 50%);
+  text-indent: -4ch;
+}
+
+.code-line.is-lit {
+  background: rgb(122 167 255 / 0.14);
+  border-left-color: var(--accent);
+}
+
+.code-line.is-dim {
+  opacity: 0.5;
+}
+
+.code-no {
+  padding-right: 1em;
+  text-align: right;
+  color: var(--dim);
+  user-select: none;
+}
+
+.code-fold {
+  display: grid;
+  grid-template-columns: 3.2em auto;
+  justify-content: start;
+  width: 100%;
+  margin: 2px 0;
+  padding: 2px 0;
+  border: 0;
+  border-left: 2px solid transparent;
+  background: rgb(255 255 255 / 0.03);
+  color: var(--dim);
+  font: inherit;
+  font-family: var(--font-sans);
+  font-size: var(--fs-xs);
+  text-align: left;
+  cursor: pointer;
+}
+
+.code-fold:hover {
+  color: var(--muted);
+  background: rgb(255 255 255 / 0.06);
+}
+
+.code-fold:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+/* 구문 색: 키워드, 문자열, 주석, 애노테이션, 숫자, 타입 이름 */
+.tk-k { color: #ff7b72; }
+.tk-s { color: #a5d6ff; }
+.tk-c { color: #8b949e; font-style: italic; }
+.tk-a { color: #d2a8ff; }
+.tk-n { color: #79c0ff; }
+.tk-t { color: #ffa657; }
+
+.code-empty {
+  padding: 4px 18px 20px;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+
+/* 좁은 화면: 흐름도 위에 탭, 코드 탭은 흐름도 자리를 같은 높이로 채운다 */
+.view-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 10px 12px 0;
+}
+
+.view-tabs button {
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: var(--fs-sm);
+  cursor: pointer;
+}
+
+.view-tabs button.is-on {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+
+.view-tabs button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.code-tab {
+  display: flex;
+  flex-direction: column;
+  height: clamp(320px, 60dvh, 560px);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.code-tab .code-scroll {
+  border-radius: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .code-line {
+    transition: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .code-src {
+    font-size: 11.5px;
+  }
+
+  .code-line,
+  .code-fold {
+    grid-template-columns: 2.6em minmax(0, 1fr);
+  }
+
+  .code-no {
+    padding-right: 0.8em;
+  }
+}
